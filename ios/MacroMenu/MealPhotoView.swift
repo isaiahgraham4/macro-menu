@@ -43,6 +43,7 @@ struct MealPhotoView: View {
     @State private var scanningBarcode = false
     @State private var noteText = ""
     @State private var readingNote = false
+    @State private var translator = MealTranslator()
 
     private var portions: [Portion] { rows.compactMap { row in row.food.map { Portion(food: $0, quantity: row.quantity) } } }
 
@@ -174,6 +175,7 @@ struct MealPhotoView: View {
                 dismiss(); return true
             }
         }
+        .mealTranslation(translator)
         // Where you are, if location is already allowed (it's never asked for here), so a nearby restaurant's items go first.
         .task {
             guard location.isAuthorized else { return }
@@ -211,15 +213,8 @@ struct MealPhotoView: View {
         guard !words.isEmpty, !readingNote, phase != .looking else { return }
         readingNote = true
         let foods = store.foods, names = store.chainNames, nearby = nearbyChain
-        let known = Set(foods.map { " " + FoodSearch.tokens($0.name).filter { !["and", "with", "n"].contains($0) }.joined(separator: " ") + " " })
         Task {
-            var phrases = await MealWords.read(words)
-            if phrases.isEmpty {
-                phrases = FoodPhrase.meal(words) { candidate in
-                    let wanted = " " + FoodSearch.tokens(candidate).filter { !["and", "with", "n"].contains($0) }.joined(separator: " ") + " "
-                    return known.contains { $0.contains(wanted) }
-                }
-            }
+            let phrases = await MealWords.phrases(in: words, foods: foods, translator: translator)
             let found = await Task.detached(priority: .userInitiated) {
                 phrases.map { phrase in (phrase, MealPhoto.matches(for: phrase.seen, in: foods, chainNames: names, nearby: nearby)) }
             }.value

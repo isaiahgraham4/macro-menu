@@ -36465,25 +36465,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se encontraron alimentos. Nombra cada uno en inglés, como “chicken breast, rice and broccoli”."
+            "value" : "No se encontraron alimentos. Nombra cada uno, como “pechuga de pollo, arroz y brócoli”."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun aliment trouvé. Nommez chaque aliment en anglais, comme « chicken breast, rice and broccoli »."
+            "value" : "Aucun aliment trouvé. Nommez chaque aliment, comme « blanc de poulet, riz et brocoli »."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इसमें कोई खाना नहीं मिला। हर खाने का नाम अंग्रेज़ी में लिखें, जैसे “chicken breast, rice and broccoli”।"
+            "value" : "इसमें कोई खाना नहीं मिला। हर खाने का नाम लिखें, जैसे “चिकन ब्रेस्ट, चावल और ब्रोकली”।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "没有找到食物。请用英文逐个写出食物名称，比如“chicken breast, rice and broccoli”。"
+            "value" : "没有找到食物。请逐个写出食物名称，比如“鸡胸肉、米饭和西兰花”。"
           }
         }
       }
@@ -54360,25 +54360,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En inglés: two eggs, toast with butter and a flat white"
+            "value" : "Dos huevos, pan tostado con mantequilla y un flat white"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En anglais : two eggs, toast with butter and a flat white"
+            "value" : "Deux œufs, une tartine beurrée et un flat white"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अंग्रेज़ी में: two eggs, toast with butter and a flat white"
+            "value" : "दो अंडे, मक्खन वाला टोस्ट और एक फ़्लैट व्हाइट"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请用英文：two eggs, toast with butter and a flat white"
+            "value" : "两个鸡蛋、黄油吐司和一杯馥芮白"
           }
         }
       }
@@ -54416,25 +54416,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escríbelo en inglés, o toca el micrófono del teclado y dilo. Nombra un restaurante (“from KFC”) para buscar ahí primero. Tu iPhone lee las palabras y no se envía nada."
+            "value" : "Escríbelo, o toca el micrófono del teclado y dilo. Nombra un restaurante (“de KFC”) para buscar ahí primero. Tu iPhone lee las palabras y no se envía nada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Écrivez-le en anglais, ou touchez le micro du clavier et dites-le. Nommez un restaurant (« from KFC ») pour y chercher en premier. Votre iPhone lit les mots, et rien n’est envoyé nulle part."
+            "value" : "Écrivez-le, ou touchez le micro du clavier et dites-le. Nommez un restaurant (« de chez KFC ») pour y chercher en premier. Votre iPhone lit les mots, et rien n’est envoyé nulle part."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इसे अंग्रेज़ी में लिखें, या कीबोर्ड पर माइक्रोफ़ोन टैप करके बोलें। पहले वहाँ देखने के लिए किसी रेस्टोरेंट का नाम लें (“from KFC”)। आपका iPhone शब्द पढ़ता है, और कुछ भी कहीं नहीं भेजा जाता।"
+            "value" : "इसे लिखें, या कीबोर्ड पर माइक्रोफ़ोन टैप करके बोलें। पहले वहाँ देखने के लिए किसी रेस्टोरेंट का नाम लें (“KFC से”)। आपका iPhone शब्द पढ़ता है, और कुछ भी कहीं नहीं भेजा जाता।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请用英文输入，或点键盘上的麦克风说出来。写上餐厅名（“from KFC”）会优先在那里查找。文字由你的 iPhone 识别，不会发送到任何地方。"
+            "value" : "直接输入，或点键盘上的麦克风说出来。写上餐厅名（“KFC 的”）会优先在那里查找。文字由你的 iPhone 识别，不会发送到任何地方。"
           }
         }
       }
@@ -54444,25 +54444,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escribe o di una comida en inglés, con tus propias palabras, y Leanrrr calcula las cifras."
+            "value" : "Escribe o di una comida con tus propias palabras y Leanrrr calcula las cifras."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Écrivez ou dites un repas en anglais, dans vos propres mots, et Leanrrr calcule les chiffres."
+            "value" : "Écrivez ou dites un repas dans vos propres mots, et Leanrrr calcule les chiffres."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अपने शब्दों में, अंग्रेज़ी में, कोई मील टाइप करें या बोलें, और Leanrrr आँकड़े निकाल देगा।"
+            "value" : "अपने शब्दों में कोई मील टाइप करें या बोलें, और Leanrrr आँकड़े निकाल देगा।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用英文输入或说出一餐，用你自己的话就行，Leanrrr 会算出数值。"
+            "value" : "用你自己的话输入或说出一餐，Leanrrr 会算出数值。"
           }
         }
       }
@@ -57315,25 +57315,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En inglés: what’s in it? e.g. tofu, rice and salad"
+            "value" : "¿Qué lleva? p. ej. tofu, arroz y ensalada"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En anglais : what’s in it? e.g. tofu, rice and salad"
+            "value" : "Qu’y a-t-il dedans ? ex. tofu, riz et salade"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अंग्रेज़ी में: what’s in it? e.g. tofu, rice and salad"
+            "value" : "इसमें क्या है? जैसे टोफ़ू, चावल और सलाद"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请用英文：what’s in it? e.g. tofu, rice and salad"
+            "value" : "里面有什么？比如豆腐、米饭和沙拉"
           }
         }
       }

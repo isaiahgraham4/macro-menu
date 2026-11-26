@@ -28,7 +28,9 @@ Hindi (since 26 Nov 2026). Text lives in String Catalogs:
    (`en` merges only plural objects; `en-US` only lists what differs from Australian English).
 
 ## English-only on purpose
-- Ask Leanrrr, Describe your meal and the meal-photo note use English parsers (`AskLeanr`, `FoodPhrase`, `MenuEstimate`,
-  `MealPhoto`), so their hints and examples say "in English" in every language and keep English sample text.
+- Describe your meal and the meal-photo note take any language: `MealWords.phrases` translates the words into English
+  on the iPhone (Translation framework) and reads that, so their hints use sample food in the reader's own language.
+  Ask Leanrrr still uses an English parser (`AskLeanr`, `MenuEstimate`), so its hints say "in English" in every
+  language and keep English sample text.
 - Legal documents, menu and food data, CSV export headers, and AI prompts stay English.
 - App Store listing text for each language is in `AppStore/Localized/`; names, subtitles and keywords follow `ASO.md`. App Store Connect has English (Australia, primary), English (U.K.), English (U.S.), English (Canada), French (Canada), Spanish (Mexico), Hindi and Chinese (Simplified) since 26 Nov 2026 (version 1.7). The plain name "Leanrrr" was taken in English (U.S.) and Chinese; the keyword names fixed that.
