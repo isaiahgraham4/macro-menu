@@ -132,7 +132,24 @@ enum AppAccent: String, CaseIterable, Identifiable {
     static let emerald = Color(red: 0x01 / 255, green: 0x71 / 255, blue: 0x4C / 255)
     #endif
     var id: Self { self }
-    var name: String { rawValue.capitalized }
+    var name: String {
+        switch self {
+        case .green: String(localized: "Green", comment: "Colour name")
+        case .mint: String(localized: "Mint", comment: "Colour name")
+        case .teal: String(localized: "Teal", comment: "Colour name")
+        case .cyan: String(localized: "Cyan", comment: "Colour name")
+        case .blue: String(localized: "Blue", comment: "Colour name")
+        case .indigo: String(localized: "Indigo", comment: "Colour name")
+        case .purple: String(localized: "Purple", comment: "Colour name")
+        case .pink: String(localized: "Pink", comment: "Colour name")
+        case .red: String(localized: "Red", comment: "Colour name")
+        case .orange: String(localized: "Orange", comment: "Colour name")
+        case .brown: String(localized: "Brown", comment: "Colour name")
+        case .graphite: String(localized: "Graphite", comment: "Colour name")
+        // Gym pack colours keep their names.
+        case .sunshine, .revved, .anytime: rawValue.capitalized
+        }
+    }
     /// In light mode, darker shades of the system colours so text and buttons in the colour stay readable
     /// (at least 4.5:1 on white, the cream backgrounds and tinted buttons). Dark mode uses the system colours.
     var color: Color {

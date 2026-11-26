@@ -3,7 +3,7 @@ import Observation
 
 enum FoodValidationError: LocalizedError {
     case invalidFood
-    var errorDescription: String? { "Enter a food name and non-negative nutrition values." }
+    var errorDescription: String? { String(localized: "Enter a food name and non-negative nutrition values.") }
 }
 
 struct SavedFood: Codable, Identifiable, Equatable {
@@ -55,7 +55,7 @@ final class FoodStore {
                 foods = try FoodBackup.decode(Data(contentsOf: url)).foods
             }
         } catch {
-            loadError = "Your saved foods could not be opened. Your original file has been preserved. \(error.localizedDescription)"
+            loadError = String(localized: "Your saved foods could not be opened. Your original file has been preserved. \(error.localizedDescription)")
         }
     }
 

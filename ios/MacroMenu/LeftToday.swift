@@ -48,7 +48,7 @@ struct LeftTodaySection: View {
                     Text("Tap + to log one serving to \(mealTime.title). Check the portion. You can turn these off in Settings.")
                         .font(.roboto(.caption)).foregroundStyle(.secondary)
                 } label: {
-                    Label(Assistant.leftText(store.data, goals: store.goals).map { "Left today: \($0)" } ?? "What fits", systemImage: "lightbulb")
+                    Label(Assistant.leftText(store.data, goals: store.goals).map { String(localized: "Left today: \($0)") } ?? String(localized: "What fits"), systemImage: "lightbulb")
                         .font(.roboto(.subheadline, weight: .medium))
                 }
             }
@@ -65,7 +65,7 @@ struct LeftTodaySection: View {
             Spacer(minLength: 0)
             Button {
                 if store.log(QuickLog.copies(item.items), name: item.name, date: Date(), mealTime: mealTime) {
-                    store.notice = "Logged to \(mealTime.title.lowercased())"
+                    store.notice = String(localized: "Logged to \(mealTime.title.lowercased())")
                 }
             } label: { Image(systemName: "plus.circle.fill").font(.title2).frame(width: 44, height: 44).contentShape(Rectangle()) }
                 .buttonStyle(.borderless)

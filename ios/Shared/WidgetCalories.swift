@@ -189,8 +189,8 @@ enum TargetStatus: Equatable, Sendable {
     var spoken: String {
         switch self {
         case .none: ""
-        case .reached: " Goal reached."
-        case .over: " Over target."
+        case .reached: " " + String(localized: "Goal reached.", comment: "VoiceOver, after a macro total in a widget")
+        case .over: " " + String(localized: "Over target.", comment: "VoiceOver, after a macro total in a widget")
         }
     }
 }

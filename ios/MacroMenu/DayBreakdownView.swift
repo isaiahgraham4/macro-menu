@@ -16,11 +16,11 @@ struct DayBreakdownView: View {
                 Text(date.formatted(date: .complete, time: .omitted)).font(.roboto(.subheadline)).foregroundStyle(.secondary)
                 NutritionView(total: day.total, details: false)
                 if let cal = goals.values["cal"] {
-                    LabeledContent("Calorie target", value: "\(cal.number) Cal")
-                    LabeledContent(day.total.cal > cal ? "Over by" : "Left", value: "\(abs(cal - day.total.cal).number) Cal")
+                    LabeledContent("Calorie target", value: String(localized: "\(cal.number) Cal"))
+                    LabeledContent(day.total.cal > cal ? "Over by" : "Left", value: String(localized: "\(abs(cal - day.total.cal).number) Cal"))
                         .foregroundStyle(day.total.cal > cal ? AnyShapeStyle(.orange) : AnyShapeStyle(.primary))
                 }
-                LabeledContent("Energy", value: "\(day.total.kj.number) kJ")
+                LabeledContent("Energy", value: String(localized: "\(day.total.kj.number) kJ"))
             }
             .font(.roboto(.body))
 
@@ -43,7 +43,12 @@ struct DayBreakdownView: View {
                     ForEach(day.nutrients) { nutrient in nutrientRow(nutrient, day: day) }
                 } header: { Text("Micronutrients") } footer: {
                     if !day.unlisted.isEmpty {
-                        Text("No food logged on this day lists \(ListFormatter.localizedString(byJoining: day.unlisted.map { $0.lowercased() })), so \(day.unlisted.count == 1 ? "it isn't" : "they aren't") shown.")
+                        let unlisted = ListFormatter.localizedString(byJoining: day.unlisted.map { $0.lowercased() })
+                        if day.unlisted.count == 1 {
+                            Text("No food logged on this day lists \(unlisted), so it isn't shown.")
+                        } else {
+                            Text("No food logged on this day lists \(unlisted), so they aren't shown.")
+                        }
                     }
                 }
 
@@ -62,7 +67,7 @@ struct DayBreakdownView: View {
 
     private func macroRow(_ macro: DayBreakdown.Macro) -> some View {
         DisclosureGroup {
-            sourceList(macro.sources, unit: "g")
+            sourceList(macro.sources, unit: String(localized: "g", comment: "Abbreviation for grams"))
         } label: {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(alignment: .firstTextBaseline) {
@@ -74,7 +79,7 @@ struct DayBreakdownView: View {
                 HStack {
                     Text("\(Int((macro.share * 100).rounded()))% of energy")
                     Spacer()
-                    if let progress = DayBreakdown.progress(macro.grams, target: macro.target, minimum: macro.minimum, unit: "g") {
+                    if let progress = DayBreakdown.progress(macro.grams, target: macro.target, minimum: macro.minimum, unit: String(localized: "g", comment: "Abbreviation for grams")) {
                         Text(progress).foregroundStyle(isOver(macro.grams, macro.target, macro.minimum) ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
                     }
                 }
@@ -115,7 +120,7 @@ struct DayBreakdownView: View {
     private func foodRow(_ line: DayBreakdown.Line) -> some View {
         let n = line.nutrition
         return DisclosureGroup {
-            LabeledContent("Energy", value: "\(n.kj.number) kJ")
+            LabeledContent("Energy", value: String(localized: "\(n.kj.number) kJ"))
             ForEach(nutrientNames.dropFirst(4), id: \.key) { name in
                 if let value = n.nut[name.key] { LabeledContent(name.label, value: "\(value.number) \(name.unit)") }
             }
@@ -134,9 +139,9 @@ struct DayBreakdownView: View {
                 }
                 Text(line.amount).font(.roboto(.caption)).foregroundStyle(.secondary)
                 HStack(spacing: 12) {
-                    macroFigure("P", n.p, partial: false, key: "p")
-                    macroFigure("C", n.c, partial: n.missingCarbs, key: "c")
-                    macroFigure("F", n.f, partial: n.missingFat, key: "f")
+                    macroFigure(String(localized: "P", comment: "Abbreviation for protein"), n.p, partial: false, key: "p")
+                    macroFigure(String(localized: "C", comment: "Abbreviation for carbs"), n.c, partial: n.missingCarbs, key: "c")
+                    macroFigure(String(localized: "F", comment: "Abbreviation for fat"), n.f, partial: n.missingFat, key: "f")
                 }
                 .font(.roboto(.caption, weight: .medium))
             }
@@ -195,7 +200,7 @@ struct DayBreakdownView: View {
             return matching.isEmpty ? nil : (time.title, matching)
         }
         let unassigned = lines.filter { $0.mealTime == nil }
-        if !unassigned.isEmpty { result.append(("Unassigned", unassigned)) }
+        if !unassigned.isEmpty { result.append((String(localized: "Unassigned", comment: "Food not logged to a meal time"), unassigned)) }
         return result
     }
 }

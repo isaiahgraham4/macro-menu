@@ -30,9 +30,9 @@ struct MacroSummaryWidgetView: View {
                 HStack(alignment: .top, spacing: 18) {
                     header.frame(maxWidth: .infinity, alignment: .topLeading)
                     VStack(spacing: 10) {
-                        row("p", name: "Protein", bar: true)
-                        row("c", name: "Carbs", bar: true)
-                        row("f", name: "Fat", bar: true)
+                        row("p", name: String(localized: "Protein"), bar: true)
+                        row("c", name: String(localized: "Carbs"), bar: true)
+                        row("f", name: String(localized: "Fat"), bar: true)
                     }.frame(maxWidth: .infinity).frame(maxHeight: .infinity, alignment: .center)
                 }
             } else {
@@ -40,9 +40,9 @@ struct MacroSummaryWidgetView: View {
                     header
                     Spacer(minLength: 6)
                     VStack(alignment: .leading, spacing: 3) {
-                        row("p", name: "Protein", bar: false)
-                        row("c", name: "Carbs", bar: false)
-                        row("f", name: "Fat", bar: false)
+                        row("p", name: String(localized: "Protein"), bar: false)
+                        row("c", name: String(localized: "Carbs"), bar: false)
+                        row("f", name: String(localized: "Fat"), bar: false)
                     }
                 }
             }
@@ -67,7 +67,7 @@ struct MacroSummaryWidgetView: View {
                 .font(.roboto(size: 12)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(entry.remaining == nil ? "Set a calorie target in Leanrrr" : "\(entry.value) \(entry.caption). \(entry.eatenValue) of \(entry.targetValue) eaten.")
+        .accessibilityLabel(entry.remaining == nil ? "Set a calorie target in Leanrrr" : "\(entry.summary). \(entry.eatenValue) of \(entry.targetValue) eaten.")
     }
 
     private func row(_ id: String, name: String, bar: Bool) -> some View {
@@ -99,7 +99,13 @@ struct MacroSummaryWidgetView: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(name): \(number(value)) grams\(partial ? ", partial total" : ""). \(target == nil ? "No target set" : "Target \(targetText) grams.")\(status.spoken)")
+        .accessibilityLabel(spokenRow(name: name, value: value, partial: partial, target: target, targetText: targetText, spoken: status.spoken))
+    }
+
+    private func spokenRow(name: String, value: Double, partial: Bool, target: Double?, targetText: String, spoken: String) -> String {
+        let amount = partial ? String(localized: "\(name): \(number(value)) grams, partial total.") : String(localized: "\(name): \(number(value)) grams.")
+        let targetLine = target == nil ? String(localized: "No target set") : String(localized: "Target \(targetText) grams.")
+        return amount + " " + targetLine + spoken
     }
 
     private func number(_ value: Double) -> String {

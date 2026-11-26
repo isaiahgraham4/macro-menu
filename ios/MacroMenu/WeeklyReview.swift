@@ -118,12 +118,12 @@ struct WeeklyReview: Equatable, Sendable {
 
     /// One line for the Sunday notification.
     var summary: String {
-        guard loggedDays > 0 else { return "Nothing logged this week yet." }
-        var parts = ["Logged \(loggedDays) of 7 days"]
-        parts.append("\(totalCalories.rounded().number) Cal in total")
-        if let averageCalories { parts.append("avg \(averageCalories.rounded().number)") }
-        if proteinTarget != nil { parts.append("protein target hit \(proteinDays) \(proteinDays == 1 ? "day" : "days")") }
-        if let weightChange { parts.append("trend \(Self.signed(weightChange)) kg") }
+        guard loggedDays > 0 else { return String(localized: "Nothing logged this week yet.") }
+        var parts = [String(localized: "Logged \(loggedDays) of 7 days")]
+        parts.append(String(localized: "\(totalCalories.rounded().number) Cal in total"))
+        if let averageCalories { parts.append(String(localized: "avg \(averageCalories.rounded().number)", comment: "Average calories a day")) }
+        if proteinTarget != nil { parts.append(String(localized: "protein target hit \(proteinDays) days")) }
+        if let weightChange { parts.append(String(localized: "trend \(Self.signed(weightChange)) kg", comment: "Weight trend change this week")) }
         return parts.joined(separator: " · ") + "."
     }
 
@@ -133,23 +133,37 @@ struct WeeklyReview: Equatable, Sendable {
         if let average = fibre.average, fibre.countedDays >= 2 {
             let target = fibre.target.rounded().number, got = average.rounded().number
             if fibre.onTarget {
-                notes.append("Fibre averaged \(got) g a day, at or above \(fibre.targetIsGuide ? "the \(target) g guide" : "your \(target) g target"). Keep it up.")
+                notes.append(fibre.targetIsGuide
+                             ? String(localized: "Fibre averaged \(got) g a day, at or above the \(target) g guide. Keep it up.")
+                             : String(localized: "Fibre averaged \(got) g a day, at or above your \(target) g target. Keep it up."))
             } else if (fibre.margin ?? -1) >= -0.2 {
-                notes.append("Fibre averaged \(got) g a day, a little under \(fibre.targetIsGuide ? "the \(target) g guide" : "your \(target) g target"). Beans, lentils, oats or an extra piece of fruit would close the gap.")
+                notes.append(fibre.targetIsGuide
+                             ? String(localized: "Fibre averaged \(got) g a day, a little under the \(target) g guide. Beans, lentils, oats or an extra piece of fruit would close the gap.")
+                             : String(localized: "Fibre averaged \(got) g a day, a little under your \(target) g target. Beans, lentils, oats or an extra piece of fruit would close the gap."))
             } else {
-                notes.append("Fibre averaged \(got) g a day against \(fibre.targetIsGuide ? "a guide of" : "your target of") \(target) g. Beans, lentils, oats, wholegrain bread, vegetables and fruit with the skin on are the easy additions.")
+                notes.append(fibre.targetIsGuide
+                             ? String(localized: "Fibre averaged \(got) g a day against a guide of \(target) g. Beans, lentils, oats, wholegrain bread, vegetables and fruit with the skin on are the easy additions.")
+                             : String(localized: "Fibre averaged \(got) g a day against your target of \(target) g. Beans, lentils, oats, wholegrain bread, vegetables and fruit with the skin on are the easy additions."))
             }
         }
         if let average = sodium.average, sodium.countedDays >= 2 {
             let target = sodium.target.rounded().number, got = average.rounded().number
-            let limit = sodium.targetIsGuide ? "the \(target) mg guide" : "your \(target) mg target"
+            let guide = sodium.targetIsGuide
             if sodium.onTarget {
-                notes.append("Sodium averaged \(got) mg a day, \(sodium.isMinimum ? "at or above" : "within") \(limit).")
+                switch (sodium.isMinimum, guide) {
+                case (true, true): notes.append(String(localized: "Sodium averaged \(got) mg a day, at or above the \(target) mg guide."))
+                case (true, false): notes.append(String(localized: "Sodium averaged \(got) mg a day, at or above your \(target) mg target."))
+                case (false, true): notes.append(String(localized: "Sodium averaged \(got) mg a day, within the \(target) mg guide."))
+                case (false, false): notes.append(String(localized: "Sodium averaged \(got) mg a day, within your \(target) mg target."))
+                }
             } else if sodium.isMinimum {
-                notes.append("Sodium averaged \(got) mg a day, under \(limit).")
+                notes.append(guide ? String(localized: "Sodium averaged \(got) mg a day, under the \(target) mg guide.")
+                                   : String(localized: "Sodium averaged \(got) mg a day, under your \(target) mg target."))
             } else {
                 let over = sodium.countedDays - sodium.daysMet
-                notes.append("Sodium averaged \(got) mg a day, above \(limit), and over it on \(over) of \(sodium.countedDays) days. Sauces, processed meats, bread and takeaway are the usual sources, so a lower-salt swap or smaller portion of those is the easy place to start.")
+                notes.append(guide
+                             ? String(localized: "Sodium averaged \(got) mg a day, above the \(target) mg guide, and over it on \(over) of \(sodium.countedDays) days. Sauces, processed meats, bread and takeaway are the usual sources, so a lower-salt swap or smaller portion of those is the easy place to start.")
+                             : String(localized: "Sodium averaged \(got) mg a day, above your \(target) mg target, and over it on \(over) of \(sodium.countedDays) days. Sauces, processed meats, bread and takeaway are the usual sources, so a lower-salt swap or smaller portion of those is the easy place to start."))
             }
         }
         return notes

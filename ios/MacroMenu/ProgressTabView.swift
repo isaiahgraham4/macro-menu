@@ -117,7 +117,7 @@ struct ProgressTabView: View {
                 HStack(spacing: 14) {
                     Image(systemName: "rosette").font(.title2).foregroundStyle(.tint).frame(width: 32)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(earned == 1 ? "1 achievement" : "\(earned) achievements").font(.roboto(.headline))
+                        Text("\(earned) achievements").font(.roboto(.headline))
                         if let next = shelf.first(where: { !$0.earned }) {
                             Text("Next: \(next.moment.copy.title)").font(.roboto(.caption)).foregroundStyle(.secondary)
                         }
@@ -138,21 +138,21 @@ struct ProgressTabView: View {
             if review.loggedDays == 0 {
                 Text("Nothing logged this week yet.").foregroundStyle(.secondary)
             } else {
-                LabeledContent("Days logged", value: "\(review.loggedDays) of 7")
+                LabeledContent("Days logged", value: String(localized: "\(review.loggedDays) of 7"))
                 if let calories = review.averageCalories {
-                    LabeledContent("Average calories", value: "\(calories.rounded().number)\(review.calorieTarget.map { " · target \($0.rounded().number)" } ?? "")")
+                    LabeledContent("Average calories", value: review.calorieTarget.map { String(localized: "\(calories.rounded().number) · target \($0.rounded().number)") } ?? calories.rounded().number)
                 }
                 if let protein = review.averageProtein {
-                    LabeledContent("Average protein", value: "\(protein.rounded().number) g\(review.proteinTarget.map { " · target \($0.rounded().number)" } ?? "")")
+                    LabeledContent("Average protein", value: review.proteinTarget.map { String(localized: "\(protein.rounded().number) g · target \($0.rounded().number)") } ?? String(localized: "\(protein.rounded().number) g"))
                 }
                 if review.proteinTarget != nil {
-                    LabeledContent("Protein target hit", value: "\(review.proteinDays) \(review.proteinDays == 1 ? "day" : "days")")
+                    LabeledContent("Protein target hit", value: String(localized: "\(review.proteinDays) days"))
                 }
                 if review.calorieTarget != nil {
-                    LabeledContent("On or under calories", value: "\(review.calorieDays) \(review.calorieDays == 1 ? "day" : "days")")
+                    LabeledContent("On or under calories", value: String(localized: "\(review.calorieDays) days"))
                 }
                 if let change = review.weightChange {
-                    LabeledContent("Weight trend", value: "\(WeeklyReview.signed(change)) kg")
+                    LabeledContent("Weight trend", value: String(localized: "\(WeeklyReview.signed(change)) kg"))
                 }
                 ForEach(review.nudges, id: \.self) { Text($0).font(.roboto(.subheadline)).foregroundStyle(.secondary) }
                 if !review.topMeals.isEmpty {
@@ -236,40 +236,40 @@ struct ProgressTabView: View {
 
     private func averagesSection(_ breakdown: ProgressBreakdown) -> some View {
         Section {
-            LabeledContent("Days logged", value: "\(breakdown.loggedDays) of \(breakdown.days)")
+            LabeledContent("Days logged", value: String(localized: "\(breakdown.loggedDays) of \(breakdown.days)"))
             if let calories = breakdown.averageCalories {
-                LabeledContent("Calories", value: "\(calories.rounded().number)\(breakdown.calorieTarget.map { " · target \($0.rounded().number)" } ?? "")")
+                LabeledContent("Calories", value: breakdown.calorieTarget.map { String(localized: "\(calories.rounded().number) · target \($0.rounded().number)") } ?? calories.rounded().number)
                 if breakdown.calorieTarget != nil {
-                    LabeledContent("Days on or under target", value: "\(breakdown.calorieDays) of \(breakdown.loggedDays)")
+                    LabeledContent("Days on or under target", value: String(localized: "\(breakdown.calorieDays) of \(breakdown.loggedDays)"))
                 }
             }
             if let protein = breakdown.averageProtein {
-                LabeledContent("Protein", value: "\(protein.rounded().number) g\(breakdown.proteinTarget.map { " · target \($0.rounded().number)" } ?? "")")
+                LabeledContent("Protein", value: breakdown.proteinTarget.map { String(localized: "\(protein.rounded().number) g · target \($0.rounded().number)") } ?? String(localized: "\(protein.rounded().number) g"))
                 if breakdown.proteinTarget != nil {
-                    LabeledContent("Days on or over target", value: "\(breakdown.proteinDays) of \(breakdown.loggedDays)")
+                    LabeledContent("Days on or over target", value: String(localized: "\(breakdown.proteinDays) of \(breakdown.loggedDays)"))
                 }
             }
-            average("Carbs", breakdown.carbs, unit: "g")
-            average("Fat", breakdown.fat, unit: "g")
-            average("Fibre", breakdown.fibre, unit: "g")
-            average("Sodium", breakdown.sodium, unit: "mg")
+            average("Carbs", breakdown.carbs, unit: String(localized: "g", comment: "Abbreviation for grams"))
+            average("Fat", breakdown.fat, unit: String(localized: "g", comment: "Abbreviation for grams"))
+            average("Fibre", breakdown.fibre, unit: String(localized: "g", comment: "Abbreviation for grams"))
+            average("Sodium", breakdown.sodium, unit: String(localized: "mg", comment: "Abbreviation for milligrams"))
             if let water = breakdown.water.value {
-                LabeledContent("Water", value: "\(Water.text(water)) · \(breakdown.water.countedDays) days logged")
+                LabeledContent("Water", value: String(localized: "\(Water.text(water)) · \(breakdown.water.countedDays) days logged"))
             }
         } header: { Text("Daily averages") } footer: {
             Text("Averages count only the days you logged. Carbs, fat, fibre and sodium count only days where every food you logged lists them.")
         }
     }
 
-    @ViewBuilder private func average(_ title: String, _ value: ProgressBreakdown.Average, unit: String) -> some View {
+    @ViewBuilder private func average(_ title: LocalizedStringKey, _ value: ProgressBreakdown.Average, unit: String) -> some View {
         if let average = value.value {
-            LabeledContent(title, value: "\(average.rounded().number) \(unit) · \(value.countedDays) days counted")
+            LabeledContent(title, value: String(localized: "\(average.rounded().number) \(unit) · \(value.countedDays) days counted"))
         }
     }
 
     private func macroSection(_ share: ProgressBreakdown.MacroShare, complete: Bool) -> some View {
         let choices = Premium.macroChoices(proteinColour, carbsColour, fatColour)
-        let parts: [(name: String, key: String, value: Double)] = [("Protein", "p", share.protein), ("Carbs", "c", share.carbs), ("Fat", "f", share.fat)]
+        let parts: [(name: String, key: String, value: Double)] = [(String(localized: "Protein"), "p", share.protein), (String(localized: "Carbs"), "c", share.carbs), (String(localized: "Fat"), "f", share.fat)]
         return Section {
             Chart(parts, id: \.key) { part in
                 BarMark(x: .value("Share", part.value)).foregroundStyle(MacroColours.colour(part.key, choices: choices))
@@ -314,7 +314,8 @@ struct ProgressTabView: View {
             ForEach(breakdown.topFoods) { food in
                 VStack(alignment: .leading, spacing: 3) {
                     Text(food.name).font(.roboto(.headline))
-                    Text("\(food.servings.number) \(food.servings == 1 ? "serving" : "servings") · \(food.calories.rounded().number) Cal · \(food.protein.rounded().number) g protein")
+                    Text(food.servings == 1 ? "\(food.servings.number) serving · \(food.calories.rounded().number) Cal · \(food.protein.rounded().number) g protein"
+                         : "\(food.servings.number) servings · \(food.calories.rounded().number) Cal · \(food.protein.rounded().number) g protein")
                         .font(.roboto(.caption)).foregroundStyle(.secondary)
                 }
                 .accessibilityElement(children: .combine)
@@ -332,9 +333,9 @@ enum ProgressPage: String, CaseIterable, Identifiable {
     static let storageKey = "progress.page"
     var title: String {
         switch self {
-        case .overview: "Overview"
-        case .body: "Body"
-        case .eating: "Eating"
+        case .overview: String(localized: "Overview")
+        case .body: String(localized: "Body")
+        case .eating: String(localized: "Eating")
         }
     }
 }
@@ -348,19 +349,19 @@ enum ProgressPart: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .checkIn: "Weekly check-in"
-        case .insights: "Insights"
-        case .weight: "Weight"
-        case .steps: "Steps"
-        case .activeEnergy: "Calories burnt"
-        case .body: "Measurements and photos"
-        case .week: "Your week"
-        case .achievements: "Achievements"
-        case .calories: "Calories per day"
-        case .averages: "Daily averages"
-        case .macros: "Where the calories come from"
-        case .meals: "By meal"
-        case .contributors: "Biggest contributors"
+        case .checkIn: String(localized: "Weekly check-in")
+        case .insights: String(localized: "Insights")
+        case .weight: String(localized: "Weight")
+        case .steps: String(localized: "Steps")
+        case .activeEnergy: String(localized: "Calories burnt")
+        case .body: String(localized: "Measurements and photos")
+        case .week: String(localized: "Your week")
+        case .achievements: String(localized: "Achievements")
+        case .calories: String(localized: "Calories per day")
+        case .averages: String(localized: "Daily averages")
+        case .macros: String(localized: "Where the calories come from")
+        case .meals: String(localized: "By meal")
+        case .contributors: String(localized: "Biggest contributors")
         }
     }
     /// The page the section sits on.

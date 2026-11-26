@@ -26,9 +26,9 @@ struct CaloriesBurntWidgetView: View {
     private func text(_ value: Double) -> String { value.formatted(.number.precision(.fractionLength(0))) }
     private var valueText: String { burnt.map(text) ?? "—" }
     private var caption: String {
-        if entry.calories == nil { return "Open Leanrrr to sync" }
-        guard burnt != nil else { return "None recorded yet" }
-        return average.map { "Average \(text($0)) Cal" } ?? "Active today"
+        if entry.calories == nil { return String(localized: "Open Leanrrr to sync") }
+        guard burnt != nil else { return String(localized: "None recorded yet") }
+        return average.map { String(localized: "Average \(text($0)) Cal") } ?? String(localized: "Active today")
     }
 
     /// The last seven days, oldest first, for the medium widget.
@@ -53,7 +53,7 @@ struct CaloriesBurntWidgetView: View {
             case .accessoryRectangular:
                 VStack(alignment: .leading, spacing: 3) {
                     Label("Calories burnt", systemImage: "flame").font(.roboto(.caption, weight: .semibold))
-                    Text(burnt == nil ? caption : "\(valueText) Cal").font(.roboto(.headline)).minimumScaleFactor(0.7).lineLimit(1)
+                    Text(burnt == nil ? caption : String(localized: "\(valueText) Cal")).font(.roboto(.headline)).minimumScaleFactor(0.7).lineLimit(1)
                     ProgressView(value: progress)
                 }
             case .systemMedium:

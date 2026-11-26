@@ -20,11 +20,11 @@ struct CheckInView: View {
                 targetSection(suggestion)
                 Section {
                     Button {
-                        if store.finishCheckIn(suggestion, accept: true) { store.notice = "Targets updated"; dismiss() }
+                        if store.finishCheckIn(suggestion, accept: true) { store.notice = String(localized: "Targets updated"); dismiss() }
                     } label: { Text("Use new targets").font(.roboto(.headline)).frame(maxWidth: .infinity) }
                         .buttonStyle(.borderedProminent).controlSize(.large).listRowSeparator(.hidden)
                     Button("Keep my current targets") {
-                        if store.finishCheckIn(suggestion, accept: false) { store.notice = "Check-in done"; dismiss() }
+                        if store.finishCheckIn(suggestion, accept: false) { store.notice = String(localized: "Check-in done"); dismiss() }
                     }.frame(maxWidth: .infinity)
                 } footer: {
                     Text("Either way, the next check-in is in a week. These are estimates: talk to a doctor or Accredited Practising Dietitian before big changes, especially if you're pregnant, have a medical condition or have had an eating disorder.")
@@ -44,10 +44,10 @@ struct CheckInView: View {
     private func weekSection(_ suggestion: CheckIn.Suggestion) -> some View {
         Section {
             Text(CheckIn.headline(suggestion)).font(.roboto(.headline))
-            if let trend = suggestion.trendWeight { LabeledContent("Trend weight", value: "\(trend.number) kg") }
-            LabeledContent("Days logged this week", value: "\(week.loggedDays) of 7")
-            if let average = week.averageCalories { LabeledContent("Average eaten", value: "\(average.rounded().number) Cal a day") }
-            LabeledContent("Measured maintenance", value: "\(suggestion.maintenance.rounded().number) Cal a day")
+            if let trend = suggestion.trendWeight { LabeledContent("Trend weight", value: String(localized: "\(trend.number) kg")) }
+            LabeledContent("Days logged this week", value: String(localized: "\(week.loggedDays) of 7"))
+            if let average = week.averageCalories { LabeledContent("Average eaten", value: String(localized: "\(average.rounded().number) Cal a day")) }
+            LabeledContent("Measured maintenance", value: String(localized: "\(suggestion.maintenance.rounded().number) Cal a day"))
         } header: { Text("How it's going") } footer: {
             Text("Maintenance is what you've eaten less what went into weight change, from \(suggestion.loggedDays) logged days and your weight trend over the last 4 weeks. It's most accurate when you log everything.")
         }
@@ -68,10 +68,10 @@ struct CheckInView: View {
     private func targetSection(_ suggestion: CheckIn.Suggestion) -> some View {
         let current = store.goals.values
         return Section {
-            change("Calories", from: current["cal"], to: suggestion.calories, unit: "Cal")
-            if let protein = current["p"] { LabeledContent("Protein", value: "\(protein.rounded().number) g · unchanged") }
-            if let carbs = suggestion.values["c"] { change("Carbs", from: current["c"], to: carbs, unit: "g") }
-            if let fat = suggestion.values["f"] { change("Fat", from: current["f"], to: fat, unit: "g") }
+            change(String(localized: "Calories"), from: current["cal"], to: suggestion.calories, unit: String(localized: "Cal", comment: "Abbreviation for calories"))
+            if let protein = current["p"] { LabeledContent("Protein", value: String(localized: "\(protein.rounded().number) g · unchanged")) }
+            if let carbs = suggestion.values["c"] { change(String(localized: "Carbs"), from: current["c"], to: carbs, unit: String(localized: "g", comment: "Abbreviation for grams")) }
+            if let fat = suggestion.values["f"] { change(String(localized: "Fat"), from: current["f"], to: fat, unit: String(localized: "g", comment: "Abbreviation for grams")) }
         } header: { Text("New daily targets") } footer: {
             if suggestion.limitedByFloor {
                 Text("Leanrrr won't suggest less than \(CheckIn.lowest.number) Cal a day. Choose a slower pace, or talk to a health professional about going lower.")
@@ -98,10 +98,10 @@ struct CheckInView: View {
         return Section {
             Label("Not enough to go on yet", systemImage: "hourglass").font(.roboto(.headline))
             if ready.daysNeeded > 0 {
-                LabeledContent("Days logged (last 4 weeks)", value: "\(ready.loggedDays) of 10")
+                LabeledContent("Days logged (last 4 weeks)", value: String(localized: "\(ready.loggedDays) of 10"))
             }
             if ready.weighInDaysNeeded > 0 {
-                LabeledContent("Weigh-ins span", value: "\(ready.weighInSpan) of 14 days")
+                LabeledContent("Weigh-ins span", value: String(localized: "\(ready.weighInSpan) of 14 days"))
             }
         } footer: {
             Text("Check-ins measure your maintenance from what you eat and how your weight moves, so they need at least 10 logged days and two weeks of weigh-ins in the last four weeks. Weigh in a few times a week, ideally at the same time of day.")
@@ -125,11 +125,11 @@ struct CheckInView: View {
 
     private func historyText(_ record: CheckInRecord) -> String {
         var parts: [String] = []
-        if let weekly = record.weeklyChange { parts.append("\(WeeklyReview.signed(weekly)) kg a week") }
+        if let weekly = record.weeklyChange { parts.append(String(localized: "\(WeeklyReview.signed(weekly)) kg a week")) }
         if record.accepted {
-            parts.append(record.previousCalories.map { "\($0.rounded().number) → \(record.calories.rounded().number) Cal" } ?? "\(record.calories.rounded().number) Cal")
+            parts.append(record.previousCalories.map { String(localized: "\($0.rounded().number) → \(record.calories.rounded().number) Cal") } ?? String(localized: "\(record.calories.rounded().number) Cal"))
         } else {
-            parts.append("kept \(record.previousCalories.map { "\($0.rounded().number) Cal" } ?? "targets")")
+            parts.append(record.previousCalories.map { String(localized: "kept \($0.rounded().number) Cal") } ?? String(localized: "kept targets"))
         }
         return parts.joined(separator: " · ")
     }
@@ -155,15 +155,18 @@ struct CheckInRow: View {
         let data = store.data
         if CheckIn.isDue(data) {
             if let suggestion = CheckIn.suggestion(data, goals: store.goals, pace: CheckIn.pace(data)) {
-                return suggestion.change.map { abs($0) >= 1 ? "Ready: a new target of \(suggestion.calories.rounded().number) Cal" : "Ready: your target still fits" } ?? "Ready to look at"
+                return suggestion.change.map { abs($0) >= 1 ? String(localized: "Ready: a new target of \(suggestion.calories.rounded().number) Cal") : String(localized: "Ready: your target still fits") } ?? String(localized: "Ready to look at")
             }
             let ready = CheckIn.readiness(data)
-            var needs: [String] = []
-            if ready.daysNeeded > 0 { needs.append("\(ready.daysNeeded) more logged \(ready.daysNeeded == 1 ? "day" : "days")") }
-            if ready.weighInDaysNeeded > 0 { needs.append("\(ready.weighInDaysNeeded) more days of weigh-ins") }
-            return needs.isEmpty ? "Not enough data yet" : "Needs " + needs.joined(separator: " and ")
+            let days = ready.daysNeeded, weighIns = ready.weighInDaysNeeded
+            switch (days > 0, weighIns > 0) {
+            case (true, true): return String(localized: "Needs \(days) more logged days and \(weighIns) more days of weigh-ins")
+            case (true, false): return String(localized: "Needs \(days) more logged days")
+            case (false, true): return String(localized: "Needs \(weighIns) more days of weigh-ins")
+            case (false, false): return String(localized: "Not enough data yet")
+            }
         }
-        return CheckIn.nextDate(data).map { "Next on \($0.formatted(.dateTime.weekday(.wide).day().month()))" } ?? ""
+        return CheckIn.nextDate(data).map { String(localized: "Next on \($0.formatted(.dateTime.weekday(.wide).day().month()))") } ?? ""
     }
 }
 

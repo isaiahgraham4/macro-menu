@@ -92,9 +92,18 @@ enum WeightTrend {
         let gap = point.trend - point.adjusted
         guard abs(gap) >= 0.1 else { return nil }
         let days = daysToCatchUp(from: point.trend, to: point.adjusted)
-        let reading = point.water > 0 ? "your last weigh-in less recent water" : "your last weigh-in"
-        return "Your trend is \(abs(gap).number) kg \(gap > 0 ? "above" : "below") \(reading), because each day moves it only a fifth "
-            + "of the way to the scale, so one reading doesn't swing it. If you stay around \(point.adjusted.kgText) kg, it catches up in about \(days) \(days == 1 ? "day" : "days")."
+        let amount = abs(gap).number, target = point.adjusted.kgText
+        // Whole sentences, so each can be translated as one.
+        switch (gap > 0, point.water > 0) {
+        case (true, true):
+            return String(localized: "Your trend is \(amount) kg above your last weigh-in less recent water, because each day moves it only a fifth of the way to the scale, so one reading doesn't swing it. If you stay around \(target) kg, it catches up in about \(days) days.")
+        case (true, false):
+            return String(localized: "Your trend is \(amount) kg above your last weigh-in, because each day moves it only a fifth of the way to the scale, so one reading doesn't swing it. If you stay around \(target) kg, it catches up in about \(days) days.")
+        case (false, true):
+            return String(localized: "Your trend is \(amount) kg below your last weigh-in less recent water, because each day moves it only a fifth of the way to the scale, so one reading doesn't swing it. If you stay around \(target) kg, it catches up in about \(days) days.")
+        case (false, false):
+            return String(localized: "Your trend is \(amount) kg below your last weigh-in, because each day moves it only a fifth of the way to the scale, so one reading doesn't swing it. If you stay around \(target) kg, it catches up in about \(days) days.")
+        }
     }
 
     /// Trend change per week over the last `days` days, once weigh-ins span at least a week.
@@ -243,10 +252,10 @@ enum BodyUnits {
     static func kg(pounds: Double) -> Double { pounds / lbPerKG }
 
     static func heightText(cm: Double, imperial: Bool) -> String {
-        if imperial { let h = feetInches(cm: cm); return "\(h.feet) ft \(h.inches.number) in" }
-        return "\(cm.rounded().number) cm"
+        if imperial { let h = feetInches(cm: cm); return String(localized: "\(h.feet) ft \(h.inches.number) in", comment: "Height in feet and inches") }
+        return String(localized: "\(cm.rounded().number) cm")
     }
     static func weightText(kg: Double, imperial: Bool) -> String {
-        imperial ? "\(pounds(kg: kg).number) lb" : "\(kg.tenth.number) kg"
+        imperial ? String(localized: "\(pounds(kg: kg).number) lb") : String(localized: "\(kg.tenth.number) kg")
     }
 }

@@ -29,9 +29,9 @@ struct MacrosWidgetView: View {
                     HStack(spacing: 16) {
                         calorieRing.frame(width: diameter, height: diameter)
                         VStack(spacing: 12) {
-                            macro("p", name: "Protein", colour: MacroColours.colour("p", choices: entry.calories?.macroColours ?? [:]))
-                            macro("c", name: "Carbs", colour: MacroColours.colour("c", choices: entry.calories?.macroColours ?? [:]))
-                            macro("f", name: "Fat", colour: MacroColours.colour("f", choices: entry.calories?.macroColours ?? [:]))
+                            macro("p", name: String(localized: "Protein"), colour: MacroColours.colour("p", choices: entry.calories?.macroColours ?? [:]))
+                            macro("c", name: String(localized: "Carbs"), colour: MacroColours.colour("c", choices: entry.calories?.macroColours ?? [:]))
+                            macro("f", name: String(localized: "Fat"), colour: MacroColours.colour("f", choices: entry.calories?.macroColours ?? [:]))
                         }.frame(maxWidth: .infinity)
                     }.frame(width: geometry.size.width, height: geometry.size.height)
                 }
@@ -74,6 +74,8 @@ struct MacrosWidgetView: View {
         let progress = target.map { min(1, max(0, value / $0)) } ?? 0
         // Green once the protein goal is met, orange once carbs or fat go past their target.
         let status = TargetStatus.of(id, value: value, target: target)
+        let spokenAmount = partial ? String(localized: "\(name): \(number(value)) grams, partial total.") : String(localized: "\(name): \(number(value)) grams.")
+        let spokenTarget = target == nil ? String(localized: "No target set") : String(localized: "Target \(targetText) grams.")
         return VStack(spacing: 5) {
             HStack(spacing: 4) {
                 Text(name).foregroundStyle(status.colour ?? Color.secondary)
@@ -92,7 +94,7 @@ struct MacrosWidgetView: View {
             }.frame(height: 5)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(name): \(number(value)) grams\(partial ? ", partial total" : ""). \(target == nil ? "No target set" : "Target \(targetText) grams.")\(status.spoken)")
+        .accessibilityLabel(Text(verbatim: "\(spokenAmount) \(spokenTarget)\(status.spoken)"))
     }
 
     private func number(_ value: Double) -> String {

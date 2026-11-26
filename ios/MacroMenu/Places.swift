@@ -20,7 +20,7 @@ struct ChainPlace: Sendable {
 
     /// False for a chain with no app of its own (appStoreID 0, such as In-N-Out): no app button is shown.
     var hasApp: Bool { appStoreID != 0 }
-    var launchTitle: String { appLink == nil ? "\(appName) on App Store" : "Open \(appName)" }
+    var launchTitle: String { appLink == nil ? String(localized: "\(appName) on App Store") : String(localized: "Open \(appName)") }
 
     var storeURL: URL { URL(string: "https://apps.apple.com/\(store)/app/id\(appStoreID)")! }
     func matches(_ name: String?) -> Bool {

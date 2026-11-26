@@ -51,13 +51,19 @@ struct TodayPage: View {
                 .aspectRatio(1, contentMode: .fit)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             HStack(alignment: .top, spacing: 2) {
-                figure("Protein", "\(today.protein.rounded().formatted())\(today.proteinTarget.map { "/\($0.rounded().formatted())" } ?? "") g", today.proteinTint)
-                figure("Water", Self.water(today.water), .cyan)
-                if let energy = today.energy { figure("Burnt", "\(energy.rounded().formatted()) Cal", .orange) }
+                figure(String(localized: "Protein"), proteinText, today.proteinTint)
+                figure(String(localized: "Water"), Self.water(today.water), .cyan)
+                if let energy = today.energy { figure(String(localized: "Burnt", comment: "Calories burnt"), String(localized: "\(energy.rounded().formatted()) Cal", comment: "Cal = calories"), .orange) }
             }
             .fixedSize(horizontal: false, vertical: true)
         }
         .navigationTitle("Today")
+    }
+
+    private var proteinText: String {
+        let eaten = today.protein.rounded().formatted()
+        guard let target = today.proteinTarget else { return String(localized: "\(eaten) g", comment: "Grams of protein") }
+        return String(localized: "\(eaten)/\(target.rounded().formatted()) g", comment: "Grams of protein eaten / target")
     }
 
     private func figure(_ title: String, _ value: String, _ colour: Color) -> some View {
@@ -71,7 +77,8 @@ struct TodayPage: View {
     }
 
     static func water(_ millilitres: Double) -> String {
-        millilitres < 1000 ? "\(Int(millilitres.rounded())) mL" : "\((millilitres / 1000).formatted(.number.precision(.fractionLength(0...2)))) L"
+        millilitres < 1000 ? String(localized: "\(Int(millilitres.rounded())) mL", comment: "Millilitres of water")
+            : String(localized: "\((millilitres / 1000).formatted(.number.precision(.fractionLength(0...2)))) L", comment: "Litres of water")
     }
 }
 
@@ -95,7 +102,7 @@ struct CaloriesRing: View {
                     Text(abs(today.caloriesLeft ?? today.calories).rounded().formatted())
                         .font(.system(size: side * 0.26, weight: .bold, design: .rounded)).monospacedDigit()
                         .privacySensitive()
-                    Text(today.caloriesLeft.map { $0 >= 0 ? "Cal left" : "Cal over" } ?? "Cal eaten")
+                    Text(today.caloriesLeft.map { $0 >= 0 ? String(localized: "Cal left") : String(localized: "Cal over") } ?? String(localized: "Cal eaten"))
                         .font(.system(size: max(11, side * 0.11))).foregroundStyle(.secondary)
                 }
                 .lineLimit(1).minimumScaleFactor(0.5)
@@ -105,8 +112,8 @@ struct CaloriesRing: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(today.caloriesLeft.map { $0 >= 0 ? "\($0.rounded().formatted()) calories left" : "\((-$0).rounded().formatted()) calories over" }
-                            ?? "\(today.calories.rounded().formatted()) calories eaten")
+        .accessibilityLabel(today.caloriesLeft.map { $0 >= 0 ? String(localized: "\($0.rounded().formatted()) calories left") : String(localized: "\((-$0).rounded().formatted()) calories over") }
+                            ?? String(localized: "\(today.calories.rounded().formatted()) calories eaten"))
     }
 }
 
@@ -140,7 +147,7 @@ struct LogPage: View {
                             .foregroundStyle(option.loggedToday || dimmed ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint))
                     }
                 }
-                .accessibilityLabel("Log \(option.name)\(option.loggedToday ? ", already logged today" : "")")
+                .accessibilityLabel(option.loggedToday ? Text("Log \(option.name), already logged today") : Text("Log \(option.name)"))
             }
         }
         .navigationTitle("Log")

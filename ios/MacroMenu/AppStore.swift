@@ -91,7 +91,7 @@ final class AppStore {
         }
         if let catalogURL {
             do { catalog = try JSONDecoder().decode(MenuCatalog.self, from: Data(contentsOf: catalogURL)) }
-            catch { errorMessage = "Could not load restaurant menu: \(error.localizedDescription)" }
+            catch { errorMessage = String(localized: "Could not load restaurant menu: \(error.localizedDescription)") }
         }
         do {
             if FileManager.default.fileExists(atPath: url.path) {
@@ -102,7 +102,7 @@ final class AppStore {
                 data.foods = try FoodBackup.decode(Data(contentsOf: legacyURL)).foods.map(Food.legacy)
                 try write(data)
             }
-        } catch { loadError = "Saved data could not be read. The original file has been preserved. \(error.localizedDescription)" }
+        } catch { loadError = String(localized: "Saved data could not be read. The original file has been preserved. \(error.localizedDescription)") }
         refreshWidgets()
     }
     /// Search, photos and the food lists see every food; suggestions keep to the curated everyday foods.
@@ -187,7 +187,7 @@ final class AppStore {
     @discardableResult func deleteGoals(_ goal: Goals) -> Bool {
         guard data.goalSets.count > 1 else { return false }
         let wasActive = goal.id == goals.id
-        return change(undo: "Deleted \(goal.name)") { state in
+        return change(undo: String(localized: "Deleted \(goal.name)")) { state in
             state.goalSets.removeAll { $0.id == goal.id }
             guard wasActive else { return }
             state.activeGoal = state.goalSets[0].id
@@ -222,7 +222,7 @@ final class AppStore {
         var updated = data; action(&updated)
         let earned = updated.earnMoments(comparedTo: data, chainNames: searchChainNames)
         let old = data
-        do { try write(updated) } catch { errorMessage = "Couldn’t save: \(error.localizedDescription)"; return false }
+        do { try write(updated) } catch { errorMessage = String(localized: "Couldn’t save: \(error.localizedDescription)"); return false }
         data = updated
         undo = label.map { UndoStep(label: $0, snapshot: old) }
         moments += earned
@@ -234,7 +234,7 @@ final class AppStore {
     func undoLast() {
         guard let step = undo else { return }
         let old = data
-        do { try write(step.snapshot) } catch { errorMessage = "Couldn’t undo: \(error.localizedDescription)"; return }
+        do { try write(step.snapshot) } catch { errorMessage = String(localized: "Couldn’t undo: \(error.localizedDescription)"); return }
         data = step.snapshot; undo = nil; notice = nil; moments = []
         refreshWidgets()
         logsChanged?(old, data)
@@ -246,7 +246,7 @@ final class AppStore {
         let fresh = AppData()
         // Also works when the saved file couldn't be read: that file is replaced too.
         loadError = nil
-        do { try write(fresh) } catch { errorMessage = "Couldn’t delete your data: \(error.localizedDescription)"; return false }
+        do { try write(fresh) } catch { errorMessage = String(localized: "Couldn’t delete your data: \(error.localizedDescription)"); return false }
         try? FileManager.default.removeItem(at: url.deletingLastPathComponent().appending(path: "foods.json"))
         data = fresh; undo = nil; notice = nil
         refreshWidgets()
@@ -315,19 +315,19 @@ final class AppStore {
     /// Pins or unpins a food. Pins past the limit are refused with a notice rather than pushing an older one out.
     func togglePin(_ food: Food) {
         if isPinned(food) {
-            if change({ $0.pinned?.removeAll { $0.id == food.id } }) { notice = "Unpinned \(food.name)" }
+            if change({ $0.pinned?.removeAll { $0.id == food.id } }) { notice = String(localized: "Unpinned \(food.name)") }
         } else if (data.pinned ?? []).count >= Self.pinLimit {
-            refuse("You can pin up to \(Self.pinLimit) foods. Unpin one first.")
+            refuse(String(localized: "You can pin up to \(Self.pinLimit) foods. Unpin one first."))
         } else {
             var copy = food; copy.modifiers = nil
-            if change({ $0.pinned = ($0.pinned ?? []) + [copy] }) { notice = "Pinned \(food.name)" }
+            if change({ $0.pinned = ($0.pinned ?? []) + [copy] }) { notice = String(localized: "Pinned \(food.name)") }
         }
     }
     /// Saves an edited logged meal, moving it to `newDay` when its date changed. Undo puts the old version back.
     @discardableResult func updateLog(_ entry: LogEntry, day: String, to newDay: String) -> Bool {
         guard entry.isValid, data.logs[day]?.contains(where: { $0.id == entry.id }) == true else { return false }
         let currentGoals = goals
-        return change(undo: "Edited \(entry.name)") { state in
+        return change(undo: String(localized: "Edited \(entry.name)")) { state in
             if day == newDay, let i = state.logs[day]?.firstIndex(where: { $0.id == entry.id }) {
                 state.logs[day]?[i] = entry
             } else {
@@ -340,7 +340,7 @@ final class AppStore {
     /// Saves changes to a saved meal (its name and items). Undo puts the old version back.
     @discardableResult func updateMeal(_ meal: SavedMeal) -> Bool {
         guard meal.isValid, data.meals.contains(where: { $0.id == meal.id }) else { return false }
-        return change(undo: "Edited \(meal.name)") { state in
+        return change(undo: String(localized: "Edited \(meal.name)")) { state in
             if let i = state.meals.firstIndex(where: { $0.id == meal.id }) { state.meals[i] = meal }
         }
     }
@@ -352,13 +352,13 @@ final class AppStore {
             }
             state.tray = combined(state.tray)
         }
-        if added { notice = "Added to your meal" }
+        if added { notice = String(localized: "Added to your meal") }
         return added
     }
     /// `time` stamps the entry with when it was asked for (a queued widget tap) rather than now.
     @discardableResult func log(_ items: [Portion], name: String, date: Date, clearTray: Bool = false, mealTime: MealTime? = nil, time: Date? = nil) -> Bool {
         let key = dayKey(date), currentGoals = goals
-        let logged = change(undo: "Logged \(name)") {
+        let logged = change(undo: String(localized: "Logged \(name)")) {
             $0.logs[key, default: []].append(LogEntry(name: name, items: combined(items), time: time ?? Date(), mealTime: mealTime))
             if $0.dayGoals[key] == nil { $0.dayGoals[key] = currentGoals }
             if clearTray { $0.tray = [] }
@@ -371,7 +371,7 @@ final class AppStore {
     @discardableResult func logWeight(_ entry: WeightEntry) -> Bool {
         var entry = entry
         if entry.waterKG == nil { let water = WaterWeight.kilograms(at: entry.date, in: data); entry.waterKG = water > 0 ? water : nil }
-        guard change(undo: "Logged \(entry.kg.kgText) kg", { $0.weights = $0.weightLog + [entry] }) else { return false }
+        guard change(undo: String(localized: "Logged \(entry.kg.kgText) kg"), { $0.weights = $0.weightLog + [entry] }) else { return false }
         if !moments.contains(where: { if case .goalReached = $0 { true } else { false } }), let moment = data.weighInMoment { moments.append(moment) }
         return true
     }
@@ -380,7 +380,7 @@ final class AppStore {
     @discardableResult func logNow(_ items: [Portion], name: String, mealTime: MealTime = .suggested(), yesterday: Bool = false) -> Bool {
         let date = yesterday ? Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date() : Date()
         guard log(QuickLog.copies(items), name: name, date: date, mealTime: mealTime) else { return false }
-        notice = "Logged to \(yesterday ? "yesterday’s " : "")\(mealTime.title.lowercased())"
+        notice = yesterday ? String(localized: "Logged to yesterday’s \(mealTime.title.lowercased())") : String(localized: "Logged to \(mealTime.title.lowercased())")
         return true
     }
     /// Adds water to a day (or takes some off with a negative amount). Returns false if it couldn't be saved.
@@ -389,7 +389,7 @@ final class AppStore {
     @discardableResult func addWater(_ millilitres: Double, on date: Date = Date(), at time: Date = Date(), undoable: Bool = false) -> Bool {
         let key = dayKey(date)
         guard millilitres.isFinite, millilitres != 0, millilitres.magnitude <= Water.dayLimit else { return false }
-        let label = undoable ? (millilitres > 0 ? "Added \(Water.text(millilitres)) of water" : "Took off \(Water.text(-millilitres)) of water") : nil
+        let label = undoable ? (millilitres > 0 ? String(localized: "Added \(Water.text(millilitres)) of water") : String(localized: "Took off \(Water.text(-millilitres)) of water")) : nil
         return change(undo: label) { state in
             Water.adding(millilitres, on: key, to: &state)
             WaterWeight.record(millilitres, on: key, at: time, in: &state)
@@ -408,7 +408,7 @@ final class AppStore {
     /// Uses a check-in's targets, or keeps the current ones, and notes the check-in either way.
     @discardableResult func finishCheckIn(_ suggestion: CheckIn.Suggestion, accept: Bool) -> Bool {
         let activeID = goals.id
-        return change(undo: accept ? "Updated your targets" : nil) { state in
+        return change(undo: accept ? String(localized: "Updated your targets") : nil) { state in
             CheckIn.record(suggestion, accepted: accept, into: &state)
             state.checkInPace = suggestion.pace
             guard accept, let index = state.goalSets.firstIndex(where: { $0.id == activeID }) else { return }
@@ -429,13 +429,13 @@ final class AppStore {
         }
     }
     @discardableResult func removePlanned(_ id: LogEntry.ID, on date: Date) -> Bool {
-        change(undo: "Removed from your plan") { MealPlan.remove(id, on: dayKey(date), from: &$0) }
+        change(undo: String(localized: "Removed from your plan")) { MealPlan.remove(id, on: dayKey(date), from: &$0) }
     }
     /// Logs planned meals for a day: now if it's today, otherwise at the time each was planned for.
     @discardableResult func logPlanned(_ ids: Set<LogEntry.ID>, on date: Date) -> Bool {
         let key = dayKey(date), currentGoals = goals
         let time = Calendar.current.isDateInToday(date) ? Date() : Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: date) ?? date
-        return change(undo: ids.count == 1 ? "Logged from your plan" : "Logged your plan") {
+        return change(undo: ids.count == 1 ? String(localized: "Logged from your plan") : String(localized: "Logged your plan")) {
             MealPlan.log(ids, on: key, at: time, goals: currentGoals, into: &$0)
         }
     }
@@ -449,7 +449,7 @@ final class AppStore {
         return try WebBackup.decode(bytes, catalog: catalog)
     }
     func merge(_ backup: AppData) -> Bool {
-        guard backup.isValid else { errorMessage = "This backup is invalid."; return false }
+        guard backup.isValid else { errorMessage = String(localized: "This backup is invalid."); return false }
         return change { state in state = Self.merged(state, Self.withoutNewSharing(backup, over: state)) }
     }
     /// An imported file can't turn sharing on: that takes the switch in the food editor, after the sharing agreement.

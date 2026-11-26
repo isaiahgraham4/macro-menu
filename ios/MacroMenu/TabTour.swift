@@ -30,23 +30,23 @@ enum TourStep: Int, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .today: "Today"
-        case .find: "Find"
-        case .map: "Map"
-        case .meal: "Meal"
-        case .progress: "Progress"
-        case .settings: "Settings"
+        case .today: String(localized: "Today")
+        case .find: String(localized: "Find")
+        case .map: String(localized: "Map")
+        case .meal: String(localized: "Meal")
+        case .progress: String(localized: "Progress")
+        case .settings: String(localized: "Settings")
         }
     }
 
     var detail: String {
         switch self {
-        case .today: "Log what you eat and see what's left of your day. Scan, Photo and Describe are the quickest ways in."
-        case .find: "Say what you have left and Leanrrr suggests orders that fit, using each restaurant's own numbers."
-        case .map: "The closest restaurant of each chain, with the best order at each for what's left today."
-        case .meal: "Build a meal from any foods, or send an order here from Find, then log it in one go."
-        case .progress: "Your weight trend, measurements and how your week, month or three months went."
-        case .settings: "Targets, reminders, Apple Health and colours live behind the gear at the top right of every tab."
+        case .today: String(localized: "Log what you eat and see what's left of your day. Scan, Photo and Describe are the quickest ways in.")
+        case .find: String(localized: "Say what you have left and Leanrrr suggests orders that fit, using each restaurant's own numbers.")
+        case .map: String(localized: "The closest restaurant of each chain, with the best order at each for what's left today.")
+        case .meal: String(localized: "Build a meal from any foods, or send an order here from Find, then log it in one go.")
+        case .progress: String(localized: "Your weight trend, measurements and how your week, month or three months went.")
+        case .settings: String(localized: "Targets, reminders, Apple Health and colours live behind the gear at the top right of every tab.")
         }
     }
 

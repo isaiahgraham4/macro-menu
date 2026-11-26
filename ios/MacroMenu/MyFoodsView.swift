@@ -29,9 +29,9 @@ struct MyFoodsView: View {
         LeanrList {
             Section {
                 TileRow {
-                    Button { adding = true } label: { TileLabel(title: "Add or scan food", systemImage: "plus.viewfinder") }
-                    Button { recipe = true } label: { TileLabel(title: "Build a recipe", systemImage: "carrot") }
-                    Button { customising = true } label: { TileLabel(title: "Customise an order", systemImage: "slider.horizontal.3") }
+                    Button { adding = true } label: { TileLabel(title: String(localized: "Add or scan food"), systemImage: "plus.viewfinder") }
+                    Button { recipe = true } label: { TileLabel(title: String(localized: "Build a recipe"), systemImage: "carrot") }
+                    Button { customising = true } label: { TileLabel(title: String(localized: "Customise an order"), systemImage: "slider.horizontal.3") }
                 }
             }
             // Its own group: sharing the tile row's section broke the cell's rounded shape.
@@ -64,7 +64,7 @@ struct MyFoodsView: View {
                             Button("Edit") { if food.ingredients != nil { editingRecipe = food } else { editing = food } }.tint(.blue)
                         }
                         .swipeActions {
-                            Button("Delete", role: .destructive) { store.change(undo: "Deleted \(food.name)") { $0.foods.removeAll { $0.id == food.id } } }
+                            Button("Delete", role: .destructive) { store.change(undo: String(localized: "Deleted \(food.name)", comment: "Undo label")) { $0.foods.removeAll { $0.id == food.id } } }
                             Button("Edit") { if food.ingredients != nil { editingRecipe = food } else { editing = food } }.tint(.blue)
                         }
                 }
@@ -119,11 +119,11 @@ struct BackupSection: View {
                 let url = try result.get(), accessed = url.startAccessingSecurityScopedResource()
                 defer { if accessed { url.stopAccessingSecurityScopedResource() } }
                 pending = try store.decodeBackup(Data(contentsOf: url)); confirm = true
-            } catch { message = "Couldn’t import this backup. \(error.localizedDescription)" }
+            } catch { message = String(localized: "Couldn’t import this backup. \(error.localizedDescription)") }
         }
         .confirmationDialog("Merge this backup?", isPresented: $confirm, titleVisibility: .visible) {
             Button("Import backup") {
-                if let pending { message = store.merge(pending) ? "Backup imported." : (store.errorMessage ?? "Couldn’t import this backup."); store.errorMessage = nil }
+                if let pending { message = store.merge(pending) ? String(localized: "Backup imported.") : (store.errorMessage ?? String(localized: "Couldn’t import this backup.")); store.errorMessage = nil }
                 pending = nil
             }
             Button("Cancel", role: .cancel) { pending = nil }
@@ -176,7 +176,7 @@ struct FoodEditor: View {
     @State private var askingToShare = false
     @State private var checkingShare = false
     @State private var shareCheck: String?
-    init(food: Food?, scannedProduct: BarcodeProduct? = nil, barcode: String? = nil, savePortion: ((Portion) -> Bool)? = nil, logTitle: String = "Log food", save: @escaping (Food) -> Bool) {
+    init(food: Food?, scannedProduct: BarcodeProduct? = nil, barcode: String? = nil, savePortion: ((Portion) -> Bool)? = nil, logTitle: String = String(localized: "Log food"), save: @escaping (Food) -> Bool) {
         var initial = scannedProduct?.food ?? food ?? Food(name: "", kj: 0, cal: 0, p: 0, c: nil, f: nil)
         if let barcode { initial.barcode = barcode }
         // A food someone shared is edited as your own copy.
@@ -233,7 +233,7 @@ struct FoodEditor: View {
                     // Per-100 figures are logged by the weight eaten unless you switch back to servings.
                     .onChange(of: per100) { if savePortion != nil { byWeight = per100 } }
                 if per100 {
-                    NumberField(title: "Size of one serving", value: $servingSize)
+                    NumberField(title: String(localized: "Size of one serving"), value: $servingSize)
                     Picker("Unit", selection: $servingUnit) { Text("g").tag("g"); Text("mL").tag("mL") }.pickerStyle(.segmented)
                     Text("Leave this at 100 to keep the label's figures, or enter the pack's serving size.").font(.roboto(.caption)).foregroundStyle(.secondary)
                     Button("Convert to per serving") {
@@ -251,13 +251,13 @@ struct FoodEditor: View {
                             Text("Servings").tag(false); Text(servingWeight.unit == "g" ? "Grams" : "mL").tag(true)
                         }.pickerStyle(.segmented)
                         if byWeight {
-                            NumberField(title: "Amount (\(servingWeight.unit))", value: $weight)
+                            NumberField(title: String(localized: "Amount (\(servingWeight.unit))", comment: "Amount eaten; the unit is g or mL"), value: $weight)
                             Text("\(weight.number) \(servingWeight.unit) is \(quantity.formatted(.number.precision(.fractionLength(0...2)))) × the \(servingWeight.amount.number) \(servingWeight.unit) serving.")
                                 .font(.roboto(.caption)).foregroundStyle(.secondary)
                         }
                     }
                     if !byWeight || servingWeight == nil {
-                        NumberField(title: "Number of servings", value: $servings, places: 2)
+                        NumberField(title: String(localized: "Number of servings"), value: $servings, places: 2)
                         Text(servingWeight == nil ? "Add a weight to the serving size, like 150 g, to enter grams instead." : "For example, 0.5 for half a serving or 2 for two servings.")
                             .font(.roboto(.caption)).foregroundStyle(.secondary)
                     }
@@ -327,7 +327,7 @@ struct FoodEditor: View {
                     }
                     // The same figures the button fills in, so what's listed is what you get.
                     let recognised = LabelParser.servingSuggestions(scannedText, column: scanColumn)
-                    Text(per100 ? "Per 100 \(servingUnit)" : "Per serving" + (servingWeight.map { " (\($0.amount.number) \($0.unit))" } ?? ""))
+                    Text(per100 ? String(localized: "Per 100 \(servingUnit)") : servingWeight.map { String(localized: "Per serving (\($0.amount.number) \($0.unit))") } ?? String(localized: "Per serving"))
                         .font(.roboto(.caption, weight: .semibold)).foregroundStyle(.secondary)
                     ForEach(nutrientNames.filter { recognised[$0.key] != nil }, id: \.key) { nutrient in
                         LabeledContent(nutrient.label, value: "\(recognised[nutrient.key]!.number) \(nutrient.unit)")
@@ -343,10 +343,10 @@ struct FoodEditor: View {
                     energy = new == "kJ" ? energy * 4.184 : energy / 4.184
                     energyUnit = new
                 })) { Text("Calories").tag("Cal"); Text("Kilojoules").tag("kJ") }
-                NumberField(title: "Energy (\(energyUnit))", value: $energy)
-                NumberField(title: "Protein (g)", value: $draft.p)
-                OptionalNumberField(title: "Carbs (g)", value: $draft.c)
-                OptionalNumberField(title: "Fat (g)", value: $draft.f)
+                NumberField(title: String(localized: "Energy (\(energyUnit))", comment: "The unit is Cal or kJ"), value: $energy)
+                NumberField(title: String(localized: "Protein (g)"), value: $draft.p)
+                OptionalNumberField(title: String(localized: "Carbs (g)"), value: $draft.c)
+                OptionalNumberField(title: String(localized: "Fat (g)"), value: $draft.f)
             }
             Section("Optional nutrients") {
                 ForEach(nutrientNames.dropFirst(4), id: \.key) { n in
@@ -360,7 +360,7 @@ struct FoodEditor: View {
                 DisclosureGroup("Another nutrient") {
                     TextField("Nutrient name", text: $customNutrient)
                     Picker("Unit", selection: $customUnit) { ForEach(["g","mg","µg","%"], id: \.self) { Text($0) } }
-                    NumberField(title: "Amount", value: $customValue)
+                    NumberField(title: String(localized: "Amount"), value: $customValue)
                     OffensiveTextNote(customNutrient)
                     Button("Add nutrient") {
                         if draft.nut == nil { draft.nut = [:] }
@@ -392,7 +392,7 @@ struct FoodEditor: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(savePortion == nil ? "Save" : logTitle) {
+                    Button(savePortion == nil ? String(localized: "Save") : logTitle) {
                         let succeeded: Bool
                         if let savePortion {
                             var item = result
@@ -427,7 +427,7 @@ struct FoodEditor: View {
                     capturingPhoto = false
                 } onError: {
                     capturingPhoto = false
-                    scanError = "The camera couldn’t capture this label. Try again or choose an existing photo."
+                    scanError = String(localized: "The camera couldn’t capture this label. Try again or choose an existing photo.")
                 }
                 .ignoresSafeArea()
             }
@@ -448,7 +448,7 @@ struct FoodEditor: View {
                         guard let bytes = try await selected?.loadTransferable(type: Data.self) else { return }
                         scanPreview = UIImage(data: bytes)
                         scan(data: bytes)
-                    } catch { scanError = "Couldn’t read this image. \(error.localizedDescription)" }
+                    } catch { scanError = String(localized: "Couldn’t read this image. \(error.localizedDescription)") }
                 }
             }
     }
@@ -466,7 +466,7 @@ struct FoodEditor: View {
         var value = food
         if value.shared == true, let problem = SharingRules.problem(value) {
             value.shared = nil
-            store.notice = "Saved, but not shared. \(problem)"
+            store.notice = String(localized: "Saved, but not shared. \(problem)")
         }
         return value
     }
@@ -494,12 +494,12 @@ struct FoodEditor: View {
                     let layout = LabelParser.layout(text)
                     scanColumn = layout.servingColumn ?? layout.per100Column ?? 0
                     fillScannedNutrition()
-                    if text.isEmpty { scanError = "No text found. Try a sharper, better-lit photo." }
+                    if text.isEmpty { scanError = String(localized: "No text found. Try a sharper, better-lit photo.") }
                 }
             } catch {
                 await MainActor.run {
                     scanning = false
-                    scanError = "Couldn’t read this image. Try a sharper, better-lit photo."
+                    scanError = String(localized: "Couldn’t read this image. Try a sharper, better-lit photo.")
                 }
             }
         }
@@ -511,7 +511,7 @@ struct FoodEditor: View {
         let upright = UIGraphicsImageRenderer(size: image.size, format: format).image { _ in
             image.draw(in: CGRect(origin: .zero, size: image.size))
         }
-        guard let data = upright.jpegData(compressionQuality: 0.95) else { scanError = "Couldn’t read this photo. Try again."; return }
+        guard let data = upright.jpegData(compressionQuality: 0.95) else { scanError = String(localized: "Couldn’t read this photo. Try again."); return }
         scanPreview = upright
         scan(data: data)
     }
@@ -534,7 +534,7 @@ struct FoodEditor: View {
         draft.c = values["c"]; draft.f = values["f"]
         draft.nut = values.filter { !["cal", "p", "c", "f"].contains($0.key) }
         servings = 1
-        scanError = values["cal"] == nil ? "Energy wasn't recognised. Check the column or enter the label's energy manually." : nil
+        scanError = values["cal"] == nil ? String(localized: "Energy wasn't recognised. Check the column or enter the label's energy manually.") : nil
     }
 
     private func openScanner(directPhoto: Bool = false) {
@@ -672,7 +672,7 @@ struct RecipeEditor: View {
     }
     var body: some View {
         LeanrForm {
-            Section { TextField("Recipe name", text: $name); NumberField(title: "Recipe makes (servings)", value: $servings, places: 2) }
+            Section { TextField("Recipe name", text: $name); NumberField(title: String(localized: "Recipe makes (servings)"), value: $servings, places: 2) }
             Section {
                 ForEach(ingredients) { item in
                     VStack(alignment: .leading) {
@@ -684,7 +684,7 @@ struct RecipeEditor: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityHint("Opens it to change the amount or options")
-                        NumberField(title: "Servings of ingredient", value: Binding(get: { ingredients.first { $0.id == item.id }?.quantity ?? 1 }, set: { quantity in
+                        NumberField(title: String(localized: "Servings of ingredient"), value: Binding(get: { ingredients.first { $0.id == item.id }?.quantity ?? 1 }, set: { quantity in
                             if let i = ingredients.firstIndex(where: { $0.id == item.id }) { ingredients[i].quantity = quantity }
                         }), places: 2)
                     }
@@ -701,13 +701,13 @@ struct RecipeEditor: View {
         }.navigationTitle(food == nil || imported ? "Build a recipe" : "Edit recipe")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Save") { if store.saveFood(recipe) { store.notice = "Saved \(recipe.name)"; dismiss(); saved?() } }.disabled(!recipe.isValid || ingredients.isEmpty || servings <= 0) }
+                ToolbarItem(placement: .confirmationAction) { Button("Save") { if store.saveFood(recipe) { store.notice = String(localized: "Saved \(recipe.name)"); dismiss(); saved?() } }.disabled(!recipe.isValid || ingredients.isEmpty || servings <= 0) }
             }
             .onAppear { if let food, ingredients.isEmpty { name = food.name; servings = food.recipeYield ?? 1; ingredients = recipesBrokenUp(food.ingredients ?? []) } }
-            .sheet(isPresented: $picking) { NavigationStack { BrowseView(pick: { portion in ingredients = recipesBrokenUp(ingredients + [portion]); picking = false }, pickTitle: "Add to recipe", quickAddLabel: "Add").toolbar { Button("Done") { picking = false } } } }
+            .sheet(isPresented: $picking) { NavigationStack { BrowseView(pick: { portion in ingredients = recipesBrokenUp(ingredients + [portion]); picking = false }, pickTitle: String(localized: "Add to recipe"), quickAddLabel: String(localized: "Add")).toolbar { Button("Done") { picking = false } } } }
             .sheet(isPresented: $own) { NavigationStack { FoodEditor(food: nil) { ingredients.append(Portion(food: $0)); own = false; return true } } }
             .sheet(item: $editingItem) { item in
-                PortionEditSheet(item: item, title: "Update ingredient") { changed in
+                PortionEditSheet(item: item, title: String(localized: "Update ingredient")) { changed in
                     guard let i = ingredients.firstIndex(where: { $0.id == item.id }) else { return }
                     ingredients[i] = changed
                     ingredients = recipesBrokenUp(ingredients)

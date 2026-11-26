@@ -37,9 +37,10 @@ struct StepsRow: View {
     }
 
     private var detail: String {
-        if !health.enabled { return "Connect Apple Health to see your steps" }
-        if health.steps.isEmpty { return health.stepsLoaded ? "No steps found in Health yet" : "Loading…" }
-        return "\(Steps.text(count)) of \(Steps.text(goal))" + (health.stepSourceName.map { " · \($0)" } ?? "")
+        if !health.enabled { return String(localized: "Connect Apple Health to see your steps") }
+        if health.steps.isEmpty { return health.stepsLoaded ? String(localized: "No steps found in Health yet") : String(localized: "Loading…") }
+        guard let source = health.stepSourceName else { return String(localized: "\(Steps.text(count)) of \(Steps.text(goal))") }
+        return String(localized: "\(Steps.text(count)) of \(Steps.text(goal)) · \(source)")
     }
 }
 
@@ -72,8 +73,8 @@ struct StepsSettings: View {
     var body: some View {
         LeanrList {
             Section {
-                NumberField(title: "Daily goal (steps)", value: $goal, places: 0)
-                if changed { Button("Save") { if store.setStepGoal(goal.rounded()) { store.notice = "Step goal saved" } }.disabled(!valid) }
+                NumberField(title: String(localized: "Daily goal (steps)"), value: $goal, places: 0)
+                if changed { Button("Save") { if store.setStepGoal(goal.rounded()) { store.notice = String(localized: "Step goal saved") } }.disabled(!valid) }
             } footer: {
                 Text("Steps come from Apple Health. Leanrrr only reads them and doesn't copy them to iCloud.")
             }
@@ -91,7 +92,7 @@ struct StepsSettings: View {
                 if !health.stepSources.isEmpty {
                     Section {
                         ForEach(health.stepSources) { source in
-                            LabeledContent(source.name, value: health.stepSourceTotals[source.id].map { "\(Steps.text($0)) today" } ?? "–")
+                            LabeledContent(source.name, value: health.stepSourceTotals[source.id].map { String(localized: "\(Steps.text($0)) today") } ?? "–")
                         }
                     } header: { Text("Steps today by source") } footer: {
                         Text("Compare these to see which source has been counting best.")
@@ -129,10 +130,10 @@ struct StepsProgressSection: View {
             Section {
                 if let average = summary.average {
                     HStack(alignment: .top, spacing: 12) {
-                        figure("Today", today.map(Steps.text) ?? "–")
-                        figure("Average", Steps.text(average))
-                        figure("Best", summary.best.map(Steps.text) ?? "–")
-                        figure("At goal", "\(summary.daysMet) of \(summary.countedDays)")
+                        figure(String(localized: "Today"), today.map(Steps.text) ?? "–")
+                        figure(String(localized: "Average"), Steps.text(average))
+                        figure(String(localized: "Best"), summary.best.map(Steps.text) ?? "–")
+                        figure(String(localized: "At goal"), String(localized: "\(summary.daysMet) of \(summary.countedDays)"))
                     }
                     graph(keys: keys, goal: goal, average: average)
                     if let selected, let steps = steps(on: selected) {
@@ -145,7 +146,7 @@ struct StepsProgressSection: View {
                     StepsAccessButton()
                 }
             } header: { Text("Steps") } footer: {
-                Text("From \(health.stepSourceName.map { "\($0), through Apple Health" } ?? "Apple Health"). Days with no steps recorded aren't counted in the average. The dashed line is your goal of \(Steps.text(goal)) and the solid line is your average. Change the goal or source in Settings → Targets → Steps.")
+                Text("From \(health.stepSourceName.map { String(localized: "\($0), through Apple Health") } ?? "Apple Health"). Days with no steps recorded aren't counted in the average. The dashed line is your goal of \(Steps.text(goal)) and the solid line is your average. Change the goal or source in Settings → Targets → Steps.")
             }
             .task { await health.refreshSteps() }
         }

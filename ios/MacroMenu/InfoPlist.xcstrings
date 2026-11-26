@@ -1,0 +1,187 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr uses the camera to scan product barcodes, read nutrition labels and menus, recognise the foods in a photo of your meal, take progress photos and take a photo of your food to share."
+          }
+        },
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr uses the camera to scan product barcodes, read nutrition labels and menus, recognize the foods in a photo of your meal, take progress photos and take a photo of your food to share."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr usa la cámara para escanear códigos de barras de productos, leer etiquetas nutricionales y menús, reconocer los alimentos en una foto de tu comida, tomar fotos de progreso y tomar una foto de tu comida para compartirla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr utilise l’appareil photo pour scanner les codes-barres des produits, lire les étiquettes nutritionnelles et les menus, reconnaître les aliments sur une photo de votre repas, prendre des photos de progression et photographier vos plats pour les partager."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr कैमरे का उपयोग प्रोडक्ट बारकोड स्कैन करने, न्यूट्रिशन लेबल और मेन्यू पढ़ने, आपके खाने की फ़ोटो में खाद्य पदार्थ पहचानने, प्रोग्रेस फ़ोटो लेने और शेयर करने के लिए अपने खाने की फ़ोटो लेने में करता है।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr 使用相机扫描商品条形码、读取营养标签和菜单、识别餐食照片中的食物、拍摄进度照片，以及拍摄食物照片用于分享。"
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr reads your weight, active energy and steps to show your weight trend, your steps and an estimate of your calorie target."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr lee tu peso, energía activa y pasos para mostrar la tendencia de tu peso, tus pasos y una estimación de tu objetivo de calorías."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr lit votre poids, votre énergie active et vos pas pour afficher la tendance de votre poids, vos pas et une estimation de votre objectif calorique."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr आपका वज़न, एक्टिव एनर्जी और कदम पढ़ता है ताकि आपके वज़न का ट्रेंड, आपके कदम और आपके कैलोरी लक्ष्य का अनुमान दिखा सके।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr 读取你的体重、活动能量和步数，用于显示体重趋势、步数以及卡路里目标估算。"
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr saves the food and water you log and the weights you enter to Apple Health."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr guarda en Salud los alimentos y el agua que registras y los pesos que ingresas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr enregistre dans Santé les aliments et l’eau que vous consignez ainsi que les poids que vous saisissez."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr आपके लॉग किए गए खाने और पानी तथा आपके दर्ज किए गए वज़न को स्वास्थ्य ऐप में सेव करता है।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr 会将你记录的食物和饮水以及你输入的体重保存到“健康”App。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr uses your location while you’re using the app to show the closest restaurants."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr usa tu ubicación mientras usas la app para mostrar los restaurantes más cercanos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr utilise votre position pendant que vous utilisez l’app pour afficher les restaurants les plus proches."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr ऐप इस्तेमाल करते समय आपकी लोकेशन का उपयोग सबसे नज़दीकी रेस्टोरेंट दिखाने के लिए करता है।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr 在你使用 App 时使用你的位置，以显示离你最近的餐厅。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr saves the share images you make to your photo library."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr guarda en tu fototeca las imágenes para compartir que creas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr enregistre dans votre photothèque les images de partage que vous créez."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr आपकी बनाई गई शेयर इमेज को आपकी फ़ोटो लाइब्रेरी में सेव करता है।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leanrrr 会将你制作的分享图片保存到你的照片图库。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

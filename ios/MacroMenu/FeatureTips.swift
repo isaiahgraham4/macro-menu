@@ -12,33 +12,33 @@ enum FeatureTip: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .describe: "Say what you ate"
-        case .scan: "Scan a barcode"
-        case .water: "Track your water"
-        case .health: "Connect Apple Health"
-        case .reminders: "Get a nudge to log"
-        case .plan: "Plan your meals ahead"
-        case .photo: "Log a meal from a photo"
-        case .askLeanr: "Ask Leanrrr"
-        case .widgets: "Add a widget"
-        case .checkIn: "Try the weekly check-in"
-        case .body: "Track measurements and photos"
+        case .describe: String(localized: "Say what you ate")
+        case .scan: String(localized: "Scan a barcode")
+        case .water: String(localized: "Track your water")
+        case .health: String(localized: "Connect Apple Health")
+        case .reminders: String(localized: "Get a nudge to log")
+        case .plan: String(localized: "Plan your meals ahead")
+        case .photo: String(localized: "Log a meal from a photo")
+        case .askLeanr: String(localized: "Ask Leanrrr")
+        case .widgets: String(localized: "Add a widget")
+        case .checkIn: String(localized: "Try the weekly check-in")
+        case .body: String(localized: "Track measurements and photos")
         }
     }
 
     var detail: String {
         switch self {
-        case .describe: "Type or say a meal in your own words and Leanrrr works out the numbers."
-        case .scan: "Scan a packaged food's barcode to log it in a tap."
-        case .water: "Tap the plus on the Water row each time you have a glass."
-        case .health: "See your steps and calories burnt next to what you eat."
-        case .reminders: "Meal and water reminders that skip anything you've already logged."
-        case .plan: "Plan tomorrow's meals now and tick them off with one tap."
-        case .photo: "Take a photo of your plate and Leanrrr suggests the foods in it."
-        case .askLeanr: "Ask for something like \"high protein, no dairy\" and get matching meals."
-        case .widgets: "Calories left, water and steps on your Home or Lock Screen."
-        case .checkIn: "Once a week, get a suggestion on whether to adjust your target."
-        case .body: "Log measurements and progress photos privately."
+        case .describe: String(localized: "Type or say a meal in your own words and Leanrrr works out the numbers.")
+        case .scan: String(localized: "Scan a packaged food's barcode to log it in a tap.")
+        case .water: String(localized: "Tap the plus on the Water row each time you have a glass.")
+        case .health: String(localized: "See your steps and calories burnt next to what you eat.")
+        case .reminders: String(localized: "Meal and water reminders that skip anything you've already logged.")
+        case .plan: String(localized: "Plan tomorrow's meals now and tick them off with one tap.")
+        case .photo: String(localized: "Take a photo of your plate and Leanrrr suggests the foods in it.")
+        case .askLeanr: String(localized: "Ask for something like \"high protein, no dairy\" and get matching meals.")
+        case .widgets: String(localized: "Calories left, water and steps on your Home or Lock Screen.")
+        case .checkIn: String(localized: "Once a week, get a suggestion on whether to adjust your target.")
+        case .body: String(localized: "Log measurements and progress photos privately.")
         }
     }
 
@@ -61,14 +61,14 @@ enum FeatureTip: String, CaseIterable, Identifiable, Sendable {
     /// The button's words and what it does, or nil when the tip only needs reading.
     var action: (label: String, does: Action)? {
         switch self {
-        case .describe: ("Try it", .describe)
-        case .scan: ("Scan one", .scan)
-        case .photo: ("Try it", .photo)
-        case .plan: ("Plan ahead", .plan)
-        case .health: ("Open Settings", .settings)
-        case .reminders: ("Choose reminders", .reminders)
-        case .askLeanr: ("Open Find", .find)
-        case .checkIn, .body: ("Open Progress", .progress)
+        case .describe: (String(localized: "Try it"), .describe)
+        case .scan: (String(localized: "Scan one"), .scan)
+        case .photo: (String(localized: "Try it"), .photo)
+        case .plan: (String(localized: "Plan ahead"), .plan)
+        case .health: (String(localized: "Open Settings"), .settings)
+        case .reminders: (String(localized: "Choose reminders"), .reminders)
+        case .askLeanr: (String(localized: "Open Find"), .find)
+        case .checkIn, .body: (String(localized: "Open Progress"), .progress)
         case .water, .widgets: nil
         }
     }

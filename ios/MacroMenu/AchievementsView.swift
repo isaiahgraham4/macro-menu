@@ -11,7 +11,7 @@ struct AchievementsView: View {
             ForEach(Achievement.Group.allCases, id: \.self) { group in
                 let rows = shelf.filter { $0.group == group }
                 if !rows.isEmpty {
-                    Section(group.rawValue) {
+                    Section(group.shelfTitle) {
                         ForEach(rows) { row($0) }
                     }
                 }
@@ -44,5 +44,18 @@ struct AchievementsView: View {
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
+    }
+}
+
+private extension Achievement.Group {
+    /// The section heading; the raw value stays English.
+    var shelfTitle: String {
+        switch self {
+        case .streaks: String(localized: "Streaks")
+        case .meals: String(localized: "Meals logged")
+        case .restaurants: String(localized: "Restaurants")
+        case .regulars: String(localized: "Regulars")
+        case .weight: String(localized: "Weight")
+        }
     }
 }

@@ -62,8 +62,16 @@ struct PlannedWidgetView: View {
     }
 
     private func calories(_ meal: WidgetQuickLog) -> String { meal.calories.formatted(.number.precision(.fractionLength(0))) }
-    private func mealTitle(_ meal: WidgetQuickLog) -> String { (meal.mealTime ?? "meal").capitalized }
-    private func label(_ meal: WidgetQuickLog) -> String { "Log \(meal.name), planned for \(mealTitle(meal).lowercased()), \(calories(meal)) calories" }
+    private func mealTitle(_ meal: WidgetQuickLog) -> String {
+        switch meal.mealTime {
+        case "breakfast"?: String(localized: "Breakfast")
+        case "lunch"?: String(localized: "Lunch")
+        case "dinner"?: String(localized: "Dinner")
+        case "snacks"?: String(localized: "Snacks")
+        default: meal.mealTime?.capitalized ?? String(localized: "Meal")
+        }
+    }
+    private func label(_ meal: WidgetQuickLog) -> String { String(localized: "Log \(meal.name), planned for \(mealTitle(meal).lowercased()), \(calories(meal)) calories") }
 
     private func rectangular(_ meal: WidgetQuickLog) -> some View {
         Button(intent: LogAgainIntent(option: meal.id)) {
@@ -71,7 +79,7 @@ struct PlannedWidgetView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Next · \(mealTitle(meal))").font(.roboto(.caption, weight: .semibold))
                     Text(meal.name).font(.roboto(.headline)).lineLimit(1).minimumScaleFactor(0.7).invalidatableContent()
-                    Text("\(calories(meal)) Cal\(meals.count > 1 ? " · \(meals.count - 1) more planned" : "")").font(.roboto(.caption)).lineLimit(1)
+                    Text(meals.count > 1 ? "\(calories(meal)) Cal · \(meals.count - 1) more planned" : "\(calories(meal)) Cal").font(.roboto(.caption)).lineLimit(1)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "checkmark.circle").font(.title2)
@@ -86,7 +94,7 @@ struct PlannedWidgetView: View {
             Label("Next · \(mealTitle(meal))", systemImage: "calendar").font(.roboto(.caption, weight: .semibold)).foregroundStyle(accent)
             Spacer(minLength: 0)
             Text(meal.name).font(.roboto(.headline)).lineLimit(2).minimumScaleFactor(0.8).invalidatableContent()
-            Text("\(calories(meal)) Cal\(meals.count > 1 ? " · \(meals.count - 1) more" : "")").font(.roboto(.caption)).foregroundStyle(.secondary).lineLimit(1)
+            Text(meals.count > 1 ? "\(calories(meal)) Cal · \(meals.count - 1) more" : "\(calories(meal)) Cal").font(.roboto(.caption)).foregroundStyle(.secondary).lineLimit(1)
             Spacer(minLength: 0)
             tick(meal, title: true)
         }

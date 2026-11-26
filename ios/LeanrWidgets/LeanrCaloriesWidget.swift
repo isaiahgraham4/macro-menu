@@ -8,12 +8,14 @@ struct CaloriesEntry: TimelineEntry {
     var value: String { remaining.map { abs($0).formatted(.number.precision(.fractionLength(0))) } ?? "—" }
     var eatenValue: String { calories.map { $0.eaten(on: date).formatted(.number.precision(.fractionLength(0))) } ?? "—" }
     var targetValue: String { calories?.target.map { $0.formatted(.number.grouping(.never).precision(.fractionLength(0))) } ?? "—" }
-    var caption: String { (remaining ?? 0) < 0 ? "Cal over target" : "Cals left today" }
+    var caption: String { (remaining ?? 0) < 0 ? String(localized: "Cal over target") : String(localized: "Cals left today") }
+    /// The figure and its caption as one phrase, so translators can order them.
+    var summary: String { (remaining ?? 0) < 0 ? String(localized: "\(value) Cal over target") : String(localized: "\(value) Cals left today") }
     var progress: Double {
         guard let target = calories?.target else { return 0 }
         return min(1, max(0, (calories?.eaten(on: date) ?? 0) / target))
     }
-    var prompt: String { calories == nil ? "Open Leanrrr to sync" : "Set a calorie target" }
+    var prompt: String { calories == nil ? String(localized: "Open Leanrrr to sync") : String(localized: "Set a calorie target") }
     static var example: CaloriesEntry {
         let now = Date()
         return CaloriesEntry(date: now, calories: WidgetCalories(target: 2200, dailyCalories: [WidgetCalories.dayKey(now): 1350]))
@@ -42,14 +44,14 @@ struct CaloriesWidgetView: View {
         Group {
             switch family {
             case .accessoryInline:
-                Text(entry.remaining == nil ? "Leanrrr · \(entry.prompt)" : "Leanrrr · \(entry.value) \(entry.caption)")
+                Text(entry.remaining == nil ? "Leanrrr · \(entry.prompt)" : "Leanrrr · \(entry.summary)")
             case .accessoryCircular:
                 circularProgress
             case .accessoryRectangular:
                 VStack(alignment: .leading, spacing: 3) {
                     Label("Leanrrr", systemImage: "leaf.fill").font(.roboto(.caption, weight: .semibold))
                     if entry.remaining != nil {
-                        Text("\(entry.value) \(entry.caption)").font(.roboto(.headline)).minimumScaleFactor(0.7).lineLimit(1)
+                        Text(entry.summary).font(.roboto(.headline)).minimumScaleFactor(0.7).lineLimit(1)
                         ProgressView(value: entry.progress).tint(accent)
                     } else {
                         Text(entry.prompt).font(.roboto(.caption))
@@ -61,7 +63,7 @@ struct CaloriesWidgetView: View {
         }
         .privacySensitive()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(entry.remaining == nil ? "Leanrrr. \(entry.prompt)" : (family == .accessoryCircular ? "Leanrrr. \(entry.eatenValue) calories eaten out of a daily target of \(entry.targetValue) calories." : "Leanrrr. \(entry.value) \(entry.caption)"))
+        .accessibilityLabel(entry.remaining == nil ? "Leanrrr. \(entry.prompt)" : (family == .accessoryCircular ? "Leanrrr. \(entry.eatenValue) calories eaten out of a daily target of \(entry.targetValue) calories." : "Leanrrr. \(entry.summary)"))
         .widgetURL(URL(string: "leanr://today"))
         .containerBackground(for: .widget) {
             Color(.systemBackground)

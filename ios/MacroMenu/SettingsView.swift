@@ -38,7 +38,7 @@ struct SettingsView: View {
     var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "" }
     /// When the restaurant menu in use was published.
     var menuDate: String {
-        store.menuDate?.formatted(date: .abbreviated, time: .omitted) ?? "Built in"
+        store.menuDate?.formatted(date: .abbreviated, time: .omitted) ?? String(localized: "Built in")
     }
     var body: some View {
         LeanrList {
@@ -48,7 +48,7 @@ struct SettingsView: View {
                         HStack {
                             Label("Even Leanrrr", systemImage: Premium.isUnlocked ? "checkmark.seal.fill" : "sparkles")
                             Spacer()
-                            Text(Premium.isUnlocked ? PremiumAccess.statusText(Purchases.shared.entitlement) : "See what's included")
+                            Text(Premium.isUnlocked ? PremiumAccess.statusText(Purchases.shared.entitlement) : String(localized: "See what's included"))
                                 .font(.roboto(.subheadline)).foregroundStyle(Color(.secondaryLabel))   // not tint-washed: the button tints .secondary
                         }
                     }
@@ -73,7 +73,7 @@ struct SettingsView: View {
                     let chosen = !locked && pack == currentPack
                     Button { if locked { openLocked(pack.partner?.pack) } else { applyPack(pack) } } label: {
                         ColourPackRow(pack: pack, selected: chosen, locked: locked,
-                                      note: locked ? pack.partner.map { "Free with \($0.aCode)" } : nil)
+                                      note: locked ? pack.partner.map { String(localized: "Free with \($0.aCode)") } : nil)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(locked ? "\(pack.name) colour pack, \(lockReason(pack.partner?.pack))" : "\(pack.name) colour pack")
@@ -84,7 +84,7 @@ struct SettingsView: View {
                 Text("Colour packs")
             } footer: {
                 if Premium.isUnlocked {
-                    Text("\(currentPack?.name ?? "Your own mix") · Sets the app icon, app colour, macro colours and background together. You can still change any of them below.")
+                    Text("\(currentPack?.name ?? String(localized: "Your own mix")) · Sets the app icon, app colour, macro colours and background together. You can still change any of them below.")
                 } else {
                     Label("Colour packs come with Even Leanrrr.", systemImage: "lock.fill")
                 }
@@ -108,12 +108,12 @@ struct SettingsView: View {
                         .accessibilityAddTraits(chosen ? .isSelected : [])
                     }
                 }.padding(.vertical, 8)
-                CustomColourRow(title: "Custom colour", raw: $accentRaw, fallback: AppAccent.standard) { showPremium = true }
+                CustomColourRow(title: String(localized: "Custom colour"), raw: $accentRaw, fallback: AppAccent.standard) { showPremium = true }
             } header: {
                 Text("App colour")
             } footer: {
                 if Premium.isUnlocked {
-                    Text("\(isCustomAccent ? "Custom" : current.name) · Changes buttons, tabs, links and progress bars.")
+                    Text("\(isCustomAccent ? String(localized: "Custom") : current.name) · Changes buttons, tabs, links and progress bars.")
                     + Text(ThemeColour.lightWarning(accentRaw).map { " " + $0 } ?? "")
                 } else { Label("More colours come with Even Leanrrr.", systemImage: "lock.fill") }
             }
@@ -168,11 +168,11 @@ struct SettingsView: View {
                                         }
                                     }
                                     .overlay { RoundedRectangle(cornerRadius: 15, style: .continuous).stroke(icon == currentIcon ? AnyShapeStyle(.tint) : AnyShapeStyle(.clear), lineWidth: 3) }
-                                Text(icon.name).font(.roboto(.caption, weight: .medium))
+                                Text(icon.displayName).font(.roboto(.caption, weight: .medium))
                             }
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(locked ? "\(icon.name) app icon, \(lockReason(icon.partnerPack))" : "\(icon.name) app icon")
+                        .accessibilityLabel(locked ? "\(icon.displayName) app icon, \(lockReason(icon.partnerPack))" : "\(icon.displayName) app icon")
                         .accessibilityAddTraits(icon == currentIcon ? .isSelected : [])
                     }
                 }.padding(.vertical, 8)
@@ -283,12 +283,12 @@ struct SettingsView: View {
             .sheet(isPresented: $estimating) {
                 NavigationStack {
                     TargetCalculator { values in
-                        if store.applyEstimatedTargets(values) { estimating = false; store.notice = "Targets updated" }
+                        if store.applyEstimatedTargets(values) { estimating = false; store.notice = String(localized: "Targets updated") }
                     }
                 }
             }
             .alert("Couldn’t connect to Apple Health", isPresented: $healthFailed) { Button("OK") {} } message: {
-                Text(health.lastError ?? "Check that Health is set up on this device, then try again.")
+                Text(health.lastError ?? String(localized: "Check that Health is set up on this device, then try again."))
             }
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
     }
@@ -300,8 +300,8 @@ struct SettingsView: View {
     }
 
     private func lockReason(_ partnerPack: String?) -> String {
-        if let partner = partnerPack.flatMap(PartnerPacks.partner(pack:)) { return "needs \(partner.aCode)" }
-        return "needs Even Leanrrr"
+        if let partner = partnerPack.flatMap(PartnerPacks.partner(pack:)) { return String(localized: "needs \(partner.aCode)") }
+        return String(localized: "needs Even Leanrrr")
     }
 
     private func selectIcon(_ icon: AppIconTheme) {
@@ -450,7 +450,7 @@ struct CustomColourRow: View {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(title)
                         if isCustom {
-                            Text(ThemeColour.isAdjusted(raw) ? "\(raw) · adjusted to stay readable" : raw)
+                            Text(ThemeColour.isAdjusted(raw) ? String(localized: "\(raw) · adjusted to stay readable") : raw)
                                 .font(.roboto(.caption)).foregroundStyle(.secondary).monospacedDigit()
                         }
                     }
@@ -467,7 +467,7 @@ extension ThemeColour {
     /// A short note when a custom colour is shown a shade darker or lighter than picked, so text stays readable.
     static func lightWarning(_ raw: String) -> String? {
         guard isAdjusted(raw) else { return nil }
-        return "Leanrrr shows it a shade darker or lighter where needed so text stays easy to read."
+        return String(localized: "Leanrrr shows it a shade darker or lighter where needed so text stays easy to read.")
     }
 }
 
@@ -477,11 +477,11 @@ struct MacroColourSettings: View {
     @AppStorage(MacroColours.fatKey) private var fat = "red"
     var body: some View {
         LeanrList {
-            if !Premium.isUnlocked { Section { PremiumPromptRow(message: "Separate macro colours come with Even Leanrrr.") } }
+            if !Premium.isUnlocked { Section { PremiumPromptRow(message: String(localized: "Separate macro colours come with Even Leanrrr.")) } }
             Group {
-                swatches("Protein", key: "p", selection: $protein)
-                swatches("Carbs", key: "c", selection: $carbs)
-                swatches("Fat", key: "f", selection: $fat)
+                swatches(String(localized: "Protein"), key: "p", selection: $protein)
+                swatches(String(localized: "Carbs"), key: "c", selection: $carbs)
+                swatches(String(localized: "Fat"), key: "f", selection: $fat)
                 Section {
                     Button("Reset to default colours") { protein = "blue"; carbs = "orange"; fat = "red" }
                 } footer: {
@@ -493,7 +493,7 @@ struct MacroColourSettings: View {
     /// Real colour swatches, like App colour: a menu picker redraws its icons in the tint colour, so every choice looked the same.
     private func swatches(_ title: String, key: String, selection: Binding<String>) -> some View {
         let current = MacroColours.colour(key, choices: [key: selection.wrappedValue])
-        let name = AppAccent(rawValue: selection.wrappedValue)?.name ?? (ThemeColour.isCustom(selection.wrappedValue) ? "Custom" : "")
+        let name = AppAccent(rawValue: selection.wrappedValue)?.name ?? (ThemeColour.isCustom(selection.wrappedValue) ? String(localized: "Custom") : "")
         let fallback: AppAccent = key == "p" ? .blue : key == "c" ? .orange : .red
         return Section {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 16) {
@@ -509,7 +509,7 @@ struct MacroColourSettings: View {
                     .accessibilityLabel("\(title), \(colour.name)").accessibilityAddTraits(chosen ? .isSelected : [])
                 }
             }.padding(.vertical, 8)
-            CustomColourRow(title: "Custom \(title.lowercased()) colour", raw: selection, fallback: fallback, onLocked: nil)
+            CustomColourRow(title: String(localized: "Custom \(title.lowercased()) colour"), raw: selection, fallback: fallback, onLocked: nil)
         } header: {
             HStack(spacing: 6) {
                 Text(title)
@@ -531,7 +531,7 @@ struct ReminderSettings: View {
     var body: some View {
         LeanrList {
             let _ = revision
-            if !Premium.isUnlocked { Section { PremiumPromptRow(message: "Choosing your meal and water reminders comes with Even Leanrrr.") } }
+            if !Premium.isUnlocked { Section { PremiumPromptRow(message: String(localized: "Choosing your meal and water reminders comes with Even Leanrrr.")) } }
             Group {
                 if !MealReminders.allOn {
                     Section {

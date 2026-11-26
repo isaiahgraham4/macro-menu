@@ -37,17 +37,17 @@ struct RecipeImportView: View {
             if let recipe {
                 Section {
                     Text(recipe.name).font(.roboto(.headline))
-                    NumberField(title: "Serves", value: $servings, places: 1)
-                    if let source = recipe.source { Link(destination: source) { Label(recipe.host ?? "Open the page", systemImage: "safari") } }
+                    NumberField(title: String(localized: "Serves"), value: $servings, places: 1)
+                    if let source = recipe.source { Link(destination: source) { Label(recipe.host ?? String(localized: "Open the page"), systemImage: "safari") } }
                 } header: { Text("Recipe") }
                 if let food = recipe.food {
                     Section {
                         NutritionView(total: Nutrition([Portion(food: food)]))
                         Button {
-                            if store.saveFood(food) { store.notice = "Saved \(food.name) to My foods"; dismiss() }
+                            if store.saveFood(food) { store.notice = String(localized: "Saved \(food.name) to My foods"); dismiss() }
                         } label: { Text("Save with these figures").frame(maxWidth: .infinity) }
                             .buttonStyle(.borderedProminent)
-                    } header: { Text("Per serving, from \(recipe.host ?? "the page")") } footer: {
+                    } header: { Text(recipe.host.map { String(localized: "Per serving, from \($0)") } ?? String(localized: "Per serving, from the page")) } footer: {
                         Text("The site's own figures for one serving. Or match the ingredients below to build it from Leanrrr's foods, which you can change later.")
                     }
                 }

@@ -32,15 +32,26 @@ enum ShareReportReason: String, CaseIterable, Identifiable, Sendable {
     case spam = "Spam or advertising"
     case other = "Something else"
     var id: String { rawValue }
+    /// What the report button says. The raw value is what's saved to iCloud, so it stays in English.
+    var title: String {
+        switch self {
+        case .wrongNumbers: String(localized: "The numbers are wrong")
+        case .offensive: String(localized: "Offensive or abusive")
+        case .harmful: String(localized: "Promotes eating disorders or self-harm")
+        case .illegal: String(localized: "Illegal content")
+        case .spam: String(localized: "Spam or advertising")
+        case .other: String(localized: "Something else")
+        }
+    }
 }
 
 enum SharedFoodError: LocalizedError {
     case noAccount, restricted, unavailable
     var errorDescription: String? {
         switch self {
-        case .noAccount: "Sign in to iCloud in Settings to share foods."
-        case .restricted: "iCloud is restricted on this \(DeviceName.current), so foods can't be shared."
-        case .unavailable: "iCloud can't be reached right now. Try again shortly."
+        case .noAccount: String(localized: "Sign in to iCloud in Settings to share foods.")
+        case .restricted: String(localized: "iCloud is restricted on this \(DeviceName.current), so foods can't be shared.")
+        case .unavailable: String(localized: "iCloud can't be reached right now. Try again shortly.")
         }
     }
 }
@@ -361,7 +372,7 @@ final class CommunityFoods {
             alertProblem = nil
         } catch {
             // The next refresh tries again.
-            alertProblem = "Report alerts aren't on yet. \(error.localizedDescription)"
+            alertProblem = String(localized: "Report alerts aren't on yet. \(error.localizedDescription)")
         }
     }
 
@@ -475,12 +486,12 @@ final class CommunityFoods {
         if let error = error as? CKError {
             switch error.code {
             case .notAuthenticated: return SharedFoodError.noAccount.localizedDescription
-            case .networkUnavailable, .networkFailure, .serviceUnavailable, .requestRateLimited, .zoneBusy: return "iCloud can't be reached right now. Shared foods will update when it can."
-            case .quotaExceeded: return "Leanrrr's shared food space is full right now. Your foods will be shared once there's room."
-            case .permissionFailure: return "iCloud didn't allow this change."
+            case .networkUnavailable, .networkFailure, .serviceUnavailable, .requestRateLimited, .zoneBusy: return String(localized: "iCloud can't be reached right now. Shared foods will update when it can.")
+            case .quotaExceeded: return String(localized: "Leanrrr's shared food space is full right now. Your foods will be shared once there's room.")
+            case .permissionFailure: return String(localized: "iCloud didn't allow this change.")
             default: break
             }
         }
-        return "Shared foods couldn't update. \(error.localizedDescription)"
+        return String(localized: "Shared foods couldn't update. \(error.localizedDescription)")
     }
 }

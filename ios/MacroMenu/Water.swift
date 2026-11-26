@@ -41,8 +41,8 @@ enum Water {
 
     /// "750 mL" or "1.25 L".
     static func text(_ millilitres: Double) -> String {
-        if millilitres < 1000 { return "\(Int(millilitres.rounded())) mL" }
-        return "\((millilitres / 1000).formatted(.number.precision(.fractionLength(0...2)))) L"
+        if millilitres < 1000 { return String(localized: "\(Int(millilitres.rounded())) mL", comment: "Millilitres of water") }
+        return String(localized: "\((millilitres / 1000).formatted(.number.precision(.fractionLength(0...2)))) L", comment: "Litres of water")
     }
 
     /// How full the day is against the target, from 0 to 1.
@@ -81,15 +81,15 @@ enum Water {
 
     /// "Logged 250 mL of water. 1.25 L of 2 L today." and, once the target is reached, "That's your 2 L target."
     static func loggedAnswer(added: Double, total: Double, target: Double) -> String {
-        var text = "Logged \(Self.text(added)) of water. \(Self.text(total)) of \(Self.text(target)) today."
-        if total >= target && target > 0 { text += " That's your \(Self.text(target)) target." }
-        return text
+        let addedText = Self.text(added), totalText = Self.text(total), targetText = Self.text(target)
+        if total >= target && target > 0 { return String(localized: "Logged \(addedText) of water. \(totalText) of \(targetText) today. That's your \(targetText) target.") }
+        return String(localized: "Logged \(addedText) of water. \(totalText) of \(targetText) today.")
     }
 
     /// "You've had 1.25 L of water today, 750 mL to go."
     static func todayAnswer(total: Double, target: Double) -> String {
-        guard total > 0 else { return "You haven't logged any water today. Your target is \(text(target))." }
-        if total >= target { return "You've had \(text(total)) of water today, which reaches your \(text(target)) target." }
-        return "You've had \(text(total)) of water today, \(text(target - total)) to go."
+        guard total > 0 else { return String(localized: "You haven't logged any water today. Your target is \(text(target)).") }
+        if total >= target { return String(localized: "You've had \(text(total)) of water today, which reaches your \(text(target)) target.") }
+        return String(localized: "You've had \(text(total)) of water today, \(text(target - total)) to go.")
     }
 }

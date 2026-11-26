@@ -49,10 +49,10 @@ struct TodayView: View {
             goals.values[n.key] != nil && (total.isPartial(n.key) || (!["cal", "p", "c", "f"].contains(n.key) && total.nut[n.key] == nil))
         }.map(\.label)
     }
-    private func ringStat(_ title: String, _ value: Double) -> some View {
+    private func ringStat(_ title: LocalizedStringKey, _ value: Double) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.roboto(.caption)).foregroundStyle(.secondary)
-            CountingNumber(value) { "\($0.number) Cal" }.font(.roboto(.headline, weight: .bold)).lineLimit(1).minimumScaleFactor(0.8)
+            CountingNumber(value) { String(localized: "\($0.number) Cal") }.font(.roboto(.headline, weight: .bold)).lineLimit(1).minimumScaleFactor(0.8)
                 .figureChange(value, animation: .counting)
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -138,7 +138,7 @@ struct TodayView: View {
                                 statLayout { ringStat("Eaten", shown.cal); ringStat("Target", cal) }
                                     .accessibilityElement(children: .combine)
                             } else if macroKeys.isEmpty {
-                                CountingNumber(shown.cal) { "\($0.number) Cal eaten" }.font(.roboto(.title3, weight: .bold))
+                                CountingNumber(shown.cal) { String(localized: "\($0.number) Cal eaten") }.font(.roboto(.title3, weight: .bold))
                                     .figureChange(shown.cal, animation: .counting).frame(maxWidth: .infinity, alignment: .leading)
                             }
                             ForEach(macroKeys, id: \.self) { key in bar(key) }
@@ -165,7 +165,7 @@ struct TodayView: View {
                 .accessibilityAction { breakdown = true }
             } header: {
                 HStack {
-                    Text(goals.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().hasSuffix("targets") ? goals.name : "\(goals.name) targets")
+                    Text(goals.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().hasSuffix("targets") ? goals.displayName : String(localized: "\(goals.displayName) targets"))
                     Spacer()
                     Button("Edit") { editingTargets = true }.font(.roboto(.subheadline, weight: .medium)).textCase(nil)
                 }
@@ -246,7 +246,7 @@ struct TodayView: View {
                                     ForEach(pinned) { food in
                                         Button("\(food.name) · \(food.cal.number) Cal", systemImage: "pin") {
                                             if store.log([Portion(food: food)], name: food.name, date: date, mealTime: category) {
-                                                store.notice = "Logged to \(category.title.lowercased())"
+                                                store.notice = String(localized: "Logged to \(category.title.lowercased())")
                                             }
                                         }
                                     }
@@ -288,8 +288,8 @@ struct TodayView: View {
             }
             Section {
                 TileRow {
-                    Button { choosing = true } label: { TileLabel(title: "Log a menu item", systemImage: "fork.knife") }
-                    Button { quick = true } label: { TileLabel(title: "Enter a food", systemImage: "square.and.pencil") }
+                    Button { choosing = true } label: { TileLabel(title: String(localized: "Log a menu item"), systemImage: "fork.knife") }
+                    Button { quick = true } label: { TileLabel(title: String(localized: "Enter a food"), systemImage: "square.and.pencil") }
                     if !entries.isEmpty {
                         Menu {
                             Button("Whole day as image", systemImage: "photo") { sharing = .day(entries, on: date) }
@@ -299,7 +299,7 @@ struct TodayView: View {
                                 }
                             }
                             ShareLink("Day as text", item: mealText("\(date.formatted(date: .complete,time: .omitted))", entries.flatMap(\.items)))
-                        } label: { TileLabel(title: "Share day", systemImage: "square.and.arrow.up") }
+                        } label: { TileLabel(title: String(localized: "Share day"), systemImage: "square.and.arrow.up") }
                     }
                 }
             }
@@ -321,7 +321,7 @@ struct TodayView: View {
                 NavigationStack {
                     QuickAddView(mealTime: mealTime) { portion, time in
                         guard store.log([portion], name: portion.food.name, date: date, mealTime: time) else { return false }
-                        store.notice = "Logged to \(time.title.lowercased())"
+                        store.notice = String(localized: "Logged to \(time.title.lowercased())")
                         return true
                     }
                 }.presentationDetents([.medium, .large])
@@ -362,7 +362,7 @@ struct TodayView: View {
                 NavigationStack {
                     MealPhotoView(mealTime: mealTime) { portions, name in
                         guard store.log(portions, name: name, date: date, mealTime: mealTime) else { return false }
-                        store.notice = "Logged to \(mealTime.title.lowercased())"
+                        store.notice = String(localized: "Logged to \(mealTime.title.lowercased())")
                         return true
                     }
                 }
@@ -371,7 +371,7 @@ struct TodayView: View {
                 NavigationStack {
                     MealTextView(mealTime: mealTime) { portions, name in
                         guard store.log(portions, name: name, date: date, mealTime: mealTime) else { return false }
-                        store.notice = "Logged to \(mealTime.title.lowercased())"
+                        store.notice = String(localized: "Logged to \(mealTime.title.lowercased())")
                         return true
                     }
                 }
@@ -381,14 +381,14 @@ struct TodayView: View {
                 NavigationStack {
                     MenuScanView(mealTime: mealTime) { portions, name in
                         guard store.log(portions, name: name, date: date, mealTime: mealTime) else { return false }
-                        store.notice = "Logged to \(mealTime.title.lowercased())"
+                        store.notice = String(localized: "Logged to \(mealTime.title.lowercased())")
                         return true
                     }
                 }
             }
             .sheet(isPresented: $choosing) { NavigationStack { BrowseView(pick: { portion in
-                if store.log([portion],name: portion.food.name,date: date, mealTime: mealTime) { choosing = false; store.notice = "Logged to \(mealTime.title.lowercased())" }
-            }, pickTitle: "Log to \(mealTime.title)").toolbar { Button("Done") { choosing = false } } } }
+                if store.log([portion],name: portion.food.name,date: date, mealTime: mealTime) { choosing = false; store.notice = String(localized: "Logged to \(mealTime.title.lowercased())") }
+            }, pickTitle: String(localized: "Log to \(mealTime.title)")).toolbar { Button("Done") { choosing = false } } } }
             .sheet(item: $editing) { entry in NavigationStack { LogEditor(entry: entry, day: key) } }
             .onReceive(timer) { value in
                 let followingToday = dayKey(date) == dayKey(now)
@@ -418,9 +418,9 @@ struct TodayView: View {
             }.padding(.vertical, 2)
         }
         .swipeActions {
-            Button("Delete", role: .destructive) { store.change(undo: "Deleted \(entry.name)") { $0.logs[key]?.removeAll { $0.id == entry.id } } }
+            Button("Delete", role: .destructive) { store.change(undo: String(localized: "Deleted \(entry.name)")) { $0.logs[key]?.removeAll { $0.id == entry.id } } }
             Button("Copy to today") {
-                if store.log(entry.items, name: entry.name, date: Date(), mealTime: entry.mealTime) { store.notice = "Copied to today" }
+                if store.log(entry.items, name: entry.name, date: Date(), mealTime: entry.mealTime) { store.notice = String(localized: "Copied to today") }
             }.tint(.blue)
         }
     }
@@ -481,7 +481,7 @@ struct MealTimeDetailView: View {
                         }.foregroundStyle(.primary)
                     }
                     .swipeActions {
-                        Button("Delete", role: .destructive) { store.change(undo: "Deleted \(entry.name)") { $0.logs[dayKey(date)]?.removeAll { $0.id == entry.id } } }
+                        Button("Delete", role: .destructive) { store.change(undo: String(localized: "Deleted \(entry.name)")) { $0.logs[dayKey(date)]?.removeAll { $0.id == entry.id } } }
                     }
                 }
             }
@@ -498,7 +498,7 @@ struct MealTimeDetailView: View {
         .sheet(item: $sharing) { request in NavigationStack { MealSharePreview(request) } }
         .sheet(isPresented: $savingRecipe) {
             NavigationStack {
-                RecipeEditor(food: .recipeDraft(name: recipeName, from: entries.flatMap(\.items)), imported: true) { store.notice = "Saved to My foods" }
+                RecipeEditor(food: .recipeDraft(name: recipeName, from: entries.flatMap(\.items)), imported: true) { store.notice = String(localized: "Saved to My foods") }
             }
         }
         .navigationBarTitleDisplayMode(.inline)
@@ -557,7 +557,7 @@ struct LogEditor: View {
                         Text(item.food.name).font(.roboto(.headline))
                         Text("\((item.food.cal * item.quantity).number) Cal · \((item.food.p * item.quantity).number) g protein")
                             .font(.roboto(.caption)).foregroundStyle(.secondary)
-                        NumberField(title: "Servings", value: $item.quantity, places: 2, spokenTitle: "Servings of \(item.food.name)")
+                        NumberField(title: String(localized: "Servings"), value: $item.quantity, places: 2, spokenTitle: String(localized: "Servings of \(item.food.name)"))
                     }
                     .padding(.vertical, 2)
                 }
@@ -573,9 +573,9 @@ struct LogEditor: View {
                                 Text(ingredient.food.name).font(.roboto(.headline))
                                 Text("\((ingredient.food.cal * ingredient.quantity).rounded().number) Cal · \((ingredient.food.p * ingredient.quantity).number) g protein")
                                     .font(.roboto(.caption)).foregroundStyle(.secondary)
-                                NumberField(title: weight.map { $0.1 == "g" ? "Grams" : "mL" } ?? "Servings",
+                                NumberField(title: weight.map { $0.1 == "g" ? String(localized: "Grams") : String(localized: "mL", comment: "Millilitres") } ?? String(localized: "Servings"),
                                             value: amount(of: ingredient.id, in: item.id), places: weight == nil ? 2 : 1,
-                                            spokenTitle: "Amount of \(ingredient.food.name)")
+                                            spokenTitle: String(localized: "Amount of \(ingredient.food.name)"))
                             }
                             .padding(.vertical, 2)
                         }
@@ -590,7 +590,11 @@ struct LogEditor: View {
                 Section("Totals") { NutritionView(total: Nutrition(entry.items)) }
                 Section {
                     Button { sharingImage = true } label: { Label("Share as image", systemImage: "photo") }
-                } footer: { Text("A story-sized card with the macros\(entry.items.contains { $0.ingredientPortions != nil } ? " and ingredients" : ""), for Instagram, TikTok or Photos.") }
+                } footer: {
+                    Text(entry.items.contains { $0.ingredientPortions != nil }
+                         ? "A story-sized card with the macros and ingredients, for Instagram, TikTok or Photos."
+                         : "A story-sized card with the macros, for Instagram, TikTok or Photos.")
+                }
             }
             Section {
                 Button(role: .destructive) { confirmingDelete = true } label: {
@@ -614,7 +618,7 @@ struct LogEditor: View {
                     else { entry.items.append(fresh) }
                     entry.items = combined(entry.items)
                     picking = false
-                }, pickTitle: "Add to \(entry.name)", quickAddLabel: "Add")
+                }, pickTitle: String(localized: "Add to \(entry.name)"), quickAddLabel: String(localized: "Add"))
                 .toolbar { Button("Done") { picking = false } }
             }
         }
@@ -623,7 +627,7 @@ struct LogEditor: View {
         }
         .confirmationDialog("Delete \(original.name) from your log?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete from log", role: .destructive) {
-                if store.change(undo: "Deleted \(original.name)", { $0.logs[day]?.removeAll { $0.id == original.id } }) { dismiss() }
+                if store.change(undo: String(localized: "Deleted \(original.name)"), { $0.logs[day]?.removeAll { $0.id == original.id } }) { dismiss() }
             }
         }
     }
@@ -667,7 +671,7 @@ struct LogEditor: View {
             saved.time = calendar.date(bySettingHour: clock.hour ?? 12, minute: clock.minute ?? 0, second: clock.second ?? 0, of: date) ?? date
         }
         if store.updateLog(saved, day: day, to: newDay) {
-            store.notice = newDay == day ? "Saved \(saved.name)" : "Moved \(saved.name) to \(date.formatted(date: .abbreviated, time: .omitted))"
+            store.notice = newDay == day ? String(localized: "Saved \(saved.name)") : String(localized: "Moved \(saved.name) to \(date.formatted(date: .abbreviated, time: .omitted))")
             dismiss()
         }
     }
@@ -693,7 +697,7 @@ struct TargetsView: View {
                                 state.activeGoal = goal.id
                                 state.dayGoals[dayKey(Date())] = goal
                             }
-                        } label: { Label(goal.name, systemImage: goal.id == store.goals.id ? "checkmark.circle.fill" : "circle") }
+                        } label: { Label(goal.displayName, systemImage: goal.id == store.goals.id ? "checkmark.circle.fill" : "circle") }
                         Spacer()
                         Button("Edit") { editing = goal }.buttonStyle(.borderless)
                     }.swipeActions {
@@ -720,7 +724,7 @@ struct GoalEditor: View {
             Section("Daily targets") {
                 ForEach(nutrientNames, id: \.key) { n in
                     VStack {
-                        OptionalNumberField(title: "\(n.label) (\(n.unit))", value: Binding(get: { goal.values[n.key] }, set: { goal.values[n.key] = $0 }))
+                        OptionalNumberField(title: String(localized: "\(n.label) (\(n.unit))"), value: Binding(get: { goal.values[n.key] }, set: { goal.values[n.key] = $0 }))
                         if goal.values[n.key] != nil {
                             Picker("Direction for \(n.label)", selection: Binding(get: { goal.minimums.contains(n.key) }, set: { minimum in
                                 if minimum { goal.minimums.insert(n.key) } else { goal.minimums.remove(n.key) }
@@ -730,8 +734,8 @@ struct GoalEditor: View {
                 }
             }
             Section("Typical meal") {
-                NumberField(title: "Calories", value: $goal.mealCal)
-                NumberField(title: "Protein (g)", value: $goal.mealProtein)
+                NumberField(title: String(localized: "Calories"), value: $goal.mealCal)
+                NumberField(title: String(localized: "Protein (g)"), value: $goal.mealProtein)
             }
             Section { Button("Estimate targets from body measurements") { calculator = true } }
         }.navigationTitle("Edit targets")
@@ -802,7 +806,7 @@ struct TargetCalculator: View {
                         }
                     }
                     if let active = health.averageActiveEnergy {
-                        LabeledContent("Active energy (Apple Health)", value: "\(active.rounded().number) Cal/day")
+                        LabeledContent("Active energy (Apple Health)", value: String(localized: "\(active.rounded().number) Cal/day"))
                         if !(useMeasured && measured != nil) {
                             Button("Set activity from Apple Health") {
                                 // Resting burn plus measured activity, plus about 10% for digesting food.
@@ -817,7 +821,7 @@ struct TargetCalculator: View {
             }
             Section("Body measurements") {
                 Picker("Sex used in equation", selection: $female) { Text("Male").tag(false); Text("Female").tag(true) }
-                NumberField(title: "Age (18–100)", value: $age)
+                NumberField(title: String(localized: "Age (18–100)"), value: $age)
                 Picker("Units", selection: $imperial) { Text("cm · kg").tag(false); Text("ft · lb").tag(true) }
                 if imperial {
                     HStack {
@@ -833,10 +837,10 @@ struct TargetCalculator: View {
                             .accessibilityLabel("Height, inches")
                         Text("in").foregroundStyle(.secondary).accessibilityHidden(true)
                     }
-                    NumberField(title: "Weight (lb)", value: pounds, note: BodyUnits.weightText(kg: weight, imperial: false))
+                    NumberField(title: String(localized: "Weight (lb)"), value: pounds, note: BodyUnits.weightText(kg: weight, imperial: false))
                 } else {
-                    NumberField(title: "Height (cm)", value: $height, note: BodyUnits.heightText(cm: height, imperial: true))
-                    NumberField(title: "Weight (kg)", value: $weight, note: BodyUnits.weightText(kg: weight, imperial: true))
+                    NumberField(title: String(localized: "Height (cm)"), value: $height, note: BodyUnits.heightText(cm: height, imperial: true))
+                    NumberField(title: String(localized: "Weight (kg)"), value: $weight, note: BodyUnits.weightText(kg: weight, imperial: true))
                 }
                 Picker("Activity", selection: $activity) {
                     Text("Mostly sitting").tag(1.2); Text("Light · 1–3 days/week").tag(1.375)
@@ -848,16 +852,16 @@ struct TargetCalculator: View {
                     Text(imperial ? "Lose ~1 lb/week" : "Lose ~0.5 kg/week").tag(-550.0)
                     Text(imperial ? "Gain ~0.5 lb/week" : "Gain ~0.25 kg/week").tag(275.0)
                 }
-                NumberField(title: "Protein (g/kg)", value: $proteinPerKG)
-                NumberField(title: "Fat share (%)", value: $fatPercent)
+                NumberField(title: String(localized: "Protein (g/kg)"), value: $proteinPerKG)
+                NumberField(title: String(localized: "Fat share (%)"), value: $fatPercent)
             }
             Section("Estimate") {
                 if valid {
-                    LabeledContent(useMeasured && measured != nil ? "Measured maintenance" : "Estimated maintenance", value: maintenance.rounded().number + " Cals/day")
-                    LabeledContent("Daily calorie target", value: calories.number + " Cals")
-                    LabeledContent("Protein", value: protein.number + " g")
-                    LabeledContent("Carbs", value: carbs.number + " g")
-                    LabeledContent("Fat", value: fat.number + " g")
+                    LabeledContent(useMeasured && measured != nil ? "Measured maintenance" : "Estimated maintenance", value: String(localized: "\(maintenance.rounded().number) Cals/day"))
+                    LabeledContent("Daily calorie target", value: String(localized: "\(calories.number) Cals"))
+                    LabeledContent("Protein", value: String(localized: "\(protein.number) g", comment: "Grams"))
+                    LabeledContent("Carbs", value: String(localized: "\(carbs.number) g", comment: "Grams"))
+                    LabeledContent("Fat", value: String(localized: "\(fat.number) g", comment: "Grams"))
                     Button("Use these targets") { apply(["cal":calories.rounded(),"p":protein.rounded(),"c":carbs.rounded(),"f":fat.rounded()]) }
                 } else { Text("Enter valid measurements and macro settings.") }
                 Text("Mifflin–St Jeor estimate for adults. Actual needs vary; review against your own progress. Talk to a doctor or Accredited Practising Dietitian before making big changes to how you eat, especially if you're pregnant, have a medical condition or have had an eating disorder.").font(.roboto(.caption)).foregroundStyle(.secondary)
@@ -883,9 +887,9 @@ private struct GainedFigure: View {
 
 /// One way to add food: an icon over a short word, filling its share of the row.
 private struct LogMethodButton: View {
-    let title: String
+    let title: LocalizedStringKey
     /// What VoiceOver says, which is fuller than the word on the button.
-    let label: String
+    let label: LocalizedStringKey
     let systemImage: String
     let action: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize

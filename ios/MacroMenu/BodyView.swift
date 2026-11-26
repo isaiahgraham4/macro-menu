@@ -65,7 +65,7 @@ struct MeasurementsView: View {
                         .accessibilityElement(children: .combine)
                         .swipeActions {
                             Button("Delete", role: .destructive) {
-                                store.change(undo: "Deleted measurements") { $0.measurements?.removeAll { $0.id == entry.id } }
+                                store.change(undo: String(localized: "Deleted measurements")) { $0.measurements?.removeAll { $0.id == entry.id } }
                             }
                         }
                     }
@@ -101,7 +101,8 @@ struct MeasurementsView: View {
 
     private func summary(_ entry: BodyMeasurement) -> String {
         let known = BodyMeasurements.sites(in: [entry])
-        return known.compactMap { site in entry.values[site].map { "\(BodyMeasurements.title(site)) \($0.number)" } }.joined(separator: " · ") + " cm"
+        let list = known.compactMap { site in entry.values[site].map { "\(BodyMeasurements.title(site)) \($0.number)" } }.joined(separator: " · ")
+        return String(localized: "\(list) cm", comment: "Body measurements, e.g. Waist 80 · Hips 95, then the unit (centimetres)")
     }
 }
 
@@ -121,7 +122,7 @@ private struct MeasurementEntrySheet: View {
                 ForEach(BodySite.allCases) { site in
                     let last = BodyMeasurements.change(BodyMeasurements.readings(store.data.measurementLog, site: site.rawValue))?.latest.cm
                     VStack(alignment: .leading, spacing: 2) {
-                        OptionalNumberField(title: "\(site.title) (cm)", value: Binding(get: { values[site.rawValue] }, set: { values[site.rawValue] = $0 }))
+                        OptionalNumberField(title: String(localized: "\(site.title) (cm)"), value: Binding(get: { values[site.rawValue] }, set: { values[site.rawValue] = $0 }))
                         if let last { Text("Last time \(last.number) cm").font(.roboto(.caption)).foregroundStyle(.secondary) }
                     }
                 }
@@ -133,7 +134,7 @@ private struct MeasurementEntrySheet: View {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save") {
                     let entry = BodyMeasurement(date: date, values: cleaned)
-                    if store.change(undo: "Saved measurements", { $0.measurements = $0.measurementLog + [entry] }) { dismiss() }
+                    if store.change(undo: String(localized: "Saved measurements"), { $0.measurements = $0.measurementLog + [entry] }) { dismiss() }
                 }.disabled(cleaned.isEmpty)
             }
         }
@@ -161,7 +162,7 @@ private struct MeasurementChart: View {
             }
             Section("Readings") {
                 ForEach(readings.reversed(), id: \.date) { reading in
-                    LabeledContent(reading.date.formatted(date: .abbreviated, time: .omitted), value: "\(reading.cm.number) cm")
+                    LabeledContent(reading.date.formatted(date: .abbreviated, time: .omitted), value: String(localized: "\(reading.cm.number) cm"))
                 }
             }
         }
@@ -192,19 +193,19 @@ final class ProgressPhotoLibrary {
 
     /// Saves a picture from the camera or Photos, shrunk to a sensible size.
     @discardableResult func add(_ data: Data, date: Date = Date()) -> Bool {
-        guard let jpeg = ProgressPhotoFiles.prepared(data) else { problem = "That photo couldn't be read."; return false }
-        do { try files.add(jpeg: jpeg, date: date) } catch { problem = "Couldn't save the photo. Check your \(DeviceName.current)'s storage."; return false }
+        guard let jpeg = ProgressPhotoFiles.prepared(data) else { problem = String(localized: "That photo couldn't be read."); return false }
+        do { try files.add(jpeg: jpeg, date: date) } catch { problem = String(localized: "Couldn't save the photo. Check your \(DeviceName.current)'s storage."); return false }
         photos = files.load()
         return true
     }
 
     func update(_ photo: ProgressPhoto) {
-        do { try files.update(photo) } catch { problem = "Couldn't save the change." }
+        do { try files.update(photo) } catch { problem = String(localized: "Couldn't save the change.") }
         photos = files.load()
     }
 
     func remove(_ photo: ProgressPhoto) {
-        do { try files.remove(photo.id) } catch { problem = "Couldn't delete the photo." }
+        do { try files.remove(photo.id) } catch { problem = String(localized: "Couldn't delete the photo.") }
         cache.removeObject(forKey: photo.id as NSUUID)
         photos = files.load()
     }
@@ -280,7 +281,7 @@ struct ProgressPhotosView: View {
             guard let item = pickerItem else { return }
             Task {
                 if let data = try? await item.loadTransferable(type: Data.self) { library.add(data) }
-                else { library.problem = "That photo couldn't be opened." }
+                else { library.problem = String(localized: "That photo couldn't be opened.") }
                 pickerItem = nil
             }
         }
@@ -386,7 +387,7 @@ private struct ProgressPhotoCompare: View {
 
     private func label(_ photo: ProgressPhoto) -> String { photo.date.formatted(.dateTime.day().month(.abbreviated).year()) }
 
-    private func side(_ title: String, _ photo: ProgressPhoto?) -> some View {
+    private func side(_ title: LocalizedStringKey, _ photo: ProgressPhoto?) -> some View {
         VStack(spacing: 6) {
             Text(title).font(.roboto(.caption, weight: .bold)).foregroundStyle(.secondary)
             if let photo, let image = library.image(photo) {

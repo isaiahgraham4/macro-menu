@@ -11,11 +11,11 @@ enum ShareDesign: String, CaseIterable, Identifiable {
     var id: Self { self }
     var name: String {
         switch self {
-        case .night: "Night"
-        case .clear: "Clear"
-        case .paper: "Paper"
-        case .colour: "Colour"
-        case .docket: "Docket"
+        case .night: String(localized: "Night", comment: "Share image design")
+        case .clear: String(localized: "shareDesign.clear", defaultValue: "Clear", comment: "Share image design with no background, for laying over a photo")
+        case .paper: String(localized: "Paper", comment: "Share image design")
+        case .colour: String(localized: "Colour", comment: "Share image design")
+        case .docket: String(localized: "Docket", comment: "Share image design")
         }
     }
 
@@ -24,7 +24,7 @@ enum ShareDesign: String, CaseIterable, Identifiable {
 
     /// What to say under the buttons when the usual hint doesn't fit the design.
     var hint: String? {
-        isTransparent ? "It's see-through. Copy it, then paste it onto your own photo in a story." : nil
+        isTransparent ? String(localized: "It's see-through. Copy it, then paste it onto your own photo in a story.") : nil
     }
 
     func palette(accent: Color) -> SharePalette {

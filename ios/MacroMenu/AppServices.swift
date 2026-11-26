@@ -70,7 +70,7 @@ import UserNotifications
     /// The Log again widget's button: logs the option now, then waits for Apple Health so it isn't cut off if Leanr goes back to sleep.
     static func logAgain(_ option: String) async {
         start()
-        if store.logAgain(option) { store.notice = WidgetCalories.waterAmount(option) != nil ? "Added water from your widget" : "Logged from your widget" }
+        if store.logAgain(option) { store.notice = WidgetCalories.waterAmount(option) != nil ? String(localized: "Added water from your widget") : String(localized: "Logged from your widget") }
         await health.finishPending()
     }
 
@@ -80,7 +80,7 @@ import UserNotifications
         guard store.loadError == nil else { return }
         let requests = QuickLogQueue.take()
         guard !requests.isEmpty else { return }
-        if store.applyQueuedQuickLogs(requests) > 0 { store.notice = "Logged from your widget" }
+        if store.applyQueuedQuickLogs(requests) > 0 { store.notice = String(localized: "Logged from your widget") }
     }
 
     /// Looks for newer food data online; runs at most every few hours unless forced. Overlapping calls share one check.

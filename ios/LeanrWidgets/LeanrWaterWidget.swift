@@ -48,9 +48,9 @@ struct WaterWidgetView: View {
     private var accent: Color { (entry.calories?.accentColour ?? AppAccent.standard.color) }
 
     private func amount(_ millilitres: Double) -> String {
-        millilitres < 1000 ? "\(Int(millilitres.rounded())) mL" : (millilitres / 1000).formatted(.number.precision(.fractionLength(0...2))) + " L"
+        millilitres < 1000 ? String(localized: "\(Int(millilitres.rounded())) mL") : String(localized: "\((millilitres / 1000).formatted(.number.precision(.fractionLength(0...2)))) L")
     }
-    private var addLabel: String { "Add \(amount(glass)) of water" }
+    private var addLabel: String { String(localized: "Add \(amount(glass)) of water") }
 
     var body: some View {
         Group {

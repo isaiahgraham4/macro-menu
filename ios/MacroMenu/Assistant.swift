@@ -42,12 +42,12 @@ enum Assistant {
         /// "Pinned", "Lately", "At KFC"...
         var sourceText: String {
             switch source {
-            case .pinned: "Pinned"
-            case .recent: "Eaten lately"
-            case .myFood: "Your food"
-            case .savedMeal: "Your meal"
-            case .everyday: "Everyday food"
-            case .restaurant(let name): "At \(name)"
+            case .pinned: String(localized: "Pinned")
+            case .recent: String(localized: "Eaten lately")
+            case .myFood: String(localized: "Your food")
+            case .savedMeal: String(localized: "Your meal")
+            case .everyday: String(localized: "Everyday food")
+            case .restaurant(let name): String(localized: "At \(name)", comment: "Where a suggestion comes from: a restaurant name")
             }
         }
     }
@@ -56,8 +56,8 @@ enum Assistant {
     static func leftText(_ data: AppData, goals: Goals, now: Date = Date()) -> String? {
         let left = remaining(data, goals: goals, now: now)
         var parts: [String] = []
-        if let protein = left.protein, protein > 0 { parts.append("\(protein.rounded().number) g protein") }
-        if let calories = left.calories, calories > 0 { parts.append("\(calories.rounded().number) Cal") }
+        if let protein = left.protein, protein > 0 { parts.append(String(localized: "\(protein.rounded().number) g protein")) }
+        if let calories = left.calories, calories > 0 { parts.append(String(localized: "\(calories.rounded().number) Cal")) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
@@ -171,22 +171,28 @@ enum Assistant {
     /// "Logged 2 × Banana to snacks: 210 Cal, 2.6 g protein. 1,200 Cal left today."
     static func loggedAnswer(food: Food, quantity: Double, mealTime: MealTime, caloriesLeft: Double?) -> String {
         let total = Nutrition([Portion(food: food, quantity: quantity)])
-        let amount = quantity == 1 ? "" : "\(quantity.number) × "
-        var text = "Logged \(amount)\(food.name) to \(mealTime.title.lowercased()): \(total.cal.rounded().number) Cal, \(total.p.number) g protein."
+        let meal = mealTime.title.lowercased(), calories = total.cal.rounded().number, protein = total.p.number
+        var text = quantity == 1
+            ? String(localized: "Logged \(food.name) to \(meal): \(calories) Cal, \(protein) g protein.")
+            : String(localized: "Logged \(quantity.number) × \(food.name) to \(meal): \(calories) Cal, \(protein) g protein.")
         if let left = caloriesLeft {
-            text += left >= 0 ? " \(left.rounded().number) Cal left today." : " That's \(abs(left).rounded().number) Cal over today's target."
+            text += " " + (left >= 0 ? String(localized: "\(left.rounded().number) Cal left today.") : String(localized: "That's \(abs(left).rounded().number) Cal over today's target."))
         }
         return text
     }
 
     /// "A Banana (1 medium, 118 g) has 105 Cal, 1.3 g protein, 27 g carbs and 0.4 g fat."
     static func macrosAnswer(_ food: Food, place: String) -> String {
-        var parts = ["\(food.cal.rounded().number) Cal", "\(food.p.number) g protein"]
-        if let c = food.c { parts.append("\(c.number) g carbs") }
-        if let f = food.f { parts.append("\(f.number) g fat") }
-        let list = parts.count > 1 ? parts.dropLast().joined(separator: ", ") + " and " + parts.last! : parts[0]
-        let serve = food.serve.isEmpty ? "" : " (\(food.serve))"
-        return "\(food.name)\(serve) from \(place) has \(list)."
+        let calories = food.cal.rounded().number, protein = food.p.number
+        let list: String
+        switch (food.c, food.f) {
+        case (let c?, let f?): list = String(localized: "\(calories) Cal, \(protein) g protein, \(c.number) g carbs and \(f.number) g fat")
+        case (let c?, nil): list = String(localized: "\(calories) Cal, \(protein) g protein and \(c.number) g carbs")
+        case (nil, let f?): list = String(localized: "\(calories) Cal, \(protein) g protein and \(f.number) g fat")
+        case (nil, nil): list = String(localized: "\(calories) Cal and \(protein) g protein")
+        }
+        return food.serve.isEmpty ? String(localized: "\(food.name) from \(place) has \(list).")
+            : String(localized: "\(food.name) (\(food.serve)) from \(place) has \(list).")
     }
 
     /// Words Visual Intelligence gives for nearly everything, which would match far too much.
@@ -213,13 +219,16 @@ enum Assistant {
 
     static func fitsAnswer(restaurant: String, query: FindQuery?, matches: [MealMatch], caloriesLeft: Double?) -> String {
         guard let query else {
-            let used = caloriesLeft.map { " You're \(abs($0).rounded().number) Cal \($0 < 0 ? "over" : "under") today's target." } ?? ""
-            return "You've used today's calories, so nothing at \(restaurant) fits.\(used)"
+            let used = caloriesLeft.map { left in
+                " " + (left < 0 ? String(localized: "You're \(abs(left).rounded().number) Cal over today's target.")
+                       : String(localized: "You're \(abs(left).rounded().number) Cal under today's target."))
+            } ?? ""
+            return String(localized: "You've used today's calories, so nothing at \(restaurant) fits.") + used
         }
-        let heading = "At \(restaurant), for up to \(query.calories.rounded().number) Cal with \(query.protein.rounded().number) g protein:"
-        guard !matches.isEmpty else { return "Nothing at \(restaurant) fits in \(query.calories.rounded().number) Cal." }
+        let heading = String(localized: "At \(restaurant), for up to \(query.calories.rounded().number) Cal with \(query.protein.rounded().number) g protein:")
+        guard !matches.isEmpty else { return String(localized: "Nothing at \(restaurant) fits in \(query.calories.rounded().number) Cal.") }
         let lines = matches.prefix(3).map { match in
-            "• \(describe(match.items)): \(match.total.cal.rounded().number) Cal, \(match.total.p.number) g protein"
+            String(localized: "• \(describe(match.items)): \(match.total.cal.rounded().number) Cal, \(match.total.p.number) g protein")
         }
         return ([heading] + lines).joined(separator: "\n")
     }

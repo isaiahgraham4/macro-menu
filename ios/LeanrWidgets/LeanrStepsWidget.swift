@@ -23,9 +23,9 @@ struct StepsWidgetView: View {
     private func text(_ value: Double) -> String { value.formatted(.number.precision(.fractionLength(0))) }
     private var valueText: String { count.map(text) ?? "—" }
     private var caption: String {
-        if entry.calories == nil { return "Open Leanrrr to sync" }
-        guard let count else { return "No steps yet today" }
-        return count >= goal ? "Goal reached" : "\(text(goal - count)) to go"
+        if entry.calories == nil { return String(localized: "Open Leanrrr to sync") }
+        guard let count else { return String(localized: "No steps yet today") }
+        return count >= goal ? String(localized: "Goal reached") : String(localized: "\(text(goal - count)) to go")
     }
 
     /// The last seven days, oldest first, for the medium widget.

@@ -36,8 +36,9 @@ enum CheckIn {
     static let interval = 7
 
     static func paceText(_ pace: Double) -> String {
-        if pace == 0 { return "Maintain" }
-        return "\(pace < 0 ? "Lose" : "Gain") \(abs(pace).formatted(.number.precision(.fractionLength(0...2)))) kg a week"
+        if pace == 0 { return String(localized: "Maintain") }
+        let amount = abs(pace).formatted(.number.precision(.fractionLength(0...2)))
+        return pace < 0 ? String(localized: "Lose \(amount) kg a week") : String(localized: "Gain \(amount) kg a week")
     }
 
     /// The pace you set, or one that fits your weight goal: losing half a kilo a week, or gaining a quarter.
@@ -142,11 +143,16 @@ enum CheckIn {
     /// "You're losing 0.32 kg a week. You asked for 0.5." and so on.
     static func headline(_ suggestion: Suggestion) -> String {
         let pace = suggestion.pace
-        let asked = pace == 0 ? "to hold steady" : "\(abs(pace).formatted(.number.precision(.fractionLength(0...2)))) kg a week"
-        guard let weekly = suggestion.weeklyChange else { return "Your goal is \(pace == 0 ? "to maintain" : asked)." }
+        let asked = abs(pace).formatted(.number.precision(.fractionLength(0...2)))
+        guard let weekly = suggestion.weeklyChange else {
+            return pace == 0 ? String(localized: "Your goal is to maintain.") : String(localized: "Your goal is \(asked) kg a week.")
+        }
         let amount = abs(weekly).formatted(.number.precision(.fractionLength(0...2)))
-        let moving = abs(weekly) < WeightTrend.flatPace ? "Your weight is holding steady" : "You're \(weekly < 0 ? "losing" : "gaining") \(amount) kg a week"
-        return pace == 0 ? "\(moving). Your goal is to maintain." : "\(moving). Your goal is to \(pace < 0 ? "lose" : "gain") \(asked)."
+        let moving = abs(weekly) < WeightTrend.flatPace ? String(localized: "Your weight is holding steady.")
+            : weekly < 0 ? String(localized: "You're losing \(amount) kg a week.") : String(localized: "You're gaining \(amount) kg a week.")
+        let goal = pace == 0 ? String(localized: "Your goal is to maintain.")
+            : pace < 0 ? String(localized: "Your goal is to lose \(asked) kg a week.") : String(localized: "Your goal is to gain \(asked) kg a week.")
+        return String(localized: "\(moving) \(goal)", comment: "Two sentences: how the weight is moving, then the goal")
     }
 
     /// Notes a check-in. Only the last 52 are kept.

@@ -58,8 +58,9 @@ enum MealPlan {
     /// What a day's plan adds up to against its targets: "1,650 of 2,200 Cal · 120 of 150 g protein".
     static func summary(_ entries: [LogEntry], goals: Goals) -> String {
         let total = Nutrition(entries.flatMap(\.items))
-        var parts = ["\(total.cal.rounded().number)\(goals.values["cal"].map { " of \($0.rounded().number)" } ?? "") Cal"]
-        parts.append("\(total.p.rounded().number)\(goals.values["p"].map { " of \($0.rounded().number)" } ?? "") g protein")
+        let calories = total.cal.rounded().number, protein = total.p.rounded().number
+        var parts = [goals.values["cal"].map { String(localized: "\(calories) of \($0.rounded().number) Cal") } ?? String(localized: "\(calories) Cal")]
+        parts.append(goals.values["p"].map { String(localized: "\(protein) of \($0.rounded().number) g protein") } ?? String(localized: "\(protein) g protein"))
         return parts.joined(separator: " · ")
     }
 

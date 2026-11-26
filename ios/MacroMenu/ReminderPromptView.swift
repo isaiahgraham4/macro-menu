@@ -17,7 +17,7 @@ struct ReminderPromptView: View {
     }
     private var waterDetail: String {
         let schedule = MealReminders.WaterSchedule()
-        return "Every \(schedule.everyHours) hours, \(clock(schedule.from)) to \(clock(schedule.until)). Stops once you've reached your target."
+        return String(localized: "Every \(schedule.everyHours) hours, \(clock(schedule.from)) to \(clock(schedule.until)). Stops once you've reached your target.")
     }
 
     var body: some View {
@@ -35,12 +35,12 @@ struct ReminderPromptView: View {
                 Section {
                     ForEach(MealReminders.meals) { meal in
                         row(title: MealReminders.title(meal),
-                            detail: meal == .snacks ? "\(clock(MealReminders.minutes(meal))), only if nothing's logged all day" : clock(MealReminders.minutes(meal)),
+                            detail: meal == .snacks ? String(localized: "\(clock(MealReminders.minutes(meal))), only if nothing's logged all day") : clock(MealReminders.minutes(meal)),
                             on: meals.contains(meal)) {
                             if meals.contains(meal) { meals.remove(meal) } else { meals.insert(meal) }
                         }
                     }
-                    row(title: "Water", detail: waterDetail, on: water) { water.toggle() }
+                    row(title: String(localized: "Water"), detail: waterDetail, on: water) { water.toggle() }
                 }
                 Section {
                     Button {

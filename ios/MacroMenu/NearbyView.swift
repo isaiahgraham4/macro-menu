@@ -80,18 +80,18 @@ struct NearbyView: View {
                         Button { clearArea() } label: { Label("Back to my location", systemImage: "location") }
                     }
                 } else {
-                    LocationStatusRows(what: "restaurants near you")
+                    LocationStatusRows(denied: String(localized: "Location access is off, so Leanrrr can't find restaurants near you."))
                     if !location.isAuthorized { Section { Text("Or search for a suburb or address above.").font(.roboto(.caption)).foregroundStyle(.secondary) } }
                 }
                 if noMatch { Section { Text("Couldn't find “\(query)”. Try a suburb or full address.").foregroundStyle(.secondary) } }
                 if areaLoading && area == nil {
                     Section("Finding \(searchingFor)…") {
-                        ForEach(0..<3, id: \.self) { _ in RowSkeleton().skeleton("Finding \(searchingFor)") }
+                        ForEach(0..<3, id: \.self) { _ in RowSkeleton().skeleton(String(localized: "Finding \(searchingFor)")) }
                     }
                 }
                 if showingList {
                     Section(searchingNow ? "Searching nearby…" : "Closest of each restaurant") {
-                        if searchingNow && nearest.isEmpty { ForEach(0..<3, id: \.self) { _ in RowSkeleton().skeleton("Searching nearby") } }
+                        if searchingNow && nearest.isEmpty { ForEach(0..<3, id: \.self) { _ in RowSkeleton().skeleton(String(localized: "Searching nearby")) } }
                         ForEach(nearest) { place in
                             NearbyRow(place: place, showChain: true, fit: fit(at: place.chain), open: { ordering = $0 }) { nav.showOptions(at: place.chain) }
                         }
@@ -284,7 +284,7 @@ struct NearbyRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("An order that fits what's left").font(.roboto(.subheadline, weight: .medium))
                 Text("000 Cal · 00 g protein").font(.roboto(.caption))
-            }.skeleton("Finding what fits")
+            }.skeleton(String(localized: "Finding what fits"))
         case .nothing:
             Text("Nothing here fits what's left today.").font(.roboto(.caption)).foregroundStyle(.secondary)
         case .order(let match):
@@ -305,20 +305,20 @@ struct NearbyRow: View {
                 .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Fits what's left: \(match.items.map(\.food.name).joined(separator: " and ")), \(match.total.cal.rounded().number) calories, \(match.total.p.rounded().number) grams of protein")
+            .accessibilityLabel("Fits what's left: \(match.items.map(\.food.name).formatted(.list(type: .and))), \(match.total.cal.rounded().number) calories, \(match.total.p.rounded().number) grams of protein")
         }
     }
 
     private func optionsButton(_ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            IconText("Show \(store.chainName(place.chain)) options", systemImage: "list.bullet").frame(maxWidth: .infinity).lineLimit(1).minimumScaleFactor(0.8)
+            IconText(String(localized: "Show \(store.chainName(place.chain)) options"), systemImage: "list.bullet").frame(maxWidth: .infinity).lineLimit(1).minimumScaleFactor(0.8)
         }.buttonStyle(.borderedProminent).font(.roboto(.subheadline, weight: .semibold))
     }
 
     private func directions(iconOnly: Bool) -> some View {
         Button { place.directions() } label: {
             if iconOnly { Image(systemName: "arrow.triangle.turn.up.right.diamond").frame(minWidth: 24, minHeight: 22) }
-            else { IconText("Directions", systemImage: "arrow.triangle.turn.up.right.diamond").frame(maxWidth: .infinity, alignment: .leading) }
+            else { IconText(String(localized: "Directions"), systemImage: "arrow.triangle.turn.up.right.diamond").frame(maxWidth: .infinity, alignment: .leading) }
         }.accessibilityLabel("Directions to \(store.chainName(place.chain))")
     }
 
@@ -337,7 +337,7 @@ struct NearbyRow: View {
 struct HoursButton: View {
     let action: () -> Void
     var body: some View {
-        Button(action: action) { IconText("Opening hours", systemImage: "clock").frame(maxWidth: .infinity, alignment: .leading) }
+        Button(action: action) { IconText(String(localized: "Opening hours"), systemImage: "clock").frame(maxWidth: .infinity, alignment: .leading) }
             .buttonStyle(.borderless).font(.roboto(.subheadline))
             .accessibilityHint("Shows this restaurant's hours and whether it's open now")
     }
@@ -424,11 +424,12 @@ struct PlaceHoursView: View {
 struct LocationStatusRows: View {
     @Environment(LocationStore.self) private var location
     @Environment(\.openURL) private var openURL
-    var what: String
+    /// The whole sentence shown when location access is off.
+    var denied: String
     var body: some View {
         if location.isDenied {
             Section {
-                Text("Location access is off, so Leanrrr can't find \(what).").foregroundStyle(.secondary)
+                Text(denied).foregroundStyle(.secondary)
                 Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }
             }
         } else if !location.isAuthorized {
@@ -442,7 +443,7 @@ struct LocationStatusRows: View {
                 Button("Try again") { location.request() }
             }
         } else if location.location == nil {
-            Section { ForEach(0..<3, id: \.self) { _ in RowSkeleton().skeleton("Finding your location") } }.onAppear { location.request() }
+            Section { ForEach(0..<3, id: \.self) { _ in RowSkeleton().skeleton(String(localized: "Finding your location")) } }.onAppear { location.request() }
         }
     }
 }
@@ -458,7 +459,7 @@ struct NearestPlaceSection: View {
             if location.isAuthorized, location.location != nil {
                 Section("Nearest \(name)") {
                     if let nearest = location.nearest(chain) { NearbyRow(place: nearest) }
-                    else if location.places[chain] == nil { RowSkeleton().skeleton("Finding the nearest \(name)") }
+                    else if location.places[chain] == nil { RowSkeleton().skeleton(String(localized: "Finding the nearest \(name)")) }
                     else {
                         Text("No \(name) found within 15 km.").foregroundStyle(.secondary)
                         if app.hasApp { Button { Task { await location.openApp(app) } } label: { Label(app.launchTitle, systemImage: "arrow.up.forward.app") } }
@@ -466,7 +467,7 @@ struct NearestPlaceSection: View {
                 }
                 .task(id: location.location?.timestamp) { await location.load([chain]) }
             } else if location.isAuthorized || location.isDenied {
-                LocationStatusRows(what: "the nearest \(name)")
+                LocationStatusRows(denied: String(localized: "Location access is off, so Leanrrr can't find the nearest \(name)."))
             } else {
                 Section("Nearest \(name)") {
                     Button { location.request() } label: { Label("Find the nearest \(name)", systemImage: "location") }
@@ -504,7 +505,7 @@ struct OrderDetailView: View {
         .toolbar { ToolbarItem(placement: .principal) { Text("Order").font(.display(.title)).accessibilityAddTraits(.isHeader) } }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    ShareLink(item: mealText("Suggested order", match.items)) { Label("Share order", systemImage: "square.and.arrow.up") }
+                    ShareLink(item: mealText(String(localized: "Suggested order"), match.items)) { Label("Share order", systemImage: "square.and.arrow.up") }
                 }
             }
             .safeAreaInset(edge: .bottom) {

@@ -41,7 +41,7 @@ final class WatchModel: NSObject {
         guard let today else { return }
         update(today.logging(option))
         send(.log(option.id))
-        confirmation = "Logged \(option.name)"
+        confirmation = String(localized: "Logged \(option.name)")
     }
 
     func addWater(_ millilitres: Double) {

@@ -8,6 +8,8 @@ struct BarcodeFoodFlow: View {
     var savePortion: ((Portion) -> Bool)? = nil
     /// The words on the log buttons, e.g. "Plan" from Plan ahead.
     var actionTitle = "Log"
+    /// False when the buttons plan or add to a meal rather than log, so the notice doesn't say "Logged".
+    var logs = true
     let save: (Food) -> Bool
     @State private var product: BarcodeProduct?
     @State private var barcode: String?
@@ -15,11 +17,11 @@ struct BarcodeFoodFlow: View {
 
     var body: some View {
         if editing {
-            NavigationStack { FoodEditor(food: nil, scannedProduct: product, barcode: barcode, savePortion: savePortion, logTitle: actionTitle == "Log" ? "Log food" : actionTitle, save: save) }
+            NavigationStack { FoodEditor(food: nil, scannedProduct: product, barcode: barcode, savePortion: savePortion, logTitle: actionTitle == "Log" ? String(localized: "Log food") : actionTitle, save: save) }
         } else {
             // Logging (from Today) or saving (from My foods) can happen right on the scan screen; the editor is there for changes.
             BarcodeScanView(dismissAfterUse: false, manualEntry: { barcode = $0; editing = true },
-                            quick: savePortion.map { .log($0) } ?? .save, actionTitle: actionTitle) {
+                            quick: savePortion.map { .log($0) } ?? .save, actionTitle: actionTitle, logs: logs) {
                 product = $0; editing = true
             }
         }
@@ -36,6 +38,7 @@ struct BarcodeScanView: View {
     /// What the scan screen can do in one tap, without opening the editor. Nil when the scan just fills in a food being edited.
     var quick: BarcodeQuickActions.Mode? = nil
     var actionTitle = "Log"
+    var logs = true
     let use: (BarcodeProduct) -> Void
     @State private var digits = ""
     @State private var pending: String?
@@ -56,7 +59,7 @@ struct BarcodeScanView: View {
                         Text(saved.food.name).font(.roboto(.headline))
                         Text("Nutrition per \(saved.food.serve)").foregroundStyle(.secondary)
                         if let quick {
-                            BarcodeQuickActions(food: saved.food, per100: saved.food.serve.hasPrefix("100 "), inMyFoods: true, mode: quick, actionTitle: actionTitle, nutrition: .compact) { dismiss() }
+                            BarcodeQuickActions(food: saved.food, per100: saved.food.serve.hasPrefix("100 "), inMyFoods: true, mode: quick, actionTitle: actionTitle, logs: logs, nutrition: .compact) { dismiss() }
                         } else {
                             NutritionView(total: Nutrition([Portion(food: saved.food)]), details: true)
                         }
@@ -78,7 +81,7 @@ struct BarcodeScanView: View {
                             .foregroundStyle(.secondary)
                         if let quick {
                             // Logging comes first, so it's reachable without scrolling; the full panel is a tap away.
-                            BarcodeQuickActions(food: product.food, per100: product.per100, inMyFoods: false, mode: quick, actionTitle: actionTitle, nutrition: .summary) { dismiss() }
+                            BarcodeQuickActions(food: product.food, per100: product.per100, inMyFoods: false, mode: quick, actionTitle: actionTitle, logs: logs, nutrition: .summary) { dismiss() }
                             Button("Edit details first") { use(product) }.buttonStyle(.bordered)
                             Text("Check this matches your package before logging.").font(.roboto(.caption)).foregroundStyle(.secondary)
                         } else {
@@ -167,7 +170,7 @@ struct BarcodeScanView: View {
                         return
                     }
                     guard !Task.isCancelled, pending == code else { return }
-                    message = (error as? BarcodeLookupError)?.errorDescription ?? "Couldn't connect to the food database. Check your internet connection and try again."
+                    message = (error as? BarcodeLookupError)?.errorDescription ?? String(localized: "Couldn't connect to the food database. Check your internet connection and try again.")
                     switch error as? BarcodeLookupError {
                     case .notFound?, .incomplete?: missing = code
                     default: break
@@ -193,13 +196,13 @@ struct BarcodeScanView: View {
     private func reset() { product = nil; saved = nil; message = nil; missing = nil; pending = nil; digits = "" }
     private func prepareCamera() async {
         guard DataScannerViewController.isSupported else {
-            cameraMessage = "Live scanning isn't supported on this device. Enter the barcode below."; return
+            cameraMessage = String(localized: "Live scanning isn't supported on this device. Enter the barcode below."); return
         }
         let allowed = await AVCaptureDevice.requestAccess(for: .video)
         guard !Task.isCancelled else { return }
         denied = !allowed
         cameraReady = allowed && DataScannerViewController.isAvailable
-        cameraMessage = cameraReady ? nil : "Camera scanning is unavailable. You can enter the barcode below."
+        cameraMessage = cameraReady ? nil : String(localized: "Camera scanning is unavailable. You can enter the barcode below.")
     }
 }
 
@@ -239,13 +242,13 @@ struct BarcodeCaptureView: View {
 
     private func prepare() async {
         guard DataScannerViewController.isSupported else {
-            message = "Live scanning isn't supported on this device. Close this and type the barcode digits instead."; return
+            message = String(localized: "Live scanning isn't supported on this device. Close this and type the barcode digits instead."); return
         }
         let allowed = await AVCaptureDevice.requestAccess(for: .video)
         guard !Task.isCancelled else { return }
         denied = !allowed
         ready = allowed && DataScannerViewController.isAvailable
-        message = ready ? nil : "The camera is unavailable. Close this and type the barcode digits instead."
+        message = ready ? nil : String(localized: "The camera is unavailable. Close this and type the barcode digits instead.")
     }
 }
 
@@ -265,6 +268,7 @@ struct BarcodeQuickActions: View {
     let mode: Mode
     /// The log button's words, e.g. "Log to Lunch" or "Add to meal".
     var actionTitle = "Log"
+    var logs = true
     /// Shows the food's nutrition here, for the amount chosen below, rather than leaving the caller to show one serving's.
     var nutrition: NutritionStyle?
     let done: () -> Void
@@ -284,8 +288,8 @@ struct BarcodeQuickActions: View {
         case full
     }
 
-    init(food: Food, per100: Bool, inMyFoods: Bool, mode: Mode, actionTitle: String = "Log", nutrition: NutritionStyle? = nil, done: @escaping () -> Void) {
-        self.food = food; self.inMyFoods = inMyFoods; self.mode = mode; self.actionTitle = actionTitle; self.nutrition = nutrition; self.done = done
+    init(food: Food, per100: Bool, inMyFoods: Bool, mode: Mode, actionTitle: String = "Log", logs: Bool = true, nutrition: NutritionStyle? = nil, done: @escaping () -> Void) {
+        self.food = food; self.inMyFoods = inMyFoods; self.mode = mode; self.actionTitle = actionTitle; self.logs = logs; self.nutrition = nutrition; self.done = done
         // Per-100 figures are logged by weight, so the grams eaten can be typed straight in.
         _byWeight = State(initialValue: per100 && food.servingWeight != nil)
         _weight = State(initialValue: food.servingWeight?.0 ?? 100)
@@ -298,9 +302,11 @@ struct BarcodeQuickActions: View {
     /// What's being logged, for the line above the totals.
     private var amountText: String {
         if byWeight, let serving = food.servingWeight { return "\(weight.number) \(serving.1)" }
-        return "\(servings.number) \(servings == 1 ? "serving" : "servings")"
+        return servings == 1 ? String(localized: "\(servings.number) serving") : String(localized: "\(servings.number) servings")
     }
     private var total: Nutrition { Nutrition([Portion(food: food, quantity: valid ? quantity : 0)]) }
+    /// The log button's words as shown; the default "Log" is kept in English for the checks above and below.
+    private var actionLabel: String { actionTitle == "Log" ? String(localized: "Log") : actionTitle }
 
     var body: some View {
         Group {
@@ -316,8 +322,8 @@ struct BarcodeQuickActions: View {
                         Text("Servings").tag(false); Text(serving.1 == "g" ? "Grams" : "mL").tag(true)
                     }.pickerStyle(.segmented)
                 }
-                if byWeight, let serving = food.servingWeight { NumberField(title: "Amount (\(serving.1))", value: $weight) }
-                else { NumberField(title: "Servings", value: $servings, places: 2) }
+                if byWeight, let serving = food.servingWeight { NumberField(title: String(localized: "Amount (\(serving.1))"), value: $weight) }
+                else { NumberField(title: String(localized: "Servings"), value: $servings, places: 2) }
                 if !inMyFoods {
                     Toggle(isOn: $keep) {
                         VStack(alignment: .leading, spacing: 2) {
@@ -327,7 +333,7 @@ struct BarcodeQuickActions: View {
                     }
                 }
                 Button { log(logPortion) } label: {
-                    Text("\(actionTitle) · \(total.cal.rounded().number) Cal").frame(maxWidth: .infinity)
+                    Text("\(actionLabel) · \(total.cal.rounded().number) Cal").frame(maxWidth: .infinity)
                 }.buttonStyle(.borderedProminent).disabled(!valid)
                 .task(id: food.id) { useLastAmount() }
             case .save:
@@ -335,7 +341,7 @@ struct BarcodeQuickActions: View {
                     Label("Already in My foods", systemImage: "checkmark.circle").foregroundStyle(.secondary)
                 } else {
                     Button {
-                        if let kept = store.saveToMyFoods(food) { store.notice = "Saved \(kept.name) to My foods"; done() } else { failed = true }
+                        if let kept = store.saveToMyFoods(food) { store.notice = String(localized: "Saved \(kept.name) to My foods"); done() } else { failed = true }
                     } label: { Text("Save to My foods").frame(maxWidth: .infinity) }.buttonStyle(.borderedProminent)
                 }
             }
@@ -358,7 +364,7 @@ struct BarcodeQuickActions: View {
         var item = food, kept = false
         if keep && !inMyFoods, let saved = store.saveToMyFoods(food) { item = saved; kept = true }
         guard logPortion(Portion(food: item, quantity: quantity)) else { failed = true; return }
-        if kept { store.notice = actionTitle.hasPrefix("Log") ? "Logged and saved to My foods" : "Saved to My foods" }
+        if kept { store.notice = logs ? String(localized: "Logged and saved to My foods") : String(localized: "Saved to My foods") }
         done()
     }
 }
@@ -418,7 +424,7 @@ private struct BarcodeCamera: UIViewControllerRepresentable {
         Task { @MainActor [weak controller, weak coordinator] in
             guard let controller, let coordinator, !coordinator.stopped else { return }
             do { try controller.startScanning() }
-            catch { coordinator.failed("Couldn't start the camera. Enter the barcode below or reopen the scanner.") }
+            catch { coordinator.failed(String(localized: "Couldn't start the camera. Enter the barcode below or reopen the scanner.")) }
         }
     }
     static func dismantleUIViewController(_ controller: DataScannerViewController, coordinator: Coordinator) {
@@ -449,7 +455,7 @@ private struct BarcodeCamera: UIViewControllerRepresentable {
         func dataScanner(_ dataScanner: DataScannerViewController, becameUnavailableWithError error: DataScannerViewController.ScanningUnavailable) {
             guard !stopped else { return }
             stopped = true; dataScanner.stopScanning()
-            failed("Camera scanning stopped. Enter the barcode or reopen the scanner.")
+            failed(String(localized: "Camera scanning stopped. Enter the barcode or reopen the scanner."))
         }
     }
 }

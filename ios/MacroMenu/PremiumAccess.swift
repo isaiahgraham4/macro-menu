@@ -56,11 +56,11 @@ enum PremiumAccess {
 
     /// "Renews 3 Nov 2026" or "Ends 3 Nov 2026" for the Premium row in Settings.
     static func statusText(_ entitlement: Entitlement?, now: Date = Date(), calendar: Calendar = .current) -> String {
-        if entitlement?.productID == lifetime { return "Lifetime" }
-        guard let entitlement, let expires = entitlement.expires else { return "Active" }
-        let date = expires.formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "en_AU")))
-        if entitlement.trial == true { return (entitlement.renews ?? true) ? "Free trial ends \(date), then renews" : "Free trial ends \(date)" }
-        return (entitlement.renews ?? true) ? "Renews \(date)" : "Ends \(date)"
+        if entitlement?.productID == lifetime { return String(localized: "Lifetime") }
+        guard let entitlement, let expires = entitlement.expires else { return String(localized: "Active") }
+        let date = expires.formatted(.dateTime.day().month(.abbreviated).year())
+        if entitlement.trial == true { return (entitlement.renews ?? true) ? String(localized: "Free trial ends \(date), then renews") : String(localized: "Free trial ends \(date)") }
+        return (entitlement.renews ?? true) ? String(localized: "Renews \(date)") : String(localized: "Ends \(date)")
     }
 }
 
@@ -83,7 +83,10 @@ enum PartnerPacks {
         let offerWord: String
         var id: String { pack }
         /// "a Sunshine Fitness code", "an Anytime Fitness code".
-        var aCode: String { "\("AEIOU".contains(gym.prefix(1)) ? "an" : "a") \(gym) code" }
+        var aCode: String {
+            "AEIOU".contains(gym.prefix(1)) ? String(localized: "an \(gym) code", comment: "A gym's offer code, e.g. an Anytime Fitness code")
+                : String(localized: "a \(gym) code", comment: "A gym's offer code, e.g. a Sunshine Fitness code")
+        }
     }
 
     static let all: [Partner] = [

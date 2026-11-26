@@ -66,8 +66,10 @@ enum WaterWeight {
         let total = recent.reduce(0) { $0 + $1.millilitres }
         let earliest = recent.map(\.time).min() ?? time
         let hours = max(1, Int((time.timeIntervalSince(earliest) / 3600).rounded(.up)))
-        return "About \(kg.number) kg of this is probably water you haven't passed yet, from the \(Water.text(total)) you logged "
-            + "in the \(hours == 1 ? "hour" : "\(hours) hours") before. Your trend uses \(kg.number) kg less. Weighing before you drink in the morning avoids this."
+        let amount = kg.number, water = Water.text(total)
+        return hours == 1
+            ? String(localized: "About \(amount) kg of this is probably water you haven't passed yet, from the \(water) you logged in the hour before. Your trend uses \(amount) kg less. Weighing before you drink in the morning avoids this.")
+            : String(localized: "About \(amount) kg of this is probably water you haven't passed yet, from the \(water) you logged in the \(hours) hours before. Your trend uses \(amount) kg less. Weighing before you drink in the morning avoids this.")
     }
 
     // MARK: Keeping sips in step with the day totals

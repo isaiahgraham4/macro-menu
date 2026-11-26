@@ -27,9 +27,10 @@ struct ActiveEnergyRow: View {
     }
 
     private var detail: String {
-        if health.activeEnergy.isEmpty { return health.energyLoaded ? "No active calories found in Health yet" : "Loading…" }
-        guard count > 0 else { return "None recorded" + (health.energySourceName.map { " · \($0)" } ?? "") }
-        return "\(ActiveEnergy.text(count)) Cal active" + (health.energySourceName.map { " · \($0)" } ?? "")
+        if health.activeEnergy.isEmpty { return health.energyLoaded ? String(localized: "No active calories found in Health yet") : String(localized: "Loading…") }
+        guard count > 0 else { return health.energySourceName.map { String(localized: "None recorded · \($0)") } ?? String(localized: "None recorded") }
+        let calories = ActiveEnergy.text(count)
+        return health.energySourceName.map { String(localized: "\(calories) Cal active · \($0)") } ?? String(localized: "\(calories) Cal active")
     }
 }
 
@@ -66,7 +67,7 @@ struct ActiveEnergySettings: View {
                 if !health.energySources.isEmpty {
                     Section {
                         ForEach(health.energySources) { source in
-                            LabeledContent(source.name, value: health.energySourceTotals[source.id].map { "\(ActiveEnergy.text($0)) Cal today" } ?? "–")
+                            LabeledContent(source.name, value: health.energySourceTotals[source.id].map { String(localized: "\(ActiveEnergy.text($0)) Cal today") } ?? "–")
                         }
                     } header: { Text("Calories burnt today by source") } footer: {
                         Text("Compare these to see which source has been counting best.")
@@ -117,7 +118,8 @@ struct ActiveEnergyProgressSection: View {
                     Label("No active calories found in Health for these days", systemImage: "flame").foregroundStyle(.secondary)
                 }
             } header: { Text("Calories burnt") } footer: {
-                Text("Active calories from \(health.energySourceName.map { "\($0), through Apple Health" } ?? "Apple Health"). Days with none recorded aren't counted in the average, shown as the solid line. Change the source in Settings → Targets → Calories burnt.")
+                Text(health.energySourceName.map { String(localized: "Active calories from \($0), through Apple Health. Days with none recorded aren't counted in the average, shown as the solid line. Change the source in Settings → Targets → Calories burnt.") }
+                     ?? String(localized: "Active calories from Apple Health. Days with none recorded aren't counted in the average, shown as the solid line. Change the source in Settings → Targets → Calories burnt."))
             }
             .task { await health.refreshActiveEnergy() }
         }
@@ -127,7 +129,7 @@ struct ActiveEnergyProgressSection: View {
         health.activeEnergy[dayKey(date)].flatMap { $0 > 0 ? $0 : nil }
     }
 
-    private func figure(_ title: String, _ value: String) -> some View {
+    private func figure(_ title: LocalizedStringKey, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.roboto(.caption)).foregroundStyle(.secondary)
             Text(value).font(.roboto(.headline, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)

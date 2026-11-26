@@ -28,7 +28,7 @@ struct MealSwapsView: View {
                                 Label("\(((portion.food.cal - food.cal) * portion.quantity).number) fewer Cal", systemImage: "arrow.down.circle.fill")
                                     .foregroundStyle(.tint)
                                 let proteinChange = (food.p - portion.food.p) * portion.quantity
-                                Text(proteinChange == 0 ? "Same protein" : "\(abs(proteinChange).number) g \(proteinChange > 0 ? "more" : "less") protein")
+                                Text(proteinChange == 0 ? String(localized: "Same protein") : proteinChange > 0 ? String(localized: "\(abs(proteinChange).number) g more protein") : String(localized: "\(abs(proteinChange).number) g less protein"))
                                     .font(.roboto(.subheadline)).foregroundStyle(.secondary)
                                 Button("Use this swap") {
                                     if store.change({ state in
@@ -36,7 +36,7 @@ struct MealSwapsView: View {
                                             state.tray[index].food = food
                                         }
                                     }) {
-                                        store.notice = "Swapped to \(food.name)"
+                                        store.notice = String(localized: "Swapped to \(food.name)")
                                         dismiss()
                                     }
                                 }.buttonStyle(.bordered)

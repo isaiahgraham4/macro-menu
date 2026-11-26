@@ -9,7 +9,7 @@ struct BarcodeProduct: Codable, Sendable {
     /// From USDA FoodData Central's Branded Foods: the manufacturer's own US Nutrition Facts label.
     var isUSDA: Bool { sourceURL.host == "fdc.nal.usda.gov" }
     /// The credit shown under a scanned product.
-    var sourceLabel: String { isUSDA ? "Source: USDA FoodData Central · Branded Foods" : "Source: Open Food Facts · ODbL" }
+    var sourceLabel: String { isUSDA ? String(localized: "Source: USDA FoodData Central · Branded Foods") : String(localized: "Source: Open Food Facts · ODbL") }
 }
 
 enum RecentBarcodes {
@@ -30,10 +30,10 @@ enum BarcodeLookupError: LocalizedError {
     case invalidCode, notFound, incomplete, unavailable
     var errorDescription: String? {
         switch self {
-        case .invalidCode: "Check the barcode digits and try again. Enter an 8, 12, 13 or 14 digit product barcode."
-        case .notFound: "This product isn't in Open Food Facts or USDA FoodData Central yet. Add its barcode to a food you enter yourself, and scanning it next time will find that food."
-        case .incomplete: "This product doesn't have complete energy and protein data. Add its barcode to a food you enter yourself, and scanning it next time will find that food."
-        case .unavailable: "The food database is unavailable right now. Try again shortly, or scan the nutrition label."
+        case .invalidCode: String(localized: "Check the barcode digits and try again. Enter an 8, 12, 13 or 14 digit product barcode.")
+        case .notFound: String(localized: "This product isn't in Open Food Facts or USDA FoodData Central yet. Add its barcode to a food you enter yourself, and scanning it next time will find that food.")
+        case .incomplete: String(localized: "This product doesn't have complete energy and protein data. Add its barcode to a food you enter yourself, and scanning it next time will find that food.")
+        case .unavailable: String(localized: "The food database is unavailable right now. Try again shortly, or scan the nutrition label.")
         }
     }
 }

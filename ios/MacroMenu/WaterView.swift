@@ -87,7 +87,8 @@ struct WaterAmountSheet: View {
 
     /// Everyday containers, in millilitres.
     private static let containers: [(String, Double)] = [
-        ("Cup", 200), ("Can", 375), ("Bottle", 600), ("Sports bottle", 750), ("1 L bottle", 1000), ("1.5 L bottle", 1500)
+        (String(localized: "Cup"), 200), (String(localized: "Can"), 375), (String(localized: "Bottle"), 600), (String(localized: "Sports bottle"), 750),
+        (String(localized: "1 L bottle"), 1000), (String(localized: "1.5 L bottle"), 1500)
     ]
 
     private var total: Double { Water.total(store.data, on: dayKey(date)) }
@@ -111,7 +112,8 @@ struct WaterAmountSheet: View {
                             Text(amount >= 1000 ? "L" : "mL").font(.roboto(.title3, weight: .medium)).foregroundStyle(.secondary)
                         }
                         .animation(.snappy, value: amount)
-                        Text("Then \(Water.text(after)) of \(Water.text(target)) \(dayName)")
+                        Text(Calendar.current.isDateInToday(date) ? "Then \(Water.text(after)) of \(Water.text(target)) today"
+                             : "Then \(Water.text(after)) of \(Water.text(target)) on \(dayDate)")
                             .font(.roboto(.caption)).foregroundStyle(.secondary).monospacedDigit()
                     }
                     .frame(maxWidth: .infinity).padding(.vertical, 6)
@@ -177,12 +179,10 @@ struct WaterAmountSheet: View {
         amount = min(Water.singleLimit, max(Water.pickerStep, snapped + step))
     }
 
-    private var dayName: String {
-        Calendar.current.isDateInToday(date) ? "today" : "on " + date.formatted(.dateTime.weekday(.wide).day().month())
-    }
+    private var dayDate: String { date.formatted(.dateTime.weekday(.wide).day().month()) }
 
     private func save() {
-        guard valid else { store.refuse("Enter an amount from 1 to 5,000 mL"); return }
+        guard valid else { store.refuse(String(localized: "Enter an amount from 1 to 5,000 mL")); return }
         let rounded = amount.rounded()
         guard store.addWater(takingOff ? -rounded : rounded, on: date, undoable: true) else { return }
         if !takingOff { added(rounded) }
@@ -203,9 +203,9 @@ struct WaterSettings: View {
     var body: some View {
         LeanrList {
             Section {
-                NumberField(title: "Daily target (mL)", value: $target, places: 0)
-                NumberField(title: "One glass (mL)", value: $glass, places: 0)
-                if changed { Button("Save") { if store.setWater(target: target.rounded(), glass: glass.rounded()) { store.notice = "Water settings saved" } }.disabled(!valid) }
+                NumberField(title: String(localized: "Daily target (mL)"), value: $target, places: 0)
+                NumberField(title: String(localized: "One glass (mL)"), value: $glass, places: 0)
+                if changed { Button("Save") { if store.setWater(target: target.rounded(), glass: glass.rounded()) { store.notice = String(localized: "Water settings saved") } }.disabled(!valid) }
             } footer: {
                 Text("The plus on Today adds one glass. The chips under the bar add a bottle, a litre or the last other amount you added, and Other picks anything up to 5 L. If Apple Health is connected, each day's total is saved to Health as water.")
             }

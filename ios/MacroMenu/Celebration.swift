@@ -54,7 +54,7 @@ struct MomentsOverlay: ViewModifier {
             .task {
                 guard CommandLine.arguments.contains("-demoMoments") else { return }
                 try? await Task.sleep(for: .seconds(2))
-                store.moments = [.targets([Moment.Hit(name: "Protein", value: 152, target: 150, unit: "g")]), .allTargets(4), .streak(7),
+                store.moments = [.targets([Moment.Hit(name: String(localized: "Protein"), value: 152, target: 150, unit: "g")]), .allTargets(4), .streak(7),
                                  .streakSaved(12), .meals(100), .restaurants(10), .menuItems(50), .regular(name: "KFC", visits: 25), .steps(10240, goal: 8000), .week(logged: 5, onTarget: 4, protein: 3), .year(2026),
                                  .weighIn(moved: 4.2, losing: true, progress: 0.6, remaining: 2.8, goal: 75),
                                  .goalReached(WeightGoal(kg: 75, startKg: 82, set: Date()))]
@@ -199,10 +199,11 @@ private struct GoalReachedView: View {
                             .symbolEffect(.bounce, value: appeared)
                             .accessibilityHidden(true)
                         Text("Goal reached").font(.display())
-                        CountingNumber(appeared ? change : 0, step: 0.1) { "\($0.number) kg" }
+                        CountingNumber(appeared ? change : 0, step: 0.1) { String(localized: "\($0.number) kg") }
                             .font(.roboto(.largeTitle, weight: .bold))
                             .animation(reduceMotion ? nil : .easeOut(duration: 1.2), value: appeared)
-                        Text("\(goal.kg < goal.startKg ? "lost" : "gained") since you started at \(goal.startKg.number) kg. You're at \(goal.kg.number) kg.")
+                        (goal.kg < goal.startKg ? Text("lost since you started at \(goal.startKg.number) kg. You're at \(goal.kg.number) kg.")
+                            : Text("gained since you started at \(goal.startKg.number) kg. You're at \(goal.kg.number) kg."))
                             .font(.roboto(.headline)).balanced()
                     }
                     .multilineTextAlignment(.center)

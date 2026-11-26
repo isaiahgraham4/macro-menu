@@ -7,6 +7,8 @@ enum Moment: Hashable, Sendable {
         var value: Double
         var target: Double
         var unit: String
+        /// `name` is also part of the `celebrated` marks, so it stays as stored; this is for showing.
+        var displayName: String { name == "Water" ? String(localized: "Water") : name }
     }
     case targets([Hit])
     /// Every tracked target on target in one day; `Int` is how many.
@@ -51,41 +53,43 @@ extension Moment {
     var copy: Copy {
         switch self {
         case .targets(let hits):
-            Copy(icon: "target", title: hits.count == 1 ? "\(hits[0].name) target hit" : "\(hits.count) targets hit",
-                 detail: hits.count == 1 ? "\(hits[0].value.number) of \(hits[0].target.number) \(hits[0].unit)" : hits.map(\.name).formatted(),
+            Copy(icon: "target", title: hits.count == 1 ? String(localized: "\(hits[0].displayName) target hit") : String(localized: "\(hits.count) targets hit"),
+                 detail: hits.count == 1 ? String(localized: "\(hits[0].value.number) of \(hits[0].target.number) \(hits[0].unit)") : hits.map(\.displayName).formatted(),
                  shareable: false)
         case .allTargets(let count):
-            Copy(icon: "checkmark.seal.fill", title: "Every target hit", detail: "All \(count) for the day. That's the whole job.", shareable: true)
+            Copy(icon: "checkmark.seal.fill", title: String(localized: "Every target hit"), detail: String(localized: "All \(count) for the day. That's the whole job."), shareable: true)
         case .streak(let days):
-            Copy(icon: "flame.fill", title: "\(days) days in a row", detail: "Logging is becoming a habit. Keep it going.", shareable: true)
+            Copy(icon: "flame.fill", title: String(localized: "\(days) days in a row"), detail: String(localized: "Logging is becoming a habit. Keep it going."), shareable: true)
         case .streakSaved(let days):
-            Copy(icon: "shield.fill", title: "Streak saved", detail: "One missed day didn't end your \(days) days.", shareable: false)
+            Copy(icon: "shield.fill", title: String(localized: "Streak saved"), detail: String(localized: "One missed day didn't end your \(days) days."), shareable: false)
         case .meals(let count):
-            Copy(icon: "fork.knife", title: count == 1 ? "First meal logged" : "\(count.formatted()) meals logged",
-                 detail: count == 1 ? "That's the hard part done." : "It all adds up.", shareable: count > 1)
+            Copy(icon: "fork.knife", title: count == 1 ? String(localized: "First meal logged") : String(localized: "\(count.formatted()) meals logged"),
+                 detail: count == 1 ? String(localized: "That's the hard part done.") : String(localized: "It all adds up."), shareable: count > 1)
         case .restaurants(let count):
-            Copy(icon: "storefront.fill", title: "\(count) restaurants tried", detail: "Every menu in one place, and you're working through them.",
+            Copy(icon: "storefront.fill", title: String(localized: "\(count) restaurants tried"), detail: String(localized: "Every menu in one place, and you're working through them."),
                  shareable: true)
         case .menuItems(let count):
-            Copy(icon: "menucard.fill", title: "\(count.formatted()) menu items tried", detail: "Different restaurant items logged. Plenty still to try.",
+            Copy(icon: "menucard.fill", title: String(localized: "\(count.formatted()) menu items tried"), detail: String(localized: "Different restaurant items logged. Plenty still to try."),
                  shareable: true)
         case .regular(let name, let visits):
-            Copy(icon: "fork.knife.circle.fill", title: "\(visits) visits to \(name)",
-                 detail: visits >= 25 ? "They should know your order by now." : "Logged on \(visits) different days. A regular.", shareable: true)
+            Copy(icon: "fork.knife.circle.fill", title: String(localized: "\(visits) visits to \(name)"),
+                 detail: visits >= 25 ? String(localized: "They should know your order by now.") : String(localized: "Logged on \(visits) different days. A regular."), shareable: true)
         case .steps(let steps, let goal):
-            Copy(icon: "figure.walk", title: "Step goal hit", detail: "\(Steps.text(steps)) steps today, past your \(Steps.text(goal)).", shareable: true)
+            Copy(icon: "figure.walk", title: String(localized: "Step goal hit"), detail: String(localized: "\(Steps.text(steps)) steps today, past your \(Steps.text(goal))."), shareable: true)
         case .weighIn(let moved, let losing, let progress, let remaining, let goal):
-            Copy(icon: "scalemass.fill", title: losing ? "You've lost" : "You've gained", figure: (moved, 0.1, "kg"),
-                 detail: "\(remaining.number) kg to go until \(goal.number) kg", progress: progress, shareable: true)
+            Copy(icon: "scalemass.fill", title: losing ? String(localized: "You've lost") : String(localized: "You've gained"), figure: (moved, 0.1, String(localized: "kg", comment: "Kilograms")),
+                 detail: String(localized: "\(remaining.number) kg to go until \(goal.number) kg"), progress: progress, shareable: true)
         case .goalReached(let goal):
-            Copy(icon: "party.popper.fill", title: "Goal reached", figure: (abs(goal.startKg - goal.kg), 0.1, "kg"),
-                 detail: "\(goal.kg < goal.startKg ? "lost" : "gained") since you started at \(goal.startKg.number) kg. You're at \(goal.kg.number) kg.",
+            Copy(icon: "party.popper.fill", title: String(localized: "Goal reached"), figure: (abs(goal.startKg - goal.kg), 0.1, String(localized: "kg", comment: "Kilograms")),
+                 detail: goal.kg < goal.startKg
+                    ? String(localized: "lost since you started at \(goal.startKg.number) kg. You're at \(goal.kg.number) kg.", comment: "Follows a figure in kg, e.g. 5 kg / lost since you started…")
+                    : String(localized: "gained since you started at \(goal.startKg.number) kg. You're at \(goal.kg.number) kg.", comment: "Follows a figure in kg, e.g. 5 kg / gained since you started…"),
                  shareable: true)
         case .week(let logged, let onTarget, let protein):
-            Copy(icon: "calendar", title: "\(logged) of 7 days logged",
-                 detail: "On or under calories \(onTarget) \(onTarget == 1 ? "day" : "days"), protein hit \(protein). Tap for your review.", shareable: true)
+            Copy(icon: "calendar", title: String(localized: "\(logged) of 7 days logged"),
+                 detail: String(localized: "On or under calories \(onTarget) days, protein hit \(protein).") + " " + String(localized: "Tap for your review."), shareable: true)
         case .year(let year):
-            Copy(icon: "sparkles", title: "Your \(String(year)) is ready", detail: "Tap to see your year in Leanrrr.", shareable: false)
+            Copy(icon: "sparkles", title: String(localized: "Your \(String(year)) is ready"), detail: String(localized: "Tap to see your year in Leanrrr."), shareable: false)
         }
     }
     /// Tapping the card opens a review rather than closing it.
@@ -252,7 +256,7 @@ extension AppData {
         }
         let water = Water.total(self, on: day), waterBefore = Water.total(old, on: day), waterTarget = Water.target(self)
         if water >= waterTarget, waterBefore < waterTarget {
-            hits.append(Moment.Hit(name: "Water", value: water, target: waterTarget, unit: "mL"))
+            hits.append(Moment.Hit(name: "Water", value: water, target: waterTarget, unit: String(localized: "mL", comment: "Millilitres")))
         }
         return hits
     }
@@ -288,21 +292,21 @@ extension AppData {
     func achievements(now: Date = Date(), chainNames: [String: String] = [:]) -> [Achievement] {
         let snapshot = widgetCalories
         let best = TrackingStreak.best(days: snapshot.trackingDays), current = snapshot.streak(on: now), meals = mealsLogged
-        func ladder(_ group: Achievement.Group, _ steps: [Int], reached: Int, towards: Int, unit: String, moment: (Int) -> Moment) -> [Achievement] {
+        func ladder(_ group: Achievement.Group, _ steps: [Int], reached: Int, towards: Int, toGo: (Int) -> String, moment: (Int) -> Moment) -> [Achievement] {
             var shelf = steps.filter { reached >= $0 }.map { Achievement(group: group, moment: moment($0), earned: true) }
             if let next = steps.first(where: { reached < $0 && towards < $0 }) {
                 let gap = next - towards
-                shelf.append(Achievement(group: group, moment: moment(next), earned: false, left: "\(gap.formatted()) \(gap == 1 ? String(unit.dropLast()) : unit) to go",
+                shelf.append(Achievement(group: group, moment: moment(next), earned: false, left: toGo(gap),
                                          progress: Double(towards) / Double(next)))
             }
             return shelf
         }
-        var all = ladder(.streaks, Moment.streaks, reached: best, towards: current, unit: "days", moment: Moment.streak)
-            + ladder(.meals, Moment.mealCounts, reached: meals, towards: meals, unit: "meals", moment: Moment.meals)
+        var all = ladder(.streaks, Moment.streaks, reached: best, towards: current, toGo: { String(localized: "\($0) days to go") }, moment: Moment.streak)
+            + ladder(.meals, Moment.mealCounts, reached: meals, towards: meals, toGo: { String(localized: "\($0) meals to go") }, moment: Moment.meals)
         let places = restaurantLog(chainNames: chainNames)
         if places.tried > 0 {
-            all += ladder(.restaurants, Moment.restaurantCounts, reached: places.tried, towards: places.tried, unit: "restaurants", moment: Moment.restaurants)
-                + ladder(.restaurants, Moment.menuItemCounts, reached: places.menuItems, towards: places.menuItems, unit: "items", moment: Moment.menuItems)
+            all += ladder(.restaurants, Moment.restaurantCounts, reached: places.tried, towards: places.tried, toGo: { String(localized: "\($0) restaurants to go") }, moment: Moment.restaurants)
+                + ladder(.restaurants, Moment.menuItemCounts, reached: places.menuItems, towards: places.menuItems, toGo: { String(localized: "\($0) items to go") }, moment: Moment.menuItems)
         }
         // The highest each restaurant has reached, most visited first, and the next one up at the favourite.
         let regulars = places.visits.sorted { ($0.value, $1.key) > ($1.value, $0.key) }
@@ -313,12 +317,12 @@ extension AppData {
         }
         if let (name, visits) = regulars.first, let next = Moment.visitCounts.first(where: { visits < $0 }) {
             all.append(Achievement(group: .regulars, moment: .regular(name: name, visits: next), earned: false,
-                                   left: "\(next - visits) more \(next - visits == 1 ? "visit" : "visits") to go", progress: Double(visits) / Double(next)))
+                                   left: String(localized: "\(next - visits) more visits to go"), progress: Double(visits) / Double(next)))
         }
         if let goal = weightGoal, let status = WeightTrend.goalStatus(goal, points: WeightTrend.points(weightLog)) {
             let reached = goal.reached != nil || status.direction == .reached
             all.append(Achievement(group: .weight, moment: .goalReached(goal), earned: reached,
-                                   left: reached ? nil : "\(status.remaining.number) kg to go", progress: reached ? nil : status.progress))
+                                   left: reached ? nil : String(localized: "\(status.remaining.number) kg to go"), progress: reached ? nil : status.progress))
         }
         return all
     }

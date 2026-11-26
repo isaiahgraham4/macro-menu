@@ -68,7 +68,7 @@ struct DayBreakdown: Sendable {
                 .sorted { $0.value > $1.value }
         }
         let energy = total.p * 4 + total.c * 4 + total.f * 9
-        macros = [("p", "Protein", total.p), ("c", "Carbs", total.c), ("f", "Fat", total.f)].map { key, label, grams in
+        macros = [("p", String(localized: "Protein"), total.p), ("c", String(localized: "Carbs"), total.c), ("f", String(localized: "Fat"), total.f)].map { key, label, grams in
             let factor = key == "f" ? 9.0 : 4.0
             return Macro(key: key, label: label, grams: grams, share: energy > 0 ? grams * factor / energy : 0,
                          target: goals.values[key], minimum: goals.minimums.contains(key), partial: total.isPartial(key),
@@ -108,6 +108,6 @@ struct DayBreakdown: Sendable {
     static func progress(_ value: Double, target: Double?, minimum: Bool, unit: String) -> String? {
         guard let target, target > 0 else { return nil }
         let percent = Int((value / target * 100).rounded())
-        return minimum ? "\(percent)% of \(target.number) \(unit) goal" : "\(percent)% of \(target.number) \(unit) limit"
+        return minimum ? String(localized: "\(percent)% of \(target.number) \(unit) goal") : String(localized: "\(percent)% of \(target.number) \(unit) limit")
     }
 }

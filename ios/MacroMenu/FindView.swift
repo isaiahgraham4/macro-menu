@@ -44,14 +44,14 @@ struct FindView: View {
             // One scrolling line of shortcuts instead of tiles, so the order finder starts higher up the screen.
             Section {
                 ChipRow {
-                    ActionPill(title: "Search foods", systemImage: "magnifyingglass") { searchingFoods = true }
+                    ActionPill(title: String(localized: "Search foods"), systemImage: "magnifyingglass") { searchingFoods = true }
                         .accessibilityHint("Macros for menu items, everyday foods and packaged products")
-                    ActionPill(title: "Best choices", systemImage: "chart.bar.xaxis") { browsing = true }
+                    ActionPill(title: String(localized: "Best choices"), systemImage: "chart.bar.xaxis") { browsing = true }
                         .accessibilityHint("Browse foods ranked by protein or calories")
-                    ActionPill(title: "Takeaway roulette", systemImage: "dice") { spinning = true }
+                    ActionPill(title: String(localized: "Takeaway roulette"), systemImage: "dice") { spinning = true }
                         .accessibilityHint("Spin a wheel for a dinner that fits what's left today")
                     if store.region.hasCopycatKitchen {
-                        ActionPill(title: "Copycat Kitchen", systemImage: "frying.pan") { cooking = true }
+                        ActionPill(title: String(localized: "Copycat Kitchen"), systemImage: "frying.pan") { cooking = true }
                             .accessibilityHint("Home versions of takeaway favourites, compared to the real thing")
                     }
                 }
@@ -69,13 +69,13 @@ struct FindView: View {
                 FoldRow { fold in
                     let pair = big ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout.columns(spacing: 10, fold: fold)
                     pair {
-                        StatField(title: "Calories up to", unit: "Cal", value: $query.calories)
-                        StatField(title: "Protein target", unit: "g", value: $query.protein)
+                        StatField(title: String(localized: "Calories up to"), unit: String(localized: "Cal", comment: "Abbreviation for calories"), value: $query.calories)
+                        StatField(title: String(localized: "Protein target"), unit: String(localized: "g", comment: "Abbreviation for grams"), value: $query.protein)
                     }
                 }
                 .listRowSeparator(.hidden)
                 (big ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout())) {
-                    Picker("Items per order", selection: $query.maxItems) { ForEach(1...3, id: \.self) { Text("Up to \($0) item\($0 == 1 ? "" : "s")").tag($0) } }
+                    Picker("Items per order", selection: $query.maxItems) { ForEach(1...3, id: \.self) { Text("Up to \($0) items").tag($0) } }
                     if !big { Spacer() }
                     Picker("Rank by", selection: $query.sort) {
                         Text("Closest fit").tag("fit"); Text("Lowest calories").tag("lean"); Text("Most protein").tag("protein")
@@ -90,12 +90,12 @@ struct FindView: View {
                             }
                         }
                     }
-                    OptionalNumberField(title: "Carbs up to (g)", value: $query.carbs)
-                    OptionalNumberField(title: "Fat up to (g)", value: $query.fat)
+                    OptionalNumberField(title: String(localized: "Carbs up to (g)"), value: $query.carbs)
+                    OptionalNumberField(title: String(localized: "Fat up to (g)"), value: $query.fat)
                     Text("Macro limits leave out items with missing values.").font(.roboto(.caption)).foregroundStyle(.secondary)
                     NavigationLink { DietNeedsView() } label: {
                         LabeledContent {
-                            Text(query.diet.isEmpty ? "None" : query.diet.summary).lineLimit(2).multilineTextAlignment(.trailing)
+                            Text(query.diet.isEmpty ? String(localized: "None") : query.diet.summary).lineLimit(2).multilineTextAlignment(.trailing)
                         } label: { Label("Dietary needs", systemImage: "leaf") }
                     }
                 } label: {
@@ -111,7 +111,7 @@ struct FindView: View {
             }
             Section {
                 ChipRow {
-                    Chip(title: "All", selected: query.chains.isEmpty) { query.chains = [] }
+                    Chip(title: String(localized: "All"), selected: query.chains.isEmpty) { query.chains = [] }
                     ForEach(query.supermarket ? store.supermarketChains : store.catalog.chains) { chain in
                         Chip(title: chain.name, selected: query.chains.contains(chain.id)) {
                             if query.chains.contains(chain.id) { query.chains.remove(chain.id) } else { query.chains.insert(chain.id) }
@@ -122,7 +122,7 @@ struct FindView: View {
             if searching {
                 ForEach(0..<3, id: \.self) { index in
                     Section {
-                        OrderCardSkeleton().skeleton("Finding orders")
+                        OrderCardSkeleton().skeleton(String(localized: "Finding orders"))
                     } header: {
                         if index == 0 { Text("Finding combinations…") }
                     }
@@ -169,18 +169,18 @@ struct FindView: View {
     }
     private var emptyMessage: String {
         if query.supermarket {
-            return query.diet.isEmpty ? "Try more calories or a lower protein target." : "Supermarket products aren't checked against dietary needs, so turn those off in More options to see them."
+            return query.diet.isEmpty ? String(localized: "Try more calories or a lower protein target.") : String(localized: "Supermarket products aren't checked against dietary needs, so turn those off in More options to see them.")
         }
-        return query.diet.isEmpty ? "Try more calories or different restaurants."
-            : "Try more calories or different restaurants. Dietary needs leave out items whose restaurant doesn't say what's in them."
+        return query.diet.isEmpty ? String(localized: "Try more calories or different restaurants.")
+            : String(localized: "Try more calories or different restaurants. Dietary needs leave out items whose restaurant doesn't say what's in them.")
     }
     /// What is set inside "More options", so a closed section still tells you when a filter is on.
     private var moreSummary: String {
         var parts: [String] = []
-        if !query.customise && !query.supermarket { parts.append("No customising") }
-        if query.carbs != nil || query.fat != nil { parts.append("Macro limits") }
-        if !query.diet.isEmpty { parts.append("Dietary needs") }
-        return parts.isEmpty ? (query.supermarket ? "None" : "Customising") : parts.joined(separator: ", ")
+        if !query.customise && !query.supermarket { parts.append(String(localized: "No customising")) }
+        if query.carbs != nil || query.fat != nil { parts.append(String(localized: "Macro limits")) }
+        if !query.diet.isEmpty { parts.append(String(localized: "Dietary needs")) }
+        return parts.isEmpty ? (query.supermarket ? String(localized: "None") : String(localized: "Customising")) : parts.joined(separator: ", ")
     }
 
     private func useRemaining() {
@@ -236,7 +236,7 @@ struct OrderMatchCard: View {
                 Button("Log it") { store.logNow(match.items, name: name, mealTime: mealTime ?? .suggested()) }.buttonStyle(.borderedProminent)
                     .contextMenu { YesterdayMenu { store.logNow(match.items, name: name, mealTime: $0, yesterday: true) } }
                 Button("Add to meal") { store.add(match.items) }.buttonStyle(.bordered)
-                ShareLink(item: mealText("Suggested order", match.items)) { Image(systemName: "square.and.arrow.up") }.buttonStyle(.bordered).accessibilityLabel("Share order")
+                ShareLink(item: mealText(String(localized: "Suggested order"), match.items)) { Image(systemName: "square.and.arrow.up") }.buttonStyle(.bordered).accessibilityLabel("Share order")
             }
         }.padding(.vertical, 6)
     }
@@ -252,9 +252,9 @@ struct BrowseView: View {
     @AppStorage(DietFilter.storageKey) private var dietRaw = ""
     var pick: ((Portion) -> Void)?
     /// What choosing a food does, for the button on its details, e.g. "Log to Lunch".
-    var pickTitle = "Use this portion"
+    var pickTitle = String(localized: "Use this portion")
     /// What the "+" on a row does, for VoiceOver.
-    var quickAddLabel = "Log"
+    var quickAddLabel = String(localized: "Log")
     /// Opens with the keyboard up, for the Search foods row.
     var startSearching = false
     /// Words to search for straight away, such as a food seen in a photo.
@@ -264,7 +264,7 @@ struct BrowseView: View {
     @State private var searchPackaged = 0
     /// The Search key was pressed before the menu results were ready; decide once they are.
     @State private var submitted = false
-    static let categories = [("all", "All items"), ("main", "Mains"), ("breakfast", "Breakfast"), ("side", "Sides"), ("snack", "Snacks"), ("drink", "Drinks"), ("sweet", "Desserts"), ("extra", "Extras")]
+    static let categories = [("all", String(localized: "All items")), ("main", String(localized: "Mains")), ("breakfast", String(localized: "Breakfast")), ("side", String(localized: "Sides")), ("snack", String(localized: "Snacks")), ("drink", String(localized: "Drinks")), ("sweet", String(localized: "Desserts")), ("extra", String(localized: "Extras"))]
     /// Where the "+" on a row logs to, when nothing else is choosing the food.
     @State private var yesterday = false
     @State private var meal = MealTime.suggested()
@@ -314,10 +314,10 @@ struct BrowseView: View {
             }
             Section {
                 ChipRow {
-                    Chip(title: "All", selected: chain == "all") { chain = "all" }
-                    Chip(title: "Everyday foods", selected: chain == Food.everyday) { chain = chain == Food.everyday ? "all" : Food.everyday }
+                    Chip(title: String(localized: "All"), selected: chain == "all") { chain = "all" }
+                    Chip(title: String(localized: "Everyday foods"), selected: chain == Food.everyday) { chain = chain == Food.everyday ? "all" : Food.everyday }
                     if !store.community.isEmpty {
-                        Chip(title: "Community", selected: chain == Food.community) { chain = chain == Food.community ? "all" : Food.community }
+                        Chip(title: String(localized: "Community"), selected: chain == Food.community) { chain = chain == Food.community ? "all" : Food.community }
                     }
                     ForEach(store.supermarketChains + store.catalog.chains) { item in Chip(title: item.name, selected: chain == item.id) { chain = chain == item.id ? "all" : item.id } }
                 }
@@ -358,7 +358,7 @@ struct BrowseView: View {
                 if shown == request && rows.isEmpty {
                     if hidden > 0 {
                         ContentUnavailableView("Nothing that fits", systemImage: "leaf",
-                                               description: Text("\(hidden) match\(hidden == 1 ? "" : "es") left out by your dietary needs (\(DietFilter(raw: dietRaw).summary)). Change them in Find → Dietary needs."))
+                                               description: Text("\(hidden) matches left out by your dietary needs (\(DietFilter(raw: dietRaw).summary)). Change them in Find → Dietary needs."))
                     } else {
                         ContentUnavailableView("No menu matches", systemImage: "magnifyingglass", description: Text("Search packaged foods above, or check the spelling."))
                     }
@@ -371,7 +371,7 @@ struct BrowseView: View {
                 }
             } header: {
                 HStack {
-                    if shown != nil { Text("\(rows.count) food\(rows.count == 1 ? "" : "s")") }
+                    if shown != nil { Text("\(rows.count) foods") }
                     Spacer()
                     Picker("Sort", selection: $sort) {
                         Text("Protein per calorie").tag("density"); Text("Most protein").tag("protein"); Text("Lowest calories").tag("calories")
@@ -416,7 +416,7 @@ struct PackagedFoodsSection: View {
     /// Searches when it changes, as if the button were tapped.
     var trigger = 0
     var pick: ((Portion) -> Void)?
-    var pickTitle = "Use this portion"
+    var pickTitle = String(localized: "Use this portion")
     var logYesterday = false
     var logMeal: MealTime?
     /// What was searched for and what came back. Nil hits while waiting.
@@ -447,7 +447,7 @@ struct PackagedFoodsSection: View {
                             }
                         }
                     } else {
-                        ForEach(0..<3, id: \.self) { _ in RowSkeleton().skeleton("Searching Open Food Facts") }
+                        ForEach(0..<3, id: \.self) { _ in RowSkeleton().skeleton(String(localized: "Searching Open Food Facts")) }
                     }
                 } else {
                     Button { start(terms) } label: { Label("Search packaged foods for “\(search.trimmingCharacters(in: .whitespaces))”", systemImage: "barcode") }
@@ -473,7 +473,7 @@ struct PackagedFoodsSection: View {
             results?.hits = hits
         } catch {
             guard !Task.isCancelled, results?.attempt == pending.attempt else { return }
-            results?.failed = (error as? BarcodeLookupError)?.errorDescription ?? "Couldn't connect to Open Food Facts. Check your internet connection and try again."
+            results?.failed = (error as? BarcodeLookupError)?.errorDescription ?? String(localized: "Couldn't connect to Open Food Facts. Check your internet connection and try again.")
         }
     }
 }
@@ -484,7 +484,7 @@ struct ProductDetailView: View {
     @Environment(\.dismiss) private var dismiss
     let hit: ProductHit
     var pick: ((Portion) -> Void)?
-    var pickTitle = "Use this portion"
+    var pickTitle = String(localized: "Use this portion")
     var logYesterday = false
     var logMeal: MealTime?
     /// The full product page, which has serving sizes the search doesn't. Nil until it arrives, or if it can't be fetched.
@@ -511,7 +511,7 @@ struct ProductDetailView: View {
                                         if let pick { pick(portion); return true }
                                         return store.logNow([portion], name: portion.food.name, mealTime: meal, yesterday: logYesterday)
                                     },
-                                    actionTitle: pick != nil ? pickTitle : logYesterday ? "Log to yesterday’s \(meal.title.lowercased())" : "Log to \(meal.title)",
+                                    actionTitle: pick != nil ? pickTitle : logYesterday ? String(localized: "Log to yesterday’s \(meal.title.lowercased())") : String(localized: "Log to \(meal.title)"),
                                     nutrition: .full) {
                     if pick == nil { dismiss() }
                 }

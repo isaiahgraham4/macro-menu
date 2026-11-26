@@ -43,10 +43,10 @@ struct QuickAddView: View {
                 }
             }
             Section {
-                field("Calories", unit: "Cal", value: $calories, prompt: estimated.map { "≈ \($0.number)" } ?? "0")
-                field("Protein", unit: "g", value: $protein)
-                field("Carbs", unit: "g", value: $carbs)
-                field("Fat", unit: "g", value: $fat)
+                field(String(localized: "Calories"), unit: "Cal", value: $calories, prompt: estimated.map { "≈ \($0.number)" } ?? "0")
+                field(String(localized: "Protein"), unit: "g", value: $protein)
+                field(String(localized: "Carbs"), unit: "g", value: $carbs)
+                field(String(localized: "Fat"), unit: "g", value: $fat)
             } footer: {
                 Text(estimated == nil ? "Leave blank what you don't know. No calories? They're worked out from the macros." : "Calories are worked out from your macros.")
             }
@@ -78,8 +78,8 @@ struct QuickAddView: View {
             Spacer()
             TextField(prompt, value: value, format: decimalFormat())
                 .keyboardType(.decimalPad).multilineTextAlignment(.trailing).frame(maxWidth: 100)
-                .focused($focused).accessibilityLabel("\(title) in \(unit == "g" ? "grams" : "calories")")
-            Text(unit).foregroundStyle(.secondary).frame(width: 28, alignment: .leading)
+                .focused($focused).accessibilityLabel(unit == "g" ? Text("\(title) in grams") : Text("\(title) in calories"))
+            Text(unit == "g" ? String(localized: "g", comment: "Abbreviation for grams") : String(localized: "Cal", comment: "Abbreviation for calories")).foregroundStyle(.secondary).frame(width: 28, alignment: .leading)
         }
     }
 }

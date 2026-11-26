@@ -8,7 +8,7 @@ import UserNotifications
 @MainActor enum MealReminders {
     static let meals: [MealTime] = [.breakfast, .lunch, .dinner, .snacks]
     /// What a reminder is called, since the Snacks slot is the late-night check.
-    static func title(_ meal: MealTime) -> String { meal == .snacks ? "Late night" : meal.title }
+    static func title(_ meal: MealTime) -> String { meal == .snacks ? String(localized: "Late night") : meal.title }
     nonisolated private static let prefix = "reminder."
     nonisolated private static let days = 14
     private static var queue: Task<Void, Never>?
@@ -47,33 +47,33 @@ import UserNotifications
     /// Different wording each day, in a fixed order so rebooking never changes what tomorrow's reminder will say.
     nonisolated private static let phrases: [MealTime: [(title: String, body: String)]] = [
         .breakfast: [
-            ("Morning! Breakfast?", "Nothing logged yet. Add it in a couple of taps."),
-            ("Start the day on the board", "Log your breakfast and get your day going."),
-            ("Had breakfast yet?", "Log it now so you don't forget later."),
-            ("Breakfast check-in", "Nothing's logged for breakfast. Tap to add it."),
-            ("Fuel up, then log it", "Your breakfast isn't in Leanrrr yet."),
-            ("Skipping breakfast?", "No problem. If you ate something, tap to log it.")],
+            (String(localized: "Morning! Breakfast?"), String(localized: "Nothing logged yet. Add it in a couple of taps.")),
+            (String(localized: "Start the day on the board"), String(localized: "Log your breakfast and get your day going.")),
+            (String(localized: "Had breakfast yet?"), String(localized: "Log it now so you don't forget later.")),
+            (String(localized: "Breakfast check-in"), String(localized: "Nothing's logged for breakfast. Tap to add it.")),
+            (String(localized: "Fuel up, then log it"), String(localized: "Your breakfast isn't in Leanrrr yet.")),
+            (String(localized: "Skipping breakfast?"), String(localized: "No problem. If you ate something, tap to log it."))],
         .lunch: [
-            ("Lunch o'clock", "Nothing logged for lunch yet. Tap to add it."),
-            ("Midday check-in", "What's for lunch? Log it while it's fresh."),
-            ("Had lunch yet?", "Add it now and keep your day accurate."),
-            ("Lunch break", "Your lunch isn't logged yet. It only takes a moment."),
-            ("Don't let lunch slip by", "Tap to log what you ate."),
-            ("Halfway through the day", "Nothing logged for lunch. Add it now?")],
+            (String(localized: "Lunch o'clock"), String(localized: "Nothing logged for lunch yet. Tap to add it.")),
+            (String(localized: "Midday check-in"), String(localized: "What's for lunch? Log it while it's fresh.")),
+            (String(localized: "Had lunch yet?"), String(localized: "Add it now and keep your day accurate.")),
+            (String(localized: "Lunch break"), String(localized: "Your lunch isn't logged yet. It only takes a moment.")),
+            (String(localized: "Don't let lunch slip by"), String(localized: "Tap to log what you ate.")),
+            (String(localized: "Halfway through the day"), String(localized: "Nothing logged for lunch. Add it now?"))],
         .dinner: [
-            ("Dinner time", "Nothing logged for dinner yet. Tap to add it."),
-            ("What's for dinner?", "Log it as you go and keep your day on track."),
-            ("Dinner check-in", "Your dinner isn't in Leanrrr yet."),
-            ("Evening! Had dinner?", "Add it now while you remember what was on the plate."),
-            ("Nearly end of day", "Log your dinner to keep your numbers right."),
-            ("Dinner's not logged", "It takes a few seconds. Tap to add it.")],
+            (String(localized: "Dinner time"), String(localized: "Nothing logged for dinner yet. Tap to add it.")),
+            (String(localized: "What's for dinner?"), String(localized: "Log it as you go and keep your day on track.")),
+            (String(localized: "Dinner check-in"), String(localized: "Your dinner isn't in Leanrrr yet.")),
+            (String(localized: "Evening! Had dinner?"), String(localized: "Add it now while you remember what was on the plate.")),
+            (String(localized: "Nearly end of day"), String(localized: "Log your dinner to keep your numbers right.")),
+            (String(localized: "Dinner's not logged"), String(localized: "It takes a few seconds. Tap to add it."))],
         .snacks: [
-            ("Before you wind down", "Nothing logged today. Add what you ate to keep your streak going."),
-            ("Last call for today", "You haven't logged anything today. A quick log counts."),
-            ("Still time to log today", "Add what you've eaten and close out your day."),
-            ("Don't lose your streak", "Nothing's logged today. Tap to add a meal or snack."),
-            ("End-of-day check-in", "Log today's food before bed. Even a quick one counts."),
-            ("Day's nearly done", "Nothing logged yet today. Tap to add it.")]
+            (String(localized: "Before you wind down"), String(localized: "Nothing logged today. Add what you ate to keep your streak going.")),
+            (String(localized: "Last call for today"), String(localized: "You haven't logged anything today. A quick log counts.")),
+            (String(localized: "Still time to log today"), String(localized: "Add what you've eaten and close out your day.")),
+            (String(localized: "Don't lose your streak"), String(localized: "Nothing's logged today. Tap to add a meal or snack.")),
+            (String(localized: "End-of-day check-in"), String(localized: "Log today's food before bed. Even a quick one counts.")),
+            (String(localized: "Day's nearly done"), String(localized: "Nothing logged yet today. Tap to add it."))]
     ]
     /// The reminder's wording for that day. Consecutive days always differ.
     nonisolated static func message(_ meal: MealTime, on date: Date, calendar: Calendar = .current) -> (title: String, body: String) {
@@ -136,12 +136,12 @@ import UserNotifications
     }
 
     nonisolated private static let waterPhrases: [(title: String, body: String)] = [
-        ("Time for some water", "Have a glass, then tap to log it."),
-        ("Water break", "A quick glass now keeps the day on track."),
-        ("Sip, sip", "When did you last have water? Tap to log it."),
-        ("Stay topped up", "Have a glass and log it in a tap."),
-        ("Drink up", "A glass of water, then log it in Leanrrr."),
-        ("Hydration check", "Water time. It takes a second to log.")]
+        (String(localized: "Time for some water"), String(localized: "Have a glass, then tap to log it.")),
+        (String(localized: "Water break"), String(localized: "A quick glass now keeps the day on track.")),
+        (String(localized: "Sip, sip"), String(localized: "When did you last have water? Tap to log it.")),
+        (String(localized: "Stay topped up"), String(localized: "Have a glass and log it in a tap.")),
+        (String(localized: "Drink up"), String(localized: "A glass of water, then log it in Leanrrr.")),
+        (String(localized: "Hydration check"), String(localized: "Water time. It takes a second to log."))]
 
     /// The wording for one water reminder. Consecutive days differ, and so do neighbouring reminders on the same day.
     nonisolated static func waterMessage(on date: Date, slot: Int, calendar: Calendar = .current) -> (title: String, body: String) {
@@ -254,7 +254,7 @@ import UserNotifications
             }
             if let weekly {
                 let content = UNMutableNotificationContent()
-                content.title = "Your week in Leanrrr"
+                content.title = String(localized: "Your week in Leanrrr")
                 content.body = weekly.text
                 content.sound = .default
                 let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: weekly.date)

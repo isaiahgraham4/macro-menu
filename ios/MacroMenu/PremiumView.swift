@@ -4,15 +4,15 @@ import StoreKit
 /// What Premium includes. Kept in one place so the paywall and the locked screens say the same thing.
 enum PremiumFeatures {
     static let all: [(symbol: String, title: String, detail: String)] = [
-        ("menucard", "Scan a menu", "Photograph any menu and see estimated calories and macros for each dish, then log it."),
-        ("calendar.badge.plus", "Plan ahead", "Plan tomorrow's meals now and tick them off with one tap when you eat them."),
-        ("link", "Import recipes", "Paste a recipe's link and save it with the site's nutrition per serving, or build it from its ingredients."),
-        ("paintpalette", "App colours", "Pick a preset or any colour you like for buttons, tabs and progress bars."),
-        ("swatchpalette", "Colour packs", "Matching sets of app icon, app colour, macro colours and background tint, from Warm to Ocean."),
-        ("app.badge", "App icons", "More icon packs for your Home Screen."),
-        ("chart.bar.fill", "Macro colours", "Pick any colour for protein, carbs and fat, in the app and widgets."),
-        ("square.grid.2x2", "Two more widgets", "Calories & macros, and All targets."),
-        ("bell.badge", "Meal and water reminders", "Choose which meals remind you, and when, pick when your weekly review arrives, and get nudged to drink water."),
+        ("menucard", String(localized: "Scan a menu"), String(localized: "Photograph any menu and see estimated calories and macros for each dish, then log it.")),
+        ("calendar.badge.plus", String(localized: "Plan ahead"), String(localized: "Plan tomorrow's meals now and tick them off with one tap when you eat them.")),
+        ("link", String(localized: "Import recipes"), String(localized: "Paste a recipe's link and save it with the site's nutrition per serving, or build it from its ingredients.")),
+        ("paintpalette", String(localized: "App colours"), String(localized: "Pick a preset or any colour you like for buttons, tabs and progress bars.")),
+        ("swatchpalette", String(localized: "Colour packs"), String(localized: "Matching sets of app icon, app colour, macro colours and background tint, from Warm to Ocean.")),
+        ("app.badge", String(localized: "App icons"), String(localized: "More icon packs for your Home Screen.")),
+        ("chart.bar.fill", String(localized: "Macro colours"), String(localized: "Pick any colour for protein, carbs and fat, in the app and widgets.")),
+        ("square.grid.2x2", String(localized: "Two more widgets"), String(localized: "Calories & macros, and All targets.")),
+        ("bell.badge", String(localized: "Meal and water reminders"), String(localized: "Choose which meals remind you, and when, pick when your weekly review arrives, and get nudged to drink water.")),
     ]
 }
 
@@ -104,7 +104,7 @@ struct PremiumView: View {
 
 /// A row that tells a locked user what Premium adds and opens the Premium screen. Shows nothing once they have it.
 struct PremiumPromptRow: View {
-    var message = "Part of Even Leanrrr."
+    var message = String(localized: "Part of Even Leanrrr.")
     @State private var showing = false
     var body: some View {
         if !Premium.isUnlocked {

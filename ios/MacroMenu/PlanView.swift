@@ -34,11 +34,11 @@ struct PlanView: View {
             Section {
                 VStack(spacing: 12) {
                     if let cal = goals.values["cal"] {
-                        EatenPlannedBar(label: "Calories", eaten: eaten.cal, planned: planned.cal, target: cal, unit: "Cal", minimum: false, colour: .accentColor)
+                        EatenPlannedBar(label: String(localized: "Calories"), eaten: eaten.cal, planned: planned.cal, target: cal, unit: String(localized: "Cal", comment: "Abbreviation for calories"), minimum: false, colour: .accentColor)
                     }
                     ForEach(Self.macros, id: \.key) { macro in
                         if let target = goals.values[macro.key] {
-                            EatenPlannedBar(label: macro.label, eaten: eaten.value(macro.key), planned: planned.value(macro.key), target: target, unit: "g",
+                            EatenPlannedBar(label: macro.label, eaten: eaten.value(macro.key), planned: planned.value(macro.key), target: target, unit: String(localized: "g", comment: "Abbreviation for grams"),
                                             minimum: goals.minimums.contains(macro.key), colour: colour(macro.key))
                         } else {
                             // No target set: still show the day's running total.
@@ -73,7 +73,7 @@ struct PlanView: View {
                 let today = store.data.logs[dayKey(Date())] ?? []
                 if !Calendar.current.isDateInToday(date), !today.isEmpty {
                     Button("Copy today's meals", systemImage: "doc.on.doc") {
-                        store.change(undo: "Copied today's meals") { state in
+                        store.change(undo: String(localized: "Copied today's meals")) { state in
                             for entry in today { MealPlan.add(entry.items, name: entry.name, mealTime: entry.mealTime ?? .snacks, on: key, to: &state) }
                         }
                     }
@@ -89,22 +89,22 @@ struct PlanView: View {
             NavigationStack {
                 BrowseView(pick: { portion in
                     if store.plan([portion], name: portion.food.name, mealTime: meal, on: date) { choosing = nil }
-                }, pickTitle: "Plan for \(meal.title)", quickAddLabel: "Plan").toolbar { Button("Done") { choosing = nil } }
+                }, pickTitle: String(localized: "Plan for \(meal.title)"), quickAddLabel: String(localized: "Plan")).toolbar { Button("Done") { choosing = nil } }
             }
         }
         .sheet(item: $scanning) { meal in
-            BarcodeFoodFlow(savePortion: { store.plan([$0], name: $0.food.name, mealTime: meal, on: date) }, actionTitle: "Plan for \(meal.title)") {
+            BarcodeFoodFlow(savePortion: { store.plan([$0], name: $0.food.name, mealTime: meal, on: date) }, actionTitle: String(localized: "Plan for \(meal.title)"), logs: false) {
                 store.plan([Portion(food: $0)], name: $0.name, mealTime: meal, on: date)
             }
         }
         .sheet(item: $describing) { meal in
             NavigationStack {
-                MealTextView(mealTime: meal, log: { portions, name in store.plan(portions, name: name, mealTime: meal, on: date) }, verb: "Plan")
+                MealTextView(mealTime: meal, log: { portions, name in store.plan(portions, name: name, mealTime: meal, on: date) }, verb: String(localized: "Plan"))
             }
         }
         .confirmationDialog("Clear the plan for \(Self.title(date).lowercased())?", isPresented: $clearing, titleVisibility: .visible) {
             Button("Clear plan", role: .destructive) {
-                store.change(undo: "Cleared your plan") { state in
+                store.change(undo: String(localized: "Cleared your plan")) { state in
                     state.plans?.removeValue(forKey: key)
                     if state.plans?.isEmpty == true { state.plans = nil }
                 }
@@ -112,7 +112,7 @@ struct PlanView: View {
         }
     }
 
-    private static let macros: [(key: String, label: String)] = [("p", "Protein"), ("c", "Carbs"), ("f", "Fat")]
+    private static let macros: [(key: String, label: String)] = [("p", String(localized: "Protein")), ("c", String(localized: "Carbs")), ("f", String(localized: "Fat"))]
 
     private func colour(_ key: String) -> Color {
         MacroColours.colour(key, choices: Premium.macroChoices(proteinColour, carbsColour, fatColour))
@@ -124,16 +124,17 @@ struct PlanView: View {
         var parts: [String] = []
         if let cal = goals.values["cal"] {
             let left = cal - total.cal
-            parts.append(left >= 0 ? "\(left.rounded().number) Cal" : "\(abs(left).rounded().number) Cal over")
+            parts.append(left >= 0 ? String(localized: "\(left.rounded().number) Cal") : String(localized: "\(abs(left).rounded().number) Cal over"))
         }
         for macro in Self.macros {
             guard let target = goals.values[macro.key] else { continue }
             let left = target - total.value(macro.key)
-            parts.append(left >= 0 ? "\(left.rounded().number) g \(macro.label.lowercased())" : "\(abs(left).rounded().number) g \(macro.label.lowercased()) over")
+            parts.append(left >= 0 ? String(localized: "\(left.rounded().number) g \(macro.label.lowercased())") : String(localized: "\(abs(left).rounded().number) g \(macro.label.lowercased()) over"))
         }
         guard !parts.isEmpty else { return "" }
-        let logged = eaten.cal > 0 ? "Counts the \(eaten.cal.rounded().number) Cal you've logged plus \(planned.cal.rounded().number) Cal planned. " : ""
-        return logged + "After this plan: " + parts.joined(separator: ", ") + "."
+        let after = String(localized: "After this plan: \(parts.joined(separator: ", ")).")
+        guard eaten.cal > 0 else { return after }
+        return String(localized: "Counts the \(eaten.cal.rounded().number) Cal you've logged plus \(planned.cal.rounded().number) Cal planned.") + " " + after
     }
 
     private func mealSection(_ meal: MealTime) -> some View {
@@ -188,8 +189,8 @@ struct PlanView: View {
 
     static func title(_ day: Date) -> String {
         let calendar = Calendar.current
-        if calendar.isDateInToday(day) { return "Today" }
-        if calendar.isDateInTomorrow(day) { return "Tomorrow" }
+        if calendar.isDateInToday(day) { return String(localized: "Today") }
+        if calendar.isDateInTomorrow(day) { return String(localized: "Tomorrow") }
         return day.formatted(.dateTime.weekday(.wide).day().month())
     }
 }
@@ -213,7 +214,7 @@ struct PlannedSection: View {
                             }
                             Spacer(minLength: 0)
                             Button {
-                                if store.logPlanned([entry.id], on: date) { store.notice = "Logged \(entry.name)" }
+                                if store.logPlanned([entry.id], on: date) { store.notice = String(localized: "Logged \(entry.name)") }
                             } label: { Image(systemName: "checkmark.circle").font(.title2).frame(width: 44, height: 44).contentShape(Rectangle()) }
                                 .buttonStyle(.borderless).accessibilityLabel("Log \(entry.name)")
                         }
@@ -221,7 +222,7 @@ struct PlannedSection: View {
                     }
                 }
                 if planned.count > 1 {
-                    Button("Log all \(planned.count)") { if store.logPlanned(Set(planned.map(\.id)), on: date) { store.notice = "Logged your plan" } }
+                    Button("Log all \(planned.count)") { if store.logPlanned(Set(planned.map(\.id)), on: date) { store.notice = String(localized: "Logged your plan") } }
                 }
             } header: { Text("Planned") } footer: { Text("Tick a meal when you've eaten it to log it.") }
         }

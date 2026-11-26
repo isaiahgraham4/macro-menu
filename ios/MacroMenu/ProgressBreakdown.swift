@@ -28,7 +28,7 @@ struct ProgressBreakdown: Equatable, Sendable {
         /// Average calories at this meal time, over the days you logged.
         var averageCalories: Double
         var id: String { mealTime?.rawValue ?? "unassigned" }
-        var title: String { mealTime?.title ?? "Unassigned" }
+        var title: String { mealTime?.title ?? String(localized: "Unassigned", comment: "Food not logged to a meal time") }
     }
     struct FoodTotal: Equatable, Sendable, Identifiable {
         var name: String

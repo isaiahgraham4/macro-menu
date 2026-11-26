@@ -63,7 +63,10 @@ struct PhotoStoryEditor: View {
     @State private var pinchStart: PhotoLayout?
     @State private var snap = Snap()
 
-    enum Target: String, CaseIterable { case macros = "Macros", photo = "Photo" }
+    enum Target: String, CaseIterable {
+        case macros = "Macros", photo = "Photo"
+        var title: String { self == .macros ? String(localized: "Macros") : String(localized: "Photo") }
+    }
 
     /// Which centre lines the card is sitting on, shown as guides while dragging.
     struct Snap: Equatable { var x = false; var y = false }
@@ -175,7 +178,7 @@ struct PhotoStoryEditor: View {
     private var controls: some View {
         VStack(spacing: 14) {
             Picker("Move", selection: $target) {
-                ForEach(Target.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                ForEach(Target.allCases, id: \.self) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
 

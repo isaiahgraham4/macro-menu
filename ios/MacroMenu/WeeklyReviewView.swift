@@ -40,7 +40,7 @@ struct WeeklyReviewView: View {
                 if !review.topMeals.isEmpty {
                     Section("Most logged") {
                         ForEach(review.topMeals, id: \.name) { meal in
-                            LabeledContent(meal.name, value: "\(meal.count) times")
+                            LabeledContent(meal.name, value: String(localized: "\(meal.count) times"))
                         }
                     }
                 }
@@ -53,7 +53,7 @@ struct WeeklyReviewView: View {
         }
         .navigationTitle("Your week")
         .sheet(isPresented: $sharing) {
-            if let image { NavigationStack { StoryImagePreview(name: "My week in Leanrrr") { image } } }
+            if let image { NavigationStack { StoryImagePreview(name: String(localized: "My week in Leanrrr")) { image } } }
         }
         .task(id: review) {
             let renderer = ImageRenderer(content: WeeklyReviewCard(review: review)); renderer.scale = 3
@@ -68,29 +68,36 @@ private struct StatGrid: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
         VStack(spacing: 12) {
-          tile("Total calories", "\(review.totalCalories.rounded().number) Cal", review.totalCalorieTarget.map {
-              "Target \($0.rounded().number) Cal over \(review.loggedDays == 7 ? "the week" : review.loggedDays == 1 ? "the day you logged" : "the \(review.loggedDays) days you logged")"
+          tile(String(localized: "Total calories"), String(localized: "\(review.totalCalories.rounded().number) Cal"), review.totalCalorieTarget.map {
+              review.loggedDays == 7 ? String(localized: "Target \($0.rounded().number) Cal over the week")
+                  : review.loggedDays == 1 ? String(localized: "Target \($0.rounded().number) Cal over the day you logged")
+                  : String(localized: "Target \($0.rounded().number) Cal over the \(review.loggedDays) days you logged")
           })
           LazyVGrid(columns: typeSize.isAccessibilitySize ? [GridItem(.flexible())] : [GridItem(.flexible(), spacing: 12), GridItem(.flexible())], spacing: 12) {
-            tile("Days logged", "\(review.loggedDays) of 7", nil)
-            tile("Avg calories", review.averageCalories.map { "\($0.rounded().number)" } ?? "–",
-                 review.calorieTarget.map { "Target \($0.rounded().number) Cal" })
-            tile("Avg protein", review.averageProtein.map { "\($0.rounded().number) g" } ?? "–",
-                 review.proteinTarget.map { "Target \($0.rounded().number) g" })
-            tile("Protein hit", review.proteinTarget == nil ? "–" : "\(review.proteinDays) \(review.proteinDays == 1 ? "day" : "days")", "At or above target")
-            tile("Calories on target", review.calorieTarget == nil ? "–" : "\(review.calorieDays) \(review.calorieDays == 1 ? "day" : "days")", "At or under target")
-            tile("Avg fibre", review.fibre.average.map { "\($0.rounded().number) g" } ?? "–", nutrientDetail(review.fibre, unit: "g"))
-            tile("Avg sodium", review.sodium.average.map { "\($0.rounded().number) mg" } ?? "–", nutrientDetail(review.sodium, unit: "mg"))
-            tile("Weight trend", review.weightChange.map { "\(WeeklyReview.signed($0)) kg" } ?? "–",
-                 review.trendWeight.map { "Now \($0.number) kg" } ?? "Weigh in to see it")
+            tile(String(localized: "Days logged"), String(localized: "\(review.loggedDays) of 7"), nil)
+            tile(String(localized: "Avg calories"), review.averageCalories.map { "\($0.rounded().number)" } ?? "–",
+                 review.calorieTarget.map { String(localized: "Target \($0.rounded().number) Cal") })
+            tile(String(localized: "Avg protein"), review.averageProtein.map { String(localized: "\($0.rounded().number) g") } ?? "–",
+                 review.proteinTarget.map { String(localized: "Target \($0.rounded().number) g") })
+            tile(String(localized: "Protein hit"), review.proteinTarget == nil ? "–" : String(localized: "\(review.proteinDays) days"), String(localized: "At or above target"))
+            tile(String(localized: "Calories on target"), review.calorieTarget == nil ? "–" : String(localized: "\(review.calorieDays) days"), String(localized: "At or under target"))
+            tile(String(localized: "Avg fibre"), review.fibre.average.map { String(localized: "\($0.rounded().number) g") } ?? "–", nutrientDetail(review.fibre, unit: String(localized: "g", comment: "Abbreviation for grams")))
+            tile(String(localized: "Avg sodium"), review.sodium.average.map { String(localized: "\($0.rounded().number) mg") } ?? "–", nutrientDetail(review.sodium, unit: String(localized: "mg", comment: "Abbreviation for milligrams")))
+            tile(String(localized: "Weight trend"), review.weightChange.map { String(localized: "\(WeeklyReview.signed($0)) kg") } ?? "–",
+                 review.trendWeight.map { String(localized: "Now \($0.number) kg") } ?? String(localized: "Weigh in to see it"))
           }
         }.padding(.vertical, 4)
     }
     /// "Target 25 g · 4 of 6 days", or why there's no figure.
     private func nutrientDetail(_ week: WeeklyReview.NutrientWeek, unit: String) -> String {
-        guard week.average != nil else { return "Not every food you logged lists it" }
-        let label = week.targetIsGuide ? "Guide" : "Target"
-        return "\(label) \(week.isMinimum ? "" : "≤ ")\(week.target.rounded().number) \(unit) · \(week.countedDays) of \(week.loggedDays) \(week.loggedDays == 1 ? "day" : "days")"
+        guard week.average != nil else { return String(localized: "Not every food you logged lists it") }
+        let target = week.target.rounded().number, counted = week.countedDays, logged = week.loggedDays
+        switch (week.targetIsGuide, week.isMinimum) {
+        case (true, true): return String(localized: "Guide \(target) \(unit) · \(counted) of \(logged) days")
+        case (true, false): return String(localized: "Guide ≤ \(target) \(unit) · \(counted) of \(logged) days")
+        case (false, true): return String(localized: "Target \(target) \(unit) · \(counted) of \(logged) days")
+        case (false, false): return String(localized: "Target ≤ \(target) \(unit) · \(counted) of \(logged) days")
+        }
     }
     private func tile(_ title: String, _ value: String, _ detail: String?) -> some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -117,7 +124,7 @@ struct WeeklyReviewCard: View {
             }
             StatGrid(review: review)
             if !review.topMeals.isEmpty {
-                Text("Most logged: " + review.topMeals.map(\.name).joined(separator: ", ")).font(.roboto(.subheadline))
+                Text("Most logged: \(review.topMeals.map(\.name).joined(separator: ", "))").font(.roboto(.subheadline))
             }
         }.padding(28).frame(width: 390).background(.white).foregroundStyle(.black).environment(\.colorScheme, .light)
     }

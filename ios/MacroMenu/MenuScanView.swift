@@ -28,6 +28,13 @@ struct MenuScanView: View {
     private enum Order: String, CaseIterable, Identifiable {
         case menu = "Menu", protein = "Protein", lightest = "Lightest"
         var id: Self { self }
+        var title: String {
+            switch self {
+            case .menu: String(localized: "Menu", comment: "Sort order: as on the menu")
+            case .protein: String(localized: "Protein", comment: "Sort order: most protein first")
+            case .lightest: String(localized: "Lightest", comment: "Sort order: fewest calories first")
+            }
+        }
     }
 
     @State private var phase = Phase.choosing
@@ -83,7 +90,7 @@ struct MenuScanView: View {
                 for item in items {
                     if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) { picked.append(image) }
                 }
-                if picked.isEmpty { phase = .failed("Those photos couldn't be opened. Try others."); pages = []; return }
+                if picked.isEmpty { phase = .failed(String(localized: "Those photos couldn't be opened. Try others.")); pages = []; return }
                 read(picked)
             }
         }
@@ -139,7 +146,7 @@ struct MenuScanView: View {
 
     @ViewBuilder private var results: some View {
         Section {
-            Picker("Order", selection: $order) { ForEach(Order.allCases) { Text($0.rawValue).tag($0) } }
+            Picker("Order", selection: $order) { ForEach(Order.allCases) { Text($0.title).tag($0) } }
                 .pickerStyle(.segmented)
             if let left = Assistant.leftText(store.data, goals: store.goals) {
                 Label("Left today: \(left)", systemImage: "fork.knife").font(.roboto(.subheadline))
@@ -157,12 +164,13 @@ struct MenuScanView: View {
 
     /// How many dishes, from where, and how far to trust them.
     private var summary: String {
-        let place = restaurant.map { " at \($0)" } ?? ""
-        let count = "\(rows.count) \(rows.count == 1 ? "dish" : "dishes")\(place)."
+        let count = rows.count
         if rows.contains(where: { $0.estimate?.basis == .official }), rows.allSatisfy({ $0.estimate?.basis == .official || $0.estimate == nil }) {
-            return "\(count) These are the restaurant's own figures."
+            if let restaurant { return String(localized: "\(count) dishes at \(restaurant). These are the restaurant's own figures.") }
+            return String(localized: "\(count) dishes. These are the restaurant's own figures.")
         }
-        return "\(count) Figures are estimates of a typical serve and can be well off, so tap a dish to see what's counted. Allergens aren't checked: ask the restaurant."
+        if let restaurant { return String(localized: "\(count) dishes at \(restaurant). Figures are estimates of a typical serve and can be well off, so tap a dish to see what's counted. Allergens aren't checked: ask the restaurant.") }
+        return String(localized: "\(count) dishes. Figures are estimates of a typical serve and can be well off, so tap a dish to see what's counted. Allergens aren't checked: ask the restaurant.")
     }
 
     private var groups: [(title: String, rows: [Row])] {
@@ -171,12 +179,13 @@ struct MenuScanView: View {
             let sorted = order == .protein
                 ? known.sorted { ($0.total?.p ?? 0) > ($1.total?.p ?? 0) }
                 : known.sorted { ($0.total?.cal ?? 0) < ($1.total?.cal ?? 0) }
-            let title = order == .protein ? "Most protein" : "Fewest calories"
-            return [(title, sorted)] + (rows.count > known.count ? [("No estimate", rows.filter { $0.estimate == nil })] : [])
+            let title = order == .protein ? String(localized: "Most protein") : String(localized: "Fewest calories")
+            return [(title, sorted)] + (rows.count > known.count ? [(String(localized: "No estimate"), rows.filter { $0.estimate == nil })] : [])
         }
+        let fallback = String(localized: "Menu", comment: "Heading for dishes with no menu section")
         var titles: [String] = []
-        for row in rows where !titles.contains(row.dish.section ?? "Menu") { titles.append(row.dish.section ?? "Menu") }
-        return titles.map { title in (title, rows.filter { ($0.dish.section ?? "Menu") == title }) }
+        for row in rows where !titles.contains(row.dish.section ?? fallback) { titles.append(row.dish.section ?? fallback) }
+        return titles.map { title in (title, rows.filter { ($0.dish.section ?? fallback) == title }) }
     }
 
     private func rowView(_ row: Row) -> some View {
@@ -243,7 +252,7 @@ struct MenuScanView: View {
                 phase = .done
                 await refine()
             } catch {
-                phase = .failed("Couldn't read this menu. Try another photo.")
+                phase = .failed(String(localized: "Couldn't read this menu. Try another photo."))
             }
         }
     }
@@ -329,7 +338,7 @@ private struct MenuDishDetail: View {
                     row.estimate = MenuEstimate(components: [MenuComponent(food: portion.food, quantity: portion.quantity)], basis: .chosen)
                     row.size = .regular
                     searching = false
-                }, pickTitle: "Use this", initialSearch: row.dish.name)
+                }, pickTitle: String(localized: "Use this"), initialSearch: row.dish.name)
                 .toolbar { Button("Done") { searching = false } }
             }
         }
@@ -342,7 +351,8 @@ private struct MenuDishDetail: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(component?.food.name ?? "").font(.roboto(.subheadline))
                 if let component {
-                    Text("\(component.grams.map { "\(($0 * scale).rounded().number) g · " } ?? "")\((component.food.cal * component.quantity * scale).rounded().number) Cal")
+                    let cal = (component.food.cal * component.quantity * scale).rounded().number
+                    Text(component.grams.map { String(localized: "\(($0 * scale).rounded().number) g · \(cal) Cal") } ?? String(localized: "\(cal) Cal"))
                         .font(.roboto(.caption)).foregroundStyle(.secondary)
                 }
             }
@@ -351,9 +361,9 @@ private struct MenuDishDetail: View {
 
     /// "Typical serve. Could be about 640 to 960 Cal."
     private func rangeText(_ total: Nutrition, _ estimate: MenuEstimate) -> String {
-        guard estimate.spread > 0 else { return estimate.label + "." }
+        guard estimate.spread > 0 else { return String(localized: "\(estimate.label).") }
         func nearest(_ value: Double) -> String { ((value / 10).rounded() * 10).number }
-        return "\(estimate.label). Could be about \(nearest(total.cal * (1 - estimate.spread))) to \(nearest(total.cal * (1 + estimate.spread))) Cal, depending on the kitchen."
+        return String(localized: "\(estimate.label). Could be about \(nearest(total.cal * (1 - estimate.spread))) to \(nearest(total.cal * (1 + estimate.spread))) Cal, depending on the kitchen.")
     }
 
     private func rework() {

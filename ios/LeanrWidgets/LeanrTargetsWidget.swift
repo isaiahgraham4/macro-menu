@@ -37,10 +37,10 @@ struct TargetsProvider: TimelineProvider {
         var snapshot = WidgetCalories(target: 2200, dailyCalories: [key: 1350])
         snapshot.premiumUnlocked = true
         snapshot.nutrientTargets = [
-            WidgetNutrientTarget(id: "p", name: "Protein", unit: "g", target: 150, minimum: true),
-            WidgetNutrientTarget(id: "c", name: "Carbs", unit: "g", target: 250, minimum: false),
-            WidgetNutrientTarget(id: "f", name: "Fat", unit: "g", target: 70, minimum: false),
-            WidgetNutrientTarget(id: "fibre", name: "Fibre", unit: "g", target: 30, minimum: true)
+            WidgetNutrientTarget(id: "p", name: String(localized: "Protein"), unit: String(localized: "g", comment: "Abbreviation for grams"), target: 150, minimum: true),
+            WidgetNutrientTarget(id: "c", name: String(localized: "Carbs"), unit: String(localized: "g", comment: "Abbreviation for grams"), target: 250, minimum: false),
+            WidgetNutrientTarget(id: "f", name: String(localized: "Fat"), unit: String(localized: "g", comment: "Abbreviation for grams"), target: 70, minimum: false),
+            WidgetNutrientTarget(id: "fibre", name: String(localized: "Fibre"), unit: String(localized: "g", comment: "Abbreviation for grams"), target: 30, minimum: true)
         ]
         snapshot.dailyNutrients = [key: ["p": 95, "c": 130, "f": 50, "fibre": 18]]
         return CaloriesEntry(date: date, calories: snapshot)
@@ -144,7 +144,15 @@ struct TargetsWidgetView: View {
                 .tint(["p", "c", "f"].contains(target.id) ? MacroColours.colour(target.id, choices: entry.calories?.macroColours ?? [:]) : accent)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(target.name): \(number(value)) \(target.unit)\(incomplete ? ", partial total" : ""). Target \(target.minimum ? "at least" : "at most") \(number(target.target)) \(target.unit).\(status.spoken)")
+        .accessibilityLabel(nutrientSpoken(target, value: value, incomplete: incomplete) + status.spoken)
+    }
+
+    private func nutrientSpoken(_ target: WidgetNutrientTarget, value: Double, incomplete: Bool) -> String {
+        let reading = incomplete ? String(localized: "\(target.name): \(number(value)) \(target.unit), partial total.")
+            : String(localized: "\(target.name): \(number(value)) \(target.unit).")
+        let goal = target.minimum ? String(localized: "Target at least \(number(target.target)) \(target.unit).")
+            : String(localized: "Target at most \(number(target.target)) \(target.unit).")
+        return reading + " " + goal
     }
 
     private func number(_ value: Double) -> String {

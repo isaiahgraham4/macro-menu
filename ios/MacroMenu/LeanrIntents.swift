@@ -55,9 +55,9 @@ struct LogUsualMealIntent: AppIntent {
         }
         await AppServices.health.finishPending()
         let total = Nutrition(usual.items)
-        var text = "Logged \(usual.name) to \(mealTime.title.lowercased()): \(total.cal.rounded().number) Cal, \(total.p.number) g protein."
+        var text = String(localized: "Logged \(usual.name) to \(mealTime.title.lowercased()): \(total.cal.rounded().number) Cal, \(total.p.number) g protein.")
         if let left = Assistant.remaining(store.data, goals: store.goals).calories {
-            text += left >= 0 ? " \(left.rounded().number) Cal left today." : " That's \(abs(left).rounded().number) Cal over today's target."
+            text += " " + (left >= 0 ? String(localized: "\(left.rounded().number) Cal left today.") : String(localized: "That's \(abs(left).rounded().number) Cal over today's target."))
         }
         return .result(dialog: "\(text)")
     }
@@ -95,7 +95,9 @@ struct FoodEntity: AppEntity {
     }
     @MainActor init(_ food: Food, store: AppStore) {
         id = food.id; name = food.name
-        detail = "\(food.cal.rounded().number) Cal · \(food.p.number) g protein · \(store.chainName(food.chain))\(food.serve.isEmpty ? "" : " · " + food.serve)"
+        let cal = food.cal.rounded().number, protein = food.p.number, place = store.chainName(food.chain)
+        detail = food.serve.isEmpty ? String(localized: "\(cal) Cal · \(protein) g protein · \(place)")
+            : String(localized: "\(cal) Cal · \(protein) g protein · \(place) · \(food.serve)")
     }
     @MainActor static func food(_ id: String) -> Food? { AppServices.store.foods.first { $0.id == id } }
 }

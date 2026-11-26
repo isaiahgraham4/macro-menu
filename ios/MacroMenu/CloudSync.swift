@@ -68,14 +68,14 @@ final class CloudSync {
             if changedWhileSyncing { changedWhileSyncing = false; UserDefaults.standard.set(true, forKey: Self.dirtyKey); schedule(after: 2) }
         }
         guard let file = await Self.fileURL() else {
-            problem = "Sign in to iCloud and turn on iCloud Drive in the Settings app to sync."; return
+            problem = String(localized: "Sign in to iCloud and turn on iCloud Drive in the Settings app to sync."); return
         }
         let remote: Snapshot?
         do { remote = try await Self.read(file) }
         catch is NotDownloaded {
             // The iCloud copy is there but not on this device yet. Uploading now could replace it, so try again later.
-            problem = "Waiting for your iCloud copy to download."; schedule(after: 30); return
-        } catch { problem = "Couldn’t read your iCloud copy. \(error.localizedDescription)"; return }
+            problem = String(localized: "Waiting for your iCloud copy to download."); schedule(after: 30); return
+        } catch { problem = String(localized: "Couldn’t read your iCloud copy. \(error.localizedDescription)"); return }
         // Sync was turned off (Delete all my data) while iCloud was being read: take nothing in and upload nothing.
         guard enabled else { return }
         // Read only now: a change saved while the iCloud copy was being read must be merged, not replaced by it.
@@ -93,12 +93,12 @@ final class CloudSync {
                 var merged = AppStore.merged(store.data, remote.data)
                 if let base = Self.readBase() { merged = AppStore.keepingLocalEdits(merged, local: store.data, base: base) }
                 merged.tray = store.data.tray
-                guard store.applySynced(merged) else { problem = "Couldn’t save synced data on this device."; return }
+                guard store.applySynced(merged) else { problem = String(localized: "Couldn’t save synced data on this device."); return }
                 upload = merged
             } else {
                 // The meal being built stays on each device.
                 var incoming = remote.data.keepingHealthWeights(from: store.data); incoming.tray = store.data.tray
-                guard store.applySynced(incoming) else { problem = "Couldn’t save synced data on this device."; return }
+                guard store.applySynced(incoming) else { problem = String(localized: "Couldn’t save synced data on this device."); return }
                 Self.saveBase(remote.data)
                 defaults.set(remote.modified, forKey: Self.remoteKey)
                 lastSynced = remote.modified; problem = nil
@@ -114,7 +114,7 @@ final class CloudSync {
         // a change from another device and the next sync merges it back in, undoing deletions.
         // Weights read from Apple Health stay on the device (Apple's rule for HealthKit data).
         let snapshot = Snapshot(modified: Date(timeIntervalSince1970: Date().timeIntervalSince1970.rounded(.down)), data: upload.forICloud)
-        do { try await Self.write(snapshot, to: file) } catch { problem = "Couldn’t upload to iCloud. \(error.localizedDescription)"; return }
+        do { try await Self.write(snapshot, to: file) } catch { problem = String(localized: "Couldn’t upload to iCloud. \(error.localizedDescription)"); return }
         Self.saveBase(snapshot.data)
         defaults.set(snapshot.modified, forKey: Self.remoteKey)
         defaults.set(false, forKey: Self.dirtyKey)

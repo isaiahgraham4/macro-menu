@@ -53,7 +53,7 @@ enum Insights {
         let weekday = days.filter { !calendar.isDateInWeekend($0.date) }.map(\.calories)
         guard weekend.count >= 2, weekday.count >= 3, let a = average(weekend), let b = average(weekday), abs(a - b) >= weekendGap else { return nil }
         return Insight(id: "weekends", systemImage: "calendar",
-                       text: "Weekends average \(calories(abs(a - b))) Cal \(a > b ? "more" : "less") than weekdays.", strength: abs(a - b) / 100)
+                       text: a > b ? String(localized: "Weekends average \(calories(abs(a - b))) Cal more than weekdays.") : String(localized: "Weekends average \(calories(abs(a - b))) Cal less than weekdays."), strength: abs(a - b) / 100)
     }
 
     /// How often protein is hit with and without breakfast, once there are three of each and they're 20 points apart.
@@ -66,7 +66,7 @@ enum Insights {
         let b = Double(without.filter { $0.hitProtein == true }.count) / Double(without.count)
         guard abs(a - b) >= 0.2 else { return nil }
         return Insight(id: "breakfast", systemImage: "sunrise",
-                       text: "Days you log breakfast, you hit your protein target \(percent(a)) of the time, against \(percent(b)) without.",
+                       text: String(localized: "Days you log breakfast, you hit your protein target \(percent(a)) of the time, against \(percent(b)) without."),
                        strength: abs(a - b) * 10)
     }
 
@@ -79,7 +79,7 @@ enum Insights {
               top.value - overall >= 250 else { return nil }
         let name = calendar.standaloneWeekdaySymbols[top.key - 1]
         return Insight(id: "weekday", systemImage: "chart.bar",
-                       text: "\(name)s are your biggest day, averaging \(calories(top.value)) Cal.", strength: (top.value - overall) / 120)
+                       text: String(localized: "\(name)s are your biggest day, averaging \(calories(top.value)) Cal.", comment: "The first value is a weekday name; the s makes it plural in English"), strength: (top.value - overall) / 120)
     }
 
     /// The share of calories eaten after 8 pm, when it's a quarter or more.
@@ -90,7 +90,7 @@ enum Insights {
         let late = entries.filter { calendar.component(.hour, from: $0.time) >= 20 }.reduce(0) { $0 + Nutrition($1.items).cal }
         let share = late / total
         guard share >= 0.25 else { return nil }
-        return Insight(id: "late", systemImage: "moon", text: "\(percent(share)) of your calories come after 8 pm.", strength: share * 8)
+        return Insight(id: "late", systemImage: "moon", text: String(localized: "\(percent(share)) of your calories come after 8 pm."), strength: share * 8)
     }
 
     /// Days with something from a restaurant against days without, once there are three of each and 200 Cal between them.
@@ -99,7 +99,7 @@ enum Insights {
         let with = days.filter(fromRestaurant).map(\.calories), without = days.filter { !fromRestaurant($0) }.map(\.calories)
         guard with.count >= 3, without.count >= 3, let a = average(with), let b = average(without), abs(a - b) >= 200 else { return nil }
         return Insight(id: "takeaway", systemImage: "takeoutbag.and.cup.and.straw",
-                       text: "Days with takeaway average \(calories(abs(a - b))) Cal \(a > b ? "more" : "less") than days without.", strength: abs(a - b) / 100)
+                       text: a > b ? String(localized: "Days with takeaway average \(calories(abs(a - b))) Cal more than days without.") : String(localized: "Days with takeaway average \(calories(abs(a - b))) Cal less than days without."), strength: abs(a - b) / 100)
     }
 
     /// A food that turns up on at least half the days over the calorie target, and more often than on the other days.
@@ -116,7 +116,7 @@ enum Insights {
               let display = over.flatMap({ $0.entries.flatMap(\.items) }).first(where: { $0.food.name.lowercased() == best.name })?.food.name else { return nil }
         let count = over.filter { $0.entries.flatMap(\.items).contains { $0.food.name.lowercased() == best.name } }.count
         return Insight(id: "over-food", systemImage: "exclamationmark.circle",
-                       text: "\(display) is on \(count) of the \(over.count) days you went over your calories.", strength: (best.over - best.under) * 9)
+                       text: String(localized: "\(display) is on \(count) of the \(over.count) days you went over your calories."), strength: (best.over - best.under) * 9)
     }
 
     /// A meal that brings little protein, when protein is a target and the meal's been logged on at least three days.
@@ -131,6 +131,6 @@ enum Insights {
         }
         guard meals.count >= 2, let low = meals.min(by: { $0.1 < $1.1 }), low.1 < 20 else { return nil }
         return Insight(id: "low-protein", systemImage: "fork.knife",
-                       text: "\(low.0.title) brings you \(low.1.rounded().number) g of protein on average, your lowest meal.", strength: (20 - low.1) / 4)
+                       text: String(localized: "\(low.0.title) brings you \(low.1.rounded().number) g of protein on average, your lowest meal."), strength: (20 - low.1) / 4)
     }
 }

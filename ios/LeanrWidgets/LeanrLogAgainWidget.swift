@@ -30,9 +30,9 @@ struct LogAgainProvider: TimelineProvider {
         let now = Date()
         var snapshot = WidgetCalories(target: 2200, dailyCalories: [WidgetCalories.dayKey(now): 1350])
         snapshot.quickLogOptions = [
-            WidgetQuickLog(id: "usual:\(MealSlot.at(now))", name: "Oats with berries", calories: 420, mealTime: MealSlot.at(now)),
+            WidgetQuickLog(id: "usual:\(MealSlot.at(now))", name: String(localized: "Oats with berries", comment: "Example food in the widget gallery"), calories: 420, mealTime: MealSlot.at(now)),
             WidgetQuickLog(id: "pin:example-1", name: "Zinger Burger", calories: 448),
-            WidgetQuickLog(id: "pin:example-2", name: "Protein shake", calories: 210)
+            WidgetQuickLog(id: "pin:example-2", name: String(localized: "Protein shake", comment: "Example food in the widget gallery"), calories: 210)
         ]
         return CaloriesEntry(date: now, calories: snapshot)
     }
@@ -66,10 +66,20 @@ struct LogAgainWidgetView: View {
     private func logged(_ option: WidgetQuickLog) -> Bool { option.lastLogged == today }
     private func calories(_ option: WidgetQuickLog) -> String { option.calories.formatted(.number.precision(.fractionLength(0))) }
     private func detail(_ option: WidgetQuickLog) -> String {
-        option.isUsual ? "Usual \(option.mealTime ?? "meal")" : "Pinned"
+        guard option.isUsual else { return String(localized: "Pinned", comment: "Log again widget: a pinned food") }
+        switch option.mealTime {
+        case "breakfast"?: return String(localized: "Usual breakfast")
+        case "lunch"?: return String(localized: "Usual lunch")
+        case "dinner"?: return String(localized: "Usual dinner")
+        case "snacks"?: return String(localized: "Usual snacks")
+        case nil: return String(localized: "Usual meal")
+        case let other?: return String(localized: "Usual \(other)")
+        }
     }
     private func label(_ option: WidgetQuickLog) -> String {
-        "Log \(option.name), \(calories(option)) calories\(logged(option) ? ". Already logged today" : "")"
+        logged(option)
+            ? String(localized: "Log \(option.name), \(calories(option)) calories. Already logged today")
+            : String(localized: "Log \(option.name), \(calories(option)) calories")
     }
 
     private func circular(_ option: WidgetQuickLog) -> some View {

@@ -140,14 +140,14 @@ extension Food {
                 else { result.nut?.removeValue(forKey: key) }
             }
             if let price = result.price, let delta = ownAdjustment.price { result.price = max(0,price + delta * sign) } else { result.price = nil }
-            names.append((subtract ? "Without " : "Extra ") + ownAdjustment.name)
+            names.append(subtract ? String(localized: "Without \(ownAdjustment.name)", comment: "A food with another food taken off") : String(localized: "Extra \(ownAdjustment.name)", comment: "A food with another food added"))
         }
         if !names.isEmpty {
             result.kj = max(0,result.kj); result.cal = (result.kj / 4.184).rounded(); result.p = max(0,result.p)
             result.c = result.c.map { max(0,$0) }; result.f = result.f.map { max(0,$0) }
             result.nut = result.nut?.mapValues { max(0,$0) }
             result.name = custom.isEmpty ? name + " · " + names.joined(separator: ", ") : custom
-            result.note = "Based on \(name). " + names.joined(separator: ", ")
+            result.note = String(localized: "Based on \(name). \(names.joined(separator: ", "))", comment: "Note on a customised food: the original item, then the changes")
             result.modifiers = nil
         }
         return result
@@ -237,11 +237,18 @@ struct Nutrition: Sendable {
     func value(_ key: String) -> Double { ["cal":cal,"p":p,"c":c,"f":f][key] ?? nut[key] ?? 0 }
     func isPartial(_ key: String) -> Bool { key == "c" ? missingCarbs : key == "f" ? missingFat : partial.contains(key) }
     var text: String {
-        "\(cal.number) Cal (\(kj.number) kJ) · Protein \(p.number) g · Carbs \(c.number)\(missingCarbs ? "+" : "") g · Fat \(f.number)\(missingFat ? "+" : "") g"
+        let carbsMark = missingCarbs ? "+" : "", fatMark = missingFat ? "+" : ""
+        return String(localized: "\(cal.number) Cal (\(kj.number) kJ) · Protein \(p.number) g · Carbs \(c.number)\(carbsMark) g · Fat \(f.number)\(fatMark) g", comment: "A food's energy and macros; + marks a total missing some foods' figures")
     }
     var priceText: String {
-        if price == 0 && missingPrice { return "Price unavailable" }
-        return (fromPrice ? "From " : "") + price.formatted(.currency(code: "AUD")) + (missingPrice ? "+ (partial)" : "")
+        if price == 0 && missingPrice { return String(localized: "Price unavailable") }
+        let amount = price.formatted(.currency(code: "AUD"))
+        switch (fromPrice, missingPrice) {
+        case (true, true): return String(localized: "From \(amount)+ (partial)", comment: "Price of a meal")
+        case (true, false): return String(localized: "From \(amount)", comment: "Price of a meal")
+        case (false, true): return String(localized: "\(amount)+ (partial)", comment: "Price of a meal")
+        case (false, false): return amount
+        }
     }
     func food(name: String, servings: Double, ingredients: [Portion]? = nil) -> Food {
         Food(name: name, kj: kj / servings, cal: cal / servings, p: p / servings,
@@ -261,7 +268,14 @@ struct SavedMeal: Codable, Identifiable, Hashable, Sendable {
 enum MealTime: String, Codable, CaseIterable, Identifiable, Sendable {
     case breakfast, lunch, dinner, snacks
     var id: Self { self }
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .breakfast: String(localized: "Breakfast", comment: "Meal time")
+        case .lunch: String(localized: "Lunch", comment: "Meal time")
+        case .dinner: String(localized: "Dinner", comment: "Meal time")
+        case .snacks: String(localized: "Snacks", comment: "Meal time")
+        }
+    }
     /// By the clock, using the same hours as the Log again widget.
     static func suggested(at date: Date = Date()) -> MealTime { MealTime(rawValue: MealSlot.at(date)) ?? .snacks }
 }
@@ -283,6 +297,14 @@ struct Goals: Codable, Identifiable, Equatable, Sendable {
     var mealCal = 500.0
     var mealProtein = 40.0
     var isValid: Bool { !name.isEmpty && values.values.allSatisfy { $0.isFinite && $0 > 0 } && mealCal.isFinite && mealCal > 0 && mealProtein.isFinite && mealProtein >= 0 }
+    /// The name as shown: the two names Leanrrr gives a set itself are stored in English and shown in the app's language.
+    var displayName: String {
+        switch name {
+        case "Every day": String(localized: "Every day", comment: "Name of the default target set")
+        case "New targets": String(localized: "New targets", comment: "Name given to a new target set")
+        default: name
+        }
+    }
 }
 struct AppData: Codable, Sendable {
     var version = 2
@@ -347,10 +369,11 @@ struct MenuCatalog: Codable, Sendable {
 }
 
 let nutrientNames: [(key: String, label: String, unit: String)] = [
-    ("cal","Calories","Cal"),("p","Protein","g"),("c","Carbs","g"),("f","Fat","g"),
-    ("sat","Saturated fat","g"),("trans","Trans fat","g"),("sugar","Sugars","g"),("fibre","Fibre","g"),
-    ("sodium","Sodium","mg"),("potassium","Potassium","mg"),("calcium","Calcium","mg"),
-    ("iron","Iron","mg"),("chol","Cholesterol","mg"),("caffeine","Caffeine","mg")]
+    ("cal",String(localized: "Calories"),"Cal"),("p",String(localized: "Protein"),"g"),("c",String(localized: "Carbs"),"g"),("f",String(localized: "Fat"),"g"),
+    ("sat",String(localized: "Saturated fat"),"g"),("trans",String(localized: "Trans fat"),"g"),("sugar",String(localized: "Sugars"),"g"),("fibre",String(localized: "Fibre"),"g"),
+    ("sodium",String(localized: "Sodium"),"mg"),("potassium",String(localized: "Potassium"),"mg"),("calcium",String(localized: "Calcium"),"mg"),
+    ("iron",String(localized: "Iron"),"mg"),("chol",String(localized: "Cholesterol"),"mg"),("caffeine",String(localized: "Caffeine"),"mg")]
+// The units stay as written: LabelParser compares them with the units printed on a label.
 
 extension Double {
     var number: String { formatted(.number.precision(.fractionLength(0...1))) }

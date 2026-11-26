@@ -7,7 +7,7 @@ struct FoodDetailView: View {
     /// One of your own foods or recipes shows its latest figures, so an edit appears here at once.
     var food: Food { initial.chain == "mine" ? (store.data.foods.first { $0.id == initial.id } ?? initial) : initial }
     var pick: ((Portion) -> Void)?
-    var pickTitle = "Use this portion"
+    var pickTitle = String(localized: "Use this portion")
     /// Where the log button goes by default: yesterday instead of today, and a meal other than the one the clock suggests.
     var logYesterday = false
     var logMeal: MealTime?
@@ -18,7 +18,7 @@ struct FoodDetailView: View {
 
     /// `editing` reopens a portion already in a meal or recipe, with its amount and options as they were.
     /// Pass the food from `AppStore.baseFood(for:)`, so a custom order shows its menu item's options.
-    init(food: Food, editing: Portion? = nil, pick: ((Portion) -> Void)? = nil, pickTitle: String = "Use this portion", logYesterday: Bool = false, logMeal: MealTime? = nil) {
+    init(food: Food, editing: Portion? = nil, pick: ((Portion) -> Void)? = nil, pickTitle: String = String(localized: "Use this portion"), logYesterday: Bool = false, logMeal: MealTime? = nil) {
         initial = food; self.pick = pick; self.pickTitle = pickTitle; self.logYesterday = logYesterday; self.logMeal = logMeal
         guard let editing else { return }
         _quantity = State(initialValue: editing.quantity)
@@ -56,10 +56,10 @@ struct FoodDetailView: View {
     var amount: Double { useWeight ? weight / (food.servingWeight?.0 ?? 100) : quantity }
     var portion: Portion { Portion(food: adjusted, quantity: amount) }
     /// "McDonald's", "Hungry Jack's" or "KFC's", for "… energy" and "… figures".
-    var owner: String { let name = store.chainName(food.chain); return name.hasSuffix("'s") || name.hasSuffix("’s") ? name : name + "'s" }
+    var owner: String { store.chainName(food.chain).possessive }
     /// Keeps a shared food as one of your own, so it's yours to edit and doesn't change if they edit theirs.
     private func saveCopy() {
-        if store.saveToMyFoods(food) != nil { store.notice = "Saved to My foods" }
+        if store.saveToMyFoods(food) != nil { store.notice = String(localized: "Saved to My foods") }
     }
     var customized: Bool { changes.values.contains { $0 > 0 } || ownAdjustment != nil }
     var body: some View {
@@ -100,9 +100,9 @@ struct FoodDetailView: View {
                     }.pickerStyle(.segmented)
                         // Start from one serving's weight, so switching doesn't change the portion.
                         .onChange(of: useWeight) { if useWeight { weight = (serving.0 * quantity).tenth } else { quantity = ((weight / serving.0) * 100).rounded() / 100 } }
-                    if useWeight { NumberField(title: "Amount (\(serving.1))", value: $weight) }
-                    else { NumberField(title: "Servings", value: $quantity, places: 2) }
-                } else { NumberField(title: "Servings", value: $quantity, places: 2) }
+                    if useWeight { NumberField(title: String(localized: "Amount (\(serving.1))"), value: $weight) }
+                    else { NumberField(title: String(localized: "Servings"), value: $quantity, places: 2) }
+                } else { NumberField(title: String(localized: "Servings"), value: $quantity, places: 2) }
                 Text("\(amount.number) × \(food.serve)").font(.roboto(.caption)).foregroundStyle(.secondary)
             }
             if food.chain != "mine" && !food.isEveryday && !food.isCommunity {
@@ -136,7 +136,7 @@ struct FoodDetailView: View {
                 }
                 let additions = (food.modifiers ?? []).filter { $0.kind == "f" || $0.kind == "a" }
                 Section {
-                    ForEach([("f","Extra filling"),("a","Extras"),("s","Swaps")], id: \.0) { kind, label in
+                    ForEach([("f", String(localized: "Extra filling")), ("a", String(localized: "Extras")), ("s", String(localized: "Swaps"))], id: \.0) { kind, label in
                         let mods = (food.modifiers ?? []).filter { $0.kind == kind }
                         if !mods.isEmpty {
                             DisclosureGroup(label) {
@@ -157,7 +157,7 @@ struct FoodDetailView: View {
                     }
                     if let ownAdjustment {
                         HStack {
-                            Text((subtract ? "Without " : "Extra ") + ownAdjustment.name)
+                            (subtract ? Text("Without \(ownAdjustment.name)") : Text("Extra \(ownAdjustment.name)"))
                             Spacer()
                             Button("Undo", role: .destructive) { self.ownAdjustment = nil }.buttonStyle(.borderless)
                         }
@@ -208,17 +208,17 @@ struct FoodDetailView: View {
         }
         .confirmationDialog("Why are you reporting it?", isPresented: $reporting, titleVisibility: .visible) {
             ForEach(ShareReportReason.allCases) { reason in
-                Button(reason.rawValue) {
+                Button(reason.title) {
                     Task {
                         let sent = await AppServices.community.report(food, reason: reason)
-                        store.notice = sent ? "Thanks for reporting it. It's hidden for you now." : "It's hidden for you. The report couldn't be sent, so try again later."
+                        store.notice = sent ? String(localized: "Thanks for reporting it. It's hidden for you now.") : String(localized: "It's hidden for you. The report couldn't be sent, so try again later.")
                     }
                     dismiss()
                 }
             }
         } message: { Text("It's hidden for you straight away. Foods reported by several people are hidden for everyone and checked.") }
         .alert("Hide this person's foods?", isPresented: $confirmingHide) {
-            Button("Hide", role: .destructive) { AppServices.community.block(food); store.notice = "You won't see foods from this person."; dismiss() }
+            Button("Hide", role: .destructive) { AppServices.community.block(food); store.notice = String(localized: "You won't see foods from this person."); dismiss() }
             Button("Cancel", role: .cancel) {}
         } message: { Text("You won't see anything they share. Bring them back in Settings → Shared foods.") }
         .navigationTitle("Food details").navigationBarTitleDisplayMode(.inline)
@@ -253,7 +253,8 @@ struct FoodDetailView: View {
                         let suggested = logMeal ?? MealTime.suggested()
                         HStack(spacing: 10) {
                             Button { logPortion(suggested, yesterday: logYesterday) } label: {
-                                Text("Log to \(logYesterday ? "yesterday’s \(suggested.title.lowercased())" : suggested.title) · \(Nutrition([portion]).cal.number) Cal")
+                                (logYesterday ? Text("Log to yesterday’s \(suggested.title.lowercased()) · \(Nutrition([portion]).cal.number) Cal")
+                                    : Text("Log to \(suggested.title) · \(Nutrition([portion]).cal.number) Cal"))
                                     .lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: .infinity)
                             }
                             Menu {
@@ -312,7 +313,7 @@ struct FoodDetailView: View {
     }
     private func saveCustom() {
         var value = adjusted; value.id = UUID().uuidString; value.chain = "mine"
-        if store.saveFood(value) { store.notice = "Custom order saved" }
+        if store.saveFood(value) { store.notice = String(localized: "Custom order saved") }
     }
 }
 

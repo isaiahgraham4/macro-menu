@@ -11,7 +11,7 @@ struct MealTextView: View {
     /// Logs the chosen portions under one name; false if it couldn't be saved.
     let log: (_ portions: [Portion], _ name: String) -> Bool
     /// The button's wording, e.g. "Log" or "Plan".
-    var verb = "Log"
+    var verb = String(localized: "Log")
 
     @State private var text = ""
     @State private var rows: [FoodMatchRow] = []

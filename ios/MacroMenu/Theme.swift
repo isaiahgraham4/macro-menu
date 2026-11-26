@@ -6,7 +6,13 @@ enum AppAppearance: String, CaseIterable, Identifiable {
 
     static let storageKey = "appearance"
     var id: Self { self }
-    var name: String { rawValue.capitalized }
+    var name: String {
+        switch self {
+        case .system: String(localized: "System", comment: "Appearance setting: follow the device")
+        case .light: String(localized: "Light", comment: "Appearance setting")
+        case .dark: String(localized: "Dark", comment: "Appearance setting")
+        }
+    }
     var colorScheme: ColorScheme? {
         switch self {
         case .system: nil
@@ -25,6 +31,27 @@ enum AppIconTheme: String, CaseIterable, Identifiable {
     static let storageKey = "appIcon"
     var id: Self { self }
     var name: String { self == .standard ? "Default" : rawValue.capitalized }
+    /// The name shown in Settings; `name` builds asset names and stays English.
+    var displayName: String {
+        switch self {
+        case .standard: String(localized: "Default", comment: "App icon name")
+        case .anytime: "Anytime"
+        case .revved: "Revved"
+        case .sunshine: "Sunshine"
+        case .berry: String(localized: "Berry", comment: "App icon name")
+        case .cream: String(localized: "Cream", comment: "App icon name")
+        case .crimson: String(localized: "Crimson", comment: "App icon name")
+        case .forest: String(localized: "Forest", comment: "App icon name")
+        case .latte: String(localized: "Latte", comment: "App icon name")
+        case .midnight: String(localized: "Midnight", comment: "App icon name")
+        case .ocean: String(localized: "Ocean", comment: "App icon name")
+        case .plum: String(localized: "Plum", comment: "App icon name")
+        case .sage: String(localized: "Sage", comment: "App icon name")
+        case .slate: String(localized: "Slate", comment: "App icon name")
+        case .terracotta: String(localized: "Terracotta", comment: "App icon name")
+        case .warm: String(localized: "Warm", comment: "App icon name")
+        }
+    }
     var previewAsset: String { "IconPreview\(name)" }
     var alternateName: String? { self == .standard ? nil : "AppIcon\(name)" }
 }
@@ -46,18 +73,18 @@ struct ColourPack: Identifiable, Equatable {
     var isFree: Bool { id == "classic" }
 
     static let all: [ColourPack] = [
-        ColourPack(id: "classic", name: "Classic", detail: "Emerald with blue, orange and red", icon: .standard, accent: .green, protein: .blue, carbs: .orange, fat: .red, paper: .cream),
-        ColourPack(id: "warm", name: "Warm", detail: "Terracotta, ember and toast", icon: .warm, accent: .orange, protein: .red, carbs: .orange, fat: .brown, paper: .peach),
-        ColourPack(id: "crimson", name: "Crimson", detail: "Deep red with pink and plum", icon: .crimson, accent: .red, protein: .pink, carbs: .orange, fat: .purple, paper: .blush),
-        ColourPack(id: "berry", name: "Berry", detail: "Plum, raspberry and blackcurrant", icon: .berry, accent: .purple, protein: .indigo, carbs: .pink, fat: .purple, paper: .lilac),
-        ColourPack(id: "forest", name: "Forest", detail: "Pine, bark and autumn leaves", icon: .forest, accent: .green, protein: .teal, carbs: .brown, fat: .orange, paper: .moss),
-        ColourPack(id: "ocean", name: "Ocean", detail: "Deep blue, sea glass and dusk", icon: .ocean, accent: .blue, protein: .blue, carbs: .teal, fat: .purple, paper: .mist),
-        ColourPack(id: "sage", name: "Sage", detail: "Soft mint, clay and stone", icon: .sage, accent: .mint, protein: .indigo, carbs: .brown, fat: .graphite, paper: .sage),
-        ColourPack(id: "latte", name: "Latte", detail: "Coffee, caramel and steel", icon: .latte, accent: .brown, protein: .brown, carbs: .orange, fat: .graphite, paper: .oat),
-        ColourPack(id: "slate", name: "Slate", detail: "Quiet grey with the classic macro colours", icon: .slate, accent: .graphite, protein: .blue, carbs: .orange, fat: .red, paper: .fog),
-        ColourPack(id: "sunshine", name: "Sunshine", detail: "Black, white and bright orange", icon: .sunshine, accent: .sunshine, protein: .sunshine, carbs: .graphite, fat: .brown, paper: .chalk),
-        ColourPack(id: "revved", name: "Revved", detail: "Red, charcoal and cream", icon: .revved, accent: .revved, protein: .revved, carbs: .graphite, fat: .orange, paper: .linen),
-        ColourPack(id: "anytime", name: "Anytime", detail: "Purple, charcoal and white", icon: .anytime, accent: .anytime, protein: .anytime, carbs: .graphite, fat: .teal, paper: .frost),
+        ColourPack(id: "classic", name: String(localized: "Classic", comment: "Colour pack name"), detail: String(localized: "Emerald with blue, orange and red", comment: "Colour pack description"), icon: .standard, accent: .green, protein: .blue, carbs: .orange, fat: .red, paper: .cream),
+        ColourPack(id: "warm", name: String(localized: "Warm", comment: "Colour pack name"), detail: String(localized: "Terracotta, ember and toast", comment: "Colour pack description"), icon: .warm, accent: .orange, protein: .red, carbs: .orange, fat: .brown, paper: .peach),
+        ColourPack(id: "crimson", name: String(localized: "Crimson", comment: "Colour pack name"), detail: String(localized: "Deep red with pink and plum", comment: "Colour pack description"), icon: .crimson, accent: .red, protein: .pink, carbs: .orange, fat: .purple, paper: .blush),
+        ColourPack(id: "berry", name: String(localized: "Berry", comment: "Colour pack name"), detail: String(localized: "Plum, raspberry and blackcurrant", comment: "Colour pack description"), icon: .berry, accent: .purple, protein: .indigo, carbs: .pink, fat: .purple, paper: .lilac),
+        ColourPack(id: "forest", name: String(localized: "Forest", comment: "Colour pack name"), detail: String(localized: "Pine, bark and autumn leaves", comment: "Colour pack description"), icon: .forest, accent: .green, protein: .teal, carbs: .brown, fat: .orange, paper: .moss),
+        ColourPack(id: "ocean", name: String(localized: "Ocean", comment: "Colour pack name"), detail: String(localized: "Deep blue, sea glass and dusk", comment: "Colour pack description"), icon: .ocean, accent: .blue, protein: .blue, carbs: .teal, fat: .purple, paper: .mist),
+        ColourPack(id: "sage", name: String(localized: "Sage", comment: "Colour pack name"), detail: String(localized: "Soft mint, clay and stone", comment: "Colour pack description"), icon: .sage, accent: .mint, protein: .indigo, carbs: .brown, fat: .graphite, paper: .sage),
+        ColourPack(id: "latte", name: String(localized: "Latte", comment: "Colour pack name"), detail: String(localized: "Coffee, caramel and steel", comment: "Colour pack description"), icon: .latte, accent: .brown, protein: .brown, carbs: .orange, fat: .graphite, paper: .oat),
+        ColourPack(id: "slate", name: String(localized: "Slate", comment: "Colour pack name"), detail: String(localized: "Quiet grey with the classic macro colours", comment: "Colour pack description"), icon: .slate, accent: .graphite, protein: .blue, carbs: .orange, fat: .red, paper: .fog),
+        ColourPack(id: "sunshine", name: "Sunshine", detail: String(localized: "Black, white and bright orange", comment: "Colour pack description"), icon: .sunshine, accent: .sunshine, protein: .sunshine, carbs: .graphite, fat: .brown, paper: .chalk),
+        ColourPack(id: "revved", name: "Revved", detail: String(localized: "Red, charcoal and cream", comment: "Colour pack description"), icon: .revved, accent: .revved, protein: .revved, carbs: .graphite, fat: .orange, paper: .linen),
+        ColourPack(id: "anytime", name: "Anytime", detail: String(localized: "Purple, charcoal and white", comment: "Colour pack description"), icon: .anytime, accent: .anytime, protein: .anytime, carbs: .graphite, fat: .teal, paper: .frost),
     ]
 
     /// The pack whose settings all match what's stored, or nil when the person has mixed their own.
@@ -78,7 +105,22 @@ enum PaperTint: String, CaseIterable, Identifiable {
 
     static let storageKey = "paperTint"
     var id: Self { self }
-    var name: String { rawValue.capitalized }
+    var name: String {
+        switch self {
+        case .cream: String(localized: "Cream", comment: "Background tint name")
+        case .peach: String(localized: "Peach", comment: "Background tint name")
+        case .blush: String(localized: "Blush", comment: "Background tint name")
+        case .lilac: String(localized: "Lilac", comment: "Background tint name")
+        case .moss: String(localized: "Moss", comment: "Background tint name")
+        case .mist: String(localized: "Mist", comment: "Background tint name")
+        case .sage: String(localized: "Sage", comment: "Background tint name")
+        case .oat: String(localized: "Oat", comment: "Background tint name")
+        case .fog: String(localized: "Fog", comment: "Background tint name")
+        case .chalk: String(localized: "Chalk", comment: "Background tint name")
+        case .linen: String(localized: "Linen", comment: "Background tint name")
+        case .frost: String(localized: "Frost", comment: "Background tint name")
+        }
+    }
 
     private var hex: (light: UInt32, dark: UInt32) {
         switch self {

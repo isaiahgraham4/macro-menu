@@ -86,8 +86,10 @@ struct MealPhotoView: View {
                 } else {
                     Section {
                         Text(engine == .appleIntelligence
-                             ? "Named by Apple Intelligence on your \(DeviceName.current). Check each match and how much you had."
-                             : "Named by your \(DeviceName.current)'s built-in image recognition\(engine == .both ? " and Apple Intelligence" : ""). It can't count, so each food is one serving: check the amounts.")
+                             ? String(localized: "Named by Apple Intelligence on your \(DeviceName.current). Check each match and how much you had.")
+                             : engine == .both
+                             ? String(localized: "Named by your \(DeviceName.current)'s built-in image recognition and Apple Intelligence. It can't count, so each food is one serving: check the amounts.")
+                             : String(localized: "Named by your \(DeviceName.current)'s built-in image recognition. It can't count, so each food is one serving: check the amounts."))
                             .font(.roboto(.caption)).foregroundStyle(.secondary)
                     }
                 }
@@ -98,8 +100,8 @@ struct MealPhotoView: View {
                         } else {
                             if row.chosen == nil {
                                 Text(row.seen.reason ?? (row.seen.agreed
-                                     ? "No everyday food matched. These restaurant items have similar names. Pick one only if that's what you had."
-                                     : "Only one of the two readings saw this, so it isn't ticked. Choose it if it's on the plate."))
+                                     ? String(localized: "No everyday food matched. These restaurant items have similar names. Pick one only if that's what you had.")
+                                     : String(localized: "Only one of the two readings saw this, so it isn't ticked. Choose it if it's on the plate.")))
                                     .font(.roboto(.caption)).foregroundStyle(.secondary)
                             }
                             if let note = row.note, row.chosen != nil {
@@ -120,7 +122,7 @@ struct MealPhotoView: View {
                                     .pickerStyle(.segmented)
                                     .accessibilityLabel("Portion size of \(food.name)")
                                 }
-                                NumberField(title: "Servings", value: $row.quantity, places: 2, spokenTitle: "Servings of \(food.name)")
+                                NumberField(title: String(localized: "Servings"), value: $row.quantity, places: 2, spokenTitle: String(localized: "Servings of \(food.name)"))
                                 Text(detail(food, quantity: row.quantity)).font(.roboto(.caption)).foregroundStyle(.secondary)
                             }
                         }
@@ -151,7 +153,7 @@ struct MealPhotoView: View {
             guard let pickerItem else { return }
             Task {
                 if let data = try? await pickerItem.loadTransferable(type: Data.self), let picked = UIImage(data: data) { look(at: picked) }
-                else { phase = .failed("That photo couldn't be opened. Try another.") }
+                else { phase = .failed(String(localized: "That photo couldn't be opened. Try another.")) }
             }
         }
         .fullScreenCover(isPresented: $camera) {
@@ -189,7 +191,7 @@ struct MealPhotoView: View {
                         rows[index].note = nil
                     }
                     searching = nil
-                }, pickTitle: "Use this", initialSearch: rows.first { $0.id == target.id }?.seen.name ?? "")
+                }, pickTitle: String(localized: "Use this"), initialSearch: rows.first { $0.id == target.id }?.seen.name ?? "")
                 .toolbar { Button("Done") { searching = nil } }
             }
         }
@@ -233,7 +235,7 @@ struct MealPhotoView: View {
                 if noted.contains(where: { MealPhoto.same($0.seen, row.seen) }) { continue }
                 row.chosen = nil; row.note = nil
                 row.seen.agreed = false
-                row.seen.reason = "Not in what you wrote, so it isn't ticked."
+                row.seen.reason = String(localized: "Not in what you wrote, so it isn't ticked.")
                 kept.append(row)
             }
             rows = noted + kept
@@ -244,7 +246,7 @@ struct MealPhotoView: View {
 
     private func look(at picked: UIImage) {
         image = picked; rows = []; phase = .looking
-        guard let cgImage = picked.normalisedCGImage else { phase = .failed("That photo couldn't be read."); return }
+        guard let cgImage = picked.normalisedCGImage else { phase = .failed(String(localized: "That photo couldn't be read.")); return }
         let foods = store.foods
         let names = Dictionary(store.catalog.chains.map { ($0.id, $0.name) }) { a, _ in a }.merging([Food.everyday: store.chainName(Food.everyday)]) { a, _ in a }
         let nearby = nearbyChain
@@ -259,7 +261,7 @@ struct MealPhotoView: View {
                 rows = found.map { item, matches in row(for: item, matches: matches, foods: foods, names: names, nearby: nearby, choices: choices) }
                 phase = .done
             } catch {
-                phase = .failed("Couldn't look at this photo. Try another, or search for the food instead.")
+                phase = .failed(String(localized: "Couldn't look at this photo. Try another, or search for the food instead."))
             }
         }
     }
@@ -270,13 +272,13 @@ struct MealPhotoView: View {
            let food = matches.first(where: { $0.id == remembered.foodID }) ?? foods.first(where: { $0.id == remembered.foodID }) {
             let list = [food] + matches.filter { $0.id != food.id }.prefix(3)
             return Row(seen: item, matches: list, chosen: food.id, quantity: remembered.perItem * Double(item.count), size: .regular,
-                       note: "Ticked as what you logged for this last time")
+                       note: String(localized: "Ticked as what you logged for this last time"))
         }
         let pick = MealPhoto.preselected(from: matches, for: item, chainNames: names, nearby: nearby)
         var row = Row(seen: item, matches: matches, chosen: pick?.id, quantity: 0, size: item.size, note: nil)
         row.quantity = row.servings(for: pick)
         if let pick, let nearby, pick.chain == nearby, MealPhoto.chain(for: item.brand, chainNames: names) == nil {
-            row.note = "Ticked because you're at \(store.chainName(nearby))"
+            row.note = String(localized: "Ticked because you're at \(store.chainName(nearby))")
         }
         return row
     }
@@ -295,9 +297,10 @@ struct MealPhotoView: View {
 
     /// Where it's from, the serving, roughly how much that is by weight when the serving says, and the calories.
     private func detail(_ food: Food, quantity: Double) -> String {
-        var parts = ["\(store.chainName(food.chain)) · \(food.serve.isEmpty ? "1 serving" : food.serve) each"]
-        if let weight = food.servingWeight, quantity != 1 { parts.append("about \((weight.0 * quantity).rounded().number) \(weight.1)") }
-        parts.append("\(Nutrition([Portion(food: food, quantity: quantity)]).cal.rounded().number) Cal")
+        let chain = store.chainName(food.chain)
+        var parts = [food.serve.isEmpty ? String(localized: "\(chain) · 1 serving each") : String(localized: "\(chain) · \(food.serve) each")]
+        if let weight = food.servingWeight, quantity != 1 { parts.append(String(localized: "about \((weight.0 * quantity).rounded().number) \(weight.1)")) }
+        parts.append(String(localized: "\(Nutrition([Portion(food: food, quantity: quantity)]).cal.rounded().number) Cal"))
         return parts.joined(separator: " · ")
     }
 }

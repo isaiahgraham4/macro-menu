@@ -40,7 +40,7 @@ struct ShareCardSkeleton: View {
     var body: some View {
         RoundedRectangle(cornerRadius: 18).fill(.fill.tertiary)
             .aspectRatio(MealShareCard.size, contentMode: .fit)
-            .skeleton("Making your image")
+            .skeleton(String(localized: "Making your image"))
     }
 }
 

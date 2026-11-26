@@ -44,9 +44,9 @@ private struct CopycatListRow: View {
             }
             Text("\(store.chainName(item.shopFood.chain)) · \(item.recipe.name)").font(.roboto(.caption)).foregroundStyle(.secondary)
             HStack(spacing: 0) {
-                column("Shop", item.shop, nil)
-                column("Home", item.home, item.change(item.home))
-                column("Swaps", item.lean, item.change(item.lean))
+                column(String(localized: "Shop", comment: "Copycat Kitchen: the chain's own version"), item.shop, nil)
+                column(String(localized: "Home", comment: "Copycat Kitchen: the home-cooked version"), item.home, item.change(item.home))
+                column(String(localized: "Swaps", comment: "Copycat Kitchen: the home version with every swap on"), item.lean, item.change(item.lean))
             }
         }
         .padding(.vertical, 4)
@@ -58,12 +58,15 @@ private struct CopycatListRow: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.roboto(.caption)).foregroundStyle(.secondary)
             Text(total.cal.rounded().number).font(.roboto(.headline)).monospacedDigit()
-            Text(change.map(copycatChange) ?? "Cal").font(.roboto(.caption)).foregroundStyle(.secondary).monospacedDigit()
+            Text(change.map(copycatChange) ?? String(localized: "Cal", comment: "Abbreviation for calories")).font(.roboto(.caption)).foregroundStyle(.secondary).monospacedDigit()
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
-private func copycatChange(_ value: Int) -> String { value == 0 ? "level" : "\(value > 0 ? "+" : "−")\(abs(value))%" }
+private func copycatChange(_ value: Int) -> String {
+    value == 0 ? String(localized: "level", comment: "Copycat Kitchen: home and shop figures are about the same")
+        : value > 0 ? String(localized: "+\(abs(value))%", comment: "Copycat Kitchen: percentage change") : String(localized: "−\(abs(value))%", comment: "Copycat Kitchen: percentage change")
+}
 
 private struct CopycatVerdictPill: View {
     var verdict: CopycatVerdict
@@ -105,7 +108,7 @@ struct CopycatRecipeView: View {
     private var food: Food { CopycatBook.bundled.food(recipe, swaps: swaps, shopName: item.shopName) }
     private var rows: [CopycatRow] { recipe.rows(swaps: swaps) }
     private var shoppingList: String {
-        (["\(recipe.name), \(serves) \(serves == 1 ? "serve" : "serves")"] + rows.map { "\($0.label): \(gramText($0.g * Double(serves)))" }).joined(separator: "\n")
+        ([String(localized: "\(recipe.name), \(serves) serves", comment: "Shopping list heading: recipe name and number of serves")] + rows.map { "\($0.label): \(gramText($0.g * Double(serves)))" }).joined(separator: "\n")
     }
 
     var body: some View {
@@ -135,7 +138,7 @@ struct CopycatRecipeView: View {
                 }
             }
             Section {
-                Stepper("\(serves) \(serves == 1 ? "serve" : "serves")", value: $serves, in: 1...12)
+                Stepper("\(serves) serves", value: $serves, in: 1...12)
                 ForEach(rows) { row in
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
                         VStack(alignment: .leading, spacing: 2) {
@@ -167,7 +170,7 @@ struct CopycatRecipeView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Save to My foods", systemImage: "bookmark") {
-                    if let saved = store.saveToMyFoods(food) { store.notice = "Saved \(saved.name) to My foods" }
+                    if let saved = store.saveToMyFoods(food) { store.notice = String(localized: "Saved \(saved.name) to My foods") }
                 }
             }
         }
@@ -179,7 +182,10 @@ struct CopycatRecipeView: View {
         .navigationDestination(item: $logging) { FoodDetailView(food: $0) }
     }
 
-    private func gramText(_ grams: Double) -> String { "\(grams < 10 ? grams.tenth.number : grams.rounded().number) g" }
+    private func gramText(_ grams: Double) -> String {
+        let amount = grams < 10 ? grams.tenth.number : grams.rounded().number
+        return String(localized: "\(amount) g", comment: "A weight in grams")
+    }
 }
 
 /// Shop and home side by side: a grey bar for the shop, the macro's own colour for home.
@@ -195,10 +201,10 @@ private struct CopycatComparisonView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            CopycatBar(title: "Calories", shop: shop.cal, home: home.cal, unit: "Cal", better: .lower, fill: AnyShapeStyle(.tint))
-            CopycatBar(title: "Protein", shop: shop.p, home: home.p, unit: "g", better: .higher, fill: AnyShapeStyle(colour("p")))
-            CopycatBar(title: "Carbs", shop: shop.c, home: home.c, unit: "g", better: nil, fill: AnyShapeStyle(colour("c")))
-            CopycatBar(title: "Fat", shop: shop.f, home: home.f, unit: "g", better: .lower, fill: AnyShapeStyle(colour("f")))
+            CopycatBar(title: String(localized: "Calories"), shop: shop.cal, home: home.cal, unit: String(localized: "Cal", comment: "Abbreviation for calories"), better: .lower, fill: AnyShapeStyle(.tint))
+            CopycatBar(title: String(localized: "Protein"), shop: shop.p, home: home.p, unit: String(localized: "g", comment: "Abbreviation for grams"), better: .higher, fill: AnyShapeStyle(colour("p")))
+            CopycatBar(title: String(localized: "Carbs"), shop: shop.c, home: home.c, unit: String(localized: "g", comment: "Abbreviation for grams"), better: nil, fill: AnyShapeStyle(colour("c")))
+            CopycatBar(title: String(localized: "Fat"), shop: shop.f, home: home.f, unit: String(localized: "g", comment: "Abbreviation for grams"), better: .lower, fill: AnyShapeStyle(colour("f")))
             Divider()
             VStack(spacing: 6) {
                 HStack {
@@ -209,7 +215,7 @@ private struct CopycatComparisonView: View {
                 ForEach(nutrientNames.dropFirst(4).filter { ["sat", "sugar", "fibre", "sodium"].contains($0.key) }, id: \.key) { n in
                     HStack {
                         Text(n.label).frame(maxWidth: .infinity, alignment: .leading)
-                        Text(shop.nut[n.key].map { "\($0.number) \(n.unit)" } ?? "Not published").frame(width: 84, alignment: .trailing)
+                        Text(shop.nut[n.key].map { "\($0.number) \(n.unit)" } ?? String(localized: "Not published")).frame(width: 84, alignment: .trailing)
                             .foregroundStyle(shop.nut[n.key] == nil ? .secondary : .primary)
                         Text("\(n.key == "sodium" ? (home.nut[n.key] ?? 0).rounded().number : (home.nut[n.key] ?? 0).number)\(home.partial.contains(n.key) ? "+" : "") \(n.unit)").frame(width: 84, alignment: .trailing)
                     }
@@ -236,7 +242,9 @@ private struct CopycatBar: View {
         return (better == .higher) == (home > shop) ? AnyShapeStyle(.tint) : AnyShapeStyle(.orange)
     }
     private var gapText: String {
-        close ? "level" : "\(home > shop ? "+" : "−")\(abs(home - shop).rounded().number) \(unit)"
+        let amount = abs(home - shop).rounded().number
+        return close ? String(localized: "level", comment: "Copycat Kitchen: home and shop figures are about the same")
+            : home > shop ? String(localized: "+\(amount) \(unit)", comment: "Copycat Kitchen: how much more home has, with its unit") : String(localized: "−\(amount) \(unit)", comment: "Copycat Kitchen: how much less home has, with its unit")
     }
 
     var body: some View {

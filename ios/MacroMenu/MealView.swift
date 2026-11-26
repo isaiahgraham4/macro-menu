@@ -69,7 +69,7 @@ struct MealView: View {
                           }
                       }
                     }.padding(.vertical, 4)
-                }.onDelete { offsets in store.change(undo: "Removed from your meal") { $0.tray.remove(atOffsets: offsets) } }
+                }.onDelete { offsets in store.change(undo: String(localized: "Removed from your meal")) { $0.tray.remove(atOffsets: offsets) } }
                 Button { picking = true } label: { Label("Add food", systemImage: "plus.circle.fill") }
                 Button { scanning = true } label: { Label("Scan barcode", systemImage: "barcode.viewfinder") }
             } footer: {
@@ -86,7 +86,7 @@ struct MealView: View {
                     }
                     Button {
                         if store.log(store.data.tray, name: title, date: date, clearTray: true, mealTime: mealTime) {
-                            store.notice = "Logged to \(date.formatted(date: .abbreviated, time: .omitted))"; name = ""
+                            store.notice = String(localized: "Logged to \(date.formatted(date: .abbreviated, time: .omitted))"); name = ""
                         }
                     } label: { Text("Log meal").font(.roboto(.headline)).frame(maxWidth: .infinity) }
                         .buttonStyle(.borderedProminent).controlSize(.large)
@@ -96,12 +96,12 @@ struct MealView: View {
                 Section {
                     TileRow {
                         Button {
-                            if store.change({ $0.meals.append(SavedMeal(name: title, items: $0.tray)) }) { store.notice = "Meal saved" }
-                        } label: { TileLabel(title: "Save for later", systemImage: "bookmark") }
+                            if store.change({ $0.meals.append(SavedMeal(name: title, items: $0.tray)) }) { store.notice = String(localized: "Meal saved") }
+                        } label: { TileLabel(title: String(localized: "Save for later"), systemImage: "bookmark") }
                             .disabled(ContentFilter.flags([name]))
-                        ShareLink(item: mealText(title, store.data.tray)) { TileLabel(title: "Share text", systemImage: "square.and.arrow.up") }
-                        Button { UIPasteboard.general.string = mealText(title,store.data.tray); store.notice = "Meal copied" } label: { TileLabel(title: "Copy", systemImage: "doc.on.doc") }
-                        Button { makingImage = true } label: { TileLabel(title: "Make image", systemImage: "photo") }
+                        ShareLink(item: mealText(title, store.data.tray)) { TileLabel(title: String(localized: "Share text"), systemImage: "square.and.arrow.up") }
+                        Button { UIPasteboard.general.string = mealText(title,store.data.tray); store.notice = String(localized: "Meal copied") } label: { TileLabel(title: String(localized: "Copy"), systemImage: "doc.on.doc") }
+                        Button { makingImage = true } label: { TileLabel(title: String(localized: "Make image"), systemImage: "photo") }
                     }
                 }
             }
@@ -120,22 +120,22 @@ struct MealView: View {
                             Button("Add") { store.add(meal.items) }.buttonStyle(.bordered).font(.roboto(.subheadline, weight: .medium))
                                 .accessibilityLabel("Add \(meal.name) to your meal")
                         }.padding(.vertical, 2)
-                    }.onDelete { offsets in store.change(undo: "Deleted saved meal") { $0.meals.remove(atOffsets: offsets) } }
+                    }.onDelete { offsets in store.change(undo: String(localized: "Deleted saved meal")) { $0.meals.remove(atOffsets: offsets) } }
                 } header: { Text("Saved meals") }
             }
             LeftTodaySection(model: left, mealTime: mealTime)
         }.navigationTitle("This meal")
             .toolbar { if !store.data.tray.isEmpty { Button("Clear", role: .destructive) { clear = true } } }
-            .confirmationDialog("Clear this meal?", isPresented: $clear, titleVisibility: .visible) { Button("Clear meal", role: .destructive) { store.change(undo: "Cleared your meal") { $0.tray = [] } } }
-            .sheet(isPresented: $picking) { NavigationStack { BrowseView(pick: { portion in store.add([portion]); picking = false }, pickTitle: "Add to meal", quickAddLabel: "Add").toolbar { Button("Done") { picking = false } } } }
+            .confirmationDialog("Clear this meal?", isPresented: $clear, titleVisibility: .visible) { Button("Clear meal", role: .destructive) { store.change(undo: String(localized: "Cleared your meal")) { $0.tray = [] } } }
+            .sheet(isPresented: $picking) { NavigationStack { BrowseView(pick: { portion in store.add([portion]); picking = false }, pickTitle: String(localized: "Add to meal"), quickAddLabel: String(localized: "Add")).toolbar { Button("Done") { picking = false } } } }
             .task(id: LeftTodayModel.key(store, enabled: suggestionsOn)) { await left.refresh(store, enabled: suggestionsOn) }
             // A packet's barcode goes straight into the meal; the editor is there if the serving needs changing.
             .sheet(isPresented: $scanning) {
-                BarcodeFoodFlow(savePortion: { store.add([$0]) }, actionTitle: "Add to meal") { store.add([Portion(food: $0)]) }
+                BarcodeFoodFlow(savePortion: { store.add([$0]) }, actionTitle: String(localized: "Add to meal"), logs: false) { store.add([Portion(food: $0)]) }
             }
             .sheet(item: $editingItem) { item in
-                PortionEditSheet(item: item, title: "Update meal") { changed in
-                    store.change(undo: "Changed \(item.food.name)") { state in
+                PortionEditSheet(item: item, title: String(localized: "Update meal")) { changed in
+                    store.change(undo: String(localized: "Changed \(item.food.name)")) { state in
                         guard let i = state.tray.firstIndex(where: { $0.id == item.id }) else { return }
                         state.tray[i] = changed
                         state.tray = combined(state.tray)
@@ -157,7 +157,7 @@ struct MealView: View {
                     Button {
                         let items = yesterday.flatMap(\.items)
                         let name = yesterday.count == 1 ? yesterday[0].name : "Yesterday’s \(mealTime.title.lowercased())"
-                        if store.log(QuickLog.copies(items), name: name, date: date, mealTime: mealTime) { store.notice = "Logged \(name)" }
+                        if store.log(QuickLog.copies(items), name: name, date: date, mealTime: mealTime) { store.notice = String(localized: "Logged \(name)") }
                     } label: {
                         HStack {
                             Label {
@@ -176,7 +176,7 @@ struct MealView: View {
                         HStack(spacing: 10) {
                             ForEach(frequent) { entry in
                                 Button {
-                                    if store.log(QuickLog.copies(entry.items), name: entry.name, date: date, mealTime: mealTime) { store.notice = "Logged \(entry.name)" }
+                                    if store.log(QuickLog.copies(entry.items), name: entry.name, date: date, mealTime: mealTime) { store.notice = String(localized: "Logged \(entry.name)") }
                                 } label: {
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text(entry.name).font(.roboto(.subheadline, weight: .medium)).lineLimit(2).multilineTextAlignment(.leading)
@@ -195,8 +195,11 @@ struct MealView: View {
                     .scrollClipDisabled()
                 }
             } header: { Text("Log again") } footer: {
-                let day = Calendar.current.isDateInToday(date) ? "today" : "on " + date.formatted(date: .abbreviated, time: .omitted)
-                Text("Logs straight to \(mealTime.title.lowercased()) \(day), without changing the meal you're building.")
+                if Calendar.current.isDateInToday(date) {
+                    Text("Logs straight to \(mealTime.title.lowercased()) today, without changing the meal you're building.")
+                } else {
+                    Text("Logs straight to \(mealTime.title.lowercased()) on \(date.formatted(date: .abbreviated, time: .omitted)), without changing the meal you're building.")
+                }
             }
         }
     }
@@ -277,7 +280,7 @@ struct SavedMealEditor: View {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save") {
                     var meal = draft; meal.name = trimmedName
-                    if store.updateMeal(meal) { store.notice = "Saved \(meal.name)"; dismiss() }
+                    if store.updateMeal(meal) { store.notice = String(localized: "Saved \(meal.name)"); dismiss() }
                 }
                 .disabled(!changed || trimmedName.isEmpty || draft.items.isEmpty || ContentFilter.flags([trimmedName]))
             }
@@ -290,12 +293,12 @@ struct SavedMealEditor: View {
                     else { draft.items.append(fresh) }
                     draft.items = combined(draft.items)
                     picking = false
-                }, pickTitle: "Add to \(trimmedName.isEmpty ? "meal" : trimmedName)", quickAddLabel: "Add")
+                }, pickTitle: trimmedName.isEmpty ? String(localized: "Add to meal") : String(localized: "Add to \(trimmedName)"), quickAddLabel: String(localized: "Add"))
                 .toolbar { Button("Done") { picking = false } }
             }
         }
         .sheet(item: $editingItem) { item in
-            PortionEditSheet(item: item, title: "Update item") { changed in
+            PortionEditSheet(item: item, title: String(localized: "Update item")) { changed in
                 guard let i = draft.items.firstIndex(where: { $0.id == item.id }) else { return }
                 draft.items[i] = changed
                 draft.items = combined(draft.items)
@@ -303,7 +306,7 @@ struct SavedMealEditor: View {
         }
         .confirmationDialog("Delete \(original.name)?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete saved meal", role: .destructive) {
-                if store.change(undo: "Deleted saved meal", { $0.meals.removeAll { $0.id == original.id } }) { dismiss() }
+                if store.change(undo: String(localized: "Deleted saved meal"), { $0.meals.removeAll { $0.id == original.id } }) { dismiss() }
             }
         }
     }

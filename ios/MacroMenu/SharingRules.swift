@@ -29,32 +29,32 @@ nonisolated enum SharingRules {
     static func problem(_ food: Food) -> String? {
         let name = food.name.trimmingCharacters(in: .whitespacesAndNewlines)
         let serve = food.serve.trimmingCharacters(in: .whitespacesAndNewlines)
-        if food.ingredients != nil || food.modifiers != nil { return "Recipes and custom orders can't be shared." }
-        if name.count < 3 { return "Give it a name of at least 3 letters." }
-        if name.count > 80 { return "Shorten the name to 80 characters or fewer." }
-        if serve.isEmpty || serve.count > 40 { return "Add a serving size, like 150 g or 1 bar." }
-        if !ContentFilter.isAcceptable(name + " " + serve) { return "Take out the strong language before sharing." }
-        if ContentFilter.hasContactDetails(name + " " + serve) { return "Leave links and contact details out of the name and serving." }
+        if food.ingredients != nil || food.modifiers != nil { return String(localized: "Recipes and custom orders can't be shared.") }
+        if name.count < 3 { return String(localized: "Give it a name of at least 3 letters.") }
+        if name.count > 80 { return String(localized: "Shorten the name to 80 characters or fewer.") }
+        if serve.isEmpty || serve.count > 40 { return String(localized: "Add a serving size, like 150 g or 1 bar.") }
+        if !ContentFilter.isAcceptable(name + " " + serve) { return String(localized: "Take out the strong language before sharing.") }
+        if ContentFilter.hasContactDetails(name + " " + serve) { return String(localized: "Leave links and contact details out of the name and serving.") }
         if ContentFilter.promotesHarm(name + " " + serve) {
-            return "Foods that mention eating disorders, self-harm or risky weight-loss products can't be shared. If food feels hard right now, a doctor or an eating disorder helpline can help."
+            return String(localized: "Foods that mention eating disorders, self-harm or risky weight-loss products can't be shared. If food feels hard right now, a doctor or an eating disorder helpline can help.")
         }
-        guard food.isValid, food.cal > 0 else { return "Add the energy first." }
-        guard let c = food.c, let f = food.f else { return "Add carbs and fat too, so others can see the numbers add up." }
+        guard food.isValid, food.cal > 0 else { return String(localized: "Add the energy first.") }
+        guard let c = food.c, let f = food.f else { return String(localized: "Add carbs and fat too, so others can see the numbers add up.") }
         if food.cal > 3000 || food.p > 250 || c > 500 || f > 300 || (food.nut ?? [:]).contains(where: { $0.value > (nutrientLimits[$0.key] ?? .infinity) }) {
-            return "These numbers are more than one serving would have. Check them, or enter one serving."
+            return String(localized: "These numbers are more than one serving would have. Check them, or enter one serving.")
         }
         if let barcode = food.barcode, !(6...14).contains(barcode.count) || !barcode.utf8.allSatisfy({ (48...57).contains($0) }) {
-            return "The barcode should be 6 to 14 digits."
+            return String(localized: "The barcode should be 6 to 14 digits.")
         }
-        if food.cat.isEmpty || food.cat.count > 20 || !food.cat.utf8.allSatisfy({ (97...122).contains($0) }) { return "This kind of food can't be shared." }
+        if food.cat.isEmpty || food.cat.count > 20 || !food.cat.utf8.allSatisfy({ (97...122).contains($0) }) { return String(localized: "This kind of food can't be shared.") }
         if let (weight, _) = food.servingWeight, food.p + c + f > weight * 1.02 {
-            return "Protein, carbs and fat add up to more than the serving weighs. Check the label."
+            return String(localized: "Protein, carbs and fat add up to more than the serving weighs. Check the label.")
         }
         let fromMacros = food.p * 4 + c * 4 + f * 9
         let allowed = max(25, food.cal * 0.15)
         // Alcohol has energy that isn't a macro, so drinks with it may list more energy than their macros explain.
         if fromMacros - food.cal > allowed || (food.cal - fromMacros > allowed && !mentionsAlcohol(name)) {
-            return "The energy doesn't match the protein, carbs and fat (\(fromMacros.rounded().number) Cal from them, \(food.cal.rounded().number) Cal entered). Check the label."
+            return String(localized: "The energy doesn't match the protein, carbs and fat (\(fromMacros.rounded().number) Cal from them, \(food.cal.rounded().number) Cal entered). Check the label.")
         }
         return nil
     }
@@ -108,7 +108,7 @@ nonisolated enum ContentFilter {
 
     /// Whether any of these is unacceptable.
     static func flags(_ texts: [String]) -> Bool { !texts.allSatisfy(isAcceptable) }
-    static let flagMessage = "Take out the offensive language to save this."
+    static let flagMessage = String(localized: "Take out the offensive language to save this.")
 
     /// Lowercased words, keeping the symbols people swap in for letters.
     private static func pieces(_ text: String) -> [String] {

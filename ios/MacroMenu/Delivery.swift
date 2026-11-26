@@ -19,9 +19,9 @@ enum Delivery: Equatable, Sendable {
 
     var text: String {
         switch self {
-        case .likely: "Delivery likely"
-        case .maybe: "Delivery may reach you"
-        case .tooFar: "Probably too far to deliver"
+        case .likely: String(localized: "Delivery likely")
+        case .maybe: String(localized: "Delivery may reach you")
+        case .tooFar: String(localized: "Probably too far to deliver")
         }
     }
 

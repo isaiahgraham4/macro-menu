@@ -67,7 +67,7 @@ struct MealShareRequest: Identifiable {
             return items.isEmpty ? nil : MealShareGroup(title: time.title, items: items)
         }
         let other = entries.filter { $0.mealTime == nil }.flatMap(\.items)
-        if !other.isEmpty { groups.append(MealShareGroup(title: "Other", items: other)) }
+        if !other.isEmpty { groups.append(MealShareGroup(title: String(localized: "Other", comment: "Share card group for food with no meal time"), items: other)) }
         return MealShareRequest(name: date.formatted(.dateTime.weekday(.wide)), items: entries.flatMap(\.items),
                                 subtitle: date.formatted(.dateTime.day().month(.wide).year()), groups: groups)
     }
@@ -136,9 +136,9 @@ struct MealShareCard: View {
             }.padding(.top, 20)
 
             HStack(spacing: 10) {
-                macro("Protein", total.p, missing: false, key: "p")
-                macro("Carbs", total.c, missing: total.missingCarbs, key: "c")
-                macro("Fat", total.f, missing: total.missingFat, key: "f")
+                macro(String(localized: "Protein"), total.p, missing: false, key: "p")
+                macro(String(localized: "Carbs"), total.c, missing: total.missingCarbs, key: "c")
+                macro(String(localized: "Fat"), total.f, missing: total.missingFat, key: "f")
             }.padding(.top, 6)
 
             if !groups.isEmpty {
@@ -235,9 +235,9 @@ struct MealShareCard: View {
                 Text("TOTAL"); Spacer(minLength: 8); Text("\(total.cal.rounded().number) Cal").monospacedDigit()
             }.font(mono(20, .bold))
             VStack(spacing: 4) {
-                docketLine("Protein", "\(total.p.rounded().number) g")
-                docketLine("Carbs", "\(total.c.rounded().number)\(total.missingCarbs ? "+" : "") g")
-                docketLine("Fat", "\(total.f.rounded().number)\(total.missingFat ? "+" : "") g")
+                docketLine(String(localized: "Protein"), String(localized: "\(total.p.rounded().number) g"))
+                docketLine(String(localized: "Carbs"), String(localized: "\(total.c.rounded().number)\(total.missingCarbs ? "+" : "") g"))
+                docketLine(String(localized: "Fat"), String(localized: "\(total.f.rounded().number)\(total.missingFat ? "+" : "") g"))
             }.padding(.top, 8)
 
             Spacer(minLength: 12)
@@ -302,14 +302,14 @@ extension UIImage {
 /// Share, Save to Photos and Copy for a rendered story card, each handing over the full 1080 × 1920 picture.
 struct ShareCardActions: View {
     var image: UIImage
-    var shareTitle = "Share image"
+    var shareTitle = String(localized: "Share image")
     var hint = ShareCardActions.standardHint
     /// A see-through card (the Clear design): kept see-through in the PNG that's shared, saved or copied.
     var transparent = false
     @AppStorage(AppAccent.storageKey) private var accentRaw = AppAccent.standard.rawValue
     @State private var status: Status?
 
-    static let standardHint = "Post it to an Instagram or TikTok story, or paste it into a chat."
+    static let standardHint = String(localized: "Post it to an Instagram or TikTok story, or paste it into a chat.")
 
     enum Status: Equatable { case saved, copied, saveFailed }
 
@@ -339,9 +339,9 @@ struct ShareCardActions: View {
 
     private var message: String {
         switch status {
-        case .saved: "Saved to Photos."
-        case .copied: "Copied. Paste it into a story or chat."
-        case .saveFailed: "Couldn't save. Let Leanrrr add photos in Settings > Privacy > Photos."
+        case .saved: String(localized: "Saved to Photos.")
+        case .copied: String(localized: "Copied. Paste it into a story or chat.")
+        case .saveFailed: String(localized: "Couldn't save. Let Leanrrr add photos in Settings > Privacy > Photos.")
         case nil: hint
         }
     }
@@ -414,7 +414,7 @@ struct StoryImagePreview: View {
     private var transparent: Bool { design.isTransparent && photo == nil }
 
     private var hint: String {
-        if photo != nil { return "Your photo with the card on it. Tap Edit to move the macros or frame the photo." }
+        if photo != nil { return String(localized: "Your photo with the card on it. Tap Edit to move the macros or frame the photo.") }
         return design.hint ?? ShareCardActions.standardHint
     }
 
@@ -424,7 +424,7 @@ struct StoryImagePreview: View {
                 Image(uiImage: image).resizable().scaledToFit()
                     .background { if transparent { Checkerboard() } }
                     .clipShape(RoundedRectangle(cornerRadius: 18))
-                    .accessibilityLabel("Share image: \(name), \(design.name) design\(photo == nil ? "" : ", on your photo")")
+                    .accessibilityLabel(photo == nil ? Text("Share image: \(name), \(design.name) design") : Text("Share image: \(name), \(design.name) design, on your photo"))
                     .onTapGesture { if photo != nil { editing = true } }
                     .accessibilityAddTraits(photo == nil ? [] : .isButton)
                     .accessibilityHint(photo == nil ? "" : "Opens the editor to move the macros or frame the photo.")

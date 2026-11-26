@@ -97,7 +97,7 @@ struct LeanrOnboarding: View {
         store.region.quiz.compactMap { item in store.catalog.foods.first { $0.id == item.id } }
     }
     private func note(for meal: Food) -> String {
-        store.region.quiz.first { $0.id == meal.id }?.note ?? "No sides or drink"
+        store.region.quiz.first { $0.id == meal.id }?.note ?? String(localized: "No sides or drink")
     }
 
     private var countryCard: some View {
@@ -133,7 +133,7 @@ struct LeanrOnboarding: View {
     private var actualTotal: Double { answeredMeals.reduce(0) { $0 + $1.cal } }
     private var calorieGap: Double { actualTotal - guessedTotal }
 
-    private func setupCard(icon: String, title: String, text: String, action: String, perform: @escaping () -> Void) -> some View {
+    private func setupCard(icon: String, title: LocalizedStringKey, text: LocalizedStringKey, action: LocalizedStringKey, perform: @escaping () -> Void) -> some View {
         VStack(alignment: .leading, spacing: 22) {
             Image(systemName: icon).font(.system(size: 48)).foregroundStyle(.tint)
             Text(title).font(.display()).balanced()
@@ -221,7 +221,7 @@ struct LeanrOnboarding: View {
 
                     if revealed {
                         VStack(alignment: .leading, spacing: 12) {
-                            CountingNumber(countingUp || reduceMotion ? meal.cal : guess) { "\($0.number) calories" }
+                            CountingNumber(countingUp || reduceMotion ? meal.cal : guess) { String(localized: "\($0.number) calories") }
                                 .font(.roboto(.largeTitle, weight: .bold))
                                 .animation(.easeOut(duration: 1), value: countingUp)
                                 .onAppear { countingUp = true }
@@ -254,15 +254,15 @@ struct LeanrOnboarding: View {
                             Text(calorieGap > 0 ? "You guessed low." : calorieGap < 0 ? "You guessed high." : "Spot on.")
                                 .font(.display())
                             VStack(alignment: .leading, spacing: 16) {
-                                CountingNumber(countingUp || reduceMotion ? abs(calorieGap) : 0) { "\($0.number) Cal" }
+                                CountingNumber(countingUp || reduceMotion ? abs(calorieGap) : 0) { String(localized: "\($0.number) Cal") }
                                     .font(.roboto(.largeTitle, weight: .bold))
                                     .animation(.easeOut(duration: 1.2), value: countingUp)
                                     .onAppear { countingUp = false; Task { @MainActor in countingUp = true } }
                                 Text(calorieGap > 0 ? "more than you guessed" : calorieGap < 0 ? "less than you guessed" : "difference from the menu total")
                                     .font(.roboto(.headline))
                                 Divider()
-                                LabeledContent("Your guesses", value: "\(guessedTotal.number) Cal")
-                                LabeledContent("Menu total", value: "\(actualTotal.number) Cal")
+                                LabeledContent("Your guesses", value: String(localized: "\(guessedTotal.number) Cal"))
+                                LabeledContent("Menu total", value: String(localized: "\(actualTotal.number) Cal"))
                                 Text("Across \(answeredMeals.count) quiz items combined. Overestimates offset underestimates in this total.")
                                     .font(.roboto(.caption))
                             }

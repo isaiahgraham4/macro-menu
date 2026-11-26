@@ -16,27 +16,27 @@ enum MenuRegion: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var name: String {
         switch self {
-        case .australia: "Australia"
-        case .newZealand: "New Zealand"
-        case .unitedStates: "United States"
-        case .canada: "Canada"
-        case .unitedKingdom: "United Kingdom"
-        case .southAfrica: "South Africa"
-        case .india: "India"
-        case .singapore: "Singapore"
+        case .australia: String(localized: "Australia", comment: "Country name")
+        case .newZealand: String(localized: "New Zealand", comment: "Country name")
+        case .unitedStates: String(localized: "United States", comment: "Country name")
+        case .canada: String(localized: "Canada", comment: "Country name")
+        case .unitedKingdom: String(localized: "United Kingdom", comment: "Country name")
+        case .southAfrica: String(localized: "South Africa", comment: "Country name")
+        case .india: String(localized: "India", comment: "Country name")
+        case .singapore: String(localized: "Singapore", comment: "Country name")
         }
     }
     /// Short name for "Bundled … menu data": "Australian", "US".
     var menuLabel: String {
         switch self {
-        case .australia: "Australian"
-        case .newZealand: "New Zealand"
-        case .unitedStates: "US"
-        case .canada: "Canadian"
-        case .unitedKingdom: "UK"
-        case .southAfrica: "South African"
-        case .india: "Indian"
-        case .singapore: "Singapore"
+        case .australia: String(localized: "Australian", comment: "Adjective in “Bundled … menu data”, e.g. Australian, US")
+        case .newZealand: String(localized: "New Zealand", comment: "Adjective in “Bundled … menu data”, e.g. Australian, US")
+        case .unitedStates: String(localized: "US", comment: "Adjective in “Bundled … menu data”, e.g. Australian, US")
+        case .canada: String(localized: "Canadian", comment: "Adjective in “Bundled … menu data”, e.g. Australian, US")
+        case .unitedKingdom: String(localized: "UK", comment: "Adjective in “Bundled … menu data”, e.g. Australian, US")
+        case .southAfrica: String(localized: "South African", comment: "Adjective in “Bundled … menu data”, e.g. Australian, US")
+        case .india: String(localized: "Indian", comment: "Adjective in “Bundled … menu data”, e.g. Australian, US")
+        case .singapore: String(localized: "Singapore", comment: "Adjective in “Bundled … menu data”, e.g. Australian, US")
         }
     }
     /// What this country's chain ids start with ("us-mcd", "ca-mcd"); Australia's ids have none ("mcd").
@@ -93,55 +93,57 @@ enum MenuRegion: String, CaseIterable, Identifiable, Sendable {
     /// What Sources says about the bundled menu.
     var menuNote: String {
         switch self {
-        case .australia: "Bundled Australian menu snapshot from 24 September 2026."
-        case .unitedStates: "Bundled US menu snapshot from 12–22 November 2026, from each chain’s own published nutrition."
-        case .newZealand, .canada: "Bundled \(menuLabel) menu snapshot from 14–22 November 2026, from each chain’s own published nutrition."
-        case .unitedKingdom: "Bundled UK menu snapshot from 14–22 November 2026, from each chain’s own published nutrition."
-        case .singapore: "Bundled Singapore menu snapshot from 21–22 November 2026, from each chain’s own published nutrition."
-        case .southAfrica, .india: "Bundled \(menuLabel) menu snapshot from 20–22 November 2026, from each chain’s own published nutrition."
+        case .australia: String(localized: "Bundled Australian menu snapshot from 24 September 2026.", comment: "Settings → Sources: where the bundled menu came from")
+        case .unitedStates: String(localized: "Bundled US menu snapshot from 12–22 November 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
+        case .newZealand: String(localized: "Bundled New Zealand menu snapshot from 14–22 November 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
+        case .canada: String(localized: "Bundled Canadian menu snapshot from 14–22 November 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
+        case .unitedKingdom: String(localized: "Bundled UK menu snapshot from 14–22 November 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
+        case .singapore: String(localized: "Bundled Singapore menu snapshot from 21–22 November 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
+        case .southAfrica: String(localized: "Bundled South African menu snapshot from 20–22 November 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
+        case .india: String(localized: "Bundled Indian menu snapshot from 20–22 November 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
         }
     }
     /// The example under Find's Ask box.
     var askExample: String {
         switch self {
-        case .australia: "Ask Leanrrr: 40 g protein at Nando's"
-        case .newZealand: "Ask Leanrrr: 40 g protein at McDonald's"
-        case .unitedStates: "Ask Leanrrr: 40 g protein at Chick-fil-A"
-        case .canada: "Ask Leanrrr: 40 g protein at Tim Hortons"
-        case .unitedKingdom: "Ask Leanrrr: 30 g protein at Greggs"
-        case .southAfrica: "Ask Leanrrr: 40 g protein at Nando's"
-        case .india: "Ask Leanrrr: 30 g protein at KFC"
-        case .singapore: "Ask Leanrrr: 40 g protein at McDonald's"
+        case .australia: String(localized: "Ask Leanrrr: 40 g protein at Nando's", comment: "Example under the Ask box; keep the restaurant name")
+        case .newZealand: String(localized: "Ask Leanrrr: 40 g protein at McDonald's", comment: "Example under the Ask box; keep the restaurant name")
+        case .unitedStates: String(localized: "Ask Leanrrr: 40 g protein at Chick-fil-A", comment: "Example under the Ask box; keep the restaurant name")
+        case .canada: String(localized: "Ask Leanrrr: 40 g protein at Tim Hortons", comment: "Example under the Ask box; keep the restaurant name")
+        case .unitedKingdom: String(localized: "Ask Leanrrr: 30 g protein at Greggs", comment: "Example under the Ask box; keep the restaurant name")
+        case .southAfrica: String(localized: "Ask Leanrrr: 40 g protein at Nando's", comment: "Example under the Ask box; keep the restaurant name")
+        case .india: String(localized: "Ask Leanrrr: 30 g protein at KFC", comment: "Example under the Ask box; keep the restaurant name")
+        case .singapore: String(localized: "Ask Leanrrr: 40 g protein at McDonald's", comment: "Example under the Ask box; keep the restaurant name")
         }
     }
 
     /// The three meals setup asks people to guess, with what the serve leaves out.
     var quiz: [(id: String, note: String)] {
         switch self {
-        case .australia: [("kfc:10-wicked-wings", "10 wings · no sides or drink"),
-                          ("mcd:cheesy-double-quarter-pounder", "Burger only · no sides or drink"),
-                          ("hj:triple-whopper-with-cheese", "Burger only · no sides or drink")]
-        case .unitedStates: [("us-wendys:baconator", "Burger only · no sides or drink"),
-                             ("us-mcd:double-quarter-pounder-with-cheese", "Burger only · no sides or drink"),
-                             ("us-panda:the-original-orange-chicken", "One entrée serve · no rice, noodles or drink")]
-        case .canada: [("ca-bk:triple-whopper", "Burger only · no sides or drink"),
-                       ("ca-mcd:poutine-large", "Large poutine · no burger or drink"),
-                       ("ca-mcd:big-mac", "Burger only · no sides or drink")]
-        case .unitedKingdom: [("uk-mcd:double-quarter-pounder-with-cheese", "Burger only · no sides or drink"),
-                              ("uk-greggs:steak-bake", "One bake · no drink"),
-                              ("uk-mcd:chicken-selects-5-pc", "5 pieces · no sauce, sides or drink")]
-        case .newZealand: [("nz-mcd:double-quarter-pounder-w-cheese", "Burger only · no sides or drink"),
-                           ("nz-dominos:mega-meatlovers-classic-crust-slice", "One slice of a large classic crust"),
-                           ("nz-mcd:chicken-mcnuggets-20-pc", "20 nuggets · no sauce, sides or drink")]
-        case .southAfrica: [("za-nandos:1-2-chicken", "Half chicken · no sides or drink"),
-                            ("za-mcd:mcfeast", "Burger only · no sides or drink"),
-                            ("za-wimpy:mega-breakfast", "As plated · no drink")]
-        case .india: [("in-mcd:veg-maharaja-mac", "Burger only · no sides or drink"),
-                      ("in-kfc:hot-crispy-chicken-2-pc", "2 pieces · no sides or drink"),
-                      ("in-pizzahut:margherita-pizza-medium-pan", "A whole medium pan pizza, 6 slices")]
-        case .singapore: [("sg-mcd:double-mcspicy", "Burger only · no sides or drink"),
-                          ("sg-mcd:mccrispy-fried-chicken-spicy-2-pc", "2 pieces · no sides or drink"),
-                          ("sg-mcd:big-breakfast", "As served · no drink")]
+        case .australia: [("kfc:10-wicked-wings", String(localized: "10 wings · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                          ("mcd:cheesy-double-quarter-pounder", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                          ("hj:triple-whopper-with-cheese", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out"))]
+        case .unitedStates: [("us-wendys:baconator", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                             ("us-mcd:double-quarter-pounder-with-cheese", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                             ("us-panda:the-original-orange-chicken", String(localized: "One entrée serve · no rice, noodles or drink", comment: "Setup quiz: what the serve leaves out"))]
+        case .canada: [("ca-bk:triple-whopper", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                       ("ca-mcd:poutine-large", String(localized: "Large poutine · no burger or drink", comment: "Setup quiz: what the serve leaves out")),
+                       ("ca-mcd:big-mac", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out"))]
+        case .unitedKingdom: [("uk-mcd:double-quarter-pounder-with-cheese", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                              ("uk-greggs:steak-bake", String(localized: "One bake · no drink", comment: "Setup quiz: what the serve leaves out")),
+                              ("uk-mcd:chicken-selects-5-pc", String(localized: "5 pieces · no sauce, sides or drink", comment: "Setup quiz: what the serve leaves out"))]
+        case .newZealand: [("nz-mcd:double-quarter-pounder-w-cheese", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                           ("nz-dominos:mega-meatlovers-classic-crust-slice", String(localized: "One slice of a large classic crust", comment: "Setup quiz: what the serve leaves out")),
+                           ("nz-mcd:chicken-mcnuggets-20-pc", String(localized: "20 nuggets · no sauce, sides or drink", comment: "Setup quiz: what the serve leaves out"))]
+        case .southAfrica: [("za-nandos:1-2-chicken", String(localized: "Half chicken · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                            ("za-mcd:mcfeast", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                            ("za-wimpy:mega-breakfast", String(localized: "As plated · no drink", comment: "Setup quiz: what the serve leaves out"))]
+        case .india: [("in-mcd:veg-maharaja-mac", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                      ("in-kfc:hot-crispy-chicken-2-pc", String(localized: "2 pieces · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                      ("in-pizzahut:margherita-pizza-medium-pan", String(localized: "A whole medium pan pizza, 6 slices", comment: "Setup quiz: what the serve leaves out"))]
+        case .singapore: [("sg-mcd:double-mcspicy", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                          ("sg-mcd:mccrispy-fried-chicken-spicy-2-pc", String(localized: "2 pieces · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                          ("sg-mcd:big-breakfast", String(localized: "As served · no drink", comment: "Setup quiz: what the serve leaves out"))]
         }
     }
 

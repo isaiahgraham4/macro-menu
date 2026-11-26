@@ -54,7 +54,7 @@ extension Moment {
     var storyCard: StoryCard {
         let copy = self.copy
         return StoryCard(icon: copy.icon, title: copy.title, figure: copy.figure.map { ($0.value.number, $0.unit) },
-                         detail: copy.detail.replacingOccurrences(of: " Tap for your review.", with: ""), progress: copy.progress,
+                         detail: copy.detail.replacingOccurrences(of: " " + String(localized: "Tap for your review."), with: ""), progress: copy.progress,
                          footnote: Date().formatted(date: .long, time: .omitted))
     }
 }

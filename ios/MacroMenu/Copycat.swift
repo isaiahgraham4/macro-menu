@@ -36,7 +36,7 @@ struct CopycatBook: Codable, Sendable {
         value.nut = value.nut?.reduce(into: [:]) { $0[$1.key] = $1.key == "sodium" ? $1.value.rounded() : $1.value.tenth }
         value.id = (["copycat", recipe.id] + swaps.sorted()).joined(separator: ":")
         value.serve = recipe.serving
-        value.note = "Home version of \(shopName), added up from its ingredients."
+        value.note = String(localized: "Home version of \(shopName), added up from its ingredients.")
         return value
     }
 
@@ -147,9 +147,9 @@ enum CopycatVerdict: Sendable {
     init(_ change: Int) { self = change < -2 ? .homeLighter : change > 2 ? .shopLighter : .level }
     var title: String {
         switch self {
-        case .homeLighter: "Home lighter"
-        case .level: "About level"
-        case .shopLighter: "Shop lighter"
+        case .homeLighter: String(localized: "Home lighter")
+        case .level: String(localized: "About level")
+        case .shopLighter: String(localized: "Shop lighter")
         }
     }
 }
@@ -159,9 +159,9 @@ enum CopycatSort: String, CaseIterable, Identifiable, Sendable {
     var id: Self { self }
     var title: String {
         switch self {
-        case .saving: "Biggest saving"
-        case .protein: "Most extra protein"
-        case .fat: "Most fat cut"
+        case .saving: String(localized: "Biggest saving")
+        case .protein: String(localized: "Most extra protein")
+        case .fat: String(localized: "Most fat cut")
         }
     }
     func sorted(_ list: [CopycatComparison]) -> [CopycatComparison] {

@@ -31,7 +31,7 @@ struct WeightView: View {
                         if let weekly {
                             VStack(alignment: .trailing, spacing: 2) {
                                 Text("Per week").font(.roboto(.caption)).foregroundStyle(.secondary)
-                                Text(signed(weekly) + " kg").font(.roboto(.title3, weight: .semibold)).monospacedDigit().rolling(weekly)
+                                Text("\(signed(weekly)) kg").font(.roboto(.title3, weight: .semibold)).monospacedDigit().rolling(weekly)
                             }
                         }
                     }
@@ -45,7 +45,7 @@ struct WeightView: View {
                 }
             } footer: {
                 if let last = points.last {
-                    Text("Your last five weigh-ins, joined in order. The trend figure above smooths out day-to-day swings from water and food."
+                    Text(String(localized: "Your last five weigh-ins, joined in order. The trend figure above smooths out day-to-day swings from water and food.")
                          + (WeightTrend.gapText(last).map { " " + $0 } ?? ""))
                 }
             }
@@ -53,10 +53,10 @@ struct WeightView: View {
             goalSection
 
             Section {
-                NumberField(title: "Weight (kg)", value: $kg, places: 2)
+                NumberField(title: String(localized: "Weight (kg)"), value: $kg, places: 2)
                 DatePicker("Date", selection: $date, in: ...Date())
                 if recentWater > 0 {
-                    LabeledContent("Recent water", value: "about \(recentWater.number) kg")
+                    LabeledContent("Recent water", value: String(localized: "about \(recentWater.number) kg"))
                     if (20...400).contains(kg) {
                         LabeledContent("Without it") { Text("\((kg - recentWater).kgText) kg").monospacedDigit() }
                     }
@@ -70,7 +70,7 @@ struct WeightView: View {
 
             if let maintenance {
                 Section {
-                    LabeledContent("Measured maintenance", value: "\(maintenance.calories.rounded().number) Cal/day")
+                    LabeledContent("Measured maintenance", value: String(localized: "\(maintenance.calories.rounded().number) Cal/day"))
                     Button("Update my targets from this") { estimating = true }
                 } header: { Text("What your data says") } footer: {
                     Text("From \(maintenance.loggedDays) logged days and your weight trend over the last 4 weeks. It's most accurate when you log everything you eat.")
@@ -108,7 +108,7 @@ struct WeightView: View {
                         }
                         .swipeActions {
                             Button("Delete", role: .destructive) {
-                                store.change(undo: "Deleted \(entry.kg.kgText) kg weigh-in") { $0.weights?.removeAll { $0.id == entry.id } }
+                                store.change(undo: String(localized: "Deleted \(entry.kg.kgText) kg weigh-in")) { $0.weights?.removeAll { $0.id == entry.id } }
                             }
                         }
                     }
@@ -125,7 +125,7 @@ struct WeightView: View {
         .sheet(isPresented: $estimating) {
             NavigationStack {
                 TargetCalculator { values in
-                    if store.applyEstimatedTargets(values) { estimating = false; store.notice = "Targets updated" }
+                    if store.applyEstimatedTargets(values) { estimating = false; store.notice = String(localized: "Targets updated") }
                 }
             }
         }
@@ -141,32 +141,32 @@ struct WeightView: View {
 
     /// "today", "yesterday" or "14 Oct".
     private func dayText(_ date: Date) -> String {
-        if Calendar.current.isDateInToday(date) { return "today" }
-        if Calendar.current.isDateInYesterday(date) { return "yesterday" }
+        if Calendar.current.isDateInToday(date) { return String(localized: "today") }
+        if Calendar.current.isDateInYesterday(date) { return String(localized: "yesterday") }
         return date.formatted(.dateTime.day().month(.abbreviated))
     }
 
     private func weeksText(until date: Date) -> String {
         let days = max(0, Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: Calendar.current.startOfDay(for: date)).day ?? 0)
-        if days < 14 { return days == 1 ? "1 day" : "\(days) days" }
-        if days < 70 { return "\(Int((Double(days) / 7).rounded())) weeks" }
-        return "\(Int((Double(days) / 30.4).rounded())) months"
+        if days < 14 { return String(localized: "\(days) days") }
+        if days < 70 { return String(localized: "\(Int((Double(days) / 7).rounded())) weeks") }
+        return String(localized: "\(Int((Double(days) / 30.4).rounded())) months")
     }
 
     @ViewBuilder private var goalSection: some View {
         let goal = store.data.weightGoal
         Section {
-            OptionalNumberField(title: "Goal weight (kg)", value: $goalKG, places: 1)
+            OptionalNumberField(title: String(localized: "Goal weight (kg)"), value: $goalKG, places: 1)
             if let entered = goalKG, (20...400).contains(entered), entered.hundredth != goal?.kg {
                 Button(goal == nil ? "Set goal" : "Update goal") { setGoal() }
             }
             if let goal, let status = goalStatus {
-                LabeledContent("Trend weight", value: "\(status.current.number) kg")
+                LabeledContent("Trend weight", value: String(localized: "\(status.current.number) kg"))
                 switch status.direction {
                 case .reached:
                     Label("You're at your goal weight", systemImage: "checkmark.seal.fill").foregroundStyle(.tint)
                 case .lose, .gain:
-                    LabeledContent("To go", value: "\(status.remaining.number) kg to \(status.direction == .lose ? "lose" : "gain")")
+                    LabeledContent("To go", value: status.direction == .lose ? String(localized: "\(status.remaining.number) kg to lose") : String(localized: "\(status.remaining.number) kg to gain"))
                     ProgressView(value: status.progress) {
                         Text("\(Int((status.progress * 100).rounded()))% of the way from \(goal.startKg.number) kg").font(.roboto(.caption))
                     }.tint(.accentColor)
@@ -180,7 +180,7 @@ struct WeightView: View {
             }
             if goal != nil {
                 Button("Remove goal", role: .destructive) {
-                    if store.change(undo: "Removed weight goal", { $0.weightGoal = nil }) { goalKG = nil }
+                    if store.change(undo: String(localized: "Removed weight goal"), { $0.weightGoal = nil }) { goalKG = nil }
                 }
             }
         } header: { Text("Goal") } footer: {
@@ -216,7 +216,8 @@ struct WeightView: View {
             if let date = WeightTrend.date(toCover: status.remaining, kgPerWeek: pace) {
                 let calories = WeightTrend.dailyCalorieDifference(kgPerWeek: pace).rounded()
                 LabeledContent("At \(pace.kgText) kg a week", value: dateText(date))
-                Text("About \(weeksText(until: date)), \(calories.number) Cal a day \(status.direction == .lose ? "below" : "above") what holds your weight. Slower is easier to keep up.")
+                Text(status.direction == .lose ? "About \(weeksText(until: date)), \(calories.number) Cal a day below what holds your weight. Slower is easier to keep up."
+                     : "About \(weeksText(until: date)), \(calories.number) Cal a day above what holds your weight. Slower is easier to keep up.")
                     .font(.roboto(.caption)).foregroundStyle(.secondary)
             }
         }
@@ -227,7 +228,7 @@ struct WeightView: View {
         let target = entered.hundredth
         let start = (points.last?.trend ?? store.data.weightLog.max { $0.date < $1.date }?.kg ?? target).hundredth
         let goal = WeightGoal(kg: target, startKg: (20...400).contains(start) ? start : target, set: Date())
-        if store.change(undo: "Set goal weight to \(goal.kg.kgText) kg", { $0.weightGoal = goal }) { goalKG = goal.kg }
+        if store.change(undo: String(localized: "Set goal weight to \(goal.kg.kgText) kg"), { $0.weightGoal = goal }) { goalKG = goal.kg }
     }
 
     private func signed(_ value: Double) -> String { (value > 0 ? "+" : value < 0 ? "−" : "") + abs(value).number }
@@ -254,7 +255,7 @@ struct WeighInChart: View {
             }
         }
         .chartYScale(domain: domain)
-        .accessibilityLabel("Last \(points.count) weigh-ins" + (points.last.map { ", most recent \($0.kg.kgText) kg" } ?? ""))
+        .accessibilityLabel(points.last.map { String(localized: "Last \(points.count) weigh-ins, most recent \($0.kg.kgText) kg") } ?? String(localized: "Last \(points.count) weigh-ins"))
     }
 
     private var domain: ClosedRange<Double> {

@@ -50,26 +50,26 @@ enum DietOption: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .vegetarian: "Vegetarian"
-        case .vegan: "Vegan"
-        case .noBeef: "No beef"
-        case .noPork: "No pork"
-        case .gluten: "Gluten"
-        case .wheat: "Wheat"
-        case .milk: "Milk"
-        case .egg: "Eggs"
-        case .soy: "Soy"
-        case .sesame: "Sesame"
-        case .peanut: "Peanuts"
-        case .treenut: "Tree nuts"
-        case .fish: "Fish"
-        case .shellfish: "Shellfish"
-        case .lupin: "Lupin"
-        case .sulphites: "Sulphites"
+        case .vegetarian: String(localized: "Vegetarian")
+        case .vegan: String(localized: "Vegan")
+        case .noBeef: String(localized: "No beef")
+        case .noPork: String(localized: "No pork")
+        case .gluten: String(localized: "Gluten")
+        case .wheat: String(localized: "Wheat")
+        case .milk: String(localized: "Milk")
+        case .egg: String(localized: "Eggs")
+        case .soy: String(localized: "Soy")
+        case .sesame: String(localized: "Sesame")
+        case .peanut: String(localized: "Peanuts")
+        case .treenut: String(localized: "Tree nuts")
+        case .fish: String(localized: "Fish")
+        case .shellfish: String(localized: "Shellfish")
+        case .lupin: String(localized: "Lupin")
+        case .sulphites: String(localized: "Sulphites")
         }
     }
     /// Short words for a summary: "Vegetarian · No gluten".
-    var short: String { isAllergen ? "No \(title.lowercased())" : title }
+    var short: String { isAllergen ? String(localized: "No \(title.lowercased())", comment: "Diet summary, e.g. No gluten") : title }
 
     /// An allergen's name in a sentence: "Contains gluten, milk".
     static func allergenName(_ key: String) -> String { DietOption(rawValue: key)?.title.lowercased() ?? key }
@@ -147,6 +147,10 @@ struct DietFilter: Equatable, Hashable, Sendable {
 }
 
 extension String {
-    /// "KFC's", but "Nando's" and "McDonald's" stay as they are.
-    var possessive: String { hasSuffix("'s") || hasSuffix("’s") ? self : self + "'s" }
+    /// "KFC's", but "Nando's" and "McDonald's" stay as they are. Only English adds the "'s": other languages' sentences
+    /// are translated around the plain name ("les propres données de KFC").
+    var possessive: String {
+        guard Bundle.main.preferredLocalizations.first?.hasPrefix("en") ?? true else { return self }
+        return hasSuffix("'s") || hasSuffix("’s") ? self : self + "'s"
+    }
 }

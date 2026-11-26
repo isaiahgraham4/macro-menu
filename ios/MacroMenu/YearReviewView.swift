@@ -4,19 +4,20 @@ extension YearReview {
     /// The review as story cards, one for each thing there is to say.
     @MainActor func cards(chainName: (String) -> String) -> [StoryCard] {
         let name = String(year), footnote = name
-        var cards = [StoryCard(icon: "calendar", title: "\(name) in Leanrrr", figure: (meals.formatted(), "meals logged"),
-                               detail: "Across \(days.formatted()) \(days == 1 ? "day" : "days").", footnote: footnote)]
+        var cards = [StoryCard(icon: "calendar", title: String(localized: "\(name) in Leanrrr"), figure: (meals.formatted(), String(localized: "meals logged")),
+                               detail: String(localized: "Across \(days) days."), footnote: footnote)]
         if let topMeal {
-            let chain = topChain.map { " \(chainName($0.id)) was your most logged restaurant." } ?? ""
-            cards.append(StoryCard(icon: "fork.knife", title: topMeal.name, detail: "Your most logged meal, \(topMeal.count) \(topMeal.count == 1 ? "time" : "times").\(chain)", footnote: footnote))
+            let chain = topChain.map { " " + String(localized: "\(chainName($0.id)) was your most logged restaurant.") } ?? ""
+            cards.append(StoryCard(icon: "fork.knife", title: topMeal.name, detail: String(localized: "Your most logged meal, \(topMeal.count) times.") + chain, footnote: footnote))
         } else if let topChain {
-            cards.append(StoryCard(icon: "fork.knife", title: chainName(topChain.id), detail: "Your most logged restaurant, \(topChain.count) \(topChain.count == 1 ? "item" : "items").", footnote: footnote))
+            cards.append(StoryCard(icon: "fork.knife", title: chainName(topChain.id), detail: String(localized: "Your most logged restaurant, \(topChain.count) items."), footnote: footnote))
         }
-        cards.append(StoryCard(icon: "flame.fill", title: "Longest streak", figure: (bestStreak.formatted(), bestStreak == 1 ? "day" : "days"),
-                               detail: proteinDays > 0 ? "And you hit your protein target on \(proteinDays.formatted()) \(proteinDays == 1 ? "day" : "days")." : "That's how habits start.", footnote: footnote))
+        cards.append(StoryCard(icon: "flame.fill", title: String(localized: "Longest streak"),
+                               figure: (bestStreak.formatted(), bestStreak == 1 ? String(localized: "day", comment: "Unit under a number, e.g. 1 / day") : String(localized: "days", comment: "Unit under a number, e.g. 12 / days")),
+                               detail: proteinDays > 0 ? String(localized: "And you hit your protein target on \(proteinDays) days.") : String(localized: "That's how habits start."), footnote: footnote))
         if let weight {
-            cards.append(StoryCard(icon: "scalemass.fill", title: weight.losing ? "You lost" : "You gained", figure: (weight.moved.number, "kg"),
-                                   detail: "On your way to \(weight.goal.number) kg.", footnote: footnote))
+            cards.append(StoryCard(icon: "scalemass.fill", title: weight.losing ? String(localized: "You lost") : String(localized: "You gained"), figure: (weight.moved.number, String(localized: "kg", comment: "Kilograms")),
+                                   detail: String(localized: "On your way to \(weight.goal.number) kg."), footnote: footnote))
         }
         return cards
     }
@@ -50,7 +51,7 @@ struct YearReviewView: View {
                 }
                 .tabViewStyle(.page(indexDisplayMode: .always)).indexViewStyle(.page(backgroundDisplayMode: .always))
                 ShareDesignPicker(designs: ShareDesign.forMoments, selection: $designRaw)
-                ShareCardActions(image: images[min(page, images.count - 1)], shareTitle: "Share this card",
+                ShareCardActions(image: images[min(page, images.count - 1)], shareTitle: String(localized: "Share this card"),
                                  hint: design.hint ?? ShareCardActions.standardHint, transparent: design.isTransparent)
             }
         }

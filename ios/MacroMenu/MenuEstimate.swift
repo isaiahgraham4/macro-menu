@@ -44,12 +44,12 @@ struct MenuEstimate: Equatable, Sendable {
 
     var label: String {
         switch basis {
-        case .official: "Official figures"
-        case .typicalDish: "Typical serve"
-        case .ingredients: "From the menu's ingredients"
-        case .suggested: "Ingredients suggested on your \(DeviceName.current)"
-        case .rough: "Rough guess"
-        case .chosen: "Your pick"
+        case .official: String(localized: "Official figures", comment: "How a menu dish estimate was worked out")
+        case .typicalDish: String(localized: "Typical serve", comment: "How a menu dish estimate was worked out")
+        case .ingredients: String(localized: "From the menu's ingredients", comment: "How a menu dish estimate was worked out")
+        case .suggested: String(localized: "Ingredients suggested on your \(DeviceName.current)", comment: "How a menu dish estimate was worked out; the device is iPhone or iPad")
+        case .rough: String(localized: "Rough guess", comment: "How a menu dish estimate was worked out")
+        case .chosen: String(localized: "Your pick", comment: "How a menu dish estimate was worked out")
         }
     }
 
@@ -76,7 +76,7 @@ struct MenuEstimate: Equatable, Sendable {
         let calories = (total.cal / 10).rounded() * 10
         let others = total.nut.filter { !total.partial.contains($0.key) }.mapValues { ($0 * 10).rounded() / 10 }
         return Food(name: name, kj: (calories * 4.184).rounded(), cal: calories, p: total.p.rounded(), c: total.c.rounded(), f: total.f.rounded(),
-                    serve: "1 dish, estimated", nut: others.isEmpty ? nil : others, note: "Estimated from a menu photo")
+                    serve: "1 dish, estimated", nut: others.isEmpty ? nil : others, note: String(localized: "Estimated from a menu photo"))
     }
 }
 

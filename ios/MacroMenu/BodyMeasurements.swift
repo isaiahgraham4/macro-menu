@@ -6,12 +6,12 @@ enum BodySite: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .waist: "Waist"
-        case .hips: "Hips"
-        case .chest: "Chest"
-        case .neck: "Neck"
-        case .arm: "Upper arm"
-        case .thigh: "Thigh"
+        case .waist: String(localized: "Waist", comment: "Body measurement site")
+        case .hips: String(localized: "Hips", comment: "Body measurement site")
+        case .chest: String(localized: "Chest", comment: "Body measurement site")
+        case .neck: String(localized: "Neck", comment: "Body measurement site")
+        case .arm: String(localized: "Upper arm", comment: "Body measurement site")
+        case .thigh: String(localized: "Thigh", comment: "Body measurement site")
         }
     }
 }
@@ -71,7 +71,8 @@ enum BodyMeasurements {
     /// "−3.5 cm", "+1 cm", "no change".
     static func signed(_ cm: Double) -> String {
         let rounded = (cm * 10).rounded() / 10
-        guard rounded != 0 else { return "no change" }
-        return (rounded > 0 ? "+" : "−") + abs(rounded).number + " cm"
+        guard rounded != 0 else { return String(localized: "no change", comment: "Body measurement change") }
+        let amount = abs(rounded).number
+        return rounded > 0 ? String(localized: "+\(amount) cm", comment: "Body measurement change") : String(localized: "−\(amount) cm", comment: "Body measurement change")
     }
 }

@@ -114,16 +114,16 @@ struct RouletteView: View {
             FoldRow { fold in
                 let pair = AnyLayout.columns(spacing: 10, fold: fold)
                 pair {
-                    StatField(title: "Calories up to", unit: "Cal", value: $query.calories)
-                    StatField(title: "Protein at least", unit: "g", value: $query.protein)
+                    StatField(title: String(localized: "Calories up to"), unit: String(localized: "Cal", comment: "Abbreviation for calories"), value: $query.calories)
+                    StatField(title: String(localized: "Protein at least"), unit: String(localized: "g", comment: "Abbreviation for grams"), value: $query.protein)
                 }
             }
             .listRowSeparator(.hidden)
-            OptionalNumberField(title: "Carbs up to (g)", value: $query.carbs)
-            OptionalNumberField(title: "Fat up to (g)", value: $query.fat)
+            OptionalNumberField(title: String(localized: "Carbs up to (g)"), value: $query.carbs)
+            OptionalNumberField(title: String(localized: "Fat up to (g)"), value: $query.fat)
             NavigationLink { DietNeedsView() } label: {
                 LabeledContent {
-                    Text(query.diet.isEmpty ? "None" : query.diet.summary).lineLimit(2).multilineTextAlignment(.trailing)
+                    Text(query.diet.isEmpty ? String(localized: "None") : query.diet.summary).lineLimit(2).multilineTextAlignment(.trailing)
                 } label: { Label("Dietary needs", systemImage: "leaf") }
             }
         } header: { Text("Limits for tonight") } footer: {
@@ -135,7 +135,7 @@ struct RouletteView: View {
         Section {
             // Every restaurant in view at once, so choosing a few takes a tap each and no scrolling.
             FlowLayout(spacing: 8) {
-                Chip(title: "All", selected: chosen.isEmpty) { chosenRaw = "" }
+                Chip(title: String(localized: "All"), selected: chosen.isEmpty) { chosenRaw = "" }
                 ForEach(chains) { chain in
                     Chip(title: chain.name, selected: chosen.contains(chain.id)) { toggle(chain.id) }
                 }
@@ -172,9 +172,9 @@ struct RouletteView: View {
 
     /// The limits in words, above the wheel.
     private var summary: String {
-        var parts = ["Up to \(query.calories.number) Cal", "at least \(query.protein.number) g protein"]
-        if let carbs = query.carbs { parts.append("\(carbs.number) g carbs") }
-        if let fat = query.fat { parts.append("\(fat.number) g fat") }
+        var parts = [String(localized: "Up to \(query.calories.number) Cal"), String(localized: "at least \(query.protein.number) g protein")]
+        if let carbs = query.carbs { parts.append(String(localized: "\(carbs.number) g carbs")) }
+        if let fat = query.fat { parts.append(String(localized: "\(fat.number) g fat")) }
         return parts.joined(separator: " · ")
     }
 
@@ -221,7 +221,7 @@ struct RouletteView: View {
     private func land(_ order: MealMatch) {
         spinning = false
         winner = order
-        AccessibilityNotification.Announcement("\(store.chainName(order.chain)): \(order.items.map(\.food.name).joined(separator: " and ")), \(order.total.cal.number) Cal").post()
+        AccessibilityNotification.Announcement(String(localized: "\(store.chainName(order.chain)): \(order.items.map(\.food.name).formatted(.list(type: .and))), \(order.total.cal.number) Cal")).post()
     }
 }
 
@@ -243,7 +243,7 @@ private struct RouletteWheel: View, Animatable {
         .aspectRatio(1, contentMode: .fit)
         .sensoryFeedback(.selection, trigger: Roulette.slice(at: angle, count: names.count))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Wheel of \(names.count) restaurant\(names.count == 1 ? "" : "s")")
+        .accessibilityLabel("Wheel of \(names.count) restaurants")
     }
 }
 

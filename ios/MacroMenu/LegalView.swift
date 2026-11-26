@@ -20,15 +20,15 @@ struct LegalDocumentView: View {
 
     private var title: String {
         switch document {
-        case .privacy: "Privacy policy"
-        case .terms: "Terms of use"
-        case .healthData: "Consumer health data"
+        case .privacy: String(localized: "Privacy policy")
+        case .terms: String(localized: "Terms of use")
+        case .healthData: String(localized: "Consumer health data")
         }
     }
 
     private var blocks: [Block] {
         guard let url = Bundle.main.url(forResource: document.rawValue, withExtension: "md"),
-              let text = try? String(contentsOf: url, encoding: .utf8) else { return [.paragraph("This document couldn't be loaded.")] }
+              let text = try? String(contentsOf: url, encoding: .utf8) else { return [.paragraph(String(localized: "This document couldn't be loaded."))] }
         return Block.parse(text.replacingOccurrences(of: "{{CONTACT}}", with: AppInfo.contactText)
             .replacingOccurrences(of: "{{DEVICE}}", with: DeviceName.current))
     }
@@ -87,15 +87,15 @@ struct AcknowledgementsView: View {
                 Text("Leanrrr isn't affiliated with, endorsed by or sponsored by any restaurant, supermarket or delivery service. Restaurant, supermarket and product names and brands belong to their owners and are used only to identify their food.")
             } header: { Text("Restaurants") }
             Section {
-                credit("Restaurant nutrition", "Each chain's published nutrition information. See Settings → Menu sources.")
-                credit("Product data", "Contains information from Open Food Facts (openfoodfacts.org), made available under the Open Database License (ODbL). Leanrrr's supermarket list is built from it and is available under the ODbL on GitHub.",
+                credit(String(localized: "Restaurant nutrition"), String(localized: "Each chain's published nutrition information. See Settings → Menu sources."))
+                credit(String(localized: "Product data"), String(localized: "Contains information from Open Food Facts (openfoodfacts.org), made available under the Open Database License (ODbL). Leanrrr's supermarket list is built from it and is available under the ODbL on GitHub."),
                        links: [("Open Food Facts", "https://world.openfoodfacts.org"), ("ODbL", "https://opendatacommons.org/licenses/odbl/1-0/"),
-                               ("Supermarket list", "https://github.com/isaiahgraham4/macro-menu/blob/leanr-logging-and-menus/DATA-LICENSE.md")])
-                credit("US packaged foods", "FoodData Central: USDA Global Branded Food Products Database (April 2026 release). U.S. Department of Agriculture, Agricultural Research Service. Public domain (CC0). Used for barcode scans; figures are the manufacturers' own, not checked or endorsed by USDA.",
+                               (String(localized: "Supermarket list"), "https://github.com/isaiahgraham4/macro-menu/blob/leanr-logging-and-menus/DATA-LICENSE.md")])
+                credit(String(localized: "US packaged foods"), String(localized: "FoodData Central: USDA Global Branded Food Products Database (April 2026 release). U.S. Department of Agriculture, Agricultural Research Service. Public domain (CC0). Used for barcode scans; figures are the manufacturers' own, not checked or endorsed by USDA."),
                        link: "https://fdc.nal.usda.gov")
-                credit("Everyday foods", "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central (SR Legacy), public domain.",
+                credit(String(localized: "Everyday foods"), String(localized: "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central (SR Legacy), public domain."),
                        link: "https://fdc.nal.usda.gov")
-                credit("Maps and opening hours", "Apple Maps.")
+                credit(String(localized: "Maps and opening hours"), "Apple Maps.")
             } header: { Text("Data") }
             Section {
                 licence("Roboto", "Copyright 2011 Google Inc. Apache License, Version 2.0.", file: "Apache-2.0")
@@ -199,8 +199,8 @@ struct DeleteDataView: View {
         DataDeletion.clearSettings()
         guard store.eraseEverything() else { return }
         WidgetCenter.shared.reloadAllTimelines()
-        result = cloudDeleted ? "Leanrrr has started fresh." : "Leanrrr has started fresh on this \(DeviceName.current). iCloud couldn't be reached, so delete Leanrrr's folder in the Files app under iCloud Drive."
-        if !sharedDeleted { result! += " Some foods you shared couldn't be taken down. Contact \(AppInfo.contactText) to have them removed." }
+        result = cloudDeleted ? String(localized: "Leanrrr has started fresh.") : String(localized: "Leanrrr has started fresh on this \(DeviceName.current). iCloud couldn't be reached, so delete Leanrrr's folder in the Files app under iCloud Drive.")
+        if !sharedDeleted { result! += " " + String(localized: "Some foods you shared couldn't be taken down. Contact \(AppInfo.contactText) to have them removed.") }
     }
 }
 

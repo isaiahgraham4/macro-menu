@@ -33,8 +33,8 @@ struct FoodMatchRow: Identifiable {
         let chosen = preselect ? FoodPhrase.preselected(from: matches, for: phrase, chainNames: chainNames) : nil
         var row = FoodMatchRow(title: title.prefix(1).uppercased() + title.dropFirst(), matches: matches, chosen: chosen?.id, quantity: 1, phrase: phrase,
                                unchosenNote: phrase.brand == nil
-                                ? "Several places have this. Pick the one you had."
-                                : "Nothing from \(phrase.brand ?? "there") matched. Pick the closest, or search for it.")
+                                ? String(localized: "Several places have this. Pick the one you had.")
+                                : String(localized: "Nothing from \(phrase.brand ?? "there") matched. Pick the closest, or search for it."))
         row.updateAmount()
         return row
     }
@@ -68,8 +68,9 @@ struct FoodMatchSections: View {
                     }
                     .onChange(of: row.chosen) { row.updateAmount() }
                     if let food = row.food {
-                        NumberField(title: "Servings", value: $row.quantity, places: 2, spokenTitle: "Servings of \(food.name)")
-                        Text("\(store.chainName(food.chain)) · \(food.serve.isEmpty ? "1 serving" : food.serve) each · \(Nutrition([Portion(food: food, quantity: row.quantity)]).cal.rounded().number) Cal")
+                        NumberField(title: String(localized: "Servings"), value: $row.quantity, places: 2, spokenTitle: String(localized: "Servings of \(food.name)"))
+                        let serve = food.serve.isEmpty ? String(localized: "1 serving") : food.serve
+                        Text("\(store.chainName(food.chain)) · \(serve) each · \(Nutrition([Portion(food: food, quantity: row.quantity)]).cal.rounded().number) Cal")
                             .font(.roboto(.caption)).foregroundStyle(.secondary)
                         if !row.sure {
                             Text("Check the amount: Leanrrr couldn't turn \"\(row.phrase?.original ?? row.title)\" into servings of this food.")
@@ -91,7 +92,7 @@ struct FoodMatchSections: View {
                         rows[index].sure = true
                     }
                     searching = nil
-                }, pickTitle: "Use this", initialSearch: rows.first { $0.id == target.id }.map { $0.phrase?.name ?? $0.title } ?? "")
+                }, pickTitle: String(localized: "Use this"), initialSearch: rows.first { $0.id == target.id }.map { $0.phrase?.name ?? $0.title } ?? "")
                 .toolbar { Button("Done") { searching = nil } }
             }
         }

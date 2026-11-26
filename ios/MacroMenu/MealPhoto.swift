@@ -23,7 +23,13 @@ struct SeenFood: Equatable, Sendable {
 enum PortionSize: String, CaseIterable, Identifiable, Sendable {
     case small, regular, large
     var id: Self { self }
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .small: String(localized: "Small", comment: "Portion size")
+        case .regular: String(localized: "Regular", comment: "Portion size")
+        case .large: String(localized: "Large", comment: "Portion size")
+        }
+    }
     var factor: Double {
         switch self {
         case .small: 0.6
@@ -100,7 +106,7 @@ enum MealPhoto {
         guard lookalikes.contains(food.name.lowercased()), !named.contains(where: { same($0, food) }) else { return food }
         var doubted = food
         doubted.agreed = false
-        doubted.reason = "Bowls of food often look like soup in photos, so it isn't ticked. Choose it if it was soup."
+        doubted.reason = String(localized: "Bowls of food often look like soup in photos, so it isn't ticked. Choose it if it was soup.")
         return doubted
     }
 

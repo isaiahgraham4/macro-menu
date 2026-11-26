@@ -25,7 +25,7 @@ struct TrackingCalendarView: View {
             let streak = snapshot.streak(on: context.date)
             LeanrList {
                 Section {
-                    Label("\(streak) day\(streak == 1 ? "" : "s") in a row", systemImage: "flame.fill")
+                    Label("\(streak) days in a row", systemImage: "flame.fill")
                         .font(.roboto(.title2, weight: .bold)).foregroundStyle(.tint)
                     Text("Every day you log food counts, and staying within your target isn’t required. One missed day a week won’t end your streak.")
                         .font(.roboto(.subheadline)).foregroundStyle(.secondary)
@@ -79,6 +79,9 @@ struct TrackingCalendarView: View {
         let target = goal.values["cal"]
         let progress = target.map { min(1, max(0, eaten / $0)) } ?? 0
         let future = day > calendar.startOfDay(for: now)
+        let status = logged ? String(localized: "tracked") : carried.contains(key) ? String(localized: "missed, streak protected") : String(localized: "not tracked")
+        let calories = target.map { String(localized: "\(eaten.number) calories of \($0.number)") } ?? String(localized: "\(eaten.number) calories")
+        let label = "\(day.formatted(date: .complete, time: .omitted)), \(status), \(calories)"
         return Button {
             selectedDate = day; dismiss()
         } label: {
@@ -102,6 +105,6 @@ struct TrackingCalendarView: View {
             }.frame(maxWidth: .infinity, minHeight: 44).opacity(future ? 0.3 : 1)
                 .contentShape(Rectangle())
         }.buttonStyle(.plain).disabled(future)
-        .accessibilityLabel("\(day.formatted(date: .complete, time: .omitted)), \(logged ? "tracked" : carried.contains(key) ? "missed, streak protected" : "not tracked"), \(eaten.number) calories\(target.map { " of \($0.number)" } ?? "")")
+        .accessibilityLabel(label)
     }
 }

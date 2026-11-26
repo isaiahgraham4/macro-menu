@@ -105,7 +105,7 @@ enum AskLeanr {
         var request = Request(query: query, understood: [], usesRemaining: remaining && !said.contains(.calories), said: said)
         request.understood = summary(request, chainNames: chainNames)
         // Leanr knows what's in an item, not how it was prepared or certified.
-        if lower.contains("halal") { request.understood.append("Halal isn't checked, only no pork") }
+        if lower.contains("halal") { request.understood.append(String(localized: "Halal isn't checked, only no pork")) }
         return request
     }
 
@@ -113,17 +113,17 @@ enum AskLeanr {
     static func summary(_ request: Request, chainNames: [String: String]) -> [String] {
         let q = request.query
         var parts: [String] = []
-        parts.append(request.usesRemaining ? "What's left today" : "Up to \(q.calories.rounded().number) Cal")
-        if q.sort == "protein" && !request.said.contains(.protein) { parts.append("Most protein") } else { parts.append("\(q.protein.rounded().number) g protein") }
-        if q.sort == "lean" { parts.append("Lowest calories") }
-        if let carbs = q.carbs { parts.append("Carbs up to \(carbs.number) g") }
-        if let fat = q.fat { parts.append("Fat up to \(fat.number) g") }
-        if request.said.contains(.items) { parts.append(q.maxItems == 1 ? "One item" : "Up to \(q.maxItems) items") }
+        parts.append(request.usesRemaining ? String(localized: "What's left today") : String(localized: "Up to \(q.calories.rounded().number) Cal"))
+        if q.sort == "protein" && !request.said.contains(.protein) { parts.append(String(localized: "Most protein")) } else { parts.append(String(localized: "\(q.protein.rounded().number) g protein")) }
+        if q.sort == "lean" { parts.append(String(localized: "Lowest calories")) }
+        if let carbs = q.carbs { parts.append(String(localized: "Carbs up to \(carbs.number) g")) }
+        if let fat = q.fat { parts.append(String(localized: "Fat up to \(fat.number) g")) }
+        if request.said.contains(.items) { parts.append(q.maxItems == 1 ? String(localized: "One item") : String(localized: "Up to \(q.maxItems) items")) }
         parts += q.chains.compactMap { chainNames[$0] }.sorted()
         if q.supermarket && q.chains.isEmpty {
             // "Coles and Woolworths"; a country with more shops just says supermarkets.
             let shops = chainNames.filter { Food.supermarkets.contains($0.key) }.map(\.value).sorted()
-            parts.append(shops.count == 2 ? shops.joined(separator: " and ") : shops.count == 1 ? shops[0] : "Supermarkets")
+            parts.append(shops.count == 2 ? String(localized: "\(shops[0]) and \(shops[1])", comment: "Two supermarket names") : shops.count == 1 ? shops[0] : String(localized: "Supermarkets"))
         }
         if !q.diet.isEmpty { parts.append(q.diet.summary) }
         return parts

@@ -9,18 +9,18 @@ enum Suggestions {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .restaurant: "A restaurant to add"
-            case .feature: "A feature idea"
-            case .fix: "A menu or food fix"
-            case .other: "Something else"
+            case .restaurant: String(localized: "A restaurant to add")
+            case .feature: String(localized: "A feature idea")
+            case .fix: String(localized: "A menu or food fix")
+            case .other: String(localized: "Something else")
             }
         }
         var prompt: String {
             switch self {
-            case .restaurant: "Which restaurant, and where? For example: Raising Cane's, Texas"
-            case .feature: "What would you like Leanrrr to do?"
-            case .fix: "Which food, and what looks wrong?"
-            case .other: "What's on your mind?"
+            case .restaurant: String(localized: "Which restaurant, and where? For example: Raising Cane's, Texas")
+            case .feature: String(localized: "What would you like Leanrrr to do?")
+            case .fix: String(localized: "Which food, and what looks wrong?")
+            case .other: String(localized: "What's on your mind?")
             }
         }
     }

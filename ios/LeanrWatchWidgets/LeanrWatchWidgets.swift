@@ -48,7 +48,7 @@ private func fraction(_ value: Double, of target: Double?) -> Double {
 }
 
 private func millilitres(_ value: Double) -> String {
-    value < 1000 ? "\(Int(value.rounded()))" : (value / 1000).formatted(.number.precision(.fractionLength(0...1))) + "L"
+    value < 1000 ? "\(Int(value.rounded()))" : String(localized: "\((value / 1000).formatted(.number.precision(.fractionLength(0...1))))L", comment: "Litres, compact (e.g. 1.5L)")
 }
 
 // MARK: Calories
@@ -71,7 +71,14 @@ struct CaloriesComplicationView: View {
     private var today: WatchSnapshot? { entry.today }
     private var left: Double? { today?.caloriesLeft }
     private var value: String { left.map { number(abs($0)) } ?? today.map { number($0.calories) } ?? "—" }
-    private var label: String { left.map { $0 >= 0 ? "left" : "over" } ?? "eaten" }
+    private var label: String {
+        guard let left else { return String(localized: "\(value) Cal eaten") }
+        return left >= 0 ? String(localized: "\(value) Cal left") : String(localized: "\(value) Cal over")
+    }
+    private var spokenLabel: String {
+        guard let left else { return String(localized: "\(value) calories eaten") }
+        return left >= 0 ? String(localized: "\(value) calories left") : String(localized: "\(value) calories over")
+    }
     private var progress: Double { fraction(today?.calories ?? 0, of: today?.calorieTarget) }
     /// The app colour on full-colour faces; tinted faces recolour it with the rest of the face.
     private var accent: Color { today?.accentColour ?? WatchSnapshot.defaultAccent }
@@ -79,7 +86,7 @@ struct CaloriesComplicationView: View {
     var body: some View {
         switch family {
         case .accessoryInline:
-            Text(today == nil ? "Leanrrr" : "\(value) Cal \(label)")
+            Text(today == nil ? "Leanrrr" : label)
         case .accessoryCorner:
             Image(systemName: "fork.knife").font(.title3).foregroundStyle(accent).widgetAccentable()
                 .widgetLabel {
@@ -90,7 +97,7 @@ struct CaloriesComplicationView: View {
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 2) {
                 Text("Leanrrr").font(.caption2.weight(.semibold)).foregroundStyle(.secondary).widgetAccentable()
-                Text(today == nil ? "Open Leanrrr on iPhone" : "\(value) Cal \(label)").font(.headline).minimumScaleFactor(0.7).lineLimit(1)
+                Text(today == nil ? String(localized: "Open Leanrrr on iPhone") : label).font(.headline).minimumScaleFactor(0.7).lineLimit(1)
                 if let today, let target = today.proteinTarget {
                     let to = target - today.protein
                     Text(to > 0 ? "\(number(to)) g protein to go" : "Protein target reached").font(.caption2).foregroundStyle(.secondary)
@@ -104,7 +111,7 @@ struct CaloriesComplicationView: View {
                 Text(value).minimumScaleFactor(0.5)
             }
             .gaugeStyle(.accessoryCircularCapacity).tint(accent).widgetAccentable()
-            .accessibilityLabel(today == nil ? "Leanrrr" : "\(value) calories \(label)")
+            .accessibilityLabel(today == nil ? "Leanrrr" : spokenLabel)
         }
     }
 }
@@ -133,7 +140,9 @@ struct ProteinComplicationView: View {
     var body: some View {
         switch family {
         case .accessoryInline:
-            Text(entry.today.map { "\(eaten)\($0.proteinTarget.map { " of \(number($0))" } ?? "") g protein" } ?? "Leanrrr")
+            Text(entry.today.map { today in
+                today.proteinTarget.map { String(localized: "\(eaten) of \(number($0)) g protein") } ?? String(localized: "\(eaten) g protein")
+            } ?? "Leanrrr")
         case .accessoryCorner:
             Text("P").font(.title3.weight(.bold)).foregroundStyle(tint).widgetAccentable()
                 .widgetLabel {
@@ -176,7 +185,7 @@ struct WaterComplicationView: View {
     var body: some View {
         switch family {
         case .accessoryInline:
-            Text(entry.today.map { "\(drunk)\($0.water < 1000 ? " mL" : "") water" } ?? "Leanrrr")
+            Text(entry.today.map { $0.water < 1000 ? String(localized: "\(drunk) mL water") : String(localized: "\(drunk) water") } ?? "Leanrrr")
         case .accessoryCorner:
             Image(systemName: "drop.fill").font(.title3).foregroundStyle(.cyan).widgetAccentable()
                 .widgetLabel {
@@ -219,7 +228,7 @@ struct BurntComplicationView: View {
     var body: some View {
         switch family {
         case .accessoryInline:
-            Text(burnt.map { "\(number($0)) Cal burnt" } ?? "Leanrrr")
+            Text(burnt.map { String(localized: "\(number($0)) Cal burnt") } ?? "Leanrrr")
         case .accessoryCorner:
             Image(systemName: "flame.fill").font(.title3).foregroundStyle(.orange).widgetAccentable()
                 .widgetLabel { Text("\(valueText) Cal") }
@@ -232,7 +241,7 @@ struct BurntComplicationView: View {
                     Text(valueText).font(.system(.body, design: .rounded, weight: .bold)).minimumScaleFactor(0.5).lineLimit(1)
                 }.padding(2)
             }
-            .accessibilityLabel(burnt.map { "\(number($0)) calories burnt" } ?? "No calories burnt recorded")
+            .accessibilityLabel(burnt.map { String(localized: "\(number($0)) calories burnt") } ?? String(localized: "No calories burnt recorded"))
         }
     }
 }

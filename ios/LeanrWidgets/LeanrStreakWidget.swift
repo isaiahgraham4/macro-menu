@@ -30,10 +30,10 @@ struct StreakWidgetView: View {
                 VStack(alignment: .leading, spacing: family == .accessoryRectangular ? 2 : 8) {
                     Label("Tracking streak", systemImage: "flame.fill")
                         .font(.roboto(.caption, weight: .semibold)).foregroundStyle(accent)
-                    Text(entry.calories == nil ? "—" : "\(count) day\(count == 1 ? "" : "s")")
+                    Text(entry.calories == nil ? "—" : "\(count) days")
                         .font(family == .accessoryRectangular ? .roboto(.headline) : .roboto(.largeTitle, weight: .bold))
                         .lineLimit(1).minimumScaleFactor(0.5)
-                    Text(entry.calories == nil ? "Open Leanrrr to sync" : tracked ? "Tracked today" : "Log today to \(count > 0 ? "keep it going" : "start")")
+                    Text(entry.calories == nil ? "Open Leanrrr to sync" : tracked ? "Tracked today" : count > 0 ? "Log today to keep it going" : "Log today to start")
                         .font(.roboto(.caption)).foregroundStyle(.secondary)
                     if family == .systemMedium {
                         Text("Any day with food logged counts.").font(.roboto(.caption)).foregroundStyle(.secondary)
@@ -44,6 +44,6 @@ struct StreakWidgetView: View {
         .privacySensitive().widgetURL(URL(string: "leanr://today"))
         .containerBackground(for: .widget) { Color(.systemBackground) }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(entry.calories == nil ? "Open Leanrrr to sync your tracking streak" : "\(count) day tracking streak. \(tracked ? "Tracked today" : "Log today to continue")")
+        .accessibilityLabel(entry.calories == nil ? "Open Leanrrr to sync your tracking streak" : tracked ? "\(count) day tracking streak. Tracked today" : "\(count) day tracking streak. Log today to continue")
     }
 }

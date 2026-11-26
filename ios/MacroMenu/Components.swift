@@ -59,9 +59,9 @@ struct NutritionView: View {
                 Text("Cal").foregroundStyle(.secondary)
             }
             HStack(spacing: 0) {
-                macro("Protein", total.p, false, colour("p"))
-                macro("Carbs", total.c, total.missingCarbs, colour("c"))
-                macro("Fat", total.f, total.missingFat, colour("f"))
+                macro(String(localized: "Protein"), total.p, false, colour("p"))
+                macro(String(localized: "Carbs"), total.c, total.missingCarbs, colour("c"))
+                macro(String(localized: "Fat"), total.f, total.missingFat, colour("f"))
             }
             GeometryReader { geo in
                 let energy = max(1, total.p * 4 + total.c * 4 + total.f * 9)
@@ -76,11 +76,11 @@ struct NutritionView: View {
                 Text("\(total.kj.number) kJ").font(.roboto(.caption)).foregroundStyle(.secondary)
                 ForEach(nutrientNames.dropFirst(4), id: \.key) { n in
                     if let value = total.nut[n.key] {
-                        LabeledContent(n.label, value: "\(value.number) \(n.unit)\(total.partial.contains(n.key) ? " (partial)" : "")").font(.roboto(.subheadline))
+                        LabeledContent(n.label, value: total.partial.contains(n.key) ? String(localized: "\(value.number) \(n.unit) (partial)") : "\(value.number) \(n.unit)").font(.roboto(.subheadline))
                     }
                 }
                 ForEach(total.nut.keys.filter { key in !nutrientNames.contains { $0.key == key } }.sorted(), id: \.self) { key in
-                    LabeledContent(key, value: "\((total.nut[key] ?? 0).number)\(total.partial.contains(key) ? " (partial)" : "")").font(.roboto(.subheadline))
+                    LabeledContent(key, value: total.partial.contains(key) ? String(localized: "\((total.nut[key] ?? 0).number) (partial)") : (total.nut[key] ?? 0).number).font(.roboto(.subheadline))
                 }
             }
         }.padding(.vertical, 8)
@@ -97,7 +97,7 @@ struct FoodRow: View {
     var food: Food
     /// Shows a "+" that adds one serving without opening the food.
     var quickAdd: (() -> Void)?
-    var quickAddLabel = "Log"
+    var quickAddLabel = String(localized: "Log")
     @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
         // At the largest text sizes the "+" moves under the details, so the name keeps the full width.

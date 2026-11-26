@@ -15,7 +15,7 @@ struct DietNeedsView: View {
                 Text("No beef and No pork also leave out gelatine, which is made from either.")
             }
             Section {
-                ForEach(DietOption.allergenOptions) { toggle($0, label: "No \($0.title.lowercased())") }
+                ForEach(DietOption.allergenOptions) { toggle($0, label: String(localized: "No \($0.title.lowercased())", comment: "Dietary need toggle, e.g. No gluten")) }
             } header: { Text("Allergens to avoid") } footer: {
                 Text("Items that \"may contain\" an allergen are left out too, and so are items whose restaurant doesn't say either way. Shellfish covers crustaceans and molluscs.")
             }
@@ -63,13 +63,13 @@ struct DietSection: View {
         if food.chain != "mine", !food.isSupermarket, let info = food.isEveryday ? nil : food.diet ?? DietInfo() {
             Section {
                 if let meat = info.meat {
-                    let words = meat.map { $0 == "other" ? "other meat" : $0 }
-                    LabeledContent("Meat", value: meat.isEmpty ? (info.isVegan ? "None · vegan" : "None · vegetarian") : words.joined(separator: ", ").capitalizedFirst)
+                    let words = meat.map { $0 == "other" ? String(localized: "other meat") : $0 }
+                    LabeledContent("Meat", value: meat.isEmpty ? (info.isVegan ? String(localized: "None · vegan") : String(localized: "None · vegetarian")) : words.joined(separator: ", ").capitalizedFirst)
                 } else {
-                    LabeledContent("Meat", value: "Not listed")
+                    LabeledContent("Meat", value: String(localized: "Not listed"))
                 }
                 if let al = info.al {
-                    LabeledContent("Contains", value: al.isEmpty ? ((info.unk ?? []).isEmpty ? "None of the major allergens" : "None listed") : al.map(DietOption.allergenName).joined(separator: ", ").capitalizedFirst)
+                    LabeledContent("Contains", value: al.isEmpty ? ((info.unk ?? []).isEmpty ? String(localized: "None of the major allergens") : String(localized: "None listed")) : al.map(DietOption.allergenName).joined(separator: ", ").capitalizedFirst)
                     if let may = info.may, !may.isEmpty {
                         LabeledContent("May contain", value: may.map(DietOption.allergenName).joined(separator: ", ").capitalizedFirst)
                     }
@@ -77,23 +77,33 @@ struct DietSection: View {
                         LabeledContent("Not stated", value: unk.map(DietOption.allergenName).joined(separator: ", ").capitalizedFirst)
                     }
                 } else {
-                    LabeledContent("Allergens", value: "Not published")
+                    LabeledContent("Allergens", value: String(localized: "Not published"))
                 }
             } header: { Text("Dietary") } footer: {
-                Text(sourceText(info) + (info.al != nil ? " Allergens are from \(store.chainName(food.chain).possessive) own allergen information." : "")
-                     + " Kitchens are shared, so check with the restaurant about an allergy.")
+                Text(footerText(info))
             }
         }
+    }
+
+    /// Where the figures come from, then the allergy warning, as separate sentences.
+    private func footerText(_ info: DietInfo) -> String {
+        var sentences = [sourceText(info)]
+        if info.al != nil {
+            sentences.append(String(localized: "Allergens are from \(store.chainName(food.chain).possessive) own allergen information.",
+                                    comment: "The placeholder is the restaurant name in English possessive form, e.g. KFC's"))
+        }
+        sentences.append(String(localized: "Kitchens are shared, so check with the restaurant about an allergy."))
+        return sentences.joined(separator: " ")
     }
 
     private func sourceText(_ info: DietInfo) -> String {
         let owner = store.chainName(food.chain)
         switch info.src {
-        case "ingredients": return "From \(owner.possessive) ingredient list."
-        case "description": return "From \(owner.possessive) description of the item."
-        case "labels": return "From \(owner.possessive) own vegetarian and allergen labels."
-        case "name": return "Worked out from the item's name, which names what's in it."
-        default: return "\(owner) doesn't say what's in this item, so dietary needs leave it out."
+        case "ingredients": return String(localized: "From \(owner.possessive) ingredient list.", comment: "The placeholder is the restaurant name in English possessive form, e.g. KFC's")
+        case "description": return String(localized: "From \(owner.possessive) description of the item.", comment: "The placeholder is the restaurant name in English possessive form, e.g. KFC's")
+        case "labels": return String(localized: "From \(owner.possessive) own vegetarian and allergen labels.", comment: "The placeholder is the restaurant name in English possessive form, e.g. KFC's")
+        case "name": return String(localized: "Worked out from the item's name, which names what's in it.")
+        default: return String(localized: "\(owner) doesn't say what's in this item, so dietary needs leave it out.")
         }
     }
 }
@@ -128,14 +138,14 @@ struct AskLeanrView: View {
                                 .padding(.horizontal, 10).padding(.vertical, 5)
                                 .background(.tint.opacity(0.12), in: Capsule())
                         }
-                    }.accessibilityElement(children: .combine).accessibilityLabel("Understood: " + request.understood.joined(separator: ", "))
+                    }.accessibilityElement(children: .combine).accessibilityLabel("Understood: \(request.understood.joined(separator: ", "))")
                 }
             } footer: {
                 Text(usedModel ? "Read with Apple Intelligence on this \(DeviceName.current). The orders come from Leanrrr's menus." : "The orders come from Leanrrr's menus and the restaurants' published figures.")
             }
             if searching {
                 ForEach(0..<3, id: \.self) { _ in
-                    Section { OrderCardSkeleton().skeleton("Finding orders") }
+                    Section { OrderCardSkeleton().skeleton(String(localized: "Finding orders")) }
                 }
             } else if matches.isEmpty {
                 Section {
@@ -170,7 +180,7 @@ struct AskLeanrView: View {
             let left = Assistant.remaining(store.data, goals: store.goals)
             parsed.query.calories = max(0, left.calories ?? parsed.query.calories)
             parsed.query.protein = max(0, left.protein ?? parsed.query.protein)
-            parsed.understood[0] = "What's left today: \(parsed.query.calories.rounded().number) Cal"
+            parsed.understood[0] = String(localized: "What's left today: \(parsed.query.calories.rounded().number) Cal")
         }
         request = parsed
         let query = parsed.query, foods = store.orderFoods(for: query)
@@ -253,8 +263,8 @@ enum AskLeanrModel {
         }
         q.diet.options.formUnion(needs)
         out.query = q
-        let halal = out.understood.last.map { $0.hasPrefix("Halal") } ?? false
-        out.understood = AskLeanr.summary(out, chainNames: chainNames) + (halal ? ["Halal isn't checked, only no pork"] : [])
+        let halal = out.understood.last.map { $0 == String(localized: "Halal isn't checked, only no pork") } ?? false
+        out.understood = AskLeanr.summary(out, chainNames: chainNames) + (halal ? [String(localized: "Halal isn't checked, only no pork")] : [])
         return out
     }
 }

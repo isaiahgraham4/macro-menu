@@ -54,7 +54,7 @@ import UIKit
         UserDefaults.standard.set(handled.ids, forKey: Self.handledKey)
         switch request {
         case .log(let option):
-            if store.logAgain(option) { store.notice = "Logged from Apple Watch" }
+            if store.logAgain(option) { store.notice = String(localized: "Logged from Apple Watch") }
         case .water(let millilitres):
             store.addWater(millilitres)
         }
