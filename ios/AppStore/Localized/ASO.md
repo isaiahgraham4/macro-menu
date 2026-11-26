@@ -41,6 +41,11 @@ and a second searched listing in Australia, NZ and Mexico (a second 100-characte
 **English (Canada)** is Canada's main listing and is missing too.
 
 ## Recommended listings
+**Entered in App Store Connect on 26 Nov 2026** (version 1.7, not yet submitted): names and subtitles on App Information,
+keywords on all eight listings, and new English (U.K.), English (U.S.), English (Canada) and Chinese (Simplified)
+listings with description, promotional text, What's New and support/privacy URLs. Screenshots fall back to the English
+(Australia) set. Changes go live when 1.7 is approved.
+
 Rules followed: the name carries the top phrase; name, subtitle and keywords never repeat a word within a listing
 (Apple combines words across the three); keywords are comma-separated with no spaces, singular, no brand names of
 restaurants (Apple rejects other companies' trademarks in keywords); counts are Apple's limits (30 / 30 / 100).
@@ -74,8 +79,8 @@ Why these:
 ## Next steps beyond the text (ranked)
 1. **Ask for ratings.** Add `RequestReviewAction` after a good moment (a streak milestone, a weekly check-in done, the
    5th logged meal), at most a few times a year as Apple allows. With 0 ratings, this matters as much as keywords.
-2. **Add English (U.K.), English (U.S.), English (Canada) and Chinese (Simplified)** with the text above (the
-   descriptions already exist in this folder; UK and Canada can reuse en-US with spelling tweaks).
+2. ~~Add English (U.K.), English (U.S.), English (Canada) and Chinese (Simplified)~~ done 26 Nov 2026 (UK and Canada
+   use the en-US description with British spelling).
 3. **Custom product pages with keywords** (App Store Connect → Custom Product Pages): Apple now shows them in search for
    assigned keywords. One page each for "high protein fast food" and "low calorie fast food", with matching screenshots.
 4. **Localized screenshot captions** for French, Spanish, Hindi and Chinese (they show the Australian English set today).
