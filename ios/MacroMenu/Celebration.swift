@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// Shows what's in `store.moments` over the app, one at a time. They wait a beat, so a sheet can close and the figures
@@ -11,6 +12,10 @@ struct MomentsOverlay: ViewModifier {
     @State private var yearReview: YearReview?
     /// One followed another, so there's no need to wait as long.
     @State private var following = false
+    /// The first moment in this run that's worth asking for a rating after.
+    @State private var proudest: Moment?
+    @Environment(\.requestReview) private var requestReview
+    private static let reviewWait = Duration.seconds(0.8)
     private static let wait = Duration.seconds(1.1)
     private static let gap = Duration.seconds(0.4)
     private static let cardTime = Duration.seconds(3)
@@ -52,6 +57,12 @@ struct MomentsOverlay: ViewModifier {
             #if DEBUG
             // `-demoMoments` plays one of each at launch, to try them without reaching them.
             .task {
+                // `-demoReviewPrompt` plays one streak card, then asks for a rating whatever the rules say.
+                if CommandLine.arguments.contains("-demoReviewPrompt") {
+                    try? await Task.sleep(for: .seconds(2))
+                    store.moments = [.streak(14)]
+                    return
+                }
                 guard CommandLine.arguments.contains("-demoMoments") else { return }
                 try? await Task.sleep(for: .seconds(2))
                 store.moments = [.targets([Moment.Hit(name: String(localized: "Protein"), value: 152, target: 150, unit: "g")]), .allTargets(4), .streak(7),
@@ -72,9 +83,34 @@ struct MomentsOverlay: ViewModifier {
     }
 
     private func finish() {
+        if let showing { proudest = proudest ?? (ReviewPrompt.isProud(showing) ? showing : nil) }
         showing = nil
         following = true
         if !store.moments.isEmpty { store.moments.removeFirst() }
+        if store.moments.isEmpty, sharing == nil, let proud = proudest {
+            proudest = nil
+            askForReview(after: proud)
+        }
+    }
+
+    /// Once the last card of a run has gone, so the request never covers a moment.
+    private func askForReview(after moment: Moment) {
+        let defaults = UserDefaults.standard
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        var demo = false
+        #if DEBUG
+        demo = CommandLine.arguments.contains("-demoReviewPrompt")
+        #endif
+        guard demo || ReviewPrompt.shouldAsk(after: moment, loggedDays: store.data.loggedDays,
+                                     lastAsked: defaults.object(forKey: ReviewPrompt.lastAskedKey) as? Date,
+                                     lastVersion: defaults.string(forKey: ReviewPrompt.lastVersionKey), version: version)
+        else { return }
+        defaults.set(Date(), forKey: ReviewPrompt.lastAskedKey)
+        defaults.set(version, forKey: ReviewPrompt.lastVersionKey)
+        Task {
+            try? await Task.sleep(for: Self.reviewWait)
+            requestReview()
+        }
     }
 }
 

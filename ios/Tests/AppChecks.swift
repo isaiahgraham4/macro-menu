@@ -1776,6 +1776,24 @@ import UniformTypeIdentifiers
             assert(Moment.stepsReached(before: ["d": 7000], after: ["d": 8100], goal: 8000, day: "d") == .steps(8100, goal: 8000))
             assert(Moment.stepsReached(before: [:], after: ["d": 8100], goal: 8000, day: "d") == nil)
             assert(Moment.stepsReached(before: ["d": 8050], after: ["d": 8100], goal: 8000, day: "d") == nil)
+            // The rating request: only after a proud moment, with five logged days, once per version and 120 days apart.
+            assert(ReviewPrompt.isProud(.streak(7)) && !ReviewPrompt.isProud(.streak(3)))
+            assert(ReviewPrompt.isProud(.meals(25)) && !ReviewPrompt.isProud(.meals(1)))
+            assert(ReviewPrompt.isProud(.week(logged: 5, onTarget: 3, protein: 2)) && !ReviewPrompt.isProud(.week(logged: 5, onTarget: 2, protein: 5)))
+            assert(!ReviewPrompt.isProud(.streakSaved(12)) && !ReviewPrompt.isProud(.steps(9000, goal: 8000)) && !ReviewPrompt.isProud(.year(2026)))
+            assert(ReviewPrompt.shouldAsk(after: .allTargets(4), loggedDays: 5, lastAsked: nil, lastVersion: nil, version: "1.8", now: today, calendar: cal))
+            assert(!ReviewPrompt.shouldAsk(after: .allTargets(4), loggedDays: 4, lastAsked: nil, lastVersion: nil, version: "1.8", now: today, calendar: cal))
+            assert(!ReviewPrompt.shouldAsk(after: .streakSaved(9), loggedDays: 30, lastAsked: nil, lastVersion: nil, version: "1.8", now: today, calendar: cal))
+            let asked = cal.date(byAdding: .day, value: -119, to: today)!
+            assert(!ReviewPrompt.shouldAsk(after: .streak(14), loggedDays: 30, lastAsked: asked, lastVersion: "1.7", version: "1.8", now: today, calendar: cal))
+            assert(ReviewPrompt.shouldAsk(after: .streak(14), loggedDays: 30, lastAsked: cal.date(byAdding: .day, value: -1, to: asked)!,
+                                          lastVersion: "1.7", version: "1.8", now: today, calendar: cal))
+            assert(!ReviewPrompt.shouldAsk(after: .streak(14), loggedDays: 30, lastAsked: cal.date(byAdding: .day, value: -400, to: today)!,
+                                           lastVersion: "1.8", version: "1.8", now: today, calendar: cal))
+            var reviewDays = AppData()
+            for back in 0..<5 { reviewDays = logging(reviewDays, today.addingTimeInterval(Double(-back) * 86400)) }
+            reviewDays.logs["2026-01-01"] = []
+            assert(reviewDays.loggedDays == 5)
             // Last week's card: once per week, and only with enough logged days.
             var week = AppData()
             for back in 1...4 { week = logging(week, today.addingTimeInterval(Double(-back) * 86400)) }

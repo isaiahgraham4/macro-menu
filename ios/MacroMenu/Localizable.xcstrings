@@ -42404,6 +42404,34 @@
         }
       }
     },
+    "Rate Leanrrr on the App Store" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Califica Leanrrr en el App Store"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Évaluer Leanrrr dans l’App Store"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store पर Leanrrr को रेटिंग दें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 App Store 为 Leanrrr 评分"
+          }
+        }
+      }
+    },
     "Read a nutrition label" : {
       "localizations" : {
         "es" : {

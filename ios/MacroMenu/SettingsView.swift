@@ -234,6 +234,7 @@ struct SettingsView: View {
             BackupSection()
             Section {
                 NavigationLink { SuggestionsView() } label: { Label("Suggest something", systemImage: "lightbulb.max") }
+                Link(destination: ReviewPrompt.writeReviewURL) { Label("Rate Leanrrr on the App Store", systemImage: "star") }
             } header: { Text("Suggestions") } footer: {
                 Text("A restaurant you'd like added, a feature idea or a food that looks wrong.")
             }
