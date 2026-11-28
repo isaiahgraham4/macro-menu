@@ -266,10 +266,23 @@ import UniformTypeIdentifiers
         try? FileManager.default.removeItem(at: root)
     }
 
+    /// 1 g of protein per 10 Cal is a 10; half that is a 5; it stops at 10 and skips foods under 5 Cal.
+    static func proteinScoreChecks() {
+        assert(ProteinScore.score(protein: 10, calories: 100) == 10)
+        assert(ProteinScore.score(protein: 5, calories: 100) == 5)
+        assert(ProteinScore.score(protein: 31, calories: 165) == 10)          // chicken breast, capped
+        assert(ProteinScore.score(protein: 25, calories: 563) == 4.4)         // Big Mac-ish
+        assert(ProteinScore.score(protein: 0, calories: 250) == 0)
+        assert(ProteinScore.score(protein: 0.3, calories: 2) == nil && ProteinScore.score(protein: 1, calories: 0) == nil)
+        assert(ProteinScore.score(protein: .nan, calories: 100) == nil && ProteinScore.score(protein: 5, calories: .infinity) == nil)
+        assert(ProteinScore.text(10) == "10" && ProteinScore.text(4.4) == "4.4")
+    }
+
     @MainActor static func main() throws {
         sharingChecks()
         try barcodeChecks()
         dayBreakdownChecks()
+        proteinScoreChecks()
         let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: root,withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }

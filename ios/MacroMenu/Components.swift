@@ -52,6 +52,8 @@ struct NutritionView: View {
     }
     var total: Nutrition
     var details = true
+    /// The protein-for-calories score under the macros (see `ProteinScore`).
+    var proteinScore = true
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline) {
@@ -71,6 +73,7 @@ struct NutritionView: View {
                     colour("f")
                 }.clipShape(Capsule())
             }.frame(height: 6).figureChange(total.cal).accessibilityHidden(true)
+            if proteinScore { ProteinScoreView(total: total) }
             if total.missingCarbs || total.missingFat { Text("+ Partial total: some items don’t publish all macros.").font(.roboto(.caption)).foregroundStyle(.secondary) }
             if details {
                 Text("\(total.kj.number) kJ").font(.roboto(.caption)).foregroundStyle(.secondary)
@@ -115,11 +118,17 @@ struct FoodRow: View {
         VStack(alignment: .leading, spacing: 5) {
             Text(food.name).font(.roboto(.headline)).foregroundStyle(.primary)
             Text(food.serve.isEmpty ? store.chainName(food.chain) : "\(store.chainName(food.chain)) · \(food.serve)").font(.roboto(.caption)).foregroundStyle(.secondary)
-            Text("\(food.cal.number) Cal · \(food.p.number) g protein").font(.roboto(.subheadline)).foregroundStyle(.secondary).monospacedDigit()
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { macroLine; ProteinScoreTag(protein: food.p, calories: food.cal) }
+                VStack(alignment: .leading, spacing: 4) { macroLine; ProteinScoreTag(protein: food.p, calories: food.cal) }
+            }
         }
         // Full width, so the "+" lines up at the trailing edge on every row.
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical,4)
+    }
+    private var macroLine: some View {
+        Text("\(food.cal.number) Cal · \(food.p.number) g protein").font(.roboto(.subheadline)).foregroundStyle(.secondary).monospacedDigit().lineLimit(1)
     }
 }
 /// Pins a food to the top of the "+" menu and the Log again widget, or unpins it.

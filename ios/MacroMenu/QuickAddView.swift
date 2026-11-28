@@ -50,6 +50,9 @@ struct QuickAddView: View {
             } footer: {
                 Text(estimated == nil ? "Leave blank what you don't know. No calories? They're worked out from the macros." : "Calories are worked out from your macros.")
             }
+            if let food, food.p > 0 {
+                Section { ProteinScoreView(total: Nutrition([Portion(food: food)])) }
+            }
             Section {
                 TextField("What was it? (optional)", text: $note)
                 OffensiveTextNote(note)

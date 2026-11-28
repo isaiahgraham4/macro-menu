@@ -4980,6 +4980,34 @@
         }
       }
     },
+    "%@/10" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@/10"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@/10"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@/10"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@/10"
+          }
+        }
+      }
+    },
     "%@: %@ Cal burnt" : {
       "localizations" : {
         "en" : {
@@ -8744,6 +8772,34 @@
         }
       }
     },
+    "1 g of protein for every 10 Cal scores 10. A food with 100 Cal and 10 g of protein is a 10. Half that protein, 5 g for 100 Cal, is a 5." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 g de proteína por cada 10 Cal da un 10. Un alimento con 100 Cal y 10 g de proteína es un 10. Con la mitad de proteína, 5 g por 100 Cal, es un 5."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 g de protéines pour chaque tranche de 10 Cal donne 10. Un aliment de 100 Cal avec 10 g de protéines obtient 10. Avec la moitié des protéines, 5 g pour 100 Cal, c’est 5."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर 10 कैलोरी पर 1 g प्रोटीन का स्कोर 10 है। 100 कैलोरी और 10 g प्रोटीन वाला खाना 10 पाता है। आधा प्रोटीन, यानी 100 कैलोरी में 5 g, का स्कोर 5 है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每 10 千卡含 1 克蛋白质即得 10 分。100 千卡、含 10 克蛋白质的食物得 10 分。蛋白质减半，即 100 千卡含 5 克，得 5 分。"
+          }
+        }
+      }
+    },
     "1 serving" : {
       "localizations" : {
         "es" : {
@@ -8914,6 +8970,34 @@
         }
       }
     },
+    "2 to 4" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 a 4"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 à 4"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 से 4"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 至 4"
+          }
+        }
+      }
+    },
     "20 nuggets · no sauce, sides or drink" : {
       "comment" : "Setup quiz: what the serve leaves out",
       "localizations" : {
@@ -8967,6 +9051,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "30天"
+          }
+        }
+      }
+    },
+    "4 to 6" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 a 6"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 à 6"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 से 6"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 至 6"
           }
         }
       }
@@ -9056,6 +9168,34 @@
         }
       }
     },
+    "6 to 8" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 a 8"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 à 8"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 से 8"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 至 8"
+          }
+        }
+      }
+    },
     "7 days" : {
       "localizations" : {
         "es" : {
@@ -9080,6 +9220,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "7天"
+          }
+        }
+      }
+    },
+    "8 to 10" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8 a 10"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8 à 10"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8 से 10"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8 至 10"
           }
         }
       }
@@ -9192,6 +9360,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "喝杯水，然后在 Leanrrr 中记录。"
+          }
+        }
+      }
+    },
+    "A high score doesn't make a food healthy, and a low one doesn't make it bad. The score looks at protein and calories only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un puntaje alto no hace que un alimento sea saludable, y uno bajo no lo hace malo. El puntaje solo mira la proteína y las calorías."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un score élevé ne rend pas un aliment sain, et un score bas ne le rend pas mauvais. Le score ne tient compte que des protéines et des calories."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऊँचा स्कोर किसी खाने को हेल्दी नहीं बनाता, और कम स्कोर उसे बुरा नहीं बनाता। स्कोर सिर्फ़ प्रोटीन और कैलोरी देखता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "评分高不代表食物健康，评分低也不代表食物不好。评分只考虑蛋白质和热量。"
           }
         }
       }
@@ -23155,6 +23351,35 @@
         }
       }
     },
+    "Excellent" : {
+      "comment" : "Protein score of 8 to 10 out of 10",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excelente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excellent"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बेहतरीन"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "优秀"
+          }
+        }
+      }
+    },
     "Export all app data" : {
       "localizations" : {
         "es" : {
@@ -23433,6 +23658,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "脂"
+          }
+        }
+      }
+    },
+    "Fair" : {
+      "comment" : "Protein score of 2 to 4 out of 10",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regular"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passable"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ठीक-ठाक"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般"
           }
         }
       }
@@ -23965,6 +24219,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "膳食纤维日均%@克，达到或超过你%@克的目标。继续保持。"
+          }
+        }
+      }
+    },
+    "Fibre, sugar, salt, saturated fat, vitamins and minerals, and how processed a food is still matter for your health. Check the full nutrition too." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fiber, sugar, salt, saturated fat, vitamins and minerals, and how processed a food is still matter for your health. Check the full nutrition too."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fibra, el azúcar, la sal, la grasa saturada, las vitaminas y minerales, y qué tan procesado está un alimento siguen importando para tu salud. Revisa también la información nutricional completa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les fibres, le sucre, le sel, les gras saturés, les vitamines et minéraux, et le degré de transformation comptent toujours pour votre santé. Consultez aussi la valeur nutritive complète."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ाइबर, शुगर, नमक, सैचुरेटेड फ़ैट, विटामिन और मिनरल, और खाना कितना प्रोसेस्ड है, ये सब आपकी सेहत के लिए मायने रखते हैं। पूरा न्यूट्रिशन भी देखें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "膳食纤维、糖、盐、饱和脂肪、维生素和矿物质，以及食物的加工程度，依然影响你的健康。也请查看完整营养信息。"
           }
         }
       }
@@ -24908,6 +25196,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "提及进食障碍、自我伤害或高风险减肥产品的食物不能分享。如果你现在觉得饮食很困难，医生或进食障碍求助热线可以帮助你。"
+          }
+        }
+      }
+    },
+    "Foods under 5 Cal, like water or black coffee, aren't scored. Scores stop at 10." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los alimentos con menos de 5 Cal, como el agua o el café negro, no tienen puntaje. El máximo es 10."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les aliments de moins de 5 Cal, comme l’eau ou le café noir, n’ont pas de score. Les scores s’arrêtent à 10."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 कैलोरी से कम वाले खाने, जैसे पानी या ब्लैक कॉफ़ी, का स्कोर नहीं बनता। स्कोर 10 पर रुकता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低于 5 千卡的食物（如水或黑咖啡）不评分。最高 10 分。"
           }
         }
       }
@@ -26153,6 +26469,35 @@
         }
       }
     },
+    "Good" : {
+      "comment" : "Protein score of 4 to 6 out of 10",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bueno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bon"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अच्छा"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "良好"
+          }
+        }
+      }
+    },
     "Got a code for Even Leanrrr or from your gym? Enter it here." : {
       "localizations" : {
         "es" : {
@@ -26262,6 +26607,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "石墨色"
+          }
+        }
+      }
+    },
+    "Great" : {
+      "comment" : "Protein score of 6 to 8 out of 10",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muy bueno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Très bon"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बहुत अच्छा"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "很好"
           }
         }
       }
@@ -27106,6 +27480,34 @@
         }
       }
     },
+    "How it works" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo funciona"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment ça marche"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह कैसे काम करता है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "计算方式"
+          }
+        }
+      }
+    },
     "How it's going" : {
       "localizations" : {
         "es" : {
@@ -27186,6 +27588,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你吃了多少"
+          }
+        }
+      }
+    },
+    "How the protein score works" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo funciona el puntaje de proteína"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment fonctionne le score protéines"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोटीन स्कोर कैसे काम करता है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蛋白质评分的计算方式"
           }
         }
       }
@@ -32793,6 +33223,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每周减重约1 lb"
+          }
+        }
+      }
+    },
+    "Low" : {
+      "comment" : "Protein score under 2 out of 10",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faible"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कम"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低"
           }
         }
       }
@@ -41773,6 +42232,34 @@
         }
       }
     },
+    "Protein %@/10" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proteína %@/10"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protéines %@/10"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोटीन %@/10"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蛋白质 %@/10"
+          }
+        }
+      }
+    },
     "Protein (g)" : {
       "localizations" : {
         "es" : {
@@ -41885,6 +42372,40 @@
         }
       }
     },
+    "Protein for the calories only. It isn't a health rating: fibre, sugar, salt, fat and the rest still matter." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protein for the calories only. It isn't a health rating: fiber, sugar, salt, fat and the rest still matter."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo proteína en relación con las calorías. No es una calificación de salud: la fibra, el azúcar, la sal, la grasa y lo demás siguen importando."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protéines par rapport aux calories seulement. Ce n’est pas une note santé : les fibres, le sucre, le sel, les lipides et le reste comptent toujours."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिर्फ़ कैलोरी के हिसाब से प्रोटीन। यह हेल्थ रेटिंग नहीं है: फ़ाइबर, शुगर, नमक, फ़ैट और बाकी चीज़ें भी मायने रखती हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只看每千卡热量带来的蛋白质，并非健康评分：膳食纤维、糖、盐、脂肪等依然重要。"
+          }
+        }
+      }
+    },
     "Protein hit" : {
       "localizations" : {
         "es" : {
@@ -41937,6 +42458,96 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每千卡蛋白质"
+          }
+        }
+      }
+    },
+    "Protein score" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntaje de proteína"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Score protéines"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोटीन स्कोर"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蛋白质评分"
+          }
+        }
+      }
+    },
+    "Protein score %@ out of 10" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntaje de proteína %@ de 10"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Score protéines %@ sur 10"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोटीन स्कोर 10 में से %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蛋白质评分 %@/10"
+          }
+        }
+      }
+    },
+    "Protein score %@ out of 10, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Protein score %1$@ out of 10, %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntaje de proteína %@ de 10, %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Score protéines %@ sur 10, %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोटीन स्कोर 10 में से %@, %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蛋白质评分 %@/10，%@"
           }
         }
       }
@@ -45423,6 +46034,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "扫描健身房的二维码，或在此输入代码。配色包代码和健身房的 Even Leanrrr 终身版代码都可以解锁。"
+          }
+        }
+      }
+    },
+    "Scores" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntajes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scores"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्कोर"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "评分"
           }
         }
       }
@@ -52462,6 +53101,34 @@
         }
       }
     },
+    "The protein score rates how much protein you get for the calories, out of 10." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El puntaje de proteína califica, sobre 10, cuánta proteína obtienes por las calorías."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le score protéines indique, sur 10, la quantité de protéines que vous obtenez pour les calories."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोटीन स्कोर 10 में से बताता है कि कैलोरी के बदले आपको कितना प्रोटीन मिलता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蛋白质评分以 10 分制衡量你摄入的热量能带来多少蛋白质。"
+          }
+        }
+      }
+    },
     "The site's own figures for one serving. Or match the ingredients below to build it from Leanrrr's foods, which you can change later." : {
       "localizations" : {
         "es" : {
@@ -54669,6 +55336,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未分配"
+          }
+        }
+      }
+    },
+    "Under 2" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menos de 2"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moins de 2"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 से कम"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低于 2"
           }
         }
       }
@@ -56992,6 +57687,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "符合条件"
+          }
+        }
+      }
+    },
+    "What it leaves out" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que no mide"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qu’il ne mesure pas"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह क्या नहीं देखता"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未考虑的因素"
           }
         }
       }

@@ -43,6 +43,9 @@ struct MealTextView: View {
                 Section { Text("No foods found in that. Try naming each food, like \"chicken breast, rice and broccoli\".").foregroundStyle(.secondary) }
             }
             FoodMatchSections(rows: $rows)
+            if !portions.isEmpty {
+                Section("Meal totals") { NutritionView(total: Nutrition(portions), details: false) }
+            }
         }
         .navigationTitle("Describe your meal").navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }

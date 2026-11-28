@@ -443,6 +443,7 @@ struct PackagedFoodsSection: View {
                                     Text(hit.product.food.name).font(.roboto(.headline))
                                     Text("\(hit.product.food.cal.rounded().number) Cal · \(hit.product.food.p.tenth.number) g protein per 100 \(hit.product.unit)")
                                         .font(.roboto(.subheadline)).foregroundStyle(.secondary)
+                                    ProteinScoreTag(protein: hit.product.food.p, calories: hit.product.food.cal)
                                 }.padding(.vertical, 4)
                             }
                         }

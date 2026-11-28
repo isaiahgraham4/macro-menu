@@ -125,12 +125,16 @@ struct MealPhotoView: View {
                                 }
                                 NumberField(title: String(localized: "Servings"), value: $row.quantity, places: 2, spokenTitle: String(localized: "Servings of \(food.name)"))
                                 Text(detail(food, quantity: row.quantity)).font(.roboto(.caption)).foregroundStyle(.secondary)
+                                ProteinScoreTag(protein: food.p, calories: food.cal)
                             }
                         }
                         Button("Search for it instead", systemImage: "magnifyingglass") { searching = row.id }
                     } header: {
                         Text("\(row.seen.count > 1 ? "\(row.seen.count) × " : "")\(row.seen.name)\(row.seen.brand.map { " · \($0)" } ?? "")")
                     }
+                }
+                if phase == .done && !portions.isEmpty {
+                    Section("Meal totals") { NutritionView(total: Nutrition(portions), details: false) }
                 }
             }
         }

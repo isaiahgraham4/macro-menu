@@ -211,6 +211,7 @@ struct MenuScanView: View {
                             .font(.roboto(.subheadline, weight: .semibold)).foregroundStyle(.primary)
                         Text("\(total.c.rounded().number) g carbs · \(total.f.rounded().number) g fat · \(estimate.label)")
                             .font(.roboto(.caption)).foregroundStyle(.secondary)
+                        ProteinScoreTag(protein: total.p, calories: total.cal)
                         if let left = caloriesLeft, left > 0, total.cal <= left {
                             Text("Fits what's left today").font(.roboto(.caption, weight: .medium)).foregroundStyle(.tint)
                         }

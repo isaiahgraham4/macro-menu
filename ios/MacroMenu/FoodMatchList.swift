@@ -72,6 +72,7 @@ struct FoodMatchSections: View {
                         let serve = food.serve.isEmpty ? String(localized: "1 serving") : food.serve
                         Text("\(store.chainName(food.chain)) · \(serve) each · \(Nutrition([Portion(food: food, quantity: row.quantity)]).cal.rounded().number) Cal")
                             .font(.roboto(.caption)).foregroundStyle(.secondary)
+                        ProteinScoreTag(protein: food.p, calories: food.cal)
                         if !row.sure {
                             Text("Check the amount: Leanrrr couldn't turn \"\(row.phrase?.original ?? row.title)\" into servings of this food.")
                                 .font(.roboto(.caption)).foregroundStyle(.orange)
