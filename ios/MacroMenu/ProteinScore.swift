@@ -31,5 +31,11 @@ enum ProteinScore {
         }
     }
 
+    /// The rules the score's bars are measured against (see `ProteinScoreSources`).
+    static let sources: [(title: String, url: URL)] = [
+        (String(localized: "EU Regulation 1924/2006, nutrition claims (Annex)"), URL(string: "https://eur-lex.europa.eu/eli/reg/2006/1924/oj")!),
+        (String(localized: "NHMRC Nutrient Reference Values: macronutrient balance"), URL(string: "https://www.eatforhealth.gov.au/nutrient-reference-values/chronic-disease/macronutrient-balance")!),
+    ]
+
     static let disclaimer = String(localized: "Protein for the calories only. It isn't a health rating: fibre, sugar, salt, fat and the rest still matter.")
 }

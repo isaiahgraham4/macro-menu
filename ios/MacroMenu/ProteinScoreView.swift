@@ -101,9 +101,25 @@ struct ProteinScoreInfo: View {
                 } header: { Text("Scores") } footer: {
                     Text("Foods under 5 Cal, like water or black coffee, aren't scored. Scores stop at 10.")
                 }
+                ProteinScoreSources()
             }
             .navigationTitle("Protein score").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
+    }
+}
+
+/// Where the score's bars come from, for the explainer and Menu sources.
+struct ProteinScoreSources: View {
+    var body: some View {
+        Section {
+            Text("Protein has about 4 Cal per gram, so a 10 means 40% of the calories come from protein.")
+            Text("Under EU food law, a food can only be called high protein when at least 20% of its energy comes from protein. That's a 5 here. A source of protein needs 12%, a 3.")
+            Text("Australian guidelines suggest getting 15 to 25% of a day's energy from protein, about a 3.8 to 6.3 for the whole day.")
+            Text("The 10 itself is Leanrrr's own rule of thumb, set at twice the EU's high protein mark.").foregroundStyle(.secondary)
+            ForEach(ProteinScore.sources, id: \.url) { source in
+                Link(destination: source.url) { Label(source.title, systemImage: "doc.text") }
+            }
+        } header: { Text("Where the numbers come from") }
     }
 }

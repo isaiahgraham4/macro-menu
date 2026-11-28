@@ -8800,6 +8800,34 @@
         }
       }
     },
+    "1 g of protein for every 10 Cal scores 10. It looks at protein and calories only and isn't a health rating." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 g de proteína por cada 10 Cal da un 10. Solo mira la proteína y las calorías, y no es una calificación de salud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 g de protéines pour chaque tranche de 10 Cal donne 10. Le score ne tient compte que des protéines et des calories et n’est pas une note santé."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर 10 कैलोरी पर 1 g प्रोटीन का स्कोर 10 है। यह सिर्फ़ प्रोटीन और कैलोरी देखता है और हेल्थ रेटिंग नहीं है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每 10 千卡含 1 克蛋白质即得 10 分。只考虑蛋白质和热量，并非健康评分。"
+          }
+        }
+      }
+    },
     "1 serving" : {
       "localizations" : {
         "es" : {
@@ -13274,6 +13302,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "澳大利亚"
+          }
+        }
+      }
+    },
+    "Australian guidelines suggest getting 15 to 25% of a day's energy from protein, about a 3.8 to 6.3 for the whole day." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las guías australianas sugieren obtener de la proteína entre el 15 y el 25 % de la energía del día, alrededor de 3.8 a 6.3 para el día completo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les recommandations australiennes suggèrent de tirer de 15 à 25 % de l’énergie de la journée des protéines, soit environ 3,8 à 6,3 pour la journée entière."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑस्ट्रेलियाई गाइडलाइन दिन की 15 से 25% एनर्जी प्रोटीन से लेने की सलाह देती हैं, यानी पूरे दिन के लिए लगभग 3.8 से 6.3।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "澳大利亚膳食指南建议每天 15% 至 25% 的热量来自蛋白质，相当于全天约 3.8 至 6.3 分。"
           }
         }
       }
@@ -21748,6 +21804,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "饮品"
+          }
+        }
+      }
+    },
+    "EU Regulation 1924/2006, nutrition claims (Annex)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reglamento (CE) n.º 1924/2006, declaraciones nutricionales (anexo)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Règlement (CE) n° 1924/2006, allégations nutritionnelles (annexe)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EU रेगुलेशन 1924/2006, न्यूट्रिशन क्लेम (एनेक्स)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "欧盟第 1924/2006 号法规：营养声称（附件）"
           }
         }
       }
@@ -35694,6 +35778,34 @@
         }
       }
     },
+    "NHMRC Nutrient Reference Values: macronutrient balance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NHMRC, valores de referencia de nutrientes: equilibrio de macronutrientes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NHMRC, valeurs nutritionnelles de référence : équilibre des macronutriments"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NHMRC न्यूट्रिएंट रेफ़रेंस वैल्यू: मैक्रोन्यूट्रिएंट बैलेंस"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "澳大利亚 NHMRC 营养素参考值：宏量营养素平衡"
+          }
+        }
+      }
+    },
     "Name" : {
       "localizations" : {
         "es" : {
@@ -42402,6 +42514,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "只看每千卡热量带来的蛋白质，并非健康评分：膳食纤维、糖、盐、脂肪等依然重要。"
+          }
+        }
+      }
+    },
+    "Protein has about 4 Cal per gram, so a 10 means 40% of the calories come from protein." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La proteína aporta unas 4 Cal por gramo, así que un 10 significa que el 40 % de las calorías vienen de la proteína."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les protéines fournissent environ 4 Cal par gramme : un 10 signifie donc que 40 % des calories viennent des protéines."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोटीन में प्रति ग्राम लगभग 4 कैलोरी होती है, इसलिए 10 का मतलब है कि 40% कैलोरी प्रोटीन से आती है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每克蛋白质约含 4 千卡，因此 10 分代表 40% 的热量来自蛋白质。"
           }
         }
       }
@@ -52619,6 +52759,34 @@
         }
       }
     },
+    "The 10 itself is Leanrrr's own rule of thumb, set at twice the EU's high protein mark." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El 10 es una regla práctica propia de Leanrrr, fijada en el doble del umbral de alto en proteínas de la UE."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le 10 lui-même est un repère propre à Leanrrr, fixé au double du seuil « riche en protéines » de l’UE."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 का पैमाना Leanrrr का अपना अनुमान है, जो EU के हाई प्रोटीन मानक का दोगुना रखा गया है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 分这个标准是 Leanrrr 自己的经验法则，定为欧盟“高蛋白”门槛的两倍。"
+          }
+        }
+      }
+    },
     "The barcode should be 6 to 14 digits." : {
       "localizations" : {
         "es" : {
@@ -55364,6 +55532,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "低于 2"
+          }
+        }
+      }
+    },
+    "Under EU food law, a food can only be called high protein when at least 20% of its energy comes from protein. That's a 5 here. A source of protein needs 12%, a 3." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Según la ley alimentaria de la UE, un alimento solo puede llamarse alto en proteínas si al menos el 20 % de su energía viene de la proteína. Aquí eso es un 5. Una fuente de proteínas necesita el 12 %, un 3."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selon le droit alimentaire de l’UE, un aliment ne peut être dit riche en protéines que si au moins 20 % de son énergie vient des protéines. Ici, c’est un 5. Une source de protéines exige 12 %, soit un 3."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EU फ़ूड कानून के तहत किसी खाने को हाई प्रोटीन तभी कहा जा सकता है जब उसकी कम से कम 20% एनर्जी प्रोटीन से आए। यहाँ यह 5 है। प्रोटीन का सोर्स कहलाने के लिए 12% चाहिए, यानी 3।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "根据欧盟食品法规，只有至少 20% 的热量来自蛋白质，食物才能称为高蛋白，在这里相当于 5 分。“蛋白质来源”需要 12%，即 3 分。"
           }
         }
       }
@@ -58381,6 +58577,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "热量来源"
+          }
+        }
+      }
+    },
+    "Where the numbers come from" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De dónde salen los números"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’où viennent les chiffres"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ये आँकड़े कहाँ से आए"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数字从何而来"
           }
         }
       }
