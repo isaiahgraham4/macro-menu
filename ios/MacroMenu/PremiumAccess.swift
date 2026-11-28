@@ -64,12 +64,12 @@ enum PremiumAccess {
     }
 }
 
-/// The gym colour packs (Sunshine, Revved, Anytime). Unlike the other packs they don't come with Even Leanrrr alone:
+/// The partner colour packs: the gyms (Sunshine, Revved, Anytime) and the Sanctuary Lakes residents' pack (Sanctuary). Unlike the other packs they don't come with Even Leanrrr alone:
 /// each one also needs its gym's code, or the pack bought on its own. Kept free of StoreKit so it can be checked on its own.
 ///
 /// A pack is owned when this Apple Account has either
 /// - bought or redeemed the pack's own product (people who already had Even Leanrrr get a free Apple code for it), or
-/// - any Even Leanrrr purchase made with that gym's Apple offer code (SUNSHINE50, REVO50, ANYTIME50 on Lifetime).
+/// - any Even Leanrrr purchase made with that gym's Apple offer code (SUNSHINE50, REVO50, ANYTIME50, SL50 on Lifetime).
 /// Apple reports an offer code purchase with the offer's reference name ("Sunshine Fitness 50%"), so the gym is
 /// recognised by a word in that name. Both routes are Apple's own codes: App Review rule 3.1.1 allows no other kind.
 enum PartnerPacks {
@@ -93,6 +93,8 @@ enum PartnerPacks {
         Partner(pack: "sunshine", gym: "Sunshine Fitness", productID: "com.isaiahgraham.MacroMenu.pack.sunshine", offerWord: "sunshine"),
         Partner(pack: "revved", gym: "Revo Fitness", productID: "com.isaiahgraham.MacroMenu.pack.revved", offerWord: "revo"),
         Partner(pack: "anytime", gym: "Anytime Fitness", productID: "com.isaiahgraham.MacroMenu.pack.anytime", offerWord: "anytime"),
+        // Not a gym: Sanctuary Lakes residents, from the estate's community board. Offer "Sanctuary Lakes 50%", code SL50.
+        Partner(pack: "sanctuary", gym: "Sanctuary Lakes", productID: "com.isaiahgraham.MacroMenu.pack.sanctuary", offerWord: "sanctuary"),
     ]
     static var productIDs: [String] { all.map(\.productID) }
 

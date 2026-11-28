@@ -119,7 +119,7 @@ enum ThemeColour {
 
 /// One palette for both the app and its widget extension.
 enum AppAccent: String, CaseIterable, Identifiable {
-    case green, mint, teal, cyan, blue, indigo, purple, pink, red, orange, brown, graphite, sunshine, revved, anytime
+    case green, mint, teal, cyan, blue, indigo, purple, pink, red, orange, brown, graphite, sunshine, revved, anytime, sanctuary, lakes, bloom
 
     static let storageKey = "accent"
     static let standard = AppAccent.green
@@ -147,7 +147,7 @@ enum AppAccent: String, CaseIterable, Identifiable {
         case .brown: String(localized: "Brown", comment: "Colour name")
         case .graphite: String(localized: "Graphite", comment: "Colour name")
         // Gym pack colours keep their names.
-        case .sunshine, .revved, .anytime: rawValue.capitalized
+        case .sunshine, .revved, .anytime, .sanctuary, .lakes, .bloom: rawValue.capitalized
         }
     }
     /// In light mode, darker shades of the system colours so text and buttons in the colour stay readable
@@ -173,6 +173,11 @@ enum AppAccent: String, CaseIterable, Identifiable {
         // Revved pack: red #DD2B32 (lightened in dark mode to 4.5:1); #CC282E is the closest red that reads in light mode.
         case .revved: Self.readable(0xCC282E, dark: UIColor(red: 0xDD / 255, green: 0x2B / 255, blue: 0x32 / 255, alpha: 1))
         case .sunshine: Self.readable(0xB64A00, dark: UIColor(red: 1, green: 0x88 / 255, blue: 0, alpha: 1))
+        // Sanctuary pack, colours from the Sanctuary Lakes logo (sanctuarylakes.com.au): blue #005EAA, light blue #7AAED6, pink #E6007E.
+        // Blue reads as is in light mode; #306DA3 is the lightest of the light blue that reads, #D00072 the pink. Dark mode lightens to 4.5:1.
+        case .sanctuary: Self.readable(0x005EAA, dark: UIColor(red: 0, green: 0x5E / 255, blue: 0xAA / 255, alpha: 1))
+        case .lakes: Self.readable(0x306DA3, dark: UIColor(red: 0x7A / 255, green: 0xAE / 255, blue: 0xD6 / 255, alpha: 1))
+        case .bloom: Self.readable(0xD00072, dark: UIColor(red: 0xE6 / 255, green: 0, blue: 0x7E / 255, alpha: 1))
         }
         #else
         switch self {
@@ -191,6 +196,9 @@ enum AppAccent: String, CaseIterable, Identifiable {
         case .sunshine: Color(red: 1, green: 0x88 / 255, blue: 0)
         case .revved: Color(red: 0xDD / 255, green: 0x2B / 255, blue: 0x32 / 255)
         case .anytime: Color(red: 0x5E / 255, green: 0x56 / 255, blue: 0xA3 / 255)
+        case .sanctuary: Color(red: 0, green: 0x5E / 255, blue: 0xAA / 255)
+        case .lakes: Color(red: 0x7A / 255, green: 0xAE / 255, blue: 0xD6 / 255)
+        case .bloom: Color(red: 0xE6 / 255, green: 0, blue: 0x7E / 255)
         }
         #endif
     }

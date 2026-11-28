@@ -29188,6 +29188,35 @@
         }
       }
     },
+    "Lake blues, pink and cream" : {
+      "comment" : "Colour pack description",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azules de lago, rosa y crema"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleus lagon, rose et crème"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "झील जैसे नीले, गुलाबी और क्रीम"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "湖蓝、粉和奶油色"
+          }
+        }
+      }
+    },
     "Large" : {
       "comment" : "Portion size",
       "localizations" : {
@@ -48021,6 +48050,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "店售与自制对比，%@"
+          }
+        }
+      }
+    },
+    "Shore" : {
+      "comment" : "Background tint name",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orilla"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rivage"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तट"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "湖岸"
           }
         }
       }

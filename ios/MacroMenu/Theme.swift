@@ -26,7 +26,7 @@ enum AppIconTheme: String, CaseIterable, Identifiable {
     /// The icon that follows the person's own appearance: white in light mode, black in dark mode.
     /// The raw value stays "black" so a choice saved by an earlier version still matches.
     case standard = "black"
-    case anytime, berry, cream, crimson, forest, latte, midnight, ocean, plum, revved, sage, slate, sunshine, terracotta, warm
+    case anytime, berry, cream, crimson, forest, latte, midnight, ocean, plum, revved, sage, sanctuary, slate, sunshine, terracotta, warm
 
     static let storageKey = "appIcon"
     var id: Self { self }
@@ -37,6 +37,7 @@ enum AppIconTheme: String, CaseIterable, Identifiable {
         case .standard: String(localized: "Default", comment: "App icon name")
         case .anytime: "Anytime"
         case .revved: "Revved"
+        case .sanctuary: "Sanctuary"
         case .sunshine: "Sunshine"
         case .berry: String(localized: "Berry", comment: "App icon name")
         case .cream: String(localized: "Cream", comment: "App icon name")
@@ -85,6 +86,7 @@ struct ColourPack: Identifiable, Equatable {
         ColourPack(id: "sunshine", name: "Sunshine", detail: String(localized: "Black, white and bright orange", comment: "Colour pack description"), icon: .sunshine, accent: .sunshine, protein: .sunshine, carbs: .graphite, fat: .brown, paper: .chalk),
         ColourPack(id: "revved", name: "Revved", detail: String(localized: "Red, charcoal and cream", comment: "Colour pack description"), icon: .revved, accent: .revved, protein: .revved, carbs: .graphite, fat: .orange, paper: .linen),
         ColourPack(id: "anytime", name: "Anytime", detail: String(localized: "Purple, charcoal and white", comment: "Colour pack description"), icon: .anytime, accent: .anytime, protein: .anytime, carbs: .graphite, fat: .teal, paper: .frost),
+        ColourPack(id: "sanctuary", name: "Sanctuary", detail: String(localized: "Lake blues, pink and cream", comment: "Colour pack description"), icon: .sanctuary, accent: .sanctuary, protein: .lakes, carbs: .bloom, fat: .green, paper: .shore),
     ]
 
     /// The pack whose settings all match what's stored, or nil when the person has mixed their own.
@@ -101,7 +103,7 @@ struct ColourPack: Identifiable, Equatable {
 /// Flat colours only (no gradients), each checked so every preset and custom colour still reads at 4.5:1 on it.
 /// Oat is the darkest light tint, so `ThemeColour.lightBackground` uses it as the reference.
 enum PaperTint: String, CaseIterable, Identifiable {
-    case cream, peach, blush, lilac, moss, mist, sage, oat, fog, chalk, linen, frost
+    case cream, peach, blush, lilac, moss, mist, sage, oat, fog, chalk, linen, frost, shore
 
     static let storageKey = "paperTint"
     var id: Self { self }
@@ -119,6 +121,7 @@ enum PaperTint: String, CaseIterable, Identifiable {
         case .chalk: String(localized: "Chalk", comment: "Background tint name")
         case .linen: String(localized: "Linen", comment: "Background tint name")
         case .frost: String(localized: "Frost", comment: "Background tint name")
+        case .shore: String(localized: "Shore", comment: "Background tint name")
         }
     }
 
@@ -136,6 +139,7 @@ enum PaperTint: String, CaseIterable, Identifiable {
         case .chalk: (0xF5F5F3, 0x0D0D0D)
         case .linen: (0xFFFAF3, 0x1A171B)
         case .frost: (0xF6F5FB, 0x14131B)
+        case .shore: (0xFBF6EA, 0x0F1620)
         }
     }
 
@@ -192,7 +196,7 @@ enum Premium {
         return Purchases.shared.isUnlocked
     }
 
-    /// Whether this Apple Account owns a gym colour pack (Sunshine, Revved, Anytime). Owning it is enough: no Even Leanrrr needed.
+    /// Whether this Apple Account owns a partner colour pack (Sunshine, Revved, Anytime, Sanctuary). Owning it is enough: no Even Leanrrr needed.
     @MainActor static func owns(pack: String) -> Bool {
         guard subscriptionsEnabled else { return true }
         #if DEBUG
@@ -235,7 +239,12 @@ enum Premium {
 
 /// Which gym pack a colour, icon or background belongs to, so it stays locked without that pack.
 extension AppAccent {
-    var partnerPack: String? { PartnerPacks.partner(pack: rawValue)?.pack }
+    var partnerPack: String? {
+        switch self {
+        case .lakes, .bloom: "sanctuary"
+        default: PartnerPacks.partner(pack: rawValue)?.pack
+        }
+    }
 }
 extension AppIconTheme {
     var partnerPack: String? { PartnerPacks.partner(pack: rawValue)?.pack }
@@ -246,6 +255,7 @@ extension PaperTint {
         case .chalk: "sunshine"
         case .linen: "revved"
         case .frost: "anytime"
+        case .shore: "sanctuary"
         default: nil
         }
     }

@@ -61,6 +61,21 @@
       "productID": "com.isaiahgraham.MacroMenu.pack.anytime",
       "referenceName": "Anytime colour pack",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6760000403",
+      "localizations": [
+        {
+          "description": "The Sanctuary colour pack, made for Sanctuary Lakes residents",
+          "displayName": "Sanctuary colour pack",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "com.isaiahgraham.MacroMenu.pack.sanctuary",
+      "referenceName": "Sanctuary colour pack",
+      "type": "NonConsumable"
     }
   ],
   "settings": {

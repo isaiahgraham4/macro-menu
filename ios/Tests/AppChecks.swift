@@ -1615,6 +1615,8 @@ import UniformTypeIdentifiers
         assert(PartnerPacks.pack(productID: "com.isaiahgraham.MacroMenu.pack.revved", codeOffer: nil, revoked: true) == nil)
         assert(PartnerPacks.pack(productID: PremiumAccess.lifetime, codeOffer: "Revo Fitness 50%", revoked: false) == "revved")
         assert(PartnerPacks.pack(productID: PremiumAccess.lifetime, codeOffer: "Anytime Fitness 50%", revoked: false) == "anytime")
+        assert(PartnerPacks.pack(productID: PremiumAccess.lifetime, codeOffer: "Sanctuary Lakes 50%", revoked: false) == "sanctuary")
+        assert(PartnerPacks.pack(productID: "com.isaiahgraham.MacroMenu.pack.sanctuary", codeOffer: nil, revoked: false) == "sanctuary")
         assert(PartnerPacks.pack(productID: PremiumAccess.lifetime, codeOffer: "Friends lifetime free", revoked: false) == nil)
         assert(PartnerPacks.pack(productID: PremiumAccess.lifetime, codeOffer: nil, revoked: false) == nil)
         assert(PartnerPacks.pack(productID: "com.example.other", codeOffer: "Sunshine Fitness 50%", revoked: false) == nil)
