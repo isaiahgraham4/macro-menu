@@ -14281,6 +14281,34 @@
         }
       }
     },
+    "Bottom" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abajo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bas"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नीचे"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "底部"
+          }
+        }
+      }
+    },
     "Bowls of food often look like soup in photos, so it isn't ticked. Choose it if it was soup." : {
       "localizations" : {
         "en-US" : {
@@ -14424,6 +14452,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "早餐、午餐、晚餐、夜宵和喝水，在常规时间提醒。可在下方逐项更改。"
+          }
+        }
+      }
+    },
+    "Brightness" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brillo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luminosité"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चमक"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "亮度"
           }
         }
       }
@@ -18282,6 +18338,35 @@
         }
       }
     },
+    "Cool" : {
+      "comment" : "Photo look in the share image editor: blue tint",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frío"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Froid"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ठंडा"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "冷色"
+          }
+        }
+      }
+    },
     "Copied to today" : {
       "localizations" : {
         "es" : {
@@ -21668,7 +21753,36 @@
         }
       }
     },
+    "Drag the card to move it and pinch to resize. It snaps clear of the story buttons. Double-tap to put it back." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastra la tarjeta para moverla y pellizca para cambiar su tamaño. Se ajusta fuera de los botones de la historia. Toca dos veces para devolverla a su sitio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fais glisser la carte pour la déplacer et pince pour la redimensionner. Elle se cale hors des boutons de la story. Touche deux fois pour la remettre en place."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कार्ड को खिसकाने के लिए खींचें और साइज़ बदलने के लिए पिंच करें। यह स्टोरी बटनों से हटकर टिकता है। वापस रखने के लिए दो बार टैप करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖动卡片可移动，双指捏合可调整大小。卡片会自动避开快拍按钮。轻点两下可放回原处。"
+          }
+        }
+      }
+    },
     "Drag the card to move it. Pinch to resize." : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -21696,7 +21810,36 @@
         }
       }
     },
+    "Drag the photo to frame your food and pinch to zoom. Double-tap to reset." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastra la foto para encuadrar tu comida y pellizca para hacer zoom. Toca dos veces para restablecer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fais glisser la photo pour cadrer ton plat et pince pour zoomer. Touche deux fois pour réinitialiser."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खाने को फ़्रेम करने के लिए फ़ोटो खींचें और ज़ूम के लिए पिंच करें। रीसेट के लिए दो बार टैप करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖动照片可调整食物构图，双指捏合可缩放。轻点两下可复原。"
+          }
+        }
+      }
+    },
     "Drag the photo to frame your food. Pinch to zoom." : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -23742,6 +23885,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "脂"
+          }
+        }
+      }
+    },
+    "Fade" : {
+      "comment" : "Photo look in the share image editor: soft, washed out",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desvaído"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Délavé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ीका"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "褪色"
           }
         }
       }
@@ -33060,6 +33232,35 @@
         }
       }
     },
+    "Look" : {
+      "comment" : "Share image editor tab for photo colour looks and brightness",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estilo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Style"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लुक"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "风格"
+          }
+        }
+      }
+    },
     "Look Up a Food" : {
       "localizations" : {
         "es" : {
@@ -34995,6 +35196,34 @@
         }
       }
     },
+    "Middle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Milieu"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बीच में"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中间"
+          }
+        }
+      }
+    },
     "Midnight" : {
       "comment" : "App icon name",
       "localizations" : {
@@ -35202,6 +35431,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "中等 · 每周3–5天"
+          }
+        }
+      }
+    },
+    "Mono" : {
+      "comment" : "Photo look in the share image editor: black and white",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mono"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मोनो"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "黑白"
           }
         }
       }
@@ -35550,6 +35808,7 @@
       }
     },
     "Move" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -40124,7 +40383,36 @@
         }
       }
     },
+    "Opens the editor to move the card, frame the photo or change its look." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre el editor para mover la tarjeta, encuadrar la foto o cambiar su estilo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre l’éditeur pour déplacer la carte, cadrer la photo ou changer son style."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कार्ड खिसकाने, फ़ोटो फ़्रेम करने या उसका लुक बदलने के लिए एडिटर खोलता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开编辑器，移动卡片、调整照片构图或更改风格。"
+          }
+        }
+      }
+    },
     "Opens the editor to move the macros or frame the photo." : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -40351,6 +40639,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点单"
+          }
+        }
+      }
+    },
+    "Original" : {
+      "comment" : "Photo look in the share image editor: no change",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ओरिजिनल"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原图"
           }
         }
       }
@@ -41090,6 +41407,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "拍摄菜单"
+          }
+        }
+      }
+    },
+    "Pick a look and brightness for your photo. The card stays as it is." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige un estilo y un brillo para tu foto. La tarjeta no cambia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisis un style et une luminosité pour ta photo. La carte ne change pas."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी फ़ोटो के लिए लुक और चमक चुनें। कार्ड वैसा ही रहता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为照片选择风格和亮度。卡片保持不变。"
           }
         }
       }
@@ -42717,6 +43062,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "蛋白质评分 %@/10，%@"
+          }
+        }
+      }
+    },
+    "Protein score is not a health rating" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La puntuación de proteína no es una calificación de salud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le score protéines n’est pas une note santé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोटीन स्कोर कोई सेहत रेटिंग नहीं है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蛋白质评分不是健康评级"
+          }
+        }
+      }
+    },
+    "Protein score: protein for the calories, not a health rating" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntuación de proteína: proteína frente a calorías, no una calificación de salud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Score protéines : les protéines par rapport aux calories, pas une note santé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोटीन स्कोर: कैलोरी के हिसाब से प्रोटीन, कोई सेहत रेटिंग नहीं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蛋白质评分：只看蛋白质与热量之比，不是健康评级"
           }
         }
       }
@@ -44469,6 +44870,34 @@
         }
       }
     },
+    "Reply bar" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barra de respuesta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barre de réponse"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिप्लाई बार"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回复栏"
+          }
+        }
+      }
+    },
     "Report alerts aren't on yet. %@" : {
       "localizations" : {
         "es" : {
@@ -44526,6 +44955,7 @@
       }
     },
     "Reset" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -44549,6 +44979,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重置"
+          }
+        }
+      }
+    },
+    "Reset all" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restablecer todo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout réinitialiser"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सब रीसेट करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部复原"
           }
         }
       }
@@ -47173,6 +47631,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "公式使用的性别"
+          }
+        }
+      }
+    },
+    "Shade behind the words" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sombra detrás del texto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ombre derrière le texte"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शब्दों के पीछे छाया"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字背后的阴影"
           }
         }
       }
@@ -50152,6 +50638,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今天还来得及记录"
+          }
+        }
+      }
+    },
+    "Story buttons" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botones de la historia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boutons de la story"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्टोरी बटन"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快拍按钮"
           }
         }
       }
@@ -54282,6 +54796,34 @@
         }
       }
     },
+    "Top" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arriba"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haut"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऊपर"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顶部"
+          }
+        }
+      }
+    },
     "Total" : {
       "localizations" : {
         "es" : {
@@ -56985,6 +57527,35 @@
         }
       }
     },
+    "Vivid" : {
+      "comment" : "Photo look in the share image editor: richer colour",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intenso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Éclatant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चटकीला"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鲜艳"
+          }
+        }
+      }
+    },
     "Waist" : {
       "comment" : "Body measurement site",
       "localizations" : {
@@ -57211,7 +57782,7 @@
       }
     },
     "Warm" : {
-      "comment" : "App icon name\nColour pack name",
+      "comment" : "App icon name\nColour pack name\nPhoto look in the share image editor: golden tint",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -61040,7 +61611,36 @@
         }
       }
     },
+    "Your photo with the card on it. Tap Edit to move the card, frame the photo or change its look." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu foto con la tarjeta encima. Toca Editar para mover la tarjeta, encuadrar la foto o cambiar su estilo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta photo avec la carte dessus. Touche Modifier pour déplacer la carte, cadrer la photo ou changer son style."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी फ़ोटो पर कार्ड। कार्ड खिसकाने, फ़ोटो फ़्रेम करने या उसका लुक बदलने के लिए \"एडिट करें\" पर टैप करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的照片上叠加了卡片。轻点“编辑”可移动卡片、调整照片构图或更改风格。"
+          }
+        }
+      }
+    },
     "Your photo with the card on it. Tap Edit to move the macros or frame the photo." : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {

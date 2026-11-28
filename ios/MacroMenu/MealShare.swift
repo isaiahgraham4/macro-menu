@@ -93,6 +93,8 @@ struct MealShareCard: View {
     /// For a whole day: a row per meal time in place of the food list.
     var groups: [MealShareGroup] = []
     var design: ShareDesign = .night
+    /// The protein score under the macros, with a short note that it isn't a health rating. Off by choice in the share sheet.
+    var proteinScore = false
 
     static let size = CGSize(width: 360, height: 640)
 
@@ -100,6 +102,8 @@ struct MealShareCard: View {
     private var lines: [Portion] { mealLines(items) }
     private var isRecipe: Bool { items.contains { $0.ingredientPortions != nil } }
     private var palette: SharePalette { design.palette(accent: AppAccent.resolvedColor(accentRaw)) }
+    /// The score to draw, when it's switched on and the meal has enough calories to score.
+    private var score: Double? { proteinScore ? ProteinScore.score(total) : nil }
     private func colour(_ key: String) -> Color {
         MacroColours.colour(key, choices: Premium.macroChoices(proteinColour, carbsColour, fatColour))
     }
@@ -141,6 +145,8 @@ struct MealShareCard: View {
                 macro(String(localized: "Fat"), total.f, missing: total.missingFat, key: "f")
             }.padding(.top, 6)
 
+            if let score { scoreLine(score).padding(.top, 14) }
+
             if !groups.isEmpty {
                 Text("BY MEAL").font(.roboto(.caption, weight: .bold)).foregroundStyle(palette.dim)
                     .padding(.top, 26).padding(.bottom, 8)
@@ -179,7 +185,29 @@ struct MealShareCard: View {
                 }
             }
             Spacer(minLength: 12)
+            if score != nil {
+                Text("Protein score: protein for the calories, not a health rating").font(.roboto(.caption2)).foregroundStyle(palette.faint)
+                    .lineLimit(2).padding(.bottom, 3)
+            }
             Text("Tracked with Leanrrr · Nutrition may vary").font(.roboto(.caption2)).foregroundStyle(palette.faint)
+        }
+    }
+
+    /// "Protein score 8.4/10 Excellent" with a ten-segment meter in the protein colour.
+    private func scoreLine(_ score: Double) -> some View {
+        let tint = palette.plainBars ? palette.ink : colour("p")
+        return VStack(alignment: .leading, spacing: 7) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text("Protein score").font(.roboto(.caption)).foregroundStyle(palette.dim)
+                Spacer(minLength: 8)
+                Text("\(ProteinScore.text(score))/10").font(.roboto(.title3, weight: .semibold)).monospacedDigit()
+                Text(ProteinScore.label(score)).font(.roboto(.caption, weight: .semibold)).foregroundStyle(palette.dim)
+            }
+            HStack(spacing: 3) {
+                ForEach(0..<10, id: \.self) { i in
+                    Capsule().fill(tint.opacity(Double(i) < score.rounded() ? 1 : 0.22)).frame(height: 4)
+                }
+            }
         }
     }
 
@@ -238,6 +266,10 @@ struct MealShareCard: View {
                 docketLine(String(localized: "Protein"), String(localized: "\(total.p.rounded().number) g"))
                 docketLine(String(localized: "Carbs"), String(localized: "\(total.c.rounded().number)\(total.missingCarbs ? "+" : "") g"))
                 docketLine(String(localized: "Fat"), String(localized: "\(total.f.rounded().number)\(total.missingFat ? "+" : "") g"))
+                if let score {
+                    docketLine(String(localized: "Protein score"), "\(ProteinScore.text(score))/10 \(ProteinScore.label(score).uppercased())", bold: true)
+                        .padding(.top, 4)
+                }
             }.padding(.top, 8)
 
             Spacer(minLength: 12)
@@ -245,6 +277,9 @@ struct MealShareCard: View {
             VStack(spacing: 3) {
                 Text("THANK YOU · TRACKED WITH LEANRRR").font(mono(10, .semibold))
                 Text("Nutrition may vary").font(mono(10)).foregroundStyle(palette.faint)
+                if score != nil {
+                    Text("Protein score is not a health rating").font(mono(10)).foregroundStyle(palette.faint)
+                }
             }
             .frame(maxWidth: .infinity)
         }
@@ -262,8 +297,9 @@ struct MealShareCard: View {
 
     /// The card drawn at three times its size: 1080 × 1920, a story's own size.
     @MainActor static func image(name: String, items: [Portion], subtitle: String? = nil, groups: [MealShareGroup] = [],
-                                 design: ShareDesign = .night) -> UIImage? {
-        let renderer = ImageRenderer(content: MealShareCard(name: name, items: items, subtitle: subtitle, groups: groups, design: design))
+                                 design: ShareDesign = .night, proteinScore: Bool = false) -> UIImage? {
+        let renderer = ImageRenderer(content: MealShareCard(name: name, items: items, subtitle: subtitle, groups: groups, design: design,
+                                                            proteinScore: proteinScore))
         renderer.scale = 3
         renderer.isOpaque = !design.isTransparent
         return renderer.uiImage
@@ -380,8 +416,14 @@ struct StoryImagePreview: View {
     var name: String
     /// The designs to offer; none means the card has one look and no picker is shown.
     var designs: [ShareDesign]
-    var make: @MainActor (ShareDesign) -> UIImage?
+    /// Whether the card can show a protein score, offering a switch for it.
+    var offersProteinScore = false
+    /// Draws the card in a design, with the protein score on or off.
+    var make: @MainActor (ShareDesign, Bool) -> UIImage?
     @AppStorage(ShareDesign.storageKey) private var designRaw = ShareDesign.night.rawValue
+    /// Remembered between shares, like the design.
+    @AppStorage("share.proteinScore") private var showsProteinScore = true
+    @AppStorage(AppAccent.storageKey) private var accentRaw = AppAccent.standard.rawValue
     @State private var image: UIImage?
     /// A photo of the food to put the card on, taken here or picked from Photos. Never saved by the app itself.
     @State private var photo: UIImage?
@@ -390,12 +432,19 @@ struct StoryImagePreview: View {
     @State private var photoProblem = false
     /// Where the card and photo sit, once moved in the editor; nil is the design's standard place.
     @State private var layout: PhotoLayout?
+    /// The look and brightness picked for the photo in the editor.
+    @State private var finish = PhotoFinish()
     /// The card on its own, for the editor to place.
     @State private var card: UIImage?
     @State private var editing = false
 
     init(name: String, designs: [ShareDesign] = ShareDesign.allCases, make: @escaping @MainActor (ShareDesign) -> UIImage?) {
-        self.name = name; self.designs = designs; self.make = make
+        self.name = name; self.designs = designs; self.make = { design, _ in make(design) }
+    }
+
+    /// A card that can show the protein score, with a switch for it.
+    init(name: String, proteinScore make: @escaping @MainActor (ShareDesign, Bool) -> UIImage?) {
+        self.name = name; self.designs = ShareDesign.allCases; self.offersProteinScore = true; self.make = make
     }
 
     /// A card with one look.
@@ -414,7 +463,7 @@ struct StoryImagePreview: View {
     private var transparent: Bool { design.isTransparent && photo == nil }
 
     private var hint: String {
-        if photo != nil { return String(localized: "Your photo with the card on it. Tap Edit to move the macros or frame the photo.") }
+        if photo != nil { return String(localized: "Your photo with the card on it. Tap Edit to move the card, frame the photo or change its look.") }
         return design.hint ?? ShareCardActions.standardHint
     }
 
@@ -427,25 +476,28 @@ struct StoryImagePreview: View {
                     .accessibilityLabel(photo == nil ? Text("Share image: \(name), \(design.name) design") : Text("Share image: \(name), \(design.name) design, on your photo"))
                     .onTapGesture { if photo != nil { editing = true } }
                     .accessibilityAddTraits(photo == nil ? [] : .isButton)
-                    .accessibilityHint(photo == nil ? "" : "Opens the editor to move the macros or frame the photo.")
+                    .accessibilityHint(photo == nil ? "" : "Opens the editor to move the card, frame the photo or change its look.")
             } else {
                 ShareCardSkeleton()
             }
             if !designs.isEmpty { photoButtons }
+            if offersProteinScore { proteinToggle }
             if designs.count > 1 { ShareDesignPicker(designs: designs, selection: $designRaw) }
             if let image { ShareCardActions(image: image, hint: hint, transparent: transparent) }
         }
         .padding()
         .navigationTitle("Share image").navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
-        .task(id: Render(design: design, photo: photo.map(ObjectIdentifier.init), layout: layout)) { render() }
+        .task(id: Render(design: design, photo: photo.map(ObjectIdentifier.init), layout: layout, finish: finish,
+                         proteinScore: offersProteinScore && showsProteinScore)) { render() }
         // A new photo starts in the standard place (see `setPhoto`); so does switching between the Clear card and a solid one.
         .onChange(of: design.isTransparent) { layout = nil }
         .fullScreenCover(isPresented: $editing) {
             if let photo, let card {
-                PhotoStoryEditor(photo: photo, card: card, design: design, layout: layout ?? .standard(for: design)) { edited, turned in
+                PhotoStoryEditor(photo: photo, card: card, design: design, layout: layout ?? .standard(for: design), finish: finish) { edited, turned, look in
                     if turned !== photo { self.photo = turned }
                     layout = edited
+                    finish = look
                 }
             }
         }
@@ -506,6 +558,17 @@ struct StoryImagePreview: View {
         .font(.roboto(.subheadline))
     }
 
+    /// Puts the protein score on the card or takes it off. Remembered for next time.
+    private var proteinToggle: some View {
+        Toggle(isOn: $showsProteinScore.animation()) {
+            Label("Protein score", systemImage: "gauge.with.dots.needle.67percent")
+        }
+        .tint(AppAccent.resolvedColor(accentRaw))
+        .font(.roboto(.subheadline))
+        .padding(.horizontal, 12).padding(.vertical, 6)
+        .background(.quaternary.opacity(0.6), in: RoundedRectangle(cornerRadius: 12))
+    }
+
     /// Words and icon, or the icon alone (VoiceOver still reads the words).
     private struct PhotoButtonLabel: LabelStyle {
         var iconOnly: Bool
@@ -518,6 +581,7 @@ struct StoryImagePreview: View {
     private func setPhoto(_ new: UIImage?) {
         photo = new
         layout = nil
+        finish = PhotoFinish()
     }
 
     /// What the picture depends on, so a new design or photo draws it again.
@@ -525,12 +589,14 @@ struct StoryImagePreview: View {
         var design: ShareDesign
         var photo: ObjectIdentifier?
         var layout: PhotoLayout?
+        var finish: PhotoFinish
+        var proteinScore: Bool
     }
 
     private func render() {
-        guard let card = make(design) else { image = nil; self.card = nil; return }
+        guard let card = make(design, offersProteinScore && showsProteinScore) else { image = nil; self.card = nil; return }
         self.card = card
-        image = photo.flatMap { PhotoStory.image(photo: $0, card: card, design: design, layout: layout) } ?? card
+        image = photo.flatMap { PhotoStory.image(photo: finish.apply(to: $0.upright), card: card, design: design, layout: layout) } ?? card
     }
 }
 
@@ -555,8 +621,8 @@ struct PhotoStory: View {
                 .scaleEffect(layout.zoom)
                 .offset(layout.pan)
             if design.isTransparent {
-                // A flat dim, so white words read over a bright plate.
-                Color.black.opacity(0.3)
+                // A flat dim, so white words read over a bright plate. How dark is set in the editor.
+                Color.black.opacity(layout.shade)
                 Image(uiImage: card).resizable()
                     .frame(width: layout.cardWidth, height: layout.cardHeight)
                     .position(layout.cardCentre)
@@ -598,8 +664,8 @@ struct MealSharePreview: View {
     }
 
     var body: some View {
-        StoryImagePreview(name: name) { design in
-            MealShareCard.image(name: name, items: items, subtitle: subtitle, groups: groups, design: design)
-        }
+        StoryImagePreview(name: name, proteinScore: { design, proteinScore in
+            MealShareCard.image(name: name, items: items, subtitle: subtitle, groups: groups, design: design, proteinScore: proteinScore)
+        })
     }
 }
