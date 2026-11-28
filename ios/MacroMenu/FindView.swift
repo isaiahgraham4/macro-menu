@@ -9,7 +9,6 @@ struct FindView: View {
     @State private var searching = false
     @State private var initialized = false
     @State private var searchID = UUID()
-    @State private var question = ""
     @State private var asking: String?
     @State private var searchingFoods = false
     @State private var browsing = false
@@ -21,31 +20,25 @@ struct FindView: View {
     var body: some View {
         LeanrList {
             Section {
-                // Ask Leanr: a question in plain words, answered by the order finder.
-                HStack(spacing: 10) {
-                    Image(systemName: "sparkles").foregroundStyle(.tint).accessibilityHidden(true)
-                    // The example sits behind the field as ordinary text, so it wraps at larger sizes instead of being cut off.
-                    ZStack(alignment: .leading) {
-                        if question.isEmpty {
-                            Text(store.region.askExample).foregroundStyle(.tertiary)
-                                .accessibilityHidden(true).allowsHitTesting(false)
-                        }
-                        TextField("", text: $question, axis: .vertical)
-                            .lineLimit(1...3).submitLabel(.search)
-                            .accessibilityLabel("Ask Leanrrr")
-                            .onSubmit { ask() }
+                // Search foods: looks like a search box and opens the food search with the keyboard up.
+                Button { searchingFoods = true } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: "magnifyingglass").foregroundStyle(.tint).accessibilityHidden(true)
+                        Text("Food, product or restaurant").foregroundStyle(.tertiary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    if !question.trimmingCharacters(in: .whitespaces).isEmpty {
-                        Button { ask() } label: { Image(systemName: "arrow.up.circle.fill").font(.title2).contentShape(Rectangle().inset(by: -8)) }
-                            .buttonStyle(.borderless).accessibilityLabel("Ask")
-                    }
-                }.padding(.vertical, 4)
+                    .padding(.vertical, 4).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Search foods")
+                .accessibilityHint("Macros for menu items, everyday foods and packaged products")
             }
             // One scrolling line of shortcuts instead of tiles, so the order finder starts higher up the screen.
             Section {
                 ChipRow {
-                    ActionPill(title: String(localized: "Search foods"), systemImage: "magnifyingglass") { searchingFoods = true }
-                        .accessibilityHint("Macros for menu items, everyday foods and packaged products")
+                    // Ask Leanr: a question in plain words, answered by the order finder.
+                    ActionPill(title: String(localized: "Ask Leanrrr"), systemImage: "sparkles") { asking = "" }
+                        .accessibilityHint("Ask for something like high protein, no dairy and get matching orders")
                     ActionPill(title: String(localized: "Best choices"), systemImage: "chart.bar.xaxis") { browsing = true }
                         .accessibilityHint("Browse foods ranked by protein or calories")
                     ActionPill(title: String(localized: "Takeaway roulette"), systemImage: "dice") { spinning = true }
@@ -162,11 +155,6 @@ struct FindView: View {
         }
     }
     private struct SearchKey: Equatable { var query: FindQuery; var refresh: UUID }
-    private func ask() {
-        let text = question.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return }
-        asking = text
-    }
     private var emptyMessage: String {
         if query.supermarket {
             return query.diet.isEmpty ? String(localized: "Try more calories or a lower protein target.") : String(localized: "Supermarket products aren't checked against dietary needs, so turn those off in More options to see them.")

@@ -121,14 +121,28 @@ struct AskLeanrView: View {
     @State private var searching = true
     @State private var usedModel = false
     @State private var asked = ""
+    @FocusState private var typing: Bool
 
     var body: some View {
         LeanrList {
             Section {
                 HStack(spacing: 10) {
                     Image(systemName: "sparkles").foregroundStyle(.tint).accessibilityHidden(true)
-                    TextField("Ask Leanrrr", text: $question, axis: .vertical).lineLimit(1...3).submitLabel(.search)
-                        .onSubmit { asked = question }
+                    // The example sits behind the field as ordinary text, so it wraps at larger sizes instead of being cut off.
+                    ZStack(alignment: .leading) {
+                        if question.isEmpty {
+                            Text(store.region.askExample).foregroundStyle(.tertiary)
+                                .accessibilityHidden(true).allowsHitTesting(false)
+                        }
+                        TextField("", text: $question, axis: .vertical).lineLimit(1...3).submitLabel(.search)
+                            .accessibilityLabel("Ask Leanrrr")
+                            .focused($typing)
+                            .onSubmit { asked = question }
+                    }
+                    if !question.trimmingCharacters(in: .whitespaces).isEmpty && question != asked {
+                        Button { asked = question; typing = false } label: { Image(systemName: "arrow.up.circle.fill").font(.title2).contentShape(Rectangle().inset(by: -8)) }
+                            .buttonStyle(.borderless).accessibilityLabel("Ask")
+                    }
                 }
                 if let request {
                     // What was understood, so a misreading is easy to spot and fix by rewording.
@@ -143,7 +157,9 @@ struct AskLeanrView: View {
             } footer: {
                 Text(usedModel ? "Read with Apple Intelligence on this \(DeviceName.current). The orders come from Leanrrr's menus." : "The orders come from Leanrrr's menus and the restaurants' published figures.")
             }
-            if searching {
+            if asked.trimmingCharacters(in: .whitespaces).isEmpty {
+                // Nothing asked yet.
+            } else if searching {
                 ForEach(0..<3, id: \.self) { _ in
                     Section { OrderCardSkeleton().skeleton(String(localized: "Finding orders")) }
                 }
@@ -162,7 +178,8 @@ struct AskLeanrView: View {
             }
         }
         .navigationTitle("Ask Leanrrr").navigationBarTitleDisplayMode(.inline)
-        .onAppear { if asked.isEmpty { asked = question } }
+        // Opened from the Ask Leanrrr chip with nothing typed yet: keyboard up, no results until asked.
+        .onAppear { if asked.isEmpty { asked = question }; if question.isEmpty { typing = true } }
         .task(id: asked) { await answer(asked) }
     }
 
