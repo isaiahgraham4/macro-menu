@@ -25525,6 +25525,267 @@
       ],
       "serve": {},
       "sizes": []
+    },
+    {
+      "id": "201498",
+      "name": "Everything Sundae McFlurry - Regular Size",
+      "marketing": "Everything Sundae McFlurry",
+      "cats": [
+        "Desserts & Shakes",
+        "Featured Items "
+      ],
+      "n": {
+        "primary_serving_size": 355,
+        "calories": 720,
+        "fat": 23,
+        "saturated_fat": 15,
+        "trans_fat": 0.4,
+        "saturated_trans_fat": 15.4,
+        "carbohydrate": 117,
+        "fibre": 2,
+        "sugars": 98,
+        "erythritol": 0,
+        "protein": 13,
+        "cholesterol": 45,
+        "sodium": 420,
+        "potassium": 175,
+        "calcium": 350,
+        "iron": 3,
+        "niacinamide": 0,
+        "pantothenic_acid": 0,
+        "vitaminB6": 0,
+        "vitaminB12": 0,
+        "caffeine": 0,
+        "taurine": 0,
+        "energy_kJ": 3010,
+        "vitaminA": 100,
+        "VitaminD": 0
+      },
+      "u": {
+        "primary_serving_size": "ml",
+        "calories": "Cals",
+        "fat": "g",
+        "saturated_fat": "g",
+        "trans_fat": "g",
+        "saturated_trans_fat": "g",
+        "carbohydrate": "g",
+        "fibre": "g",
+        "sugars": "g",
+        "erythritol": "g",
+        "protein": "g",
+        "cholesterol": "mg",
+        "sodium": "mg",
+        "potassium": "mg",
+        "calcium": "mg",
+        "iron": "mg",
+        "niacinamide": "mg",
+        "pantothenic_acid": "mg",
+        "vitaminB6": "mg",
+        "vitaminB12": "µg",
+        "caffeine": "mg",
+        "taurine": "mg",
+        "energy_kJ": "kJ",
+        "vitaminA": "µg",
+        "VitaminD": "µg"
+      },
+      "item_al": "Contains Milk, Soy, Wheat.",
+      "item_may": "",
+      "flags": [],
+      "comp_al": [
+        "Soy, Wheat.",
+        "Soy, Wheat, Milk.",
+        "Soy, Milk.",
+        "Milk."
+      ],
+      "comp_may": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "serve": {},
+      "sizes": [
+        {
+          "id": "201498",
+          "label": "Regular Size"
+        },
+        {
+          "id": "201497",
+          "label": "Snack Size"
+        }
+      ]
+    },
+    {
+      "id": "201501",
+      "name": "Little Nero’s Pizza Flavoured McShaker Fries",
+      "marketing": "Little Nero’s Pizza Flavoured McShaker Fries",
+      "cats": [
+        "Snacks & Sides",
+        "Featured Items "
+      ],
+      "n": {
+        "primary_serving_size": 120,
+        "calories": 380,
+        "fat": 17,
+        "saturated_fat": 2.5,
+        "trans_fat": 0.2,
+        "saturated_trans_fat": 2.7,
+        "carbohydrate": 51,
+        "fibre": 4,
+        "sugars": 2,
+        "erythritol": 0,
+        "protein": 5,
+        "cholesterol": 0,
+        "sodium": 670,
+        "potassium": 600,
+        "calcium": 30,
+        "iron": 1,
+        "niacinamide": 0,
+        "pantothenic_acid": 0,
+        "vitaminB6": 0,
+        "vitaminB12": 0,
+        "caffeine": 0,
+        "taurine": 0,
+        "energy_kJ": 1580,
+        "vitaminA": 0,
+        "VitaminD": 0
+      },
+      "u": {
+        "primary_serving_size": "g",
+        "calories": "Cals",
+        "fat": "g",
+        "saturated_fat": "g",
+        "trans_fat": "g",
+        "saturated_trans_fat": "g",
+        "carbohydrate": "g",
+        "fibre": "g",
+        "sugars": "g",
+        "erythritol": "g",
+        "protein": "g",
+        "cholesterol": "mg",
+        "sodium": "mg",
+        "potassium": "mg",
+        "calcium": "mg",
+        "iron": "mg",
+        "niacinamide": "mg",
+        "pantothenic_acid": "mg",
+        "vitaminB6": "mg",
+        "vitaminB12": "µg",
+        "caffeine": "mg",
+        "taurine": "mg",
+        "energy_kJ": "kJ",
+        "vitaminA": "µg",
+        "VitaminD": "µg"
+      },
+      "item_al": "Contains Milk.",
+      "item_may": "",
+      "flags": [
+        [
+          "Allergen Milk",
+          "C"
+        ]
+      ],
+      "comp_al": [
+        "",
+        "Milk.",
+        ""
+      ],
+      "comp_may": [
+        "",
+        "",
+        ""
+      ],
+      "serve": {},
+      "sizes": []
+    },
+    {
+      "id": "201497",
+      "name": "Everything Sundae McFlurry - Snack Size",
+      "marketing": "Everything Sundae McFlurry",
+      "cats": [
+        "Desserts & Shakes",
+        "Featured Items "
+      ],
+      "n": {
+        "primary_serving_size": 237,
+        "calories": 490,
+        "fat": 15,
+        "saturated_fat": 11,
+        "trans_fat": 0.3,
+        "saturated_trans_fat": 11.3,
+        "carbohydrate": 79,
+        "fibre": 1,
+        "sugars": 66,
+        "erythritol": 0,
+        "protein": 9,
+        "cholesterol": 30,
+        "sodium": 300,
+        "potassium": 175,
+        "calcium": 250,
+        "iron": 2.5,
+        "niacinamide": 0,
+        "pantothenic_acid": 0,
+        "vitaminB6": 0,
+        "vitaminB12": 0,
+        "caffeine": 0,
+        "taurine": 0,
+        "energy_kJ": 2040,
+        "vitaminA": 50,
+        "VitaminD": 0
+      },
+      "u": {
+        "primary_serving_size": "ml",
+        "calories": "Cals",
+        "fat": "g",
+        "saturated_fat": "g",
+        "trans_fat": "g",
+        "saturated_trans_fat": "g",
+        "carbohydrate": "g",
+        "fibre": "g",
+        "sugars": "g",
+        "erythritol": "g",
+        "protein": "g",
+        "cholesterol": "mg",
+        "sodium": "mg",
+        "potassium": "mg",
+        "calcium": "mg",
+        "iron": "mg",
+        "niacinamide": "mg",
+        "pantothenic_acid": "mg",
+        "vitaminB6": "mg",
+        "vitaminB12": "µg",
+        "caffeine": "mg",
+        "taurine": "mg",
+        "energy_kJ": "kJ",
+        "vitaminA": "µg",
+        "VitaminD": "µg"
+      },
+      "item_al": "Contains Milk, Soy, Wheat.",
+      "item_may": "",
+      "flags": [],
+      "comp_al": [
+        "Soy, Wheat.",
+        "Soy, Wheat, Milk.",
+        "Soy, Milk.",
+        "Milk."
+      ],
+      "comp_may": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "serve": {},
+      "sizes": [
+        {
+          "id": "201498",
+          "label": "Regular Size"
+        },
+        {
+          "id": "201497",
+          "label": "Snack Size"
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
- "source": "mcdonalds.com/au item pages (the site's own itemDetails, read in a browser; ingredients and allergens of each component), 15 Oct 2026; new items read 31 Oct 2026; other sizes read 11 Nov 2026; McRib read 20 Nov 2026",
+ "source": "mcdonalds.com/au item pages (the site's own itemDetails, read in a browser; ingredients and allergens of each component), 15 Oct 2026; new items read 31 Oct 2026; other sizes read 11 Nov 2026; McRib read 20 Nov 2026; McSpicy Deluxe, Everything Sundae McFlurry, Choc Mint Frappe and Little Nero's Pizza McShaker Fries read 28 Nov 2026",
  "fetched": "2026-10-15",
  "items": {
   "200000": {
@@ -2647,6 +2647,94 @@
   },
   "200968": {
    "h": "mcrib-deluxe",
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": []
+  },
+  "200836": {
+   "h": "everything-sundae-mcflurry",
+   "al": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  "200978": {
+   "h": "choc-mint-frappe-medium",
+   "al": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": [
+    "soy"
+   ]
+  },
+  "200979": {
+   "h": "choc-mint-frappe-large",
+   "al": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": [
+    "soy"
+   ]
+  },
+  "200980": {
+   "h": "little-nero-s-pizza-mcshaker-fries-small",
+   "al": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "gluten",
+    "wheat"
+   ]
+  },
+  "200981": {
+   "h": "little-nero-s-pizza-mcshaker-fries-medium",
+   "al": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "gluten",
+    "wheat"
+   ]
+  },
+  "200982": {
+   "h": "little-nero-s-pizza-mcshaker-fries-large",
+   "al": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "gluten",
+    "wheat"
+   ]
+  },
+  "200987": {
+   "h": "little-nero-s-pizza-seasoning",
+   "al": [
+    "milk",
+    "soy"
+   ],
+   "may": []
+  },
+  "200988": {
+   "h": "mcspicy-deluxe",
    "al": [
     "egg",
     "gluten",

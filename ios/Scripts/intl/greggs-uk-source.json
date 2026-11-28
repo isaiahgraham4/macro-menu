@@ -13748,7 +13748,7 @@
         "unitOfMeasure": "kcal",
         "percentageOfDailyIntake": 17,
         "detailedPercentageOfDailyIntake": 17,
-        "valuePerHundredArticleSizeUnit": 475
+        "valuePerHundredArticleSizeUnit": 476
       },
       {
         "name": "Carbohydrates",
@@ -13760,11 +13760,11 @@
       },
       {
         "name": "EnergyKj",
-        "value": 1387,
+        "value": 1392,
         "unitOfMeasure": "kJ",
         "percentageOfDailyIntake": 0,
         "detailedPercentageOfDailyIntake": 0,
-        "valuePerHundredArticleSizeUnit": 1981
+        "valuePerHundredArticleSizeUnit": 1988
       },
       {
         "name": "Fat",
@@ -13776,27 +13776,27 @@
       },
       {
         "name": "Protein",
-        "value": 3.9,
+        "value": 4.1,
         "unitOfMeasure": "g",
         "percentageOfDailyIntake": 8,
         "detailedPercentageOfDailyIntake": 8,
-        "valuePerHundredArticleSizeUnit": 5.5
+        "valuePerHundredArticleSizeUnit": 5.9
       },
       {
         "name": "Salt",
-        "value": 0.37,
+        "value": 0.39,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 6,
-        "detailedPercentageOfDailyIntake": 6,
-        "valuePerHundredArticleSizeUnit": 0.53
+        "percentageOfDailyIntake": 7,
+        "detailedPercentageOfDailyIntake": 7,
+        "valuePerHundredArticleSizeUnit": 0.55
       },
       {
         "name": "Saturates",
-        "value": 6.9,
+        "value": 7,
         "unitOfMeasure": "g",
         "percentageOfDailyIntake": 35,
         "detailedPercentageOfDailyIntake": 35,
-        "valuePerHundredArticleSizeUnit": 9.9
+        "valuePerHundredArticleSizeUnit": 10
       },
       {
         "name": "Sugar",

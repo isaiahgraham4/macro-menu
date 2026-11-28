@@ -96,6 +96,13 @@
     "mcd:nashville-shaker-mcwings-3-pc": [200936, 1990, [["MCWINGS", 1930, 956], ["SHAKER SEASONING", 63, 1250]]],
     "mcd:nashville-shaker-mcwings-5-pc": [200935, 3280, [["MCWINGS", 3220, 956], ["SHAKER SEASONING", 63, 1250]]],
     "mcd:nashville-shaker-mcwings-10-pc": [200934, 6500, [["MCWINGS", 6430, 956], ["SHAKER SEASONING", 63, 1250]]],
-    "mcd:nashville-mcshaker-fries-small-": [200943, 977, [["FRIES", 914, 1270], ["SHAKER SEASONING", 63, 1250]]]
+    "mcd:nashville-mcshaker-fries-small-": [200943, 977, [["FRIES", 914, 1270], ["SHAKER SEASONING", 63, 1250]]],
+    "mcd:mcspicy-deluxe": [200988, 2540, [["MCSPICY CHICKEN PATTY", 1270, 944], ["QUARTER BUN", 731, 1170], ["SHREDDED LETTUCE", 14, 51], ["MCCHICKEN SAUCE", 307, 1536], ["SLICED TOMATO", 12, 63], ["WHITE CHEDDAR CHEESE", 205, 1447]]],
+    "mcd:everything-sundae-mcflurry": [200836, 2430, [["VANILLA SUNDAE MIX", 918, 600], ["M&M'S MINIS", 718, 2050], ["HOT FUDGE TOPPING", 402, 1340], ["OREO COOKIES PIECES", 388, 2050]]],
+    "mcd:choc-mint-frappe-medium-": [200978, 2460, [["CHOCOLATE FRAPPE BASE", 1830, 879.33], ["PEPPERMINT CHIPS", 410, 1709.64], ["WHIPPED CREAM", 218, 1360]]],
+    "mcd:choc-mint-frappe-large-": [200979, 2820, [["CHOCOLATE FRAPPE BASE", 2050, 879.33], ["PEPPERMINT CHIPS", 547, 1709.64], ["WHIPPED CREAM", 218, 1360]]],
+    "mcd:little-nero-s-pizza-mcshaker-fries-small-": [200980, 978, [["FRIES", 914, 1270], ["LITTLE NERO'S PIZZA SHAKER SEASONING", 64, 1270]]],
+    "mcd:little-nero-s-pizza-mcshaker-fries-medium-": [200981, 1360, [["FRIES", 1300, 1270], ["LITTLE NERO'S PIZZA SHAKER SEASONING", 64, 1270]]],
+    "mcd:little-nero-s-pizza-mcshaker-fries-large-": [200982, 1890, [["FRIES", 1830, 1270], ["LITTLE NERO'S PIZZA SHAKER SEASONING", 64, 1270]]]
   }
 }

@@ -9115,6 +9115,59 @@
       ],
       "serve": {},
       "sizes": []
+    },
+    {
+      "id": "200056",
+      "name": "Pineapple Stick",
+      "marketing": "Pineapple Stick",
+      "cats": [
+        "Breakfast",
+        "Fries & Sides",
+        "Vegetarian",
+        "Desserts",
+        "Happy Meal® Sides",
+        "Vegan",
+        "Stormzy Salad medium",
+        "Stormzy Salad large",
+        "Minecraft Medium Side",
+        "Minecraft Large Side",
+        "Breakfast Saver Menu®",
+        "The Home Alone Meals Medium Sides",
+        "The Home Alone Meals Large Sides"
+      ],
+      "n": {
+        "energy_kcal": 40,
+        "energy_kJ": 168,
+        "protein": 0.4,
+        "carbohydrate": 8.9,
+        "sugars": 8.9,
+        "fat": 0.1,
+        "saturated_fat": 0,
+        "fibre": 1,
+        "salt": 0
+      },
+      "u": {
+        "energy_kcal": "kcal",
+        "energy_kJ": "kJ",
+        "protein": "g",
+        "carbohydrate": "g",
+        "sugars": "g",
+        "fat": "g",
+        "saturated_fat": "g",
+        "fibre": "g",
+        "salt": "g"
+      },
+      "item_al": "",
+      "item_may": "",
+      "flags": [],
+      "comp_al": [
+        ""
+      ],
+      "comp_may": [
+        ""
+      ],
+      "serve": {},
+      "sizes": []
     }
   ]
 }

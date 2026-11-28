@@ -13,7 +13,7 @@ if (!data.foods.length || new Set(data.foods.map(f=>f.id)).size !== data.foods.l
 // Energy is official; protein, carbs and fat are estimated from the ingredient type, so they're marked est.
 const ingredients = require('./mcd-ingredients.json').items;
 // Not removable: trace items, and the base liquid of a drink.
-const SKIP = /^(WATER|ICE|COFFEE EXTRACT|SPRAY OIL|SEASONING|FULL CREAM MILK|OAT MILK|PROTEIN MILK|SPRITE|LEMONADE CONCENTRATE|MATCHA POWDER)$/;
+const SKIP = /^(WATER|ICE|COFFEE EXTRACT|SPRAY OIL|SEASONING|FULL CREAM MILK|OAT MILK|PROTEIN MILK|SPRITE|LEMONADE CONCENTRATE|MATCHA POWDER|[A-Z ]*FRAPPE BASE)$/;
 // [pattern, protein, carbs, fat] as shares of the ingredient's energy. First match wins.
 const SPLITS = [
   [/FUDGE|DRIZZLE|FLAKE|M&M|OREO|TIM TAM|BISCOTTI|CHOCOLATE POWDER|MATCHA/, 0.05, 0.60, 0.35],
@@ -37,7 +37,7 @@ const SPLITS = [
 const LABELS = {'SHREDDED LETTUCE':'Lettuce', 'SLICED TOMATO':'Tomato', 'SLICED CHEESE':'Cheese', 'WHITE CHEDDAR CHEESE':'Cheese',
   'SLIVERED ONIONS':'Onions', 'HOUSE GRILLED BBQ SAUCE':'BBQ Sauce', 'FILET-O-FISH PORTION':'Fish', "M&M'S MINIS":"M&M's",
   'OREO COOKIES PIECES':'Oreo Pieces', 'TIM TAM JATZ BISCUIT CRUMB':'Biscuit Crumb', 'SALTED TIM TAM SAUCE':'Tim Tam Sauce',
-  'CADBURY FLAKE':'Flake', 'HOT CHOCOLATE POWDER':'Chocolate Powder', 'CHOCOLATE SHAKE SYRUP':'Chocolate Syrup'};
+  'CADBURY FLAKE':'Flake', "LITTLE NERO'S PIZZA SHAKER SEASONING":'Pizza Seasoning', 'HOT CHOCOLATE POWDER':'Chocolate Powder', 'CHOCOLATE SHAKE SYRUP':'Chocolate Syrup'};
 const label = raw => LABELS[raw] || (/BEEF PATT/.test(raw) ? 'Beef' : /CHICKEN PATTY/.test(raw) ? 'Chicken Patty'
   : /BUN$/.test(raw) ? 'Bun' : /TORTILLA/.test(raw) ? 'Tortilla'
   : raw.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()).replace(/\bMc(\w)/g, (_, c) => 'Mc' + c.toUpperCase()));

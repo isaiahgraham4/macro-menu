@@ -191,6 +191,18 @@
    ],
    "src": "guide"
   },
+  "mcd:mcspicy-deluxe": {
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": [],
+   "src": "guide"
+  },
   "mcd:mcrib": {
    "al": [
     "gluten",
@@ -753,6 +765,47 @@
    "may": [],
    "src": "guide"
   },
+  "mcd:little-nero-s-pizza-mcshaker-fries-small-": {
+   "al": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "gluten",
+    "wheat"
+   ],
+   "src": "guide"
+  },
+  "mcd:little-nero-s-pizza-mcshaker-fries-medium-": {
+   "al": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "gluten",
+    "wheat"
+   ],
+   "src": "guide"
+  },
+  "mcd:little-nero-s-pizza-mcshaker-fries-large-": {
+   "al": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "gluten",
+    "wheat"
+   ],
+   "src": "guide"
+  },
+  "mcd:little-nero-s-pizza-seasoning": {
+   "al": [
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "src": "guide"
+  },
   "mcd:hot-apple-pie": {
    "al": [
     "gluten",
@@ -1278,6 +1331,19 @@
    ],
    "src": "guide"
   },
+  "mcd:everything-sundae-mcflurry": {
+   "al": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ],
+   "src": "guide"
+  },
   "mcd:hot-fudge-sundae-regular-": {
    "al": [
     "milk"
@@ -1518,6 +1584,28 @@
     "wheat"
    ],
    "may": [],
+   "src": "guide"
+  },
+  "mcd:choc-mint-frappe-medium-": {
+   "al": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": [
+    "soy"
+   ],
+   "src": "guide"
+  },
+  "mcd:choc-mint-frappe-large-": {
+   "al": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": [
+    "soy"
+   ],
    "src": "guide"
   },
   "mcd:latte-medium-full-cream-": {
