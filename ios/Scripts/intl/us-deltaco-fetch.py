@@ -186,7 +186,7 @@ def category(sec, name, serve):
         return 'extra'
     if sec.startswith('BREAKFAST'):
         return 'side' if 'hashbrown' in n else 'sweet' if 'donut' in n else 'breakfast'
-    if sec.startswith('SIDES') or ('fries' in n and 'loaded' not in n and 'chili' not in n and 'carne' not in n
+    if sec.startswith('SIDES') or '(side)' in n or ('fries' in n and 'loaded' not in n and 'chili' not in n and 'carne' not in n
                                    and 'carnitas' not in n):
         return 'side'
     return 'main'

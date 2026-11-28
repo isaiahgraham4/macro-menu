@@ -3,8 +3,8 @@
  "name": "Burger King",
  "how": "Official menu nutrition panels",
  "url": "https://www.burgerking.com.sg/Menu",
- "src": "Burger King Singapore menu pages, nutritional information per serving (Burger King dates the figures October 2025). Drinks are per 100 ml as published. No allergens: Burger King Singapore's list leaves out sesame. Halal: bacon and ham are turkey. Sodium left blank where the site prints a figure under 20 mg for a full item. Left out 2 item(s) whose calories don't match their macros: Ultimate Angus Classic BBQ (1780 kcal vs 449 from macros); Ultimate Angus Mushroom Swiss (1792 kcal vs 433 from macros); also bottled water and hot tea.",
- "checked": "2026-11-22",
+ "src": "Burger King Singapore menu pages, nutritional information per serving (Burger King dates the figures October 2025). Drinks are per 100 ml as published. No allergens: Burger King Singapore's list leaves out sesame. Halal: bacon and ham are turkey. Sodium left blank where the site prints a figure under 20 mg for a full item. Left out 1 item(s) whose calories don't match their macros: Ultimate Angus Classic BBQ (1780 kcal vs 449 from macros); also bottled water and hot tea.",
+ "checked": "2026-11-29",
  "energy": "cal",
  "halal": true,
  "items": [

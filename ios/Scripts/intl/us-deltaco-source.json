@@ -3,8 +3,8 @@
  "name": "Del Taco",
  "how": "Official nutrition and allergen lists (PDF)",
  "url": "https://deltaco.com/nutrition",
- "src": "Del Taco Menu Items Nutritional List and Allergen List (September 2026). Allergens and Vegetarian/Vegan are the Allergen List's marks, matched to each item by name. Left out: meals (calorie ranges only), the chicken & fries box and bottled water; 3 item(s) not on the Allergen List have no allergens (Flamin' Hot Queso Loaded Fries (Carne Asada Steak), Minute Maid Zero Sugar Lemonade Dirty Del (large), Minute Maid Zero Sugar Lemonade Dirty Del (regular)).",
- "checked": "2026-11-22",
+ "src": "Del Taco Menu Items Nutritional List and Allergen List (November 2026). Allergens and Vegetarian/Vegan are the Allergen List's marks, matched to each item by name. Left out: meals (calorie ranges only), the chicken & fries box and bottled water; 3 item(s) not on the Allergen List have no allergens (Flamin' Hot Queso Loaded Fries (Carne Asada Steak), Minute Maid Zero Sugar Lemonade Dirty Del (large), Minute Maid Zero Sugar Lemonade Dirty Del (regular)).",
+ "checked": "2026-11-29",
  "energy": "cal",
  "halal": false,
  "items": [
@@ -1580,6 +1580,153 @@
    ]
   },
   {
+   "name": "2 Shredded Beef Birria Street Tacos + Consomé",
+   "cat": "main",
+   "serve": "1 serving (341 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 26,
+   "c": 49,
+   "f": 13,
+   "sat": 7,
+   "sugar": 3,
+   "fibre": 5,
+   "sodium": 670,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Consomé (Side)",
+   "cat": "side",
+   "serve": "1 serving (94 g)",
+   "cal": 25,
+   "kj": null,
+   "p": 1,
+   "c": 5,
+   "f": 0,
+   "sat": 0,
+   "sugar": 1,
+   "fibre": 0,
+   "sodium": 490,
+   "salt": null,
+   "contains": [],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Shredded Beef Birria Grilled Combo Burrito + Consomé",
+   "cat": "main",
+   "serve": "1 serving (339 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 24,
+   "c": 59,
+   "f": 11,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 6,
+   "sodium": 1500,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Shredded Beef Birria Loaded Fries + Consomé",
+   "cat": "main",
+   "serve": "1 serving (335 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 16,
+   "c": 46,
+   "f": 19,
+   "sat": 7,
+   "sugar": 3,
+   "fibre": 0,
+   "sodium": 630,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Shredded Beef Birria Quesadilla + Consomé",
+   "cat": "main",
+   "serve": "1 serving (289 g)",
+   "cal": 540,
+   "kj": null,
+   "p": 30,
+   "c": 40,
+   "f": 28,
+   "sat": 17,
+   "sugar": 1,
+   "fibre": 0,
+   "sodium": 1520,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Shredded Beef Birria Ramen",
+   "cat": "main",
+   "serve": "1 serving (399 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 14,
+   "c": 45,
+   "f": 4,
+   "sat": 1,
+   "sugar": 2,
+   "fibre": 0,
+   "sodium": 1560,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
    "name": "Bean & Cheese Cup",
    "cat": "side",
    "serve": "1 serving (198 g)",
@@ -2470,6 +2617,30 @@
    "meat": null
   },
   {
+   "name": "Large Shake (Gansito)",
+   "cat": "drink",
+   "serve": "1 serving (504 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 19,
+   "c": 135,
+   "f": 19,
+   "sat": 12,
+   "sugar": 111,
+   "fibre": 0,
+   "sodium": 420,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
    "name": "Large Shake (Strawberry)",
    "cat": "drink",
    "serve": "1 serving (646 g)",
@@ -2660,6 +2831,30 @@
    "salt": null,
    "contains": [
     "milk"
+   ],
+   "may": null,
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Regular Shake (Gansito)",
+   "cat": "drink",
+   "serve": "1 serving (419 g)",
+   "cal": 680,
+   "kj": null,
+   "p": 16,
+   "c": 115,
+   "f": 18,
+   "sat": 11,
+   "sugar": 95,
+   "fibre": 0,
+   "sodium": 350,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
    ],
    "may": null,
    "vg": "vegetarian",

@@ -4,7 +4,7 @@
  "how": "Official menu nutrition feed",
  "url": "https://web.aw.ca/en/our-menu",
  "src": "A&W Canada menu and nutrition pages (feed behind web.aw.ca/en/our-menu), per item and per size as listed. Kids' packs are split into their parts (burger or strips, apple slices, MadeGood bar, Milk2Go). Left out: 7 rows with no nutrition figures (plush toys, table spreads) or whose energy does not add up (A&W Root Beer Shake (small) (energy does not add up); Rodeo Rooty (no figures); Paddling Rooty (no figures); Hiking Rooty (no figures); Poutine Rooty (no figures); Fishing Rooty (no figures); Kraft Table Spreads (no figures)). Allergens from A&W's per-ingredient allergen table.",
- "checked": "2026-11-22",
+ "checked": "2026-11-29",
  "energy": "cal",
  "halal": false,
  "items": [
@@ -3207,62 +3207,6 @@
    "meat": [
     "beef"
    ]
-  },
-  {
-   "name": "A&W Root Beer Float",
-   "cat": "drink",
-   "serve": "1 serving (485 ml)",
-   "cal": 370,
-   "kj": null,
-   "p": 3,
-   "c": 83,
-   "f": 14,
-   "sat": 9,
-   "sugar": 67,
-   "fibre": 2,
-   "sodium": 228,
-   "salt": null,
-   "contains": [
-    "milk",
-    "soy"
-   ],
-   "may": [
-    "gluten",
-    "wheat",
-    "egg",
-    "peanut",
-    "treenut"
-   ],
-   "vg": null,
-   "meat": null
-  },
-  {
-   "name": "A&W Root Beer Float (zero sugar)",
-   "cat": "drink",
-   "serve": "1 serving (485 ml)",
-   "cal": 310,
-   "kj": null,
-   "p": 3,
-   "c": 44,
-   "f": 14,
-   "sat": 9,
-   "sugar": 29,
-   "fibre": 2,
-   "sodium": 253,
-   "salt": null,
-   "contains": [
-    "milk",
-    "soy"
-   ],
-   "may": [
-    "gluten",
-    "wheat",
-    "egg",
-    "peanut",
-    "treenut"
-   ],
-   "vg": null,
-   "meat": null
   },
   {
    "name": "Latte (small, 2% milk)",

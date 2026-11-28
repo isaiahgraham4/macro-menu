@@ -3,8 +3,8 @@
  "name": "itsu",
  "how": "Official product pages",
  "url": "https://www.itsu.com/menu/",
- "src": "itsu.com product pages, UK menu (2026-11-22), per item as sold; itsu publishes kcal only. Sushi figures leave out the bottle of soy sauce, as itsu says. Left out 22: 2 alcoholic drinks, 0 with no figures, 19 milk coffees and matcha lattes that itsu lists without the milk, 1 of 60 kcal or more whose kcal is over a third away from their macros (Miso with Benefits (83 kcal, macros 136)). Allergens and may-contain are itsu's own lists.",
- "checked": "2026-11-22",
+ "src": "itsu.com product pages, UK menu (2026-11-29), per item as sold; itsu publishes kcal only. Sushi figures leave out the bottle of soy sauce, as itsu says. Left out 22: 2 alcoholic drinks, 0 with no figures, 19 milk coffees and matcha lattes that itsu lists without the milk, 1 of 60 kcal or more whose kcal is over a third away from their macros (Miso with Benefits (83 kcal, macros 136)). Allergens and may-contain are itsu's own lists.",
+ "checked": "2026-11-29",
  "energy": "cal",
  "halal": false,
  "items": [
@@ -1021,7 +1021,7 @@
    "sugar": 1.1,
    "fibre": 1.2,
    "sodium": null,
-   "salt": 2.98,
+   "salt": 1.19,
    "contains": [
     "soy"
    ],
