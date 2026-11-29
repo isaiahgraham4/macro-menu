@@ -12712,6 +12712,121 @@
     "sortOrder": 34
   },
   {
+    "articleCode": "1001842",
+    "articleName": "Sweet Mince Pie",
+    "isPublished": true,
+    "isMealDeal": false,
+    "isCustomisation": false,
+    "isSourceOfProtein": false,
+    "isTaggedForProtein": false,
+    "dayParts": null,
+    "internalDescription": "Sweet Mince Pie",
+    "customerDescription": "There’s a lot of things us Brits are proud to call our own. But let’s be honest, the Sweet Mince Pie is definitely up there with one of the best.\n\nA delicious, sweet treat with a noble English origin, nothing marks the start of the festive season quite like a Sweet Mince Pie.\n\nMade from crumbly shortcrust pastry, filled with a sweet mincemeat made from vine fruits, Bramley apple, candied orange and lemon peel, and perfectly finished with a light dusting of icing sugar.\n\nOur vegan friendly Sweet Mince Pies are a thing of absolute beauty.",
+    "menuDescription": "Made from crumbly shortcrust pastry, filled with a sweet mincemeat made from vine fruits, Bramley apple, candied orange & lemon peel, perfectly finished with a light dusting of icing sugar. There’s a lot of things us Brits are proud to call our own. But let’s be honest, the Sweet Mince Pie is definitely up there with one of the best.",
+    "articleCategoryId": 5,
+    "articleSubcategoryId": 0,
+    "articleKmsCategoryId": 7,
+    "availableModificationCount": 3,
+    "articleSize": {
+      "size": 70,
+      "unitOfMeasure": "g"
+    },
+    "nutritionalValues": [
+      {
+        "name": "Calories",
+        "value": 282,
+        "unitOfMeasure": "kcal",
+        "percentageOfDailyIntake": 14,
+        "detailedPercentageOfDailyIntake": 14,
+        "valuePerHundredArticleSizeUnit": 403
+      },
+      {
+        "name": "Carbohydrates",
+        "value": 42,
+        "unitOfMeasure": "g",
+        "percentageOfDailyIntake": 16,
+        "detailedPercentageOfDailyIntake": 16,
+        "valuePerHundredArticleSizeUnit": 60
+      },
+      {
+        "name": "EnergyKj",
+        "value": 1183,
+        "unitOfMeasure": "kJ",
+        "percentageOfDailyIntake": 0,
+        "detailedPercentageOfDailyIntake": 0,
+        "valuePerHundredArticleSizeUnit": 1690
+      },
+      {
+        "name": "Fat",
+        "value": 11,
+        "unitOfMeasure": "g",
+        "percentageOfDailyIntake": 16,
+        "detailedPercentageOfDailyIntake": 16,
+        "valuePerHundredArticleSizeUnit": 16
+      },
+      {
+        "name": "Protein",
+        "value": 2.6,
+        "unitOfMeasure": "g",
+        "percentageOfDailyIntake": 5,
+        "detailedPercentageOfDailyIntake": 5,
+        "valuePerHundredArticleSizeUnit": 3.7
+      },
+      {
+        "name": "Salt",
+        "value": 0.13,
+        "unitOfMeasure": "g",
+        "percentageOfDailyIntake": 2,
+        "detailedPercentageOfDailyIntake": 2,
+        "valuePerHundredArticleSizeUnit": 0.18
+      },
+      {
+        "name": "Saturates",
+        "value": 3.8,
+        "unitOfMeasure": "g",
+        "percentageOfDailyIntake": 19,
+        "detailedPercentageOfDailyIntake": 19,
+        "valuePerHundredArticleSizeUnit": 5.4
+      },
+      {
+        "name": "Sugar",
+        "value": 22,
+        "unitOfMeasure": "g",
+        "percentageOfDailyIntake": 24,
+        "detailedPercentageOfDailyIntake": 24,
+        "valuePerHundredArticleSizeUnit": 32
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Wheat",
+        "percentageOfTotalMakeup": 0,
+        "isAllergen": true,
+        "constituentIngredients": []
+      }
+    ],
+    "modificationGroups": [],
+    "fulfillmentService": "Counter Service",
+    "multiPartQuantity": 1,
+    "makeupGuide": {
+      "steps": [],
+      "utensils": []
+    },
+    "decanterShelfLifeDays": 0,
+    "imageUri": "https://articles.greggs.co.uk/images/1001842.png?1793270705253",
+    "thumbnailUri": "https://articles.greggs.co.uk/images/1001842-thumb.png?1793270705253",
+    "finishedProductImageUri": null,
+    "secondaryImageUri": "https://articles.greggs.co.uk/images/1001842-secondary.png",
+    "gtinCode": "3394",
+    "relatedArticleCode": null,
+    "isBranded": false,
+    "isHiddenInMenu": false,
+    "labelRequired": true,
+    "numberOfShelfLifeDays": 0,
+    "numberOfServings": 1,
+    "sortOrder": 37
+  },
+  {
     "articleCode": "1001811",
     "articleName": "Sweet Mince Pie 6pk",
     "isPublished": true,
