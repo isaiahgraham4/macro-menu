@@ -33,3 +33,9 @@ Read by `generic()` in `build-intl-menu.py`. One file per chain, written by that
 
 Allergen keys: gluten, wheat, milk, egg, soy, sesame, peanut, treenut, fish, shellfish, lupin, sulphites.
 Only list allergens when the chain's list covers the major ones (incl. sesame); otherwise set contains/may to null for every item.
+An item with no allergen record of its own gets contains/may null, never `[]`: `[]` means the chain says it contains none of the keys it covers.
+
+Coverage: a chain that lists allergens must say which of the twelve keys its table actually covers, either as `"covers": [...]`
+at the top level of the source file or in `COVERS` in `build-intl-menu.py`; the build stops otherwise. Keys outside it ship as
+`diet.unk` ("not stated"), so an allergen filter leaves the item out instead of reading a missing column as "doesn't contain".
+A wheat column also covers gluten for an item that contains wheat; a clear gluten column also rules wheat out.

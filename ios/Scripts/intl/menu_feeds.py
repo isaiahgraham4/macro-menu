@@ -91,14 +91,17 @@ def rbi_items(path):
         a = o.get('allergens') or {}
         known = {k: v for k, v in a.items() if k in RBI_KEYS or k in ('mustard', 'celery')}
         if all(v is None for v in known.values()):
-            al = may = None
+            al = may = unk = None
         else:
             al = sorted({RBI_KEYS[k] for k, v in known.items() if k in RBI_KEYS and v == 3})
             may = sorted({RBI_KEYS[k] for k, v in known.items() if k in RBI_KEYS and v in (1, 2)})
             if 'wheat' in al and 'gluten' not in al:
                 al.append('gluten')
                 al.sort()
-        out.append({'section': section, 'name': o['name']['locale'], 'n': n, 'al': al, 'may': may})
+            # A key the feed leaves null (or leaves out) isn't "doesn't contain": it's not published.
+            stated = {RBI_KEYS[k] for k, v in known.items() if k in RBI_KEYS and v is not None}
+            unk = sorted(set(RBI_KEYS.values()) - stated - set(al) - set(may))
+        out.append({'section': section, 'name': o['name']['locale'], 'n': n, 'al': al, 'may': may, 'unk': unk})
     return out
 
 

@@ -58,10 +58,10 @@ NOT_BEEF = r'chicken supreme|chicken|vegan'
 CHECKED = {}
 
 
-def row(chain, name, cat, p, c, f, serve, nut, al=None, may=None, cal=None, kj=None, vg=None, src='allergen table'):
+def row(chain, name, cat, p, c, f, serve, nut, al=None, may=None, cal=None, kj=None, vg=None, src='allergen table', unk=None):
     if cal is None:
         cal = round(kj / 4.184)
-    r = us.food(chain, name, cat, round(cal), p, c, f, serve, nut, al, may, src=src, vg=vg)
+    r = us.food(chain, name, cat, round(cal), p, c, f, serve, nut, al, may, src=src, vg=vg, unk=unk)
     if kj is not None:
         r['kj'] = round(kj)
     meat = r.get('diet', {}).get('meat')
@@ -166,7 +166,12 @@ def mcd(cc, chain):
             # "Contains Milk.|May also contain Sulphites." The contains list is a list; the rest are cross-contact notes in prose.
             contains, *notes = o['item_al'].split('|')
             al = menu_feeds.allergen_words(contains, f"McDonald's {cc} {name}")
-            may = menu_feeds.allergen_mentions(' '.join(notes + [o['item_may'] or ''])) or None
+            # Each component's own statements count too (the bun's "May contain sesame seeds"); McDonald's doesn't always
+            # repeat them in the item's line. A component's contains joins the item's may at least, never dropped.
+            comp_al = menu_feeds.allergen_mentions(' '.join(t for t in o.get('comp_al') or [] if t))
+            comp_may = [t for t in o.get('comp_may') or [] if t]
+            may = sorted(set(menu_feeds.allergen_mentions(' '.join(notes + [o['item_may'] or ''] + comp_may)))
+                         | (set(comp_al) - set(al))) or None
         # The UK feed lists all fourteen allergens on items like the Big Mac and Fries, so its allergens aren't used.
         rows.append(row(chain, name, cat, num(n['protein']), num(n.get('carbohydrate')), num(n.get('fat')), serve, nut, al, may,
                         cal=kcal if cc == 'ca' or kj is None else None, kj=kj if cc != 'ca' else None, src='allergen list'))
@@ -765,7 +770,10 @@ def kauai():
         name = re.sub(r' Flat$', ' Flat Wrap', name)
         table = {re.sub(r'\s*\(.*?\)', '', r[0]).strip().lower(): r[1:] for r in o['rows'][1:] if r[0]}
         get = lambda key, i: next((fnum(v[i]) for k, v in table.items() if k.startswith(key) and i < len(v)), None)
-        al = menu_feeds.allergen_words(', '.join(o['allergens']), f"Kauai {name}") if o['allergens'] is not None else None
+        listed = o['allergens']
+        if listed == [] and not (o.get('ingredients') or '').strip() and not {'DF', 'GF'} & set(o['tags']):
+            listed = None          # an empty paragraph on a page with no ingredients isn't "no allergens" (as debonairs())
+        al = menu_feeds.allergen_words(', '.join(listed), f"Kauai {name}") if listed is not None else None
         vg = 'vegan' if 'V' in o['tags'] else 'vegetarian' if 'VEG' in o['tags'] else None
         if vg == 'vegan' and al and {'milk', 'egg', 'fish'} & set(al):
             vg = 'vegetarian'                                # tagged vegan, but its own allergen list has milk or egg
@@ -1019,7 +1027,9 @@ def pizzahut_in():
             if 'wing' in low and count:
                 full = re.sub(r'\bWing\b', 'Wings', re.sub(r'\bwings\b', 'Wings', full)) + f' ({num(count)} pc)'
             serve = f'{num(weight)} g'
-        al = menu_feeds.allergen_mentions(o['allergens']) if o['allergens'].strip() else None
+        # Only an allergen statement counts: "Contains Caffeine", a spilled figure or "-" says nothing about allergens.
+        text = o['allergens'].strip()
+        al = [] if re.search(r'(?i)\bno allergens?\b', text) else (menu_feeds.allergen_mentions(text) or None)
         nut = {'sat': val(o, 'sat'), 'sugar': val(o, 'sugar'), 'fibre': val(o, 'fibre'), 'sodium': val(o, 'sodium')}
         r1 = lambda x: num(round(x or 0, 1))
         if full in taken:                                    # the booklet lists a veg and a chicken version under one name; the weight tells them apart
@@ -1098,6 +1108,20 @@ def no_per_100(items):
 
 
 # Chains whose published list needs putting together first.
+# Which of the app's twelve allergen keys each chain's own table has a column or word for, read from its fetch script.
+# Keys outside this list are shipped as "not stated" (diet.unk), never as absent. A source file's own "covers" wins.
+ALL12 = sorted(us.ALLERGENS)
+US9 = ['milk', 'egg', 'wheat', 'soy', 'sesame', 'fish', 'shellfish', 'peanut', 'treenut']    # the nine US majors
+COVERS = {
+    'ca-aw': US9 + ['sulphites'],                       # no gluten-cereals or lupin column
+    'nz-bk': ALL12, 'nz-burgerfuel': ALL12,
+    'uk-costa': ALL12, 'uk-itsu': ALL12, 'uk-leon': ALL12,
+    'uk-fiveguys': [k for k in ALL12 if k != 'wheat'],  # a gluten column, no separate wheat one
+    'us-arbys': US9, 'us-carlsjr': US9, 'us-epl': US9, 'us-fiveguys': US9, 'us-hardees': US9, 'us-jitb': US9,
+    'us-deltaco': US9 + ['gluten'], 'us-jimmyjohns': US9 + ['gluten'],
+    'za-simplyasia': [k for k in ALL12 if k != 'lupin'],
+}
+
 PREPARE = {'uk-fiveguys': five_guys_uk, 'uk-sub': subway_uk, 'sg-saladstop': toppings_as_extras, 'sg-dailycut': toppings_as_extras, 'sg-bk': no_per_100}
 
 
@@ -1105,6 +1129,9 @@ def generic(chain):
     """A chain saved by its `<chain>-fetch.py` in the shared format: one row per item as the chain publishes it."""
     data = json.loads((HERE / f'{chain}-source.json').read_text())
     CHECKED[chain] = data['checked']
+    covers = data.get('covers') or COVERS.get(chain)
+    if covers is None and any(o.get('contains') is not None for o in data['items']):
+        raise SystemExit(f"{chain}: add the allergen keys its table covers to COVERS (or 'covers' in the source file)")
     rows = []
     for o in PREPARE.get(chain, lambda items: items)(data['items']):
         p, c, f = num(o.get('p')), num(o.get('c')), num(o.get('f'))
@@ -1122,8 +1149,10 @@ def generic(chain):
         salt, sodium = num(o.get('salt')), num(o.get('sodium'))
         nut = {'sat': num(o.get('sat')), 'sugar': num(o.get('sugar')), 'fibre': num(o.get('fibre')),
                'sodium': sodium if sodium is not None else round(salt * 400) if salt is not None else None}
+        unk = us.uncovered(covers, o.get('contains'), o.get('may')) if o.get('contains') is not None else None
         r = row(chain, name, cat, p, c, f, o.get('serve') or '', nut, o.get('contains'), o.get('may') or None,
-                cal=o.get('cal'), kj=o.get('kj'), vg=o.get('vg'), src='allergen table' if o.get('contains') is not None else 'name')
+                cal=o.get('cal'), kj=o.get('kj'), vg=o.get('vg'), src='allergen table' if o.get('contains') is not None else 'name',
+                unk=unk)
         low = name.lower()
         if cat in ('main', 'breakfast', 'side') and not o.get('vg') and not re.search(us.NO_MEAT + r'|vegan|vegetarian|plant|chick\'n|cheeze', low):
             more = [m for m, pat in MORE_MEATS if re.search(pat, low)]

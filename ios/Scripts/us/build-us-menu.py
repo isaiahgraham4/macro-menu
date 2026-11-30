@@ -100,7 +100,25 @@ def slug(s):
     return re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', s.lower()))
 
 
-def food(chain, name, cat, cal, p, c, f, serve, nut, al=None, may=None, src='labels', vg=None, desc=None):
+def uncovered(covers, al, may=None):
+    """The app's allergen keys a source's table doesn't state, so the app shows them as not stated, not absent.
+    `covers` is the keys the table has a column or word for. Wheat listed means gluten too (allergen_keys)."""
+    stated = set(al or []) | set(may or [])
+    cov = set(covers) | ({'gluten'} if 'wheat' in stated else set())
+    if 'gluten' in cov and 'gluten' not in stated:
+        cov.add('wheat')                     # a gluten column that's clear rules wheat out too
+    return sorted(ALLERGENS - cov - set(al or []) - set(may or []))
+
+
+FDA9 = ['milk', 'egg', 'wheat', 'soy', 'sesame', 'fish', 'shellfish', 'peanut', 'treenut']    # the nine US majors
+# Allergen keys each US chain's own guide states, read from its source. Others ship as "not stated" (diet.unk).
+COVERS = {'us-mcd': FDA9, 'us-wendys': FDA9, 'us-panda': FDA9, 'us-tacobell': FDA9 + ['gluten'],
+          'us-cfa': [k for k in FDA9 if k != 'shellfish']}   # Chick-fil-A's table has eight columns, no shellfish
+
+
+def food(chain, name, cat, cal, p, c, f, serve, nut, al=None, may=None, src='labels', vg=None, desc=None, unk=None):
+    if unk is None and al is not None and chain in COVERS:
+        unk = uncovered(COVERS[chain], al, may)
     kj = round(cal * 4.184)
     row = {'id': f'{chain}:{slug(name)}', 'chain': chain, 'name': name, 'cat': cat, 'kj': kj, 'cal': cal,
            'p': p, 'c': c, 'f': f, 'serve': serve or '1 serving'}
@@ -117,6 +135,10 @@ def food(chain, name, cat, cal, p, c, f, serve, nut, al=None, may=None, src='lab
             diet['may'] = [k for k in may if k not in al]
             if not diet['may']:
                 del diet['may']
+        # Keys the source never states: "not stated", so an allergen filter leaves the item out.
+        u = sorted(set(unk or []) - set(al) - set(diet.get('may', [])))
+        if u:
+            diet['unk'] = u
     if vg:
         diet['meat'] = []
         diet['vg'] = vg
@@ -443,7 +465,7 @@ def bk_rows(chain, path):
         serve = re.search(r'\((value|kids|small|medium|large|extra large|\d+ pc)\)$', name)
         serve = f'{round(weight)} g' if weight and weight < 1500 else (serve.group(1) if serve else '')
         rows.append(food(chain, name, cat, round(n['calories']), r1(n['proteins']), r1(n.get('carbohydrates')), r1(n.get('fat')), serve, nut,
-                         o['al'], o['may'], src='allergen table'))
+                         o['al'], o['may'], src='allergen table', unk=o.get('unk')))
     return rows
 
 
