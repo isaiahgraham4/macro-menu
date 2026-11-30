@@ -238,6 +238,7 @@ object DataDeletion {
     suspend fun deleteEverything(context: Context): Boolean {
         MealReminders.cancelAll(context)
         runCatching { (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancelAll() }
+        runCatching { com.isaiahgraham.leanrrr.feature.progress.ProgressPhotoFiles.standard(context).removeAll() }
         clearSettings(context)
         val ok = AppServices.store.eraseEverything()
         AppServices.store.refreshWidgets()
@@ -250,7 +251,16 @@ object DataDeletion {
         Prefs.set("leanr.onboarding.completed", true)
         Prefs.set(com.isaiahgraham.leanrrr.feature.settings.TabTour.SEEN_KEY, true)
         com.isaiahgraham.leanrrr.billing.Purchases.entitlement?.let { com.isaiahgraham.leanrrr.billing.PremiumAccess.save(it) }
-        context.filesDir.listFiles()?.filter { it.name != "MacroMenu" && it.name != "Updates" }?.forEach { it.deleteRecursively() }
+        clearFiles(context.filesDir)
         File(context.cacheDir, "").listFiles()?.forEach { it.deleteRecursively() }
+    }
+
+    /**
+     * Deletes every saved file except the store's own file, which eraseEverything rewrites, and the downloaded menus.
+     * An allow-list, so progress photos and anything later saved under MacroMenu go too.
+     */
+    fun clearFiles(filesDir: File) {
+        filesDir.listFiles()?.filter { it.name != "MacroMenu" && it.name != "Updates" }?.forEach { it.deleteRecursively() }
+        File(filesDir, "MacroMenu").listFiles()?.filter { it.name != "app-state.json" }?.forEach { it.deleteRecursively() }
     }
 }
