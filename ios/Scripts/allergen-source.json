@@ -5012,6 +5012,11 @@
     ],
     "vg": "vegetarian"
    },
+   "Frozen Ginger Beer *Only available at select restaurants": {
+    "al": [],
+    "may": [],
+    "vg": "vegan"
+   },
    "Grilled Chicken": {
     "al": [],
     "may": [
@@ -6220,25 +6225,26 @@
    "Chipotle Seasoning": "(for Fries & Hard Taco Shells) Salt, Spices (Chipotle, Paprika, Chilli), Sugar, Natural Flavours, Vegetable Powders (Garlic, Onion), Vinegar Powder (Maltodextrin (from Corn), Vinegar), Natural Food Acid (Citric Acid), Plant Fibre,",
    "Chocolate Sauce": "Gluose, Invert Sugar (Sugar, Water), Dark Chocolate (Cocoa Mass, Sugar, Fat-Reduced Cocoa Powder, Emulsifier (Soy Lecithin), Natural Vanilla Flavouring), Sugar, Cream (Milk), Milk Powder,",
    "Free Range Chicken Chorizo (Brekkie Only)": "Pork Casing. Free Range Chicken, Spice (Paprika, Chilli flakes), Salt, Skim Milk Powder, Dextrose (Maize or Tapioca), Mineral Salt (Potassium Pyrophosphate), Antioxidant (Sodium Erythorbate),",
-   "INGREDIENTS LIST": "Ingredient information is based on standard products and supplier information. Products may vary, ingredients may change and new ingredients may be introduced from time to time. Information current at October 8, 2026. Please check our website for the latest information.",
+   "INGREDIENTS LIST": "Ingredient information is based on standard products and supplier information. Products may vary, ingredients may change and new ingredients may be introduced from time to time. Information current at November 26, 2026. Please check our website for the latest information.",
    "MENU ITEM INGREDIENT": "INGREDIENT LIST",
    "Corn Chips": "Corn Flour, Vegetable Gums (Guar Gum, Cellulose Gum), Water, Natural Acidity Regulator (Citric Acid), Cooking Oil [Vegetable Oil (High Oleic Sunflower Oil, High Canola Oil and Canola Oil), Anti-",
    "Corn Tortilla with Chipotle Seasoning": "(Hard Taco Shell) Corn Flour, Vegetable Gum (Sodium carboxymethylcellulose), Water, Natural Acidity Regulator (Calcium Hydroxide), Cooking Oil [Vegetable Oil (High Oleic Sunflower Oil, High Canola Oil And Canola Oil), Anti-Foam (Polydimethylsiloxane)], Seasoning [Salt, Spices (Chipotle, Paprika, Chilli), Sugar, Natural Flavours, Vegetable Powders (Garlic, Onion), Vinegar Powder (Maltodextrin (from",
    "Dulce de Leche": "Water, Milk Powder, Brown Sugar, Invert Sugar (Sugar, Water), Humectant (Glycerin), Modified Starch (Acetylated Distarch Adipate), Mineral Salt (Sodium Phosphate, Sodium Bicarbonate), Burnt",
    "Flour Tortillas": "Wheat Flour [Vitamins (Thiamine, Folic Acid)], Water, Vegetable Oil [Natural Antioxidant (Tocopherols Concentrate)], Sugar, Baking Powder [Mineral Salts (Sodium Acid Pyrophosphate, Sodium Bicarbonate, Calcium Phosphate)], Acidity Regulator (Fumaric Acid), Iodised Salt, Mineral Salt (Sodium Bicarbonate), Yeast.",
    "Fries with No Seasoning or Salt": "Potato, Canola Oil, Cooking Oil [Vegetable Oil (High Oleic Sunflower Oil, High Canola Oil And Canola Oil), Anti-Foam (Polydimethylsiloxane)].",
-   "Grilled Chicken": "Chicken [Free Range Chicken, Brine (Water, Salt, Sugar, Rice Starch, Citrus Fibre, Spice Extract (Pepper))], Marinade [Water, Vinegar, Soybean Oil, Orange Juice Concentrate, Powder Achiote Seed, Salt, Spices (Marjoram, Oregano, Black Pepper, Clove, Cumin, Thyme), Garlic, Guajillo Chilli Pepper, Onion, Corn Starch, Food Acid (Citric Acid, Tartaric Acid)], Canola Oil, Salt.",
-   "Starch, Salt.": "Guacamole Fresh Avocado, Pico De Gallo [Fresh Tomato, Fresh Spanish Onion, Fresh Coriander, Lemon Juice, Salt], Lemon Juice, Salt, Fresh Jalapeño.",
-   "Hash Browns (Brekkie Only)": "Potato, Canola Oil, Salt, Spice Extract (Pepper), Cooking Oil [Vegetable Oil (High Oleic Sunflower Oil, High Canola Oil And Canola Oil), Anti-Foam (Polydimethylsiloxane)]. Information is based on standard products and supplier information, current at October 8, 2026. Ingredients changes may occur before this information is updated. If you have any specific requirements or questions please contact us through our Help Centre. 11",
-   "Herb Mayo (VG)": "Canola Oil, Water, Herbs and Spices (Coriander, Black Pepper), White Vinegar, Potato Protein, Salt, Sugar, Lemon Juice, Garlic Powder, Vegetable Gum (Guar Gum), Coriander Oil.",
-   "Fresh Jalapeño.": "Jalapeño Ketchup Ketchup [Water, Liquid Sugar, Tomato Paste, White Vinegar, Tapioca Flour, Salt, Acidity Regulator (Citric Acid)], Roasted Jalapeño Salsa [Water, Chilli (Jalapeño, Poblano), Vinegar, Salt, Spices (Coriander, Cumin, Oregano, Black Pepper), Onion, Modified Corn Starch (Acetylated Distarch Adipate), Food Acid (Tartaric Acid), Sugar, Thickener (Xanthan Gum), Garlic].",
-   "Lettuce (Shredded Iceberg)": "Fresh Iceberg Lettuce.",
-   "Fresh Lime.": "Pickled Jalapeños & Carrots Water, Jalapeño Chilli Pepper, Carrot, Vinegar, Salt, Onion, Soybean Oil, Spices (Oregano, Bay Leaf, Marjoram, Thyme), Firming Agent (Calcium Chloride).",
-   "Fresh Tomato, Fresh Spanish Onion, Fresh Coriander, Lemon Juice, Salt.": "Pinto Beans Pinto Beans, Water, Soybean Oil, Salt, Serrano Chili Peppers, Garlic, Sea Salt, Spices, Rice Powder, Firming Agent (Calcium Chloride).",
-   "Pulled Shiitake Mushroom": "Pulled Shiitake Mushroom [Shiitake Mushrooms, Water, Coconut Oil, Isolated Soy Protein, Distilled White Vinegar, Mexican Seasoning (Garlic, Smoked Paprika, Salt, Onion), Canola Oil, Tapioca Flour, Gluten Free Soy Sauce, Yeast Extract, Salt, White Pepper, Mushroom Powder, Black Pepper.], Canola Oil.",
-   "Juice].": "Queso (Spicy) Queso [Water, Cheese (Milk, Salt, Starter Culture, Enzymes), Green Capsicum, Onion, Jalapeño Chilli, Corn Starch, Mineral Salt (Potassium Pyrophosphate, Sodium Pyrophosphate, Potassium Phosphate, Calcium Phosphate), Garlic, Natural Food Acid (Citric Acid), Natural Stabiliser (Xanthan Gum), Salt.], Pico De Gallo [Fresh Tomato, Fresh Spanish Onion, Fresh Coriander, Salt, Lemon",
+   "Frozen Ginger Beer": "*Only available at select restaurants Water, Sugar, Ginger Root Powder, Natural Flavours, Acidity Regulator (Citric Acid), Preservatives (Sodium Benzoate, Potassium Sorbate), Thickener (Pectin), Antioxidant (Ascorbic Acid), Yeast.",
+   "Ground Beef": "Beef, Orange Juice, Tomato Paste (Contains Citric Acid), Garlic, Onion, Herb & Spices(Smoked Paprika, Cayenne Powder, Cumin, Garlic Powder, Onion Powder, Black Pepper, Oregano), Tapioca",
+   "Guacamole": "Fresh Avocado, Pico De Gallo [Fresh Tomato, Fresh Spanish Onion, Fresh Coriander, Lemon Juice, Salt], Lemon Juice, Salt, Fresh Jalapeño.",
+   "Hash Browns (Brekkie Only)": "Potato, Canola Oil, Salt, Spice Extract (Pepper), Cooking Oil [Vegetable Oil (High Oleic Sunflower Oil, High Canola Oil And Canola Oil), Anti-Foam (Polydimethylsiloxane)].",
+   "Jalapeño": "Fresh Jalapeño.",
+   "Ketchup": "Concentrated Organic Tomatoes, Organic Sugar, Salt, Organic White Vinegar (from Wheat), Natural Flavour (Contains Garlic), Spice.",
+   "Fresh Iceberg Lettuce.": "Lime Wedge",
+   "Pickled Jalapeños & Carrots": "Water, Jalapeño Chilli Pepper, Carrot, Vinegar, Salt, Onion, Soybean Oil, Spices (Oregano, Bay Leaf, Marjoram, Thyme), Firming Agent (Calcium Chloride).",
+   "Fresh Tomato, Fresh Spanish Onion, Fresh Coriander, Lemon Juice, Salt.": "Plain Queso Water, Cheese (Milk, Salt, Starter Culture, Enzymes), Green Capsicum, Onion, Jalapeño Chilli, Corn Starch, Mineral Salt (Potassium Pyrophosphate, Sodium Pyrophosphate, Potassium Phosphate, Calcium Phosphate), Garlic, Natural Food Acid (Citric Acid), Natural Stabiliser (Xanthan Gum), Salt.",
+   "Queso (Mild)": "Queso [Water, Cheese (Milk, Salt, Starter Culture, Enzymes), Green Capsicum, Onion, Jalapeño Chilli, Corn Starch, Mineral Salt (Potassium Pyrophosphate, Sodium Pyrophosphate, Potassium Phosphate, Calcium Phosphate), Garlic, Natural Food Acid (Citric Acid), Natural Stabiliser (Xanthan Gum), Salt.], Pico De Gallo [Fresh Tomato, Fresh Spanish Onion, Fresh Coriander, Salt, Lemon",
+   "Queso (Spicy)": "Queso [Water, Cheese (Milk, Salt, Starter Culture, Enzymes), Green Capsicum, Onion, Jalapeño Chilli, Corn Starch, Mineral Salt (Potassium Pyrophosphate, Sodium Pyrophosphate, Potassium Phosphate, Calcium Phosphate), Garlic, Natural Food Acid (Citric Acid), Natural Stabiliser (Xanthan Gum), Salt.], Pico De Gallo [Fresh Tomato, Fresh Spanish Onion, Fresh Coriander, Salt, Lemon",
    "Roasted Jalapeño Salsa": "Water, Chilli (Jalapeño, Poblano), Vinegar, Salt, Spices (Coriander, Cumin, Oregano, Black Pepper), Onion, Modified Corn Starch (Acetylated Distarch Adipate), Natural Food Acid (Tartaric Acid),",
-   "Sautéed Vegetables": "Sauteed Vegetables [Capsicum, Onion, Mushroom, Corn], Canola Oil, Salt & Pepper. Information is based on standard products and supplier information, current at October 8, 2026. Ingredients changes may occur before this information is updated. If you have any specific requirements or questions please contact us through our Help Centre. 12",
+   "Sautéed Vegetables": "Sauteed Vegetables [Capsicum, Onion, Mushroom, Corn], Canola Oil, Salt & Pepper. Information is based on standard products and supplier information, current at November 26, 2026. Ingredients changes may occur before this information is updated. If you have any specific requirements or questions please contact us through our Help Centre. 12",
    "Scrambled Eggs (Brekkie Only)": "Free Range Eggs, Milk, Butter, Salt.",
    "Slow Cooked Pork": "Pork, Sugar, Salt, Onion Powder, Seasoning (Maltodextrin (Maize), Salt, Spice Extract (Pepper), Vegetable Extract (Garlic).",
    "Soft Serve Ice Cream": "Water, Sugar, Fresh Cream, Milk Solids, Malto-dextrin, Mono & Di Glycerides, Plant Based Vegetable Fibre, Cellulose Gum, Natural Vanilla Flavour, Carrageenan, Acidity Regulators (Sodium",
@@ -6246,7 +6252,7 @@
    "Spicy Sauce": "Water, Vinegar, Chilli (Chipotle, Arbol, Ancho, Guajillo), Sugar, Soybean Oil, Salt, Tomato Paste, Onion, Garlic, Modified Corn Starch (Distarch Phosphate), Natural Food Acid (Tartaric Acid),",
    "Sweet Chipotle BBQ Sauce": "Sugar, Tomato Paste, Liquid Sugar, Chipotle Peppers In Adobo Sauce (Chipotle Pepper, Water, Tomato Paste, Salt, Sugar, Onion, Acetic Acid), Water, Treacle (Cane Sugar, Water), Apple Puree (Apple, Ascorbic Acid), Worcestershire Sauce, Salt, Acidity Regulator (Acetic Acid), Corn Starch, Burnt Sugar, Spices (Paprika, Pimento, Cinnamon, Nutmeg, Black Pepper, Ginger), Onion Powder,",
    "Tomatillo Salsa": "Tomatillo, Onion, Poblano Chilli, Coriander, Salt, Natural Food Acid (Tartaric Acid), Garlic.",
-   "White Rice": "Water, White Rice, Canola Oil, Vegetable Stock [Salt, Vegetable Powders (Onion, Garlic, Spinach), Rice Flour, Sugar, Yeast Extract, Natural Flavour, Vegetable Oil, Bay Leaves], Salt. Information is based on standard products and supplier information, current at October 8, 2026. Ingredients changes may occur before this information is updated. If you have any specific requirements or questions please contact us through our Help Centre. 13"
+   "White Rice": "Water, White Rice, Canola Oil, Vegetable Stock [Salt, Vegetable Powders (Onion, Garlic, Spinach), Rice Flour, Sugar, Yeast Extract, Natural Flavour, Vegetable Oil, Bay Leaves], Salt. Information is based on standard products and supplier information, current at November 26, 2026. Ingredients changes may occur before this information is updated. If you have any specific requirements or questions please contact us through our Help Centre. 13"
   }
  },
  "hj": {

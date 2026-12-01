@@ -872,7 +872,8 @@ def match_gyg(name, source):
              "Brekkie Extra: Bacon": "Bacon (Brekkie only)", "Brekkie Extra: Free Range Chicken Chorizo": "Free Range Chicken Chorizo (Brekkie only)",
              "Brekkie Extra: Free Range Scrambled Eggs": "Scrambled Eggs (Brekkie Only)", "Brekkie Extra: Hashbrown": "Hash Browns (Brekkie only)",
              "Brekkie Extra: Toast (1 Slice)": "Sourdough Bread (Brekkie Only)", "Brekkie Extra: Guacamole": "Guacamole", "Brekkie Extra: Pico de Gallo": "Pico de Gallo",
-             "Brekkie Extra: Pulled Shiitake Mushroom": "Pulled Shiitake Mushroom", "Brekkie Extra: Sautéed Vegetables with Guacamole": "Sautéed Vegetables with Guacamole"}
+             "Brekkie Extra: Pulled Shiitake Mushroom": "Pulled Shiitake Mushroom", "Brekkie Extra: Sautéed Vegetables with Guacamole": "Sautéed Vegetables with Guacamole",
+             "Frozen Ginger Beer": "Frozen Ginger Beer *Only available at select restaurants"}
     if clean in sides:
         return lookup(parts, sides[clean])
     m = re.match(r"(Small|Medium|Large) (Guacamole|Pico de Gallo|Tomatillo Salsa)$", clean)

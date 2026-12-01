@@ -11282,6 +11282,12 @@
     "wheat"
    ]
   },
+  "gyg:frozen-ginger-beer": {
+   "meat": [],
+   "src": "labels",
+   "vg": "vegan",
+   "al": []
+  },
   "gyg:little-g-s-grilled-chicken-burrito": {
    "meat": [
     "chicken"
@@ -11588,6 +11594,45 @@
     "gluten",
     "wheat"
    ]
+  },
+  "gyg:little-g-s-nachos-with-queso": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:little-g-s-grilled-chicken-nachos-with-queso": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-ground-beef-nachos-with-queso": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-pulled-pork-nachos-with-queso": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-pulled-shiitake-mushroom-nachos-with-queso": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:little-g-s-saut-ed-vegetables-with-guacamole-nachos-with-queso": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:little-g-s-shredded-beef-brisket-nachos-with-queso": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
   },
   "gyg:little-g-s-apple": {
    "meat": [],

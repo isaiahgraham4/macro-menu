@@ -4,7 +4,7 @@
  "how": "Official per-item nutrition sheets (PDF)",
  "url": "https://www.krispykreme.com/menu",
  "src": "Krispy Kreme per-item Nutritional & Allergen Info sheets (US), linked from each product page on krispykreme.com/menu, revised 9 Dec 2025 to 5 Aug 2026. Drinks are as published (lattes with 2% milk unless the name says oat milk). Allergens left out: the sheets cover only peanuts, tree nuts, soy, milk, eggs and wheat. Left out: 24 Count Original Glazed® Doughnut Dots, 24 Count Assorted Doughnut Dots, Original Glazed® Latte (links the Original Glazed Flavored Iced Coffee sheet), Espresso, Krispy Kreme Classic K-Cup, Krispy Kreme Classic Decaf K-Cup, Classic Ground Coffee, Classic Decaf Ground Coffee, Iced Caramel Mocha Coffee (links the Iced Caramel Mocha Latte sheet), Strawberry Chiller, Classic Brewed Coffee Box, Classic Decaf Brewed Coffee Box.",
- "checked": "2026-11-29",
+ "checked": "2026-12-01",
  "energy": "cal",
  "halal": false,
  "items": [
@@ -370,7 +370,7 @@
    "meat": null
   },
   {
-   "name": "Mini Chocolate Iced Doughnut with Sprinkles",
+   "name": "Mini Chocolate Iced Doughnut with Holiday Sprinkles",
    "cat": "sweet",
    "serve": "2 doughnuts",
    "cal": 240,

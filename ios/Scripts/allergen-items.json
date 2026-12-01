@@ -9390,6 +9390,12 @@
    "vg": "vegetarian",
    "src": "guide"
   },
+  "gyg:frozen-ginger-beer": {
+   "al": [],
+   "may": [],
+   "vg": "vegan",
+   "src": "guide"
+  },
   "gyg:little-g-s-grilled-chicken-burrito": {
    "al": [
     "gluten",

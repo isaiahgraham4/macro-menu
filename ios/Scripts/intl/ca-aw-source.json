@@ -3,8 +3,8 @@
  "name": "A&W",
  "how": "Official menu nutrition feed",
  "url": "https://web.aw.ca/en/our-menu",
- "src": "A&W Canada menu and nutrition pages (feed behind web.aw.ca/en/our-menu), per item and per size as listed. Kids' packs are split into their parts (burger or strips, apple slices, MadeGood bar, Milk2Go). Left out: 7 rows with no nutrition figures (plush toys, table spreads) or whose energy does not add up (A&W Root Beer Shake (small) (energy does not add up); Rodeo Rooty (no figures); Paddling Rooty (no figures); Hiking Rooty (no figures); Poutine Rooty (no figures); Fishing Rooty (no figures); Kraft Table Spreads (no figures)). Allergens from A&W's per-ingredient allergen table.",
- "checked": "2026-11-29",
+ "src": "A&W Canada menu and nutrition pages (feed behind web.aw.ca/en/our-menu), per item and per size as listed. Kids' packs are split into their parts (burger or strips, apple slices, MadeGood bar, Milk2Go). Left out: 7 rows with no nutrition figures (plush toys, table spreads) or whose energy does not add up (A&W Root Beer Shake (small) (energy does not add up); Kraft Table Spreads (no figures); Rodeo Rooty (no figures); Paddling Rooty (no figures); Hiking Rooty (no figures); Poutine Rooty (no figures); Fishing Rooty (no figures)). Allergens from A&W's per-ingredient allergen table.",
+ "checked": "2026-12-01",
  "energy": "cal",
  "halal": false,
  "items": [
@@ -3141,72 +3141,6 @@
    "may": [],
    "vg": null,
    "meat": null
-  },
-  {
-   "name": "A&W Double Smash Burger",
-   "cat": "main",
-   "serve": "1 serving (310 g)",
-   "cal": 950,
-   "kj": null,
-   "p": 50,
-   "c": 31,
-   "f": 65,
-   "sat": 23,
-   "sugar": 6,
-   "fibre": 6,
-   "sodium": 1155,
-   "salt": null,
-   "contains": [
-    "gluten",
-    "wheat",
-    "milk",
-    "egg"
-   ],
-   "may": [
-    "soy",
-    "sesame",
-    "peanut",
-    "fish",
-    "shellfish",
-    "sulphites"
-   ],
-   "vg": null,
-   "meat": [
-    "beef"
-   ]
-  },
-  {
-   "name": "A&W Smash Burger",
-   "cat": "main",
-   "serve": "1 serving (220 g)",
-   "cal": 670,
-   "kj": null,
-   "p": 30,
-   "c": 31,
-   "f": 43,
-   "sat": 13,
-   "sugar": 6,
-   "fibre": 6,
-   "sodium": 900,
-   "salt": null,
-   "contains": [
-    "gluten",
-    "wheat",
-    "milk",
-    "egg"
-   ],
-   "may": [
-    "soy",
-    "sesame",
-    "peanut",
-    "fish",
-    "shellfish",
-    "sulphites"
-   ],
-   "vg": null,
-   "meat": [
-    "beef"
-   ]
   },
   {
    "name": "Latte (small, 2% milk)",
