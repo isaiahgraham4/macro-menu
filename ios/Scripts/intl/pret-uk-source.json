@@ -1,5 +1,5 @@
 {
-"checked": "2026-11-21",
+"checked": "2026-12-02",
 "url": "https://www.pret.co.uk/en-GB/products/categories",
 "products": [
 {
@@ -982,32 +982,6 @@
 "Dietary Fibre": "0.4",
 "Protein": "10.6",
 "Salt": "0.15"
-}
-},
-{
-"sku": "UK005804",
-"name": "Frozen Hot Chocolate",
-"category": "Cold drinks",
-"subcategory": "Iced coffee",
-"allergens": [
-"Milk"
-],
-"vegetarian": true,
-"vegan": false,
-"weight": 509,
-"type": "barista_beverage",
-"bottled": false,
-"variants": true,
-"nutrition": {
-"Energy (KJ)": "2105",
-"Energy (KCal)": "503",
-"Fat": "22.8",
-"Saturates": "8.7",
-"Carbohydrates": "54.8",
-"Sugars": "44.1",
-"Dietary Fibre": "5.7",
-"Protein": "16.8",
-"Salt": "0.04"
 }
 },
 {
@@ -2213,7 +2187,7 @@
 "weight": 399,
 "type": "barista_beverage",
 "bottled": false,
-"variants": false,
+"variants": true,
 "nutrition": {
 "Energy (KJ)": "1478",
 "Energy (KCal)": "352",
@@ -2405,32 +2379,6 @@
 }
 },
 {
-"sku": "UK003567",
-"name": "Babyccino",
-"category": "Hot drinks",
-"subcategory": "Tea and other hot drinks",
-"allergens": [
-"Milk"
-],
-"vegetarian": true,
-"vegan": false,
-"weight": 31,
-"type": "barista_beverage",
-"bottled": false,
-"variants": true,
-"nutrition": {
-"Energy (KJ)": "77",
-"Energy (KCal)": "18",
-"Fat": "0.5",
-"Saturates": "0.4",
-"Carbohydrates": "2.1",
-"Sugars": "2.1",
-"Dietary Fibre": "0.2",
-"Protein": "1.1",
-"Salt": "0"
-}
-},
-{
 "sku": "UK003463",
 "name": "Breakfast Tea",
 "category": "Hot drinks",
@@ -2571,7 +2519,7 @@
 "weight": 384,
 "type": "barista_beverage",
 "bottled": false,
-"variants": false,
+"variants": true,
 "nutrition": {
 "Energy (KJ)": "1486",
 "Energy (KCal)": "354",

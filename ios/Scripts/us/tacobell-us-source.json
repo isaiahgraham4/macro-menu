@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-30",
+ "checked": "2026-12-02",
  "items": [
   {
    "code": "30179",
@@ -3197,45 +3197,6 @@
     "MSG": "free",
     "Sesame": "free"
    }
-  },
-  {
-   "code": "5240",
-   "name": "Cilantro & Onion Blend (0.5 oz)",
-   "category": "snacks-sweets",
-   "type": "Standard",
-   "url": "/food/sauces/onion-and-cilantro-blend",
-   "size": null,
-   "variant": "Onion and Cilantro Blend",
-   "label_url": "https://www.nutritionix.com/label/popup/item/10197/1112654",
-   "unit": "oz",
-   "values": {
-    "ServingPerContainer": 0.0,
-    "ServingUnitQuantity": 0.5,
-    "Calories": 5.525,
-    "FatCalories": 0.0,
-    "TotalFat": 0.018,
-    "SatFat": 0.005,
-    "TransFat": 0.0,
-    "PolyFat": 0.0,
-    "MonoFat": 0.0,
-    "Cholesterol": 0.0,
-    "Sodium": 0.924,
-    "TotalCarb": 1.276,
-    "Fibers": 0.25,
-    "Sugars": 0.572,
-    "SugarAlcohol": 0.0,
-    "Proteins": 0.165,
-    "VitaminA": 0.0,
-    "VitaminC": 0.0,
-    "Calcium": 2.798,
-    "Iron": 0.02,
-    "Potassium_2018": 19.454,
-    "Caffeine": 0.0,
-    "VitaminD": 0.0,
-    "AddedSugars": 0.0,
-    "ServingWeightGrams": 14.175
-   },
-   "allergens": {}
   },
   {
    "code": "22741",

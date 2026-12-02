@@ -26,7 +26,9 @@ SANITY = 'https://czqk28jt.apicdn.sanity.io/v1/graphql/prod_bk_nz/default'
 PAGE_ID = 'b5d7457f-821d-4bcd-b145-2f21e70cc19f'   # the static page at burgerking.co.nz/nutrition
 
 CAT = {'Core Beef': 'main', 'Core Chicken': 'main', 'Plant-Based': 'main', 'Core Sides': 'side', 'Desserts': 'sweet',
-       'Drinks': 'drink', 'Limited Time Offers': 'main', 'King Junior Meals': 'main'}
+       'Drinks': 'drink', 'Limited Time Offers': 'main', 'King Junior Meals': 'main',
+       # Link labels since 2 Dec 2026
+       'Flame-Grilled Beef': 'main', 'Chicken': 'main', 'Sides': 'side'}
 LABELS = {'Permanent', 'Limited Time', 'Small', 'Medium', 'Large', 'Regular'}
 ALLERGEN_WORDS = [('gluten', 'gluten'), ('wheat', 'wheat'), ('milk', 'milk'), ('egg', 'egg'), ('soy', 'soy'), ('sesame', 'sesame'),
                   ('peanut', 'peanut'), ('tree nut', 'treenut'), ('almond', 'treenut'), ('fish', 'fish'), ('crustacea', 'shellfish'),
@@ -209,7 +211,7 @@ def main():
         elif r['section'] == 'Limited Time Offers':
             if 'Shake' in name:
                 cat = 'drink'
-            elif 'Fusion' in name or 'Sundae' in name:
+            elif 'Fusion' in name or 'Sundae' in name or 'Cinnamon' in name:
                 cat = 'sweet'
             elif 'Fries' in name:
                 cat = 'side'
