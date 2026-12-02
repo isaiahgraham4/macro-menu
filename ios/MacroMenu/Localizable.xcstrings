@@ -9336,6 +9336,34 @@
         }
       }
     },
+    "A day's score shows how much of your protein target you've had. Reaching your target scores 10, and half of it scores 5." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El puntaje del día muestra cuánto llevas de tu objetivo de proteína. Alcanzar tu objetivo da 10, y la mitad da 5."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le score de la journée montre quelle part de votre objectif de protéines vous avez atteinte. Atteindre l’objectif donne 10, et la moitié donne 5."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिन का स्कोर दिखाता है कि आपने अपने प्रोटीन लक्ष्य का कितना हिस्सा पूरा किया है। लक्ष्य पूरा करने पर 10 मिलता है, और आधा पूरा करने पर 5।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当天的评分显示你已达到蛋白质目标的多少。达到目标得 10 分，达到一半得 5 分。"
+          }
+        }
+      }
+    },
     "A feature idea" : {
       "localizations" : {
         "es" : {
@@ -13306,30 +13334,30 @@
         }
       }
     },
-    "Australian guidelines suggest getting 15 to 25% of a day's energy from protein, about a 3.8 to 6.3 for the whole day." : {
+    "Australian guidelines suggest getting 15 to 25% of a day's energy from protein, about a 3.8 to 6.3 on this scale." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las guías australianas sugieren obtener de la proteína entre el 15 y el 25 % de la energía del día, alrededor de 3.8 a 6.3 para el día completo."
+            "value" : "Las guías australianas sugieren obtener de la proteína entre el 15 y el 25 % de la energía del día, alrededor de 3.8 a 6.3 en esta escala."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les recommandations australiennes suggèrent de tirer de 15 à 25 % de l’énergie de la journée des protéines, soit environ 3,8 à 6,3 pour la journée entière."
+            "value" : "Les recommandations australiennes suggèrent de tirer de 15 à 25 % de l’énergie de la journée des protéines, soit environ 3,8 à 6,3 sur cette échelle."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ऑस्ट्रेलियाई गाइडलाइन दिन की 15 से 25% एनर्जी प्रोटीन से लेने की सलाह देती हैं, यानी पूरे दिन के लिए लगभग 3.8 से 6.3।"
+            "value" : "ऑस्ट्रेलियाई गाइडलाइन दिन की 15 से 25% एनर्जी प्रोटीन से लेने की सलाह देती हैं, यानी इस पैमाने पर लगभग 3.8 से 6.3।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "澳大利亚膳食指南建议每天 15% 至 25% 的热量来自蛋白质，相当于全天约 3.8 至 6.3 分。"
+            "value" : "澳大利亚膳食指南建议每天 15% 至 25% 的热量来自蛋白质，在此评分中约为 3.8 至 6.3 分。"
           }
         }
       }
@@ -25400,6 +25428,34 @@
         }
       }
     },
+    "Foods and meals are scored differently, on protein for their calories, as explained below." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los alimentos y las comidas se califican de otra forma, según la proteína por sus calorías, como se explica abajo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les aliments et les repas sont notés autrement, selon les protéines pour leurs calories, comme expliqué ci-dessous."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खाने और मील का स्कोर अलग तरह से बनता है, उनकी कैलोरी के हिसाब से प्रोटीन पर, जैसा नीचे बताया गया है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "食物和餐食的评分方式不同，按其热量对应的蛋白质计算，详见下文。"
+          }
+        }
+      }
+    },
     "Foods other Leanrrr users share show up in search marked Community, and when you scan their barcode. Leanrrr doesn't check them. To share one of yours, turn on sharing when you add or edit it in My foods." : {
       "localizations" : {
         "es" : {
@@ -25564,6 +25620,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "适用于按克计量的食物，比如鸡胸肉。会代替份数使用。"
+          }
+        }
+      }
+    },
+    "For the day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para el día"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour la journée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिन के लिए"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当天"
           }
         }
       }
@@ -27816,6 +27900,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你觉得这里面有多少千卡？"
+          }
+        }
+      }
+    },
+    "How much of your %@ g protein target you've had. Reaching it scores 10." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuánto llevas de tu objetivo de %@ g de proteína. Alcanzarlo da 10."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La part de votre objectif de %@ g de protéines déjà atteinte. L’atteindre donne 10."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपने अपने %@ g प्रोटीन लक्ष्य का कितना हिस्सा पूरा किया है। लक्ष्य पूरा करने पर 10 मिलता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已达到 %@ 克蛋白质目标的多少。达到目标得 10 分。"
           }
         }
       }

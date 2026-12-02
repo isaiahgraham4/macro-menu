@@ -54,6 +54,8 @@ struct NutritionView: View {
     var details = true
     /// The protein-for-calories score under the macros (see `ProteinScore`).
     var proteinScore = true
+    /// For a whole day: the protein target the score measures progress against (see `ProteinScore.dayScore`).
+    var proteinTarget: Double?
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline) {
@@ -73,7 +75,7 @@ struct NutritionView: View {
                     colour("f")
                 }.clipShape(Capsule())
             }.frame(height: 6).figureChange(total.cal).accessibilityHidden(true)
-            if proteinScore { ProteinScoreView(total: total) }
+            if proteinScore { ProteinScoreView(total: total, dayTarget: proteinTarget) }
             if total.missingCarbs || total.missingFat { Text("+ Partial total: some items don’t publish all macros.").font(.roboto(.caption)).foregroundStyle(.secondary) }
             if details {
                 Text("\(total.kj.number) kJ").font(.roboto(.caption)).foregroundStyle(.secondary)

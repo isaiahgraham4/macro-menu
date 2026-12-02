@@ -14,7 +14,8 @@ struct DayBreakdownView: View {
         LeanrList {
             Section {
                 Text(date.formatted(date: .complete, time: .omitted)).font(.roboto(.subheadline)).foregroundStyle(.secondary)
-                NutritionView(total: day.total, details: false)
+                // The day's protein score is progress to the protein target; with no target there's nothing to score.
+                NutritionView(total: day.total, details: false, proteinScore: goals.values["p"] != nil, proteinTarget: goals.values["p"])
                 if let cal = goals.values["cal"] {
                     LabeledContent("Calorie target", value: String(localized: "\(cal.number) Cal"))
                     LabeledContent(day.total.cal > cal ? "Over by" : "Left", value: String(localized: "\(abs(cal - day.total.cal).number) Cal"))

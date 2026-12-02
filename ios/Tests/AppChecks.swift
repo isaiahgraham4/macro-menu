@@ -276,6 +276,10 @@ import UniformTypeIdentifiers
         assert(ProteinScore.score(protein: 0.3, calories: 2) == nil && ProteinScore.score(protein: 1, calories: 0) == nil)
         assert(ProteinScore.score(protein: .nan, calories: 100) == nil && ProteinScore.score(protein: 5, calories: .infinity) == nil)
         assert(ProteinScore.text(10) == "10" && ProteinScore.text(4.4) == "4.4")
+        // A day is scored on progress to the protein target, not protein for the calories.
+        assert(ProteinScore.dayScore(protein: 139.7, target: 150) == 9.3)
+        assert(ProteinScore.dayScore(protein: 75, target: 150) == 5 && ProteinScore.dayScore(protein: 200, target: 150) == 10)
+        assert(ProteinScore.dayScore(protein: 50, target: nil) == nil && ProteinScore.dayScore(protein: 50, target: 0) == nil)
     }
 
     @MainActor static func main() throws {

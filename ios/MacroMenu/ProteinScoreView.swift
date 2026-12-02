@@ -1,15 +1,21 @@
 import SwiftUI
 
 /// The protein score under a food's or meal's macros: the number, a 10-step meter and a link to how it works.
+/// With a `dayTarget` (a whole day's totals) it scores progress to that protein target instead of protein for the calories.
 struct ProteinScoreView: View {
     @AppStorage(MacroColours.proteinKey) private var proteinColour = "blue"
     @AppStorage(MacroColours.carbsKey) private var carbsColour = "orange"
     @AppStorage(MacroColours.fatKey) private var fatColour = "red"
     var total: Nutrition
+    var dayTarget: Double?
     @State private var explaining = false
 
+    private var score: Double? {
+        dayTarget == nil ? ProteinScore.score(total) : ProteinScore.dayScore(protein: total.p, target: dayTarget)
+    }
+
     var body: some View {
-        if let score = ProteinScore.score(total) {
+        if let score {
             let colour = MacroColours.colour("p", choices: Premium.macroChoices(proteinColour, carbsColour, fatColour))
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .center, spacing: 12) {
@@ -28,11 +34,11 @@ struct ProteinScoreView: View {
                     .buttonStyle(.borderless).foregroundStyle(.secondary)
                     .accessibilityLabel("How the protein score works")
                 }
-                Text(ProteinScore.disclaimer).font(.roboto(.caption2)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Text(dayTarget.map(ProteinScore.dayNote) ?? ProteinScore.disclaimer).font(.roboto(.caption2)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Protein score \(ProteinScore.text(score)) out of 10, \(ProteinScore.label(score))")
-            .sheet(isPresented: $explaining) { ProteinScoreInfo().presentationDetents([.medium, .large]) }
+            .sheet(isPresented: $explaining) { ProteinScoreInfo(day: dayTarget != nil).presentationDetents([.medium, .large]) }
         }
     }
 }
@@ -81,9 +87,17 @@ struct ProteinScoreTag: View {
 /// How the protein score is worked out, and what it leaves out.
 struct ProteinScoreInfo: View {
     @Environment(\.dismiss) private var dismiss
+    /// Opened from a day's breakdown, so the day's own rule comes first.
+    var day = false
     var body: some View {
         NavigationStack {
             LeanrList {
+                if day {
+                    Section {
+                        Text("A day's score shows how much of your protein target you've had. Reaching your target scores 10, and half of it scores 5.")
+                        Text("Foods and meals are scored differently, on protein for their calories, as explained below.")
+                    } header: { Text("For the day") }
+                }
                 Section {
                     Text("The protein score rates how much protein you get for the calories, out of 10.")
                     Text("1 g of protein for every 10 Cal scores 10. A food with 100 Cal and 10 g of protein is a 10. Half that protein, 5 g for 100 Cal, is a 5.")
@@ -115,7 +129,7 @@ struct ProteinScoreSources: View {
         Section {
             Text("Protein has about 4 Cal per gram, so a 10 means 40% of the calories come from protein.")
             Text("Under EU food law, a food can only be called high protein when at least 20% of its energy comes from protein. That's a 5 here. A source of protein needs 12%, a 3.")
-            Text("Australian guidelines suggest getting 15 to 25% of a day's energy from protein, about a 3.8 to 6.3 for the whole day.")
+            Text("Australian guidelines suggest getting 15 to 25% of a day's energy from protein, about a 3.8 to 6.3 on this scale.")
             Text("The 10 itself is Leanrrr's own rule of thumb, set at twice the EU's high protein mark.").foregroundStyle(.secondary)
             ForEach(ProteinScore.sources, id: \.url) { source in
                 Link(destination: source.url) { Label(source.title, systemImage: "doc.text") }
