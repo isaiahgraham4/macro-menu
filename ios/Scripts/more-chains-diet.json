@@ -12056,6 +12056,19 @@
 ],
 "src": "labels"
 },
+"thisbowl:add-umami-nut-crunch": {
+"al": [
+"almond",
+"cashew",
+"sesame",
+"soy",
+"treenut"
+],
+"may": [
+"peanut"
+],
+"src": "labels"
+},
 "thisbowl:beef-brisket-box": {
 "al": [
 "almond",
@@ -12091,10 +12104,6 @@
 ],
 "src": "name"
 },
-"thisbowl:blue-lemonade": {
-"al": [],
-"src": "labels"
-},
 "thisbowl:braised-beef-large-": {
 "al": [
 "almond",
@@ -12129,6 +12138,13 @@
 ],
 "src": "name"
 },
+"thisbowl:brown-rice-large-": {
+"al": [
+"sesame",
+"soy"
+],
+"src": "labels"
+},
 "thisbowl:brown-rice-regular-": {
 "al": [
 "sesame",
@@ -12136,7 +12152,7 @@
 ],
 "src": "labels"
 },
-"thisbowl:brown-rice-large-": {
+"thisbowl:cabbage-large-": {
 "al": [
 "sesame",
 "soy"
@@ -12150,7 +12166,7 @@
 ],
 "src": "labels"
 },
-"thisbowl:cabbage-large-": {
+"thisbowl:carrot-ginger-vinaigrette": {
 "al": [
 "sesame",
 "soy"
@@ -12179,30 +12195,14 @@
 ],
 "src": "name"
 },
-"thisbowl:chilli-chicken-large-": {
+"thisbowl:chilli-jam-chicken-box": {
 "al": [
 "almond",
 "cashew",
 "egg",
 "sesame",
 "soy",
-"treenut"
-],
-"may": [
-"peanut"
-],
-"meat": [
-"chicken"
-],
-"src": "name"
-},
-"thisbowl:chilli-chicken-regular-": {
-"al": [
-"almond",
-"cashew",
-"egg",
-"sesame",
-"soy",
+"sulphites",
 "treenut"
 ],
 "may": [
@@ -12231,6 +12231,12 @@
 ],
 "src": "name"
 },
+"thisbowl:creamy-miso": {
+"al": [
+"soy"
+],
+"src": "labels"
+},
 "thisbowl:crispy-chicken-large-": {
 "meat": [
 "chicken"
@@ -12243,6 +12249,13 @@
 ],
 "src": "name"
 },
+"thisbowl:glass-noodles-large-": {
+"al": [
+"sesame",
+"soy"
+],
+"src": "labels"
+},
 "thisbowl:glass-noodles-regular-": {
 "al": [
 "sesame",
@@ -12250,10 +12263,65 @@
 ],
 "src": "labels"
 },
-"thisbowl:glass-noodles-large-": {
+"thisbowl:golden-hour-beef-large-": {
 "al": [
+"almond",
+"egg",
 "sesame",
-"soy"
+"soy",
+"treenut"
+],
+"may": [
+"peanut"
+],
+"meat": [
+"beef"
+],
+"src": "name"
+},
+"thisbowl:golden-hour-beef-regular-": {
+"al": [
+"almond",
+"egg",
+"sesame",
+"soy",
+"treenut"
+],
+"may": [
+"peanut"
+],
+"meat": [
+"beef"
+],
+"src": "name"
+},
+"thisbowl:golden-hour-tofu-large-": {
+"al": [
+"almond",
+"egg",
+"sesame",
+"soy",
+"treenut"
+],
+"may": [
+"gluten",
+"peanut",
+"wheat"
+],
+"src": "labels"
+},
+"thisbowl:golden-hour-tofu-regular-": {
+"al": [
+"almond",
+"egg",
+"sesame",
+"soy",
+"treenut"
+],
+"may": [
+"gluten",
+"peanut",
+"wheat"
 ],
 "src": "labels"
 },
@@ -12267,6 +12335,10 @@
 ],
 "src": "labels"
 },
+"thisbowl:jasmine-lemonade": {
+"al": [],
+"src": "labels"
+},
 "thisbowl:kids-aburi-salmon-box": {
 "meat": [
 "fish"
@@ -12278,6 +12350,19 @@
 "chicken"
 ],
 "src": "name"
+},
+"thisbowl:kids-roasted-tofu-box": {
+"al": [
+"egg",
+"sesame",
+"soy"
+],
+"may": [
+"gluten",
+"peanut",
+"wheat"
+],
+"src": "labels"
 },
 "thisbowl:kids-salmon-sashimi-box": {
 "meat": [
@@ -12317,17 +12402,6 @@
 ],
 "src": "labels"
 },
-"thisbowl:mango-pineapple-ginger": {
-"al": [],
-"src": "labels"
-},
-"thisbowl:miso-bone-broth": {
-"al": [
-"fish",
-"soy"
-],
-"src": "labels"
-},
 "thisbowl:miso-eggplant-with-chicken-large-": {
 "meat": [
 "chicken"
@@ -12339,6 +12413,20 @@
 "chicken"
 ],
 "src": "name"
+},
+"thisbowl:miso-glazed-eggplant-tofu-box": {
+"al": [
+"sesame",
+"soy",
+"sulphites"
+],
+"may": [
+"gluten",
+"peanut",
+"wheat"
+],
+"src": "labels",
+"vg": "vegan"
 },
 "thisbowl:miso-salmon-box": {
 "meat": [
@@ -12398,10 +12486,47 @@
 "al": [],
 "src": "labels"
 },
-"thisbowl:red-hot-chilli": {
+"thisbowl:rainbow-road-chicken-large-": {
 "al": [
 "sesame",
 "soy"
+],
+"meat": [
+"chicken"
+],
+"src": "name"
+},
+"thisbowl:rainbow-road-chicken-regular-": {
+"al": [
+"sesame",
+"soy"
+],
+"meat": [
+"chicken"
+],
+"src": "name"
+},
+"thisbowl:rainbow-road-tofu-large-": {
+"al": [
+"sesame",
+"soy"
+],
+"may": [
+"gluten",
+"peanut",
+"wheat"
+],
+"src": "labels"
+},
+"thisbowl:rainbow-road-tofu-regular-": {
+"al": [
+"sesame",
+"soy"
+],
+"may": [
+"gluten",
+"peanut",
+"wheat"
 ],
 "src": "labels"
 },
@@ -12437,6 +12562,72 @@
 ],
 "src": "name"
 },
+"thisbowl:slow-jam-chicken-large-": {
+"al": [
+"almond",
+"cashew",
+"sesame",
+"soy",
+"sulphites",
+"treenut"
+],
+"may": [
+"peanut"
+],
+"meat": [
+"chicken"
+],
+"src": "name"
+},
+"thisbowl:slow-jam-chicken-regular-": {
+"al": [
+"almond",
+"cashew",
+"sesame",
+"soy",
+"sulphites",
+"treenut"
+],
+"may": [
+"peanut"
+],
+"meat": [
+"chicken"
+],
+"src": "name"
+},
+"thisbowl:slow-jam-tofu-large-": {
+"al": [
+"almond",
+"cashew",
+"sesame",
+"soy",
+"sulphites",
+"treenut"
+],
+"may": [
+"gluten",
+"peanut",
+"wheat"
+],
+"src": "labels"
+},
+"thisbowl:slow-jam-tofu-regular-": {
+"al": [
+"almond",
+"cashew",
+"sesame",
+"soy",
+"sulphites",
+"treenut"
+],
+"may": [
+"gluten",
+"peanut",
+"wheat"
+],
+"src": "labels"
+},
 "thisbowl:spicy-salmon-large-": {
 "al": [
 "egg",
@@ -12467,14 +12658,6 @@
 ],
 "src": "name"
 },
-"thisbowl:spicy-sesame": {
-"al": [
-"egg",
-"sesame",
-"soy"
-],
-"src": "labels"
-},
 "thisbowl:spring-chicken-large-": {
 "meat": [
 "chicken"
@@ -12487,14 +12670,14 @@
 ],
 "src": "name"
 },
-"thisbowl:sushi-rice-regular-": {
+"thisbowl:sushi-rice-large-": {
 "al": [
 "sesame",
 "soy"
 ],
 "src": "labels"
 },
-"thisbowl:sushi-rice-large-": {
+"thisbowl:sushi-rice-regular-": {
 "al": [
 "sesame",
 "soy"

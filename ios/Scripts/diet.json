@@ -26145,6 +26145,54 @@
    "meat": null,
    "src": null
   },
+  "thisbowl:rainbow-road-chicken-regular-": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:rainbow-road-chicken-large-": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:rainbow-road-tofu-regular-": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:rainbow-road-tofu-large-": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:slow-jam-chicken-regular-": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:slow-jam-chicken-large-": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:slow-jam-tofu-regular-": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:slow-jam-tofu-large-": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:golden-hour-beef-regular-": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:golden-hour-beef-large-": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:golden-hour-tofu-regular-": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:golden-hour-tofu-large-": {
+   "meat": null,
+   "src": null
+  },
   "thisbowl:salmon-o-g-regular-": {
    "meat": null,
    "src": null
@@ -26166,14 +26214,6 @@
    "src": null
   },
   "thisbowl:roasted-tofu-o-g-large-": {
-   "meat": null,
-   "src": null
-  },
-  "thisbowl:chilli-chicken-regular-": {
-   "meat": null,
-   "src": null
-  },
-  "thisbowl:chilli-chicken-large-": {
    "meat": null,
    "src": null
   },
@@ -26229,6 +26269,10 @@
    "meat": null,
    "src": null
   },
+  "thisbowl:chilli-jam-chicken-box": {
+   "meat": null,
+   "src": null
+  },
   "thisbowl:miso-glazed-eggplant-tofu-box": {
    "meat": null,
    "src": null
@@ -26242,6 +26286,10 @@
    "src": null
   },
   "thisbowl:kids-poached-chicken-box": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:kids-roasted-tofu-box": {
    "meat": null,
    "src": null
   },
@@ -26345,19 +26393,15 @@
    "meat": null,
    "src": null
   },
+  "thisbowl:add-umami-nut-crunch": {
+   "meat": null,
+   "src": null
+  },
   "thisbowl:tamari-ponzu": {
    "meat": null,
    "src": null
   },
   "thisbowl:roasted-sesame": {
-   "meat": null,
-   "src": null
-  },
-  "thisbowl:spicy-sesame": {
-   "meat": null,
-   "src": null
-  },
-  "thisbowl:red-hot-chilli": {
    "meat": null,
    "src": null
   },
@@ -26373,19 +26417,13 @@
    "meat": null,
    "src": null
   },
-  "thisbowl:beetroot-yuzu": {
-   "meat": [],
-   "src": "name",
-   "vg": "vegetarian"
-  },
-  "thisbowl:mango-pineapple-ginger": {
-   "meat": [],
-   "src": "name",
-   "vg": "vegetarian"
-  },
-  "thisbowl:miso-bone-broth": {
+  "thisbowl:creamy-miso": {
    "meat": null,
-   "src": "name"
+   "src": null
+  },
+  "thisbowl:carrot-ginger-vinaigrette": {
+   "meat": null,
+   "src": null
   },
   "thisbowl:passionfruit-yuzu": {
    "meat": [],
@@ -26397,18 +26435,10 @@
    "src": "name",
    "vg": "vegetarian"
   },
-  "thisbowl:blue-lemonade": {
+  "thisbowl:jasmine-lemonade": {
    "meat": [],
    "src": "name",
    "vg": "vegetarian"
-  },
-  "thisbowl:heat-check-regular-": {
-   "meat": null,
-   "src": null
-  },
-  "thisbowl:heat-check-large-": {
-   "meat": null,
-   "src": null
   },
   "thisbowl:crispy-chicken-regular-": {
    "meat": null,
