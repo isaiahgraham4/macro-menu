@@ -1339,6 +1339,62 @@
         }
       }
     },
+    "%@ a week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a la semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ par semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ प्रति हफ़्ता"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周%@"
+          }
+        }
+      }
+    },
+    "%@ a week · 1 week free" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a la semana · 1 semana gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ par semaine · 1 semaine gratuite"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ प्रति हफ़्ता · 1 हफ़्ता फ़्री"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周%@ · 免费试用 1 周"
+          }
+        }
+      }
+    },
     "%@ already has this barcode. Scanning it will open that food." : {
       "localizations" : {
         "es" : {
@@ -1674,6 +1730,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ / %@千卡"
+          }
+        }
+      }
+    },
+    "%@ changed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ cambió"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a changé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ बदल गया"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@有变动"
+          }
+        }
+      }
+    },
+    "%@ changed on the latest menus. Open Leanrrr to see the new numbers." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambios en los menús más recientes: %@. Abre Leanrrr para ver las nuevas cifras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changements sur les derniers menus : %@. Ouvrez Leanrrr pour voir les nouveaux chiffres."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नए मेन्यू में बदलाव: %@। नए आँकड़े देखने के लिए Leanrrr खोलें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新菜单有变动：%@。打开 Leanrrr 查看新数据。"
           }
         }
       }
@@ -2504,6 +2616,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@（克）"
+          }
+        }
+      }
+    },
+    "%@ is off the menu" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ya no está en el menú"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n’est plus au menu"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ अब मेन्यू में नहीं है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 已下架"
           }
         }
       }
@@ -4460,6 +4600,40 @@
         }
       }
     },
+    "%@ → %@ Cal on %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ → %2$@ Cal on %3$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ → %2$@ Cal el %3$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ → %2$@ Cal le %3$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ → %2$@ कैलोरी, %3$@ को"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ → %2$@ 千卡（%3$@）"
+          }
+        }
+      }
+    },
     "%@%@ %@" : {
       "localizations" : {
         "en" : {
@@ -4830,6 +5004,68 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@，%lld份"
+          }
+        }
+      }
+    },
+    "%@, charged once." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, un solo pago."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, payé une seule fois."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, एक बार का पेमेंट।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，一次性付款。"
+          }
+        }
+      }
+    },
+    "%@, charged today. Renews automatically until cancelled. Cancel any time in Settings at least 24 hours before it renews." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, charged today. Renews automatically until canceled. Cancel any time in Settings at least 24 hours before it renews."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, se cobra hoy. Se renueva automáticamente hasta que canceles. Cancela cuando quieras en Ajustes al menos 24 horas antes de la renovación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, facturé aujourd’hui. Renouvellement automatique jusqu’à l’annulation. Annulez à tout moment dans Réglages au moins 24 heures avant le renouvellement."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, आज चार्ज होगा। रद्द करने तक अपने-आप रिन्यू होता है। रिन्यू होने से कम से कम 24 घंटे पहले सेटिंग्स में कभी भी रद्द करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，今天扣费。会自动续订，直到你取消。可随时在“设置”中取消，最晚需在续订前 24 小时。"
           }
         }
       }
@@ -5311,6 +5547,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld千卡"
+          }
+        }
+      }
+    },
+    "%lld Cal too high." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Cal de más."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trop haut de %lld Cal."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld कैलोरी ज़्यादा।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高了 %lld 千卡。"
+          }
+        }
+      }
+    },
+    "%lld Cal too low." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Cal de menos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trop bas de %lld Cal."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld कैलोरी कम।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低了 %lld 千卡。"
           }
         }
       }
@@ -7357,6 +7649,70 @@
         }
       }
     },
+    "%lld of your foods changed" : {
+      "localizations" : {
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld de tus alimentos cambió"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld de tus alimentos cambiaron"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld de vos aliments a changé"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld de vos aliments ont changé"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "आपका %lld खाना बदल गया"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "आपके %lld खाने बदल गए"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 %lld 种食物有变动"
+          }
+        }
+      }
+    },
     "%lld orders" : {
       "localizations" : {
         "en" : {
@@ -8856,6 +9212,68 @@
         }
       }
     },
+    "1 week free" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 semana gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 semaine gratuite"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 हफ़्ता फ़्री"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费试用 1 周"
+          }
+        }
+      }
+    },
+    "1 week free, then %@. Renews automatically until cancelled. Cancel any time in Settings at least 24 hours before the trial ends." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 week free, then %@. Renews automatically until canceled. Cancel any time in Settings at least 24 hours before the trial ends."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 semana gratis, luego %@. Se renueva automáticamente hasta que canceles. Cancela cuando quieras en Ajustes al menos 24 horas antes de que termine la prueba."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 semaine gratuite, puis %@. Renouvellement automatique jusqu’à l’annulation. Annulez à tout moment dans Réglages au moins 24 heures avant la fin de l’essai."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 हफ़्ता फ़्री, फिर %@। रद्द करने तक अपने-आप रिन्यू होता है। ट्रायल ख़त्म होने से कम से कम 24 घंटे पहले सेटिंग्स में कभी भी रद्द करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费试用 1 周，之后 %@。会自动续订，直到你取消。可随时在“设置”中取消，最晚需在试用结束前 24 小时。"
+          }
+        }
+      }
+    },
     "1,600 Cal" : {
       "localizations" : {
         "es" : {
@@ -9308,6 +9726,34 @@
         }
       }
     },
+    "??? Cal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "??? Cal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "??? Cal"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "??? कैलोरी"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "??? 千卡"
+          }
+        }
+      }
+    },
     "A burger and a side" : {
       "localizations" : {
         "es" : {
@@ -9332,6 +9778,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一个汉堡加一份配餐"
+          }
+        }
+      }
+    },
+    "A daily target about %@ Cal over maintenance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una meta diaria de unas %@ Cal por encima de tu mantenimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un objectif quotidien d’environ %@ Cal au-dessus du maintien"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेंटेनेंस से लगभग %@ कैलोरी ज़्यादा का रोज़ का टारगेट"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每日目标比维持热量高约 %@ 千卡"
+          }
+        }
+      }
+    },
+    "A daily target about %@ Cal under maintenance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una meta diaria de unas %@ Cal por debajo de tu mantenimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un objectif quotidien d’environ %@ Cal sous le maintien"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेंटेनेंस से लगभग %@ कैलोरी कम का रोज़ का टारगेट"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每日目标比维持热量低约 %@ 千卡"
           }
         }
       }
@@ -9500,6 +10002,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "菜单或食物纠错"
+          }
+        }
+      }
+    },
+    "A protein score on everything you log" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un puntaje de proteína en todo lo que registres"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un score protéines sur tout ce que vous consignez"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप जो भी लॉग करें, उस पर प्रोटीन स्कोर"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你记录的每样东西都有蛋白质评分"
           }
         }
       }
@@ -9753,6 +10283,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关于"
+          }
+        }
+      }
+    },
+    "About %@ Cal a day over maintenance." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unas %@ Cal al día por encima de tu mantenimiento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Environ %@ Cal par jour au-dessus du maintien."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेंटेनेंस से रोज़ लगभग %@ कैलोरी ज़्यादा।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每天比维持热量高约 %@ 千卡。"
+          }
+        }
+      }
+    },
+    "About %@ Cal a day under maintenance." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unas %@ Cal al día por debajo de tu mantenimiento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Environ %@ Cal par jour sous le maintien."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेंटेनेंस से रोज़ लगभग %@ कैलोरी कम।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每天比维持热量低约 %@ 千卡。"
           }
         }
       }
@@ -10413,6 +10999,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "活动"
+          }
+        }
+      }
+    },
+    "Adaptive targets" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metas adaptativas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objectifs adaptatifs"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अडैप्टिव टारगेट"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自适应目标"
+          }
+        }
+      }
+    },
+    "Adaptive targets moves your calorie target once a week toward what your log and weigh-ins say you burn, plus the pace you chose in Calculate my macros (or, if you set your target yourself, the gap it already has), by up to 150 Cal at a time, and never below 1,200 Cal. It starts once there are 10 logged days and two weeks of weigh-ins. Menu change alerts tell you when a pinned food or an item in a saved meal changes or leaves the menu. Travel mode switches to the menus of the country you’re in, using your location while Leanrrr is open, and switches back when you’re home." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metas adaptativas acerca tu meta de calorías, una vez a la semana, a lo que tu registro y tus pesajes dicen que quemas, más el ritmo que elegiste en Calcular mis macros (o, si fijaste tu meta tú mismo, la diferencia que ya tiene), hasta 150 Cal a la vez y nunca por debajo de 1,200 Cal. Empieza cuando hay 10 días registrados y dos semanas de pesajes. Las alertas de cambios en el menú te avisan cuando un alimento fijado o un platillo de una comida guardada cambia o sale del menú. El modo viaje cambia a los menús del país donde estás, usando tu ubicación mientras Leanrrr está abierta, y regresa cuando vuelves a casa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objectifs adaptatifs rapproche votre objectif calorique, une fois par semaine, de ce que votre journal et vos pesées indiquent que vous brûlez, plus le rythme choisi dans Calculer mes macros (ou, si vous avez fixé votre objectif vous-même, l’écart qu’il a déjà), de 150 Cal au plus à la fois, et jamais sous 1 200 Cal. Il démarre après 10 jours consignés et deux semaines de pesées. Les alertes de changement de menu vous préviennent quand un aliment épinglé ou un article d’un repas enregistré change ou quitte le menu. Le mode voyage passe aux menus du pays où vous êtes, avec votre position pendant que Leanrrr est ouvert, et revient en arrière à votre retour."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अडैप्टिव टारगेट हफ़्ते में एक बार आपके कैलोरी टारगेट को उस ओर ले जाता है जितना आपका लॉग और वज़न बताते हैं कि आप बर्न करते हैं, साथ में मेरे मैक्रोज़ कैलकुलेट करें में चुनी गई रफ़्तार (या, अगर आपने टारगेट ख़ुद सेट किया है, तो उसमें पहले से जो अंतर है), एक बार में ज़्यादा से ज़्यादा 150 कैलोरी और कभी 1,200 कैलोरी से कम नहीं। यह 10 लॉग किए गए दिनों और दो हफ़्ते के वज़न के बाद शुरू होता है। मेन्यू बदलाव अलर्ट बताते हैं कि कब कोई पिन किया खाना या सेव किए मील का कोई आइटम बदला या मेन्यू से हटा। ट्रैवल मोड, Leanrrr खुले रहने पर आपकी लोकेशन से, आप जिस देश में हैं वहाँ के मेन्यू पर जाता है, और घर लौटने पर वापस आ जाता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自适应目标每周一次，把你的热量目标调向记录和称重显示的实际消耗，再加上你在“计算我的宏量营养素”中选择的节奏（如果目标是你自己设定的，则保持它现有的差距），每次最多 150 千卡，且绝不低于 1,200 千卡。记录满 10 天并有两周称重数据后开始。菜单变动提醒会在置顶的食物或已保存餐食中的项目有变化或下架时通知你。旅行模式会在 Leanrrr 打开时使用你的位置，切换到你所在国家的菜单，回家后再切换回来。"
           }
         }
       }
@@ -11708,6 +12350,34 @@
         }
       }
     },
+    "Allow" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुमति दें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许"
+          }
+        }
+      }
+    },
     "Allow Leanrrr to read calories burnt" : {
       "localizations" : {
         "en-US" : {
@@ -11850,6 +12520,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "允许使用位置"
+          }
+        }
+      }
+    },
+    "Already have Even Leanrrr? You can restore it on the last screen." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Ya tienes Even Leanrrr? Puedes restaurarlo en la última pantalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez déjà Even Leanrrr? Vous pourrez le restaurer au dernier écran."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहले से Even Leanrrr है? आप उसे आख़िरी स्क्रीन पर रिस्टोर कर सकते हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已经有 Even Leanrrr？可以在最后一屏恢复购买。"
           }
         }
       }
@@ -12905,6 +13603,34 @@
         }
       }
     },
+    "Ask for something like high protein, no dairy and get matching orders" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pide algo como alto en proteína, sin lácteos, y obtén pedidos que coincidan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demandez par exemple riche en protéines, sans produits laitiers, et obtenez des commandes qui correspondent"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुछ ऐसा पूछें जैसे हाई प्रोटीन, बिना डेयरी, और मिलते-जुलते ऑर्डर पाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "试试说“高蛋白，不要乳制品”，获取匹配的点单"
+          }
+        }
+      }
+    },
     "Ask for the changes listed after each item’s name when you order. They use %@ own figures for each part, so check the food's details for how each was worked out." : {
       "localizations" : {
         "es" : {
@@ -13188,6 +13914,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未超过目标"
+          }
+        }
+      }
+    },
+    "At this pace a lot of the gain will be fat." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A este ritmo, buena parte de lo que subas será grasa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À ce rythme, une bonne partie du gain sera du gras."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस रफ़्तार पर बढ़ा हुआ काफ़ी वज़न फ़ैट होगा।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按这个节奏，增加的体重很多会是脂肪。"
           }
         }
       }
@@ -13738,6 +14492,34 @@
         }
       }
     },
+    "Back" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वापस"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回"
+          }
+        }
+      }
+    },
     "Back to my location" : {
       "localizations" : {
         "es" : {
@@ -14082,6 +14864,34 @@
         }
       }
     },
+    "Best value" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mejor precio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meilleure valeur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सबसे किफ़ायती"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最划算"
+          }
+        }
+      }
+    },
     "Biggest contributors" : {
       "localizations" : {
         "es" : {
@@ -14277,6 +15087,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "身体围度"
+          }
+        }
+      }
+    },
+    "Both are optional, and you can turn them on later in Settings." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambos son opcionales y puedes activarlos después en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les deux sont facultatifs, et vous pourrez les activer plus tard dans Réglages."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दोनों वैकल्पिक हैं, और आप इन्हें बाद में सेटिंग्स में चालू कर सकते हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "两项都是可选的，之后也可以在“设置”中开启。"
           }
         }
       }
@@ -14653,6 +15491,34 @@
         }
       }
     },
+    "Build an order around your targets" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arma un pedido según tus metas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Composez une commande selon vos objectifs"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने टारगेट के हिसाब से ऑर्डर बनाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "根据你的目标搭配点单"
+          }
+        }
+      }
+    },
     "Build from %lld ingredients · %@ Cal a serving" : {
       "localizations" : {
         "en" : {
@@ -14749,6 +15615,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "用%lld种食材组合 · 每份%@千卡"
+          }
+        }
+      }
+    },
+    "Build muscle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganar músculo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendre du muscle"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मसल बनाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增肌"
           }
         }
       }
@@ -15098,6 +15992,34 @@
         }
       }
     },
+    "Buy Lifetime" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprar de por vida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acheter à vie"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लाइफ़टाइम ख़रीदें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "买断"
+          }
+        }
+      }
+    },
     "By meal" : {
       "localizations" : {
         "es" : {
@@ -15151,6 +16073,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "碳"
+          }
+        }
+      }
+    },
+    "CAL" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CAL"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CAL"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CAL"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "千卡"
           }
         }
       }
@@ -15354,6 +16304,34 @@
         }
       }
     },
+    "Calorie target updated to %@ Cal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meta de calorías actualizada a %@ Cal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objectif calorique mis à jour : %@ Cal"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैलोरी टारगेट अब %@ कैलोरी है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "热量目标已更新为 %@ 千卡"
+          }
+        }
+      }
+    },
     "Calories" : {
       "localizations" : {
         "es" : {
@@ -15406,6 +16384,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“热量与宏量营养素”和“所有目标”。"
+          }
+        }
+      }
+    },
+    "Calories and macros for every menu item" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calorías y macros de cada platillo del menú"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calories et macros pour chaque article du menu"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर मेन्यू आइटम की कैलोरी और मैक्रोज़"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每个菜单项目的热量和宏量营养素"
           }
         }
       }
@@ -17710,6 +18716,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每家连锁最近的门店"
+          }
+        }
+      }
+    },
+    "Closest restaurants on the map. Only while Leanrrr is open." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los restaurantes más cercanos en el mapa. Solo mientras Leanrrr está abierta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les restaurants les plus proches sur la carte. Seulement quand Leanrrr est ouvert."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मैप पर सबसे पास के रेस्टोरेंट। सिर्फ़ तब, जब Leanrrr खुला हो।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地图上最近的餐厅。仅在 Leanrrr 打开时使用。"
           }
         }
       }
@@ -20273,6 +21307,62 @@
         }
       }
     },
+    "Day 5" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Día 5"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jour 5"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिन 5"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 5 天"
+          }
+        }
+      }
+    },
+    "Day 7" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Día 7"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jour 7"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिन 7"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 7 天"
+          }
+        }
+      }
+    },
     "Day as text" : {
       "localizations" : {
         "es" : {
@@ -22007,6 +23097,34 @@
         }
       }
     },
+    "EVEN LEANRRR" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EVEN LEANRRR"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EVEN LEANRRR"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EVEN LEANRRR"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EVEN LEANRRR"
+          }
+        }
+      }
+    },
     "Each chain's published nutrition information. See Settings → Menu sources." : {
       "localizations" : {
         "es" : {
@@ -22059,6 +23177,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "以往的每周复盘"
+          }
+        }
+      }
+    },
+    "Eat out without undoing the week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come fuera sin arruinar la semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mangez au resto sans gâcher votre semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बाहर खाएँ, पूरे हफ़्ते की मेहनत बिगाड़े बिना"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在外吃饭，不毁掉一周的努力"
+          }
+        }
+      }
+    },
+    "Eat out." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come fuera."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mangez au resto."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बाहर खाएँ।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在外吃饭。"
           }
         }
       }
@@ -22171,6 +23345,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "饮食"
+          }
+        }
+      }
+    },
+    "Eating out" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comer fuera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repas au resto"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बाहर खाना"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在外吃饭"
+          }
+        }
+      }
+    },
+    "Eating out with friends" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comer fuera con amigos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorties au resto entre amis"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दोस्तों के साथ बाहर खाना"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "和朋友在外吃饭"
           }
         }
       }
@@ -23197,6 +24427,68 @@
         }
       }
     },
+    "Even Leanrrr renews at %@ on %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Even Leanrrr renews at %1$@ on %2$@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even Leanrrr se renueva a %1$@ el %2$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even Leanrrr se renouvelle à %1$@ le %2$@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even Leanrrr %2$@ को %1$@ पर रिन्यू होगा।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even Leanrrr 将于 %2$@ 以 %1$@ 续订。"
+          }
+        }
+      }
+    },
+    "Even Leanrrr renews on %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even Leanrrr se renueva el %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even Leanrrr se renouvelle le %@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even Leanrrr %@ को रिन्यू होगा।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even Leanrrr 将于 %@ 续订。"
+          }
+        }
+      }
+    },
     "Evening! Had dinner?" : {
       "localizations" : {
         "es" : {
@@ -23574,6 +24866,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "日常食物"
+          }
+        }
+      }
+    },
+    "Everything unlocks today. You’re charged %@ now, and it renews until you cancel." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo se desbloquea hoy. Se te cobra %@ ahora y se renueva hasta que canceles."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout se débloque aujourd’hui. Vous payez %@ maintenant, et l’abonnement se renouvelle jusqu’à ce que vous l’annuliez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज ही सब अनलॉक। अभी %@ चार्ज होगा, और रद्द करने तक रिन्यू होता रहेगा।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天就全部解锁。现在扣费 %@，之后自动续订，直到你取消。"
+          }
+        }
+      }
+    },
+    "Everything unlocks. Scan menus, plan ahead, all of it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo se desbloquea. Escanea menús, planea con tiempo, todo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout se débloque. Scanner des menus, planifier, tout."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सब अनलॉक। मेन्यू स्कैन करें, पहले से प्लान करें, सब कुछ।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部解锁。扫描菜单、提前计划，样样都有。"
           }
         }
       }
@@ -26382,6 +27730,34 @@
         }
       }
     },
+    "Gain %@ a week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subir %@ a la semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendre %@ par semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर हफ़्ते %@ बढ़ाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周增重%@"
+          }
+        }
+      }
+    },
     "Gain %@ kg a week" : {
       "localizations" : {
         "es" : {
@@ -26438,6 +27814,34 @@
         }
       }
     },
+    "Gain ~0.5 kg/week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subir ~0.5 kg/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendre ~0,5 kg/semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~0.5 kg/हफ़्ता बढ़ाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周增重约0.5 kg"
+          }
+        }
+      }
+    },
     "Gain ~0.5 lb/week" : {
       "localizations" : {
         "es" : {
@@ -26466,6 +27870,146 @@
         }
       }
     },
+    "Gain ~0.75 kg/week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subir ~0.75 kg/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendre ~0,75 kg/semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~0.75 kg/हफ़्ता बढ़ाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周增重约0.75 kg"
+          }
+        }
+      }
+    },
+    "Gain ~1 kg/week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subir ~1 kg/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendre ~1 kg/semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~1 kg/हफ़्ता बढ़ाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周增重约1 kg"
+          }
+        }
+      }
+    },
+    "Gain ~1 lb/week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subir ~1 lb/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendre ~1 lb/semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~1 lb/हफ़्ता बढ़ाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周增重约1 lb"
+          }
+        }
+      }
+    },
+    "Gain ~1.5 lb/week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subir ~1.5 lb/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendre ~1,5 lb/semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~1.5 lb/हफ़्ता बढ़ाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周增重约1.5 lb"
+          }
+        }
+      }
+    },
+    "Gain ~2 lb/week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subir ~2 lb/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendre ~2 lb/semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~2 lb/हफ़्ता बढ़ाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周增重约2 lb"
+          }
+        }
+      }
+    },
     "Get a nudge to log" : {
       "localizations" : {
         "es" : {
@@ -26490,6 +28034,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "提醒你记录"
+          }
+        }
+      }
+    },
+    "Get started" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शुरू करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始"
           }
         }
       }
@@ -27330,6 +28902,34 @@
         }
       }
     },
+    "Hear when a food you've pinned or saved changes or leaves the menu." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entérate cuando un alimento que fijaste o guardaste cambia o sale del menú."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soyez averti quand un aliment épinglé ou enregistré change ou quitte le menu."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब आपका पिन किया या सेव किया खाना बदले या मेन्यू से हटे, तो जानें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你置顶或保存的食物有变化或下架时通知你。"
+          }
+        }
+      }
+    },
     "Height" : {
       "localizations" : {
         "es" : {
@@ -27438,6 +29038,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "身高，英寸"
+          }
+        }
+      }
+    },
+    "Held at %@ Cals, the lowest Leanrrr sets, so this pace will be slower than it says." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se mantiene en %@ Cal, lo mínimo que fija Leanrrr, así que este ritmo será más lento de lo que dice."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenu à %@ Cal, le minimum fixé par Leanrrr : ce rythme sera donc plus lent qu’indiqué."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ कैलोरी पर रोका गया, जो Leanrrr का सबसे कम टारगेट है, इसलिए यह रफ़्तार बताई गई से धीमी होगी।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持在 %@ 千卡，这是 Leanrrr 设定的最低值，所以实际节奏会比标示的慢。"
           }
         }
       }
@@ -27554,6 +29182,34 @@
         }
       }
     },
+    "High-protein orders that still fit your calories" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pedidos altos en proteína que caben en tus calorías"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des commandes riches en protéines qui respectent vos calories"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाई-प्रोटीन ऑर्डर जो आपकी कैलोरी में फ़िट हों"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "符合热量的高蛋白点单"
+          }
+        }
+      }
+    },
     "Hips" : {
       "comment" : "Body measurement site",
       "localizations" : {
@@ -27607,6 +29263,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "历史记录"
+          }
+        }
+      }
+    },
+    "Hit protein from the drive-thru" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llega a tu proteína desde el autoservicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos protéines au service au volant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ड्राइव-थ्रू से भी प्रोटीन पूरा करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在得来速也能吃够蛋白质"
+          }
+        }
+      }
+    },
+    "Hitting protein" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llegar a mi proteína"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atteindre mes protéines"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोटीन पूरा करना"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "吃够蛋白质"
           }
         }
       }
@@ -27820,6 +29532,62 @@
         }
       }
     },
+    "How fast do you want to gain?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué tan rápido quieres subir?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À quel rythme voulez-vous prendre du poids?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप कितनी तेज़ी से वज़न बढ़ाना चाहते हैं?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你想多快增重？"
+          }
+        }
+      }
+    },
+    "How fast do you want to lose?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué tan rápido quieres bajar?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À quel rythme voulez-vous perdre du poids?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप कितनी तेज़ी से वज़न घटाना चाहते हैं?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你想多快减重？"
+          }
+        }
+      }
+    },
     "How it works" : {
       "localizations" : {
         "es" : {
@@ -27872,6 +29640,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "进展如何"
+          }
+        }
+      }
+    },
+    "How many calories do you reckon are in this?" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How many calories do you think are in this?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cuántas calorías crees que tiene esto?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combien de calories pensez-vous qu’il y a là-dedans?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके हिसाब से इसमें कितनी कैलोरी हैं?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你猜这份有多少热量？"
           }
         }
       }
@@ -27960,6 +29762,34 @@
         }
       }
     },
+    "How often do you eat out?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Con qué frecuencia comes fuera?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À quelle fréquence mangez-vous au resto?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप कितनी बार बाहर खाते हैं?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你多久在外吃一次饭？"
+          }
+        }
+      }
+    },
     "How the protein score works" : {
       "localizations" : {
         "es" : {
@@ -28012,6 +29842,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "补水检查"
+          }
+        }
+      }
+    },
+    "I don’t know what’s in it" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sé qué tiene"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je ne sais pas ce qu’il y a dedans"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुझे पता नहीं इसमें क्या है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我不知道里面有什么"
+          }
+        }
+      }
+    },
+    "I guess and log it wrong" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adivino y lo registro mal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J’estime au hasard et je consigne mal"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मैं अंदाज़ा लगाकर ग़लत लॉग करता हूँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我靠猜，记录不准"
           }
         }
       }
@@ -29174,6 +31060,34 @@
         }
       }
     },
+    "It’s gone from the latest menu. What you’ve logged keeps its numbers." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya no está en el menú más reciente. Lo que registraste conserva sus cifras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il a disparu du dernier menu. Ce que vous avez consigné garde ses chiffres."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह नए मेन्यू से हट गया है। आपने जो लॉग किया है, उसके आँकड़े वही रहेंगे।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它已从最新菜单中下架。你已记录的内容保留原来的数据。"
+          }
+        }
+      }
+    },
     "Jump to today" : {
       "localizations" : {
         "es" : {
@@ -29202,6 +31116,34 @@
         }
       }
     },
+    "Keep %@ menus" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantener los menús de %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder les menus pour %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ के मेन्यू रखें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留%@菜单"
+          }
+        }
+      }
+    },
     "Keep my current targets" : {
       "localizations" : {
         "es" : {
@@ -29226,6 +31168,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保持我当前的目标"
+          }
+        }
+      }
+    },
+    "Keep takeaway from creeping up" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep takeout from creeping up"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que la comida para llevar no se acumule"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empêcher les plats à emporter de faire grimper le compte"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टेकअवे को चुपके से बढ़ने न दें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "别让外卖悄悄超标"
           }
         }
       }
@@ -29434,6 +31410,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LEANRRR"
+          }
+        }
+      }
+    },
+    "LEANRRR PLAN" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PLAN LEANRRR"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PLAN LEANRRR"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LEANRRR प्लान"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LEANRRR 计划"
           }
         }
       }
@@ -29787,6 +31791,34 @@
         }
       }
     },
+    "Last change" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último cambio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernier changement"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछला बदलाव"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次调整"
+          }
+        }
+      }
+    },
     "Last synced" : {
       "localizations" : {
         "es" : {
@@ -29923,6 +31955,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "夜宵"
+          }
+        }
+      }
+    },
+    "Late-night orders" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pedidos a medianoche"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commandes de fin de soirée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "देर रात के ऑर्डर"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "深夜点单"
           }
         }
       }
@@ -30208,6 +32268,34 @@
         }
       }
     },
+    "Leanrrr has the real numbers for every item, so you never have to guess." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leanrrr tiene las cifras reales de cada platillo, así que nunca tienes que adivinar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leanrrr a les vrais chiffres de chaque article, plus besoin de deviner."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leanrrr के पास हर आइटम के असली आँकड़े हैं, अंदाज़ा लगाने की ज़रूरत नहीं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leanrrr 有每个项目的真实数据，你再也不用猜。"
+          }
+        }
+      }
+    },
     "Leanrrr hasn't checked these figures. Compare them with the label before relying on them." : {
       "localizations" : {
         "es" : {
@@ -30434,6 +32522,68 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leanrrr 会显示你所在国家/地区的餐厅菜单。你之后可以在“设置”中更改。"
+          }
+        }
+      }
+    },
+    "Leanrrr switched to %@ restaurant menus." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leanrrr cambió a los menús de restaurantes de %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leanrrr affiche maintenant les menus de restaurants pour %@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leanrrr अब %@ के रेस्टोरेंट मेन्यू दिखा रहा है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leanrrr 已切换到%@的餐厅菜单。"
+          }
+        }
+      }
+    },
+    "Leanrrr switched to %@ restaurant menus. It’ll switch back to %@ when you’re home." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Leanrrr switched to %1$@ restaurant menus. It’ll switch back to %2$@ when you’re home."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leanrrr cambió a los menús de restaurantes de %1$@. Volverá a %2$@ cuando estés en casa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leanrrr affiche maintenant les menus de restaurants pour %1$@. Il reviendra aux menus pour %2$@ quand vous serez de retour."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leanrrr अब %1$@ के रेस्टोरेंट मेन्यू दिखा रहा है। घर लौटने पर यह फिर %2$@ पर आ जाएगा।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leanrrr 已切换到%1$@的餐厅菜单。回到家后会切换回%2$@。"
           }
         }
       }
@@ -32018,6 +34168,34 @@
         }
       }
     },
+    "Log it in two taps and keep your streak" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regístralo en dos toques y mantén tu racha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consignez en deux touchers et gardez votre série"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दो टैप में लॉग करें और अपनी स्ट्रीक बनाए रखें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点两下即可记录，保持连续打卡"
+          }
+        }
+      }
+    },
     "Log it now so you don't forget later." : {
       "localizations" : {
         "es" : {
@@ -33513,6 +35691,34 @@
         }
       }
     },
+    "Lose %@ a week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajar %@ a la semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdre %@ par semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर हफ़्ते %@ घटाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周减重%@"
+          }
+        }
+      }
+    },
     "Lose %@ kg a week" : {
       "localizations" : {
         "es" : {
@@ -33537,6 +35743,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每周减重%@ kg"
+          }
+        }
+      }
+    },
+    "Lose fat" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajar grasa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdre du gras"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ैट घटाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "减脂"
+          }
+        }
+      }
+    },
+    "Lose fat, build muscle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajar grasa, ganar músculo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdre du gras, prendre du muscle"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ैट घटाएँ, मसल बनाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "减脂，增肌"
           }
         }
       }
@@ -33625,6 +35887,62 @@
         }
       }
     },
+    "Lose ~0.75 kg/week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajar ~0.75 kg/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdre ~0,75 kg/semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~0.75 kg/हफ़्ता घटाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周减重约0.75 kg"
+          }
+        }
+      }
+    },
+    "Lose ~1 kg/week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajar ~1 kg/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdre ~1 kg/semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~1 kg/हफ़्ता घटाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周减重约1 kg"
+          }
+        }
+      }
+    },
     "Lose ~1 lb/week" : {
       "localizations" : {
         "es" : {
@@ -33649,6 +35967,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每周减重约1 lb"
+          }
+        }
+      }
+    },
+    "Lose ~1.5 lb/week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajar ~1.5 lb/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdre ~1,5 lb/semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~1.5 lb/हफ़्ता घटाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周减重约1.5 lb"
+          }
+        }
+      }
+    },
+    "Lose ~2 lb/week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajar ~2 lb/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdre ~2 lb/semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~2 lb/हफ़्ता घटाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周减重约2 lb"
           }
         }
       }
@@ -33706,6 +36080,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "低热量替代品"
+          }
+        }
+      }
+    },
+    "Lower-calorie swaps at the places you already go" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones con menos calorías en los lugares a los que ya vas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des options moins caloriques aux endroits où vous allez déjà"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जहाँ आप पहले से जाते हैं, वहीं कम कैलोरी वाले विकल्प"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你常去的店里换成热量更低的选择"
           }
         }
       }
@@ -34803,6 +37205,34 @@
         }
       }
     },
+    "Meals that fit your day before you order" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comidas que caben en tu día antes de pedir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des repas qui entrent dans votre journée avant de commander"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑर्डर करने से पहले ही ऐसे खाने जो आपके दिन में फ़िट हों"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点单前就知道哪些餐适合你今天的安排"
+          }
+        }
+      }
+    },
     "Measure at the same spot each time, relaxed, in the morning if you can. Skip any site you don't want to track." : {
       "localizations" : {
         "es" : {
@@ -35056,6 +37486,34 @@
         }
       }
     },
+    "Menu change alerts" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertas de cambios en el menú"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertes de changement de menu"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेन्यू बदलाव अलर्ट"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "菜单变动提醒"
+          }
+        }
+      }
+    },
     "Menu page %lld" : {
       "localizations" : {
         "es" : {
@@ -35192,6 +37650,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "菜单已更新"
+          }
+        }
+      }
+    },
+    "Menus differ by country. Pick yours and we’ll load them." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los menús cambian según el país. Elige el tuyo y los cargamos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les menus varient selon le pays. Choisissez le vôtre et nous les chargerons."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर देश के मेन्यू अलग होते हैं। अपना देश चुनें, हम मेन्यू लोड कर देंगे।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不同国家的菜单不一样。选择你的国家，我们来加载。"
           }
         }
       }
@@ -35490,6 +37976,40 @@
         }
       }
     },
+    "Miss by that %lld times a week and it’s about **%lld calories** you never counted." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Miss by that %1$lld times a week and it’s about **%2$lld calories** you never counted."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fállale por eso %lld veces a la semana y son unas **%lld calorías** que nunca contaste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une erreur pareille %lld fois par semaine, c’est environ **%lld calories** jamais comptées."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हफ़्ते में %lld बार इतनी चूक, यानी लगभग **%lld कैलोरी** जो आपने कभी गिनी ही नहीं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周有 %lld 次猜错这么多，就有大约 **%lld 千卡**没算进去。"
+          }
+        }
+      }
+    },
     "Mist" : {
       "comment" : "Background tint name",
       "localizations" : {
@@ -35572,6 +38092,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "黑白"
+          }
+        }
+      }
+    },
+    "Monthly" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensuel"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मासिक"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按月"
           }
         }
       }
@@ -35751,6 +38299,34 @@
         }
       }
     },
+    "Most days" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casi todos los días"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presque tous les jours"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लगभग रोज़"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "几乎每天"
+          }
+        }
+      }
+    },
     "Most extra protein" : {
       "localizations" : {
         "es" : {
@@ -35859,6 +38435,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "记录最多：%@"
+          }
+        }
+      }
+    },
+    "Most people miss by 200 or more." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mayoría falla por 200 o más."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La plupart des gens se trompent de 200 ou plus."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ज़्यादातर लोग 200 या उससे ज़्यादा से चूकते हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大多数人会差 200 或更多。"
           }
         }
       }
@@ -37057,6 +39661,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "15 km 内未找到 %@。"
+          }
+        }
+      }
+    },
+    "No Even Leanrrr purchase found on this Apple Account." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró ninguna compra de Even Leanrrr en esta Cuenta de Apple."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun achat Even Leanrrr trouvé sur ce compte Apple."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस Apple अकाउंट पर Even Leanrrr की कोई ख़रीद नहीं मिली।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在这个 Apple 账户上没有找到 Even Leanrrr 购买记录。"
           }
         }
       }
@@ -39307,6 +41939,40 @@
         }
       }
     },
+    "Now %lld Cal, was %lld. Leanrrr has the new numbers." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Now %1$lld Cal, was %2$lld. Leanrrr has the new numbers."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora %1$lld Cal, antes %2$lld. Leanrrr tiene las nuevas cifras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenant %1$lld Cal, avant %2$lld. Leanrrr a les nouveaux chiffres."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अब %1$lld कैलोरी, पहले %2$lld। Leanrrr के पास नए आँकड़े हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "现在 %1$lld 千卡，原来 %2$lld。Leanrrr 已更新数据。"
+          }
+        }
+      }
+    },
     "Number of servings" : {
       "localizations" : {
         "es" : {
@@ -39643,6 +42309,34 @@
         }
       }
     },
+    "ORDER" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PEDIDO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COMMANDE"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑर्डर"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点单"
+          }
+        }
+      }
+    },
     "Oat" : {
       "comment" : "Background tint name",
       "localizations" : {
@@ -39872,6 +42566,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每周一次，获得是否调整目标的建议。"
+          }
+        }
+      }
+    },
+    "Once or twice a week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una o dos veces a la semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une ou deux fois par semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हफ़्ते में एक-दो बार"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周一两次"
           }
         }
       }
@@ -40120,6 +42842,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "漏记一天，没有中断你%lld天的连续打卡。"
+          }
+        }
+      }
+    },
+    "One payment, never renews" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un solo pago, nunca se renueva"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un seul paiement, jamais renouvelé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक बार का पेमेंट, कभी रिन्यू नहीं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一次付款，永不续订"
           }
         }
       }
@@ -41124,6 +43874,34 @@
         }
       }
     },
+    "Pay once, keep Even Leanrrr forever. No subscription, no renewals." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paga una vez y quédate con Even Leanrrr para siempre. Sin suscripción ni renovaciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payez une fois, gardez Even Leanrrr pour toujours. Pas d’abonnement, pas de renouvellement."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक बार पेमेंट करें, Even Leanrrr हमेशा के लिए आपका। न सब्सक्रिप्शन, न रिन्यूअल।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一次付款，永久拥有 Even Leanrrr。没有订阅，没有续订。"
+          }
+        }
+      }
+    },
     "Peach" : {
       "comment" : "Background tint name",
       "localizations" : {
@@ -41619,6 +44397,62 @@
         }
       }
     },
+    "Pick any that sound like you." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige las que vayan contigo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez ce qui vous ressemble."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जो आप पर लागू हों, उन्हें चुनें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选出符合你情况的项。"
+          }
+        }
+      }
+    },
+    "Pick one, or both if you’re losing fat and building muscle." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una, o ambas si estás bajando grasa y ganando músculo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez-en un, ou les deux si vous perdez du gras tout en prenant du muscle."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक चुनें, या दोनों अगर आप फ़ैट घटा रहे हैं और साथ में मसल बना रहे हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选一项；如果你在减脂的同时增肌，可以两项都选。"
+          }
+        }
+      }
+    },
     "Pin to top" : {
       "localizations" : {
         "es" : {
@@ -41881,6 +44715,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@的计划"
+          }
+        }
+      }
+    },
+    "Plan tomorrow tonight, tick it off later" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planea mañana desde hoy en la noche y márcalo después"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifiez demain dès ce soir, cochez plus tard"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कल का प्लान आज रात बनाएँ, बाद में टिक करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今晚就计划明天，之后再打勾"
           }
         }
       }
@@ -42433,6 +45295,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "价格不可用"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्राइवेसी"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐私"
           }
         }
       }
@@ -43578,6 +46468,34 @@
         }
       }
     },
+    "Quick test" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prueba rápida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Petit test"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "छोटा-सा टेस्ट"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小测试"
+          }
+        }
+      }
+    },
     "Quiet grey with the classic macro colours" : {
       "comment" : "Colour pack description",
       "localizations" : {
@@ -44057,6 +46975,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已就绪：你的目标仍然合适"
+          }
+        }
+      }
+    },
+    "Real" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Real"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réel"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "असली"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实际"
+          }
+        }
+      }
+    },
+    "Real menu numbers, no more guessing" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cifras reales de los menús, sin adivinar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les vrais chiffres des menus, fini les devinettes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेन्यू के असली आँकड़े, अब अंदाज़ा नहीं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "真实的菜单数据，不用再猜"
           }
         }
       }
@@ -44561,6 +47535,34 @@
         }
       }
     },
+    "Redeem code" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canjear código"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser un code"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड रिडीम करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兑换代码"
+          }
+        }
+      }
+    },
     "Regular" : {
       "comment" : "Portion size",
       "localizations" : {
@@ -44982,6 +47984,62 @@
         }
       }
     },
+    "Renews monthly" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se renueva cada mes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renouvellement mensuel"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर महीने रिन्यू"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按月续订"
+          }
+        }
+      }
+    },
+    "Renews weekly" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se renueva cada semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renouvellement hebdomadaire"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर हफ़्ते रिन्यू"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按周续订"
+          }
+        }
+      }
+    },
     "Reply bar" : {
       "localizations" : {
         "es" : {
@@ -45293,6 +48351,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "餐厅"
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिस्टोर करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复"
           }
         }
       }
@@ -46021,6 +49107,34 @@
         }
       }
     },
+    "Save what you log, and bring in weight and active energy." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda lo que registras y trae tu peso y tu energía activa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrez ce que vous consignez, et importez votre poids et votre énergie active."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जो लॉग करें उसे सेव करें, और वज़न व एक्टिव एनर्जी लाएँ।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存你记录的内容，并导入体重和活动能量。"
+          }
+        }
+      }
+    },
     "Save with these figures" : {
       "localizations" : {
         "es" : {
@@ -46633,6 +49747,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "扫描其他商品"
+          }
+        }
+      }
+    },
+    "Scan any menu when you’re out with friends" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanea cualquier menú cuando sales con amigos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scannez n’importe quel menu quand vous sortez entre amis"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दोस्तों के साथ बाहर हों तो कोई भी मेन्यू स्कैन करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "和朋友外出时扫描任何菜单"
           }
         }
       }
@@ -49474,6 +52616,34 @@
         }
       }
     },
+    "Smart extras" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extras inteligentes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extras intelligents"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्मार्ट एक्स्ट्रा"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "智能附加功能"
+          }
+        }
+      }
+    },
     "Smarter swaps" : {
       "localizations" : {
         "es" : {
@@ -49956,6 +53126,34 @@
         }
       }
     },
+    "Sometimes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A veces"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parfois"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कभी-कभी"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有时"
+          }
+        }
+      }
+    },
     "Sort" : {
       "localizations" : {
         "es" : {
@@ -50378,6 +53576,62 @@
         }
       }
     },
+    "Start my free week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar mi semana gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer ma semaine gratuite"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरा फ़्री हफ़्ता शुरू करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始免费试用一周"
+          }
+        }
+      }
+    },
+    "Start my plan" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar mi plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer mon plan"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरा प्लान शुरू करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始我的计划"
+          }
+        }
+      }
+    },
     "Start the day on the board" : {
       "localizations" : {
         "es" : {
@@ -50490,6 +53744,34 @@
         }
       }
     },
+    "Stay on track." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantente en camino."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restez sur la bonne voie."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ट्रैक पर रहें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持在正轨上。"
+          }
+        }
+      }
+    },
     "Stay topped up" : {
       "localizations" : {
         "es" : {
@@ -50514,6 +53796,68 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保持水分充足"
+          }
+        }
+      }
+    },
+    "Stay where I am" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quedarme como estoy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rester où j’en suis"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जैसा हूँ वैसा रहूँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "维持现状"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Step %1$lld of %2$lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paso %1$lld de %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape %1$lld sur %2$lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्टेप %1$lld / %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld 步，共 %2$lld 步"
           }
         }
       }
@@ -50838,6 +54182,34 @@
         }
       }
     },
+    "Subscribe" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscribirme"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S’abonner"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सब्सक्राइब करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "订阅"
+          }
+        }
+      }
+    },
     "Sugars" : {
       "localizations" : {
         "es" : {
@@ -50918,6 +54290,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "提个建议"
+          }
+        }
+      }
+    },
+    "Suggested" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugerido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggéré"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुझाया गया"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推荐"
           }
         }
       }
@@ -51373,6 +54773,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在训练日、休息日或其他日期类型之间切换。过去的日子保留记录时的目标快照。留空的项不追踪。"
+          }
+        }
+      }
+    },
+    "Switch to local menus when you're overseas, and back again when you're home." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch to local menus when you're abroad, and back again when you're home."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia a los menús locales cuando estés en el extranjero y regresa a los tuyos al volver a casa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passez aux menus locaux à l’étranger, puis revenez aux vôtres à votre retour."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विदेश में हों तो वहाँ के मेन्यू पर जाएँ, और घर लौटने पर फिर अपने मेन्यू पर।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在国外时切换到当地菜单，回国后再切换回来。"
           }
         }
       }
@@ -52008,6 +55442,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "外卖转盘"
+          }
+        }
+      }
+    },
+    "Takeaway, drive-thru, delivery, the work café. It all counts." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takeout, drive-thru, delivery, the work café. It all counts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comida para llevar, autoservicio, entregas, la cafetería del trabajo. Todo cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plats à emporter, service au volant, livraison, le café du bureau. Tout compte."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टेकअवे, ड्राइव-थ्रू, डिलीवरी, ऑफ़िस का कैफ़े। सब गिना जाता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外卖、得来速、外送、公司咖啡馆。全都算数。"
           }
         }
       }
@@ -52830,6 +56298,34 @@
         }
       }
     },
+    "Targets set. Change them" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metas listas. Cambiarlas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objectifs définis. Les modifier"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टारगेट सेट हैं। बदलें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目标已设置。修改"
+          }
+        }
+      }
+    },
     "Targets updated" : {
       "localizations" : {
         "es" : {
@@ -52917,6 +56413,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "水鸭色"
+          }
+        }
+      }
+    },
+    "Terms" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Términos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शर्तें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "条款"
           }
         }
       }
@@ -53443,6 +56967,34 @@
         }
       }
     },
+    "That’s fast, and best if you have a fair bit to lose." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es rápido, y mejor si tienes bastante que bajar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est rapide, et mieux si vous avez pas mal de poids à perdre."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह तेज़ है, और तभी ठीक है जब आपको काफ़ी वज़न घटाना हो।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这很快，比较适合需要减不少体重的人。"
+          }
+        }
+      }
+    },
     "The 10 itself is Leanrrr's own rule of thumb, set at twice the EU's high protein mark." : {
       "localizations" : {
         "es" : {
@@ -53467,6 +57019,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "10 分这个标准是 Leanrrr 自己的经验法则，定为欧盟“高蛋白”门槛的两倍。"
+          }
+        }
+      }
+    },
+    "The App Store isn’t answering right now. Check your connection and try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El App Store no responde ahora. Revisa tu conexión e inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’App Store ne répond pas pour le moment. Vérifiez votre connexion et réessayez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store अभी जवाब नहीं दे रहा। अपना कनेक्शन देखें और फिर कोशिश करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store 现在没有响应。请检查网络连接后重试。"
           }
         }
       }
@@ -53835,6 +57415,34 @@
         }
       }
     },
+    "The highest-protein order at every chain" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El pedido con más proteína de cada cadena"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La commande la plus riche en protéines de chaque chaîne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर चेन का सबसे ज़्यादा प्रोटीन वाला ऑर्डर"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每家连锁店蛋白质最高的点单"
+          }
+        }
+      }
+    },
     "The numbers are wrong" : {
       "localizations" : {
         "es" : {
@@ -54157,6 +57765,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这些是活动热量，即你走动和锻炼时消耗的能量，不包括身体静息时消耗的热量。"
+          }
+        }
+      }
+    },
+    "These come with Even Leanrrr." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vienen con Even Leanrrr."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclus avec Even Leanrrr."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ये Even Leanrrr के साथ मिलते हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这些功能随 Even Leanrrr 提供。"
           }
         }
       }
@@ -54526,6 +58162,34 @@
         }
       }
     },
+    "Three to five times" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De tres a cinco veces"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trois à cinq fois"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तीन से पाँच बार"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三到五次"
+          }
+        }
+      }
+    },
     "Tick a meal when you've eaten it to log it." : {
       "localizations" : {
         "en-US" : {
@@ -54736,6 +58400,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "还差"
+          }
+        }
+      }
+    },
+    "To stop it, cancel in Settings › Apple Account › Subscriptions before then." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para detenerlo, cancela antes en Ajustes › Cuenta de Apple › Suscripciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour l’arrêter, annulez avant dans Réglages › compte Apple › Abonnements."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोकने के लिए, उससे पहले सेटिंग्स › Apple अकाउंट › सब्सक्रिप्शन में रद्द करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如需停止，请在此之前前往“设置” › Apple 账户 › 订阅中取消。"
           }
         }
       }
@@ -55370,6 +59062,34 @@
         }
       }
     },
+    "Travel mode" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo viaje"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode voyage"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ट्रैवल मोड"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行模式"
+          }
+        }
+      }
+    },
     "Tree nuts" : {
       "localizations" : {
         "es" : {
@@ -55590,6 +59310,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "试一试"
+          }
+        }
+      }
+    },
+    "Try it free for a week." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pruébalo gratis una semana."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essayez-le gratuitement pendant une semaine."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक हफ़्ता फ़्री आज़माएँ।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费试用一周。"
           }
         }
       }
@@ -55954,6 +59702,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "另外两个小组件"
+          }
+        }
+      }
+    },
+    "Two quick things." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dos cosas rápidas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deux petites choses."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दो छोटी बातें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "两件小事。"
           }
         }
       }
@@ -56442,6 +60218,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "单位"
+          }
+        }
+      }
+    },
+    "Unlock Even Leanrrr." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquea Even Leanrrr."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquez Even Leanrrr."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even Leanrrr अनलॉक करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁 Even Leanrrr。"
           }
         }
       }
@@ -57387,6 +61191,34 @@
         }
       }
     },
+    "Uses your age, height, weight and activity. Optional." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa tu edad, estatura, peso y actividad. Opcional."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilise votre âge, votre taille, votre poids et votre activité. Facultatif."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी उम्र, लंबाई, वज़न और एक्टिविटी का इस्तेमाल करता है। वैकल्पिक।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会用到你的年龄、身高、体重和活动量。可选。"
+          }
+        }
+      }
+    },
     "Vegan" : {
       "localizations" : {
         "es" : {
@@ -57664,6 +61496,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "鲜艳"
+          }
+        }
+      }
+    },
+    "WHAT EVEN LEANRRR ADDS" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LO QUE AGREGA EVEN LEANRRR"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CE QU’EVEN LEANRRR AJOUTE"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EVEN LEANRRR में क्या जुड़ता है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EVEN LEANRRR 新增的功能"
           }
         }
       }
@@ -58174,6 +62034,34 @@
         }
       }
     },
+    "We send you a reminder that the trial is ending." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te enviamos un recordatorio de que la prueba está por terminar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous vous envoyons un rappel que l’essai se termine."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हम आपको याद दिलाएँगे कि ट्रायल ख़त्म होने वाला है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我们会提醒你试用即将结束。"
+          }
+        }
+      }
+    },
     "Weekends average %@ Cal less than weekdays." : {
       "localizations" : {
         "es" : {
@@ -58230,6 +62118,34 @@
         }
       }
     },
+    "Weekly" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semanal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hebdomadaire"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साप्ताहिक"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按周"
+          }
+        }
+      }
+    },
     "Weekly check-in" : {
       "localizations" : {
         "es" : {
@@ -58282,6 +62198,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每周回顾"
+          }
+        }
+      }
+    },
+    "Weekly review of how you went" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumen semanal de cómo te fue"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un résumé de votre semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हफ़्ते का रिव्यू कि आपका हफ़्ता कैसा रहा"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周回顾你的表现"
           }
         }
       }
@@ -58516,6 +62460,34 @@
         }
       }
     },
+    "Welcome home. Back to %@ menus." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenido a casa. De vuelta a los menús de %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bon retour! Les menus pour %@ sont de retour."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "घर में स्वागत है। फिर से %@ के मेन्यू।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "欢迎回家。已切换回%@菜单。"
+          }
+        }
+      }
+    },
     "What Fits" : {
       "localizations" : {
         "es" : {
@@ -58624,6 +62596,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "符合条件"
+          }
+        }
+      }
+    },
+    "What gets in the way?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué te lo complica?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qu’est-ce qui vous freine?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्या रुकावट बनता है?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "什么在拖你后腿？"
           }
         }
       }
@@ -59082,6 +63082,34 @@
         }
       }
     },
+    "What’s the goal?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cuál es la meta?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quel est l’objectif?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लक्ष्य क्या है?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的目标是什么？"
+          }
+        }
+      }
+    },
     "Wheat" : {
       "localizations" : {
         "es" : {
@@ -59262,6 +63290,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你上次喝水是什么时候？点一下即可记录。"
+          }
+        }
+      }
+    },
+    "Where do you eat?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Dónde comes?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Où mangez-vous?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप कहाँ खाते हैं?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你在哪里吃饭？"
           }
         }
       }
@@ -59574,6 +63630,34 @@
         }
       }
     },
+    "Within 50. Nice." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A menos de 50. Bien."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À 50 près. Bravo."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50 के अंदर। बढ़िया।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相差 50 以内。厉害。"
+          }
+        }
+      }
+    },
     "Without %@" : {
       "comment" : "A food with another food taken off",
       "localizations" : {
@@ -59655,6 +63739,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新计算"
+          }
+        }
+      }
+    },
+    "Work out my calorie target" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcular mi meta de calorías"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculer mon objectif calorique"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरा कैलोरी टारगेट निकालें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "算出我的热量目标"
           }
         }
       }
@@ -59843,6 +63955,62 @@
         }
       }
     },
+    "YOUR GUESS" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TU ESTIMACIÓN"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VOTRE ESTIMATION"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका अंदाज़ा"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的猜测"
+          }
+        }
+      }
+    },
+    "Yearly" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuel"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सालाना"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按年"
+          }
+        }
+      }
+    },
     "Yesterday" : {
       "localizations" : {
         "es" : {
@@ -59895,6 +64063,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "昨天的%@"
+          }
+        }
+      }
+    },
+    "You" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tú"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你"
           }
         }
       }
@@ -60857,6 +65053,34 @@
         }
       }
     },
+    "Your calorie target moves each week to keep you on pace, from your log and weigh-ins." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu meta de calorías se ajusta cada semana para mantener tu ritmo, según tu registro y tus pesajes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre objectif calorique s’ajuste chaque semaine pour garder votre rythme, d’après votre journal et vos pesées."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके लॉग और वज़न के आधार पर, आपकी रफ़्तार बनाए रखने के लिए कैलोरी टारगेट हर हफ़्ते बदलता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "根据你的记录和称重，每周调整热量目标，帮你保持节奏。"
+          }
+        }
+      }
+    },
     "Your combined guesses were above the menu total, so you’d have counted more calories than the meals contain. Checking the numbers avoids that." : {
       "localizations" : {
         "es" : {
@@ -61077,6 +65301,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的食物"
+          }
+        }
+      }
+    },
+    "Your free week ends in 2 days" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu semana gratis termina en 2 días"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre semaine gratuite se termine dans 2 jours"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका फ़्री हफ़्ता 2 दिन में ख़त्म होगा"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的免费一周还剩 2 天"
           }
         }
       }
@@ -61805,6 +66057,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的选择"
+          }
+        }
+      }
+    },
+    "Your plan is ready." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu plan está listo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre plan est prêt."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका प्लान तैयार है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的计划准备好了。"
           }
         }
       }
@@ -62573,6 +66853,90 @@
         }
       }
     },
+    "Yours for good." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuyo para siempre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À vous pour de bon."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हमेशा के लिए आपका।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "永久属于你。"
+          }
+        }
+      }
+    },
+    "You’re charged %@ unless you cancel before." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se te cobra %@ a menos que canceles antes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous payez %@ sauf si vous annulez avant."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगर आप पहले रद्द नहीं करते, तो %@ चार्ज होगा।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "除非你在此之前取消，否则将扣费 %@。"
+          }
+        }
+      }
+    },
+    "You’re in %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estás en %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous êtes ici : %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप %@ में हैं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你在%@"
+          }
+        }
+      }
+    },
     "a %@ code" : {
       "comment" : "A gym's offer code, e.g. a Sunshine Fitness code",
       "localizations" : {
@@ -62598,6 +66962,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 代码"
+          }
+        }
+      }
+    },
+    "a week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a la semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "par semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रति हफ़्ता"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周"
           }
         }
       }
@@ -62818,6 +67210,34 @@
         }
       }
     },
+    "carbs" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "carbohidratos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "glucides"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कार्ब्स"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "碳水"
+          }
+        }
+      }
+    },
     "cm" : {
       "localizations" : {
         "es" : {
@@ -62956,6 +67376,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "与菜单合计的差距"
+          }
+        }
+      }
+    },
+    "fat" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "grasa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lipides"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ैट"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "脂肪"
           }
         }
       }
@@ -63595,6 +68043,34 @@
         }
       }
     },
+    "month" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mois"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "महीना"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月"
+          }
+        }
+      }
+    },
     "more than you guessed" : {
       "localizations" : {
         "es" : {
@@ -63760,6 +68236,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "其他肉类"
+          }
+        }
+      }
+    },
+    "protein" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "proteína"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "protéines"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोटीन"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蛋白质"
           }
         }
       }
@@ -63981,6 +68485,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "趋势%@ kg"
+          }
+        }
+      }
+    },
+    "week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हफ़्ता"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "周"
+          }
+        }
+      }
+    },
+    "year" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "año"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "an"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साल"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "年"
           }
         }
       }
