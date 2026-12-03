@@ -119,3 +119,35 @@ enum PartnerPacks {
         defaults.set(packs.sorted(), forKey: cacheKey)
     }
 }
+
+/// The reminder that a free trial is about to turn into a paid plan, sent on day 5 of the week-long trial: two days before
+/// it ends, so there's still more than the 24 hours Apple needs to cancel without being charged. The paywall promises it.
+/// Kept free of StoreKit and UserNotifications so the timing and wording can be checked on their own.
+enum TrialReminder {
+    /// One booked at a time; booking again replaces it. Outside MealReminders' "reminder." prefix, which clears its own.
+    static let id = "trial.ending"
+    static let daysBefore = 2
+    /// Morning, not the middle of the night when the trial happened to start late.
+    static let hour = 10
+
+    /// When to send it, or nil when there's nothing to remind about: not in a trial, already set not to renew,
+    /// Lifetime, or too late to be useful.
+    static func fireDate(for entitlement: PremiumAccess.Entitlement?, now: Date, calendar: Calendar = .current) -> Date? {
+        guard let entitlement, entitlement.trial == true, entitlement.renews != false,
+              entitlement.productID != PremiumAccess.lifetime, let ends = entitlement.expires,
+              let day = calendar.date(byAdding: .day, value: -daysBefore, to: ends),
+              let fire = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: day),
+              fire > now, fire < ends else { return nil }
+        return fire
+    }
+
+    static let title = String(localized: "Your free week ends in 2 days")
+
+    /// "Even Leanrrr renews at A$35.00/year on 10 Dec. …". The price is left out when the App Store didn't answer.
+    static func body(price: String?, ends: Date) -> String {
+        let date = ends.formatted(.dateTime.day().month(.abbreviated))
+        let renews = price.map { String(localized: "Even Leanrrr renews at \($0) on \(date).") }
+            ?? String(localized: "Even Leanrrr renews on \(date).")
+        return renews + " " + String(localized: "To stop it, cancel in Settings › Apple Account › Subscriptions before then.")
+    }
+}

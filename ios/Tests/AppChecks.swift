@@ -1653,6 +1653,89 @@ import UniformTypeIdentifiers
         assert(PremiumAccess.statusText(.init(productID: PremiumAccess.yearly, expires: soon, renews: true, trial: true)).hasPrefix("Free trial ends "))
         assert(PremiumAccess.statusText(.init(productID: PremiumAccess.yearly, expires: soon, renews: false, trial: true)) .hasSuffix(soon.formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "en_AU")))))
 
+        // Trial reminder: day 5 of a week-long trial at 10 am, two days before it ends, and only while it will turn into a paid plan.
+        var trialCalendar = Calendar(identifier: .gregorian)
+        trialCalendar.timeZone = TimeZone(identifier: "Australia/Melbourne")!
+        let trialStart = trialCalendar.date(from: DateComponents(year: 2026, month: 12, day: 3, hour: 23, minute: 30))!
+        let trialEnds = trialCalendar.date(byAdding: .day, value: 7, to: trialStart)!
+        let trialEntitlement = PremiumAccess.Entitlement(productID: PremiumAccess.yearly, expires: trialEnds, renews: true, trial: true)
+        let trialFire = TrialReminder.fireDate(for: trialEntitlement, now: trialStart, calendar: trialCalendar)!
+        let fireParts = trialCalendar.dateComponents([.day, .hour, .minute], from: trialFire)
+        assert(fireParts.day == 8 && fireParts.hour == 10 && fireParts.minute == 0, "\(fireParts)")   // started 3 Dec late, reminded 8 Dec 10 am
+        assert(trialEnds.timeIntervalSince(trialFire) > 24 * 3600)   // still time to cancel before Apple's 24-hour cutoff
+        // Renewal unknown still reminds; set not to renew, not a trial, Lifetime, no end date, or already past: no reminder.
+        assert(TrialReminder.fireDate(for: .init(productID: PremiumAccess.weekly, expires: trialEnds, renews: nil, trial: true), now: trialStart, calendar: trialCalendar) != nil)
+        assert(TrialReminder.fireDate(for: .init(productID: PremiumAccess.yearly, expires: trialEnds, renews: false, trial: true), now: trialStart, calendar: trialCalendar) == nil)
+        assert(TrialReminder.fireDate(for: .init(productID: PremiumAccess.yearly, expires: trialEnds, renews: true, trial: false), now: trialStart, calendar: trialCalendar) == nil)
+        assert(TrialReminder.fireDate(for: .init(productID: PremiumAccess.yearly, expires: trialEnds, renews: true, trial: nil), now: trialStart, calendar: trialCalendar) == nil)
+        assert(TrialReminder.fireDate(for: .init(productID: PremiumAccess.lifetime, expires: trialEnds, renews: true, trial: true), now: trialStart, calendar: trialCalendar) == nil)
+        assert(TrialReminder.fireDate(for: .init(productID: PremiumAccess.yearly, expires: nil, renews: true, trial: true), now: trialStart, calendar: trialCalendar) == nil)
+        assert(TrialReminder.fireDate(for: trialEntitlement, now: trialFire.addingTimeInterval(60), calendar: trialCalendar) == nil)
+        assert(TrialReminder.fireDate(for: nil, now: trialStart, calendar: trialCalendar) == nil)
+        // The wording names the price when the App Store gave one, and how to cancel either way.
+        let withPrice = TrialReminder.body(price: "A$35.00/year", ends: trialEnds)
+        assert(withPrice.contains("A$35.00/year") && withPrice.contains("cancel"), withPrice)
+        assert(!TrialReminder.body(price: nil, ends: trialEnds).contains(" at ") && TrialReminder.body(price: nil, ends: trialEnds).contains("cancel"))
+        assert(!TrialReminder.id.hasPrefix("reminder."))   // MealReminders clears everything under "reminder."
+
+        // Adaptive targets: weekly, toward maintenance plus the pace, at most 150 Cal a step, small gaps left alone.
+        assert(AdaptiveTargets.isDue(lastCheck: nil, now: trialStart))
+        assert(!AdaptiveTargets.isDue(lastCheck: trialStart.addingTimeInterval(-6 * 86400), now: trialStart))
+        assert(AdaptiveTargets.isDue(lastCheck: trialStart.addingTimeInterval(-7 * 86400), now: trialStart))
+        assert(AdaptiveTargets.proposal(current: 2200, maintenance: 2600, adjustment: -550) == 2050)   // goal 2050, one step
+        assert(AdaptiveTargets.proposal(current: 1800, maintenance: 2600, adjustment: -550) == 1950)   // capped at +150
+        assert(AdaptiveTargets.proposal(current: 2400, maintenance: 2600, adjustment: -550) == 2250)   // capped at -150
+        assert(AdaptiveTargets.proposal(current: 2070, maintenance: 2600, adjustment: -550) == nil)    // within 50
+        assert(AdaptiveTargets.proposal(current: 1230, maintenance: 1800, adjustment: -1100) == nil)   // never under 1,200
+        assert(AdaptiveTargets.proposal(current: 1300, maintenance: 1800, adjustment: -1100) == 1200)
+        assert(AdaptiveTargets.proposal(current: 2000, maintenance: .nan, adjustment: 0) == nil)
+        // The calculator's Goal wins; otherwise a saved pace; otherwise the gap a hand-set target already has.
+        assert(AdaptiveTargets.pace(calculator: -550, saved: -300, current: 1800, maintenance: 2300) == (-550, false))
+        assert(AdaptiveTargets.pace(calculator: nil, saved: -300, current: 1800, maintenance: 2300) == (-300, false))
+        assert(AdaptiveTargets.pace(calculator: nil, saved: nil, current: 1800, maintenance: 2310) == (-500, true))
+        assert(AdaptiveTargets.pace(calculator: nil, saved: nil, current: 1000, maintenance: 3000) == (-1100, true))  // capped at 1 kg a week
+        // A hand-set 1,800 against 2,300 maintenance stays put instead of climbing to maintenance.
+        assert(AdaptiveTargets.proposal(current: 1800, maintenance: 2300, adjustment: -500) == nil)
+        // The calorie floor: deficits stop at 1,200, maintenance and surpluses are left alone.
+        assert(CalorieFloor.target(maintenance: 1584, adjustment: -1100) == 1200)
+        assert(CalorieFloor.holds(maintenance: 1584, adjustment: -1100))
+        assert(CalorieFloor.target(maintenance: 2600, adjustment: -1100) == 1500)
+        assert(!CalorieFloor.holds(maintenance: 2600, adjustment: -1100))
+        assert(CalorieFloor.target(maintenance: 1100, adjustment: -275) == 1100)   // already under: not raised
+        assert(CalorieFloor.target(maintenance: 1100, adjustment: 0) == 1100)
+        assert(CalorieFloor.target(maintenance: 1500, adjustment: 550) == 2050)
+        let adapted = AdaptiveTargets.values(["cal": 2200, "p": 150, "c": 250, "f": 60], calories: 2000)
+        assert(adapted == ["cal": 2000, "p": 150, "c": 200, "f": 60], "\(adapted)")   // carbs take the 200 Cal
+        assert(AdaptiveTargets.values(["cal": 2200, "p": 150], calories: 2000) == ["cal": 2000, "p": 150])
+
+        // Menu change alerts: pinned or saved foods that changed by 20 Cal / 3 g protein or left the menu; others ignored.
+        let alertWrap = Food(id: "kfc:wrap", chain: "kfc", name: "Twister", kj: 1500, cal: 400, p: 20)
+        let alertBurger = Food(id: "kfc:burger", chain: "kfc", name: "Zinger", kj: 2000, cal: 500, p: 30)
+        let alertChips = Food(id: "kfc:chips", chain: "kfc", name: "Chips", kj: 1200, cal: 300, p: 4)
+        let oldMenu = MenuCatalog(chains: [], foods: [alertWrap, alertBurger, alertChips])
+        var alertWrapNow = alertWrap; alertWrapNow.cal = 450
+        var alertChipsNow = alertChips; alertChipsNow.cal = 310   // under the threshold
+        let newMenu = MenuCatalog(chains: [], foods: [alertWrapNow, alertChipsNow])
+        let own = Food(id: "mine-9", name: "My shake", kj: 800, cal: 190, p: 30)
+        let menuChanges = MenuChangeAlerts.changes(watched: [alertWrap, alertBurger, alertChips, own, alertWrap], old: oldMenu, new: newMenu)
+        assert(menuChanges == [MenuChangeAlerts.Change(name: "Twister", kind: .changed(oldCal: 400, newCal: 450)), MenuChangeAlerts.Change(name: "Zinger", kind: .removed)], "\(menuChanges)")
+        assert(MenuChangeAlerts.message([])  == nil)
+        assert(MenuChangeAlerts.message([menuChanges[1]])!.title.contains("Zinger"))
+        assert(MenuChangeAlerts.message([menuChanges[0]])!.body.contains("450"))
+        assert(MenuChangeAlerts.message(menuChanges)!.title.hasPrefix("2 "))
+
+        // Travel mode: switch on arriving somewhere with menus, back on getting home, and never on a repeat sighting.
+        assert(TravelMode.action(current: .australia, country: "NZ", lastCountry: "AU", home: nil) == .switchTo(.newZealand))
+        assert(TravelMode.action(current: .newZealand, country: "NZ", lastCountry: "NZ", home: .australia) == .none)
+        assert(TravelMode.action(current: .newZealand, country: "au", lastCountry: "NZ", home: .australia) == .returnHome(.australia))
+        assert(TravelMode.action(current: .australia, country: "FR", lastCountry: "AU", home: nil) == .none)     // no French menus
+        assert(TravelMode.action(current: .unitedStates, country: "AU", lastCountry: "AU", home: nil) == .none)  // browsing US menus from home
+        assert(TravelMode.action(current: .australia, country: nil, lastCountry: nil, home: nil) == .none)
+        // First check after switching travel mode on: in the phone's own country, hand-picked menus stay.
+        assert(TravelMode.action(current: .unitedStates, country: "AU", lastCountry: nil, home: nil, deviceCountry: "AU") == .none)
+        // ...but switching it on while already overseas does switch.
+        assert(TravelMode.action(current: .australia, country: "NZ", lastCountry: nil, home: nil, deviceCountry: "AU") == .switchTo(.newZealand))
+
         // "Log banana in Leanr": an exact name wins alone, an amount in grams uses the serving weight, bad amounts are refused.
         let spokenNames = Dictionary(everydayStore.catalog.chains.map { ($0.id, $0.name) }) { a, _ in a }.merging([Food.everyday: "Everyday foods"]) { a, _ in a }
         let spokenBanana = Assistant.spokenMatches(everydayStore.foods, query: "banana", chainNames: spokenNames)

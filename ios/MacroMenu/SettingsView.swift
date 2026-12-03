@@ -18,6 +18,9 @@ struct SettingsView: View {
     @AppStorage(TodaySuggestions.storageKey) private var suggestFoods = true
     @AppStorage(LiveDay.storageKey) private var liveDay = false
     @AppStorage(FeatureTips.enabledKey) private var featureTips = true
+    @AppStorage(AdaptiveTargets.onKey) private var adaptiveTargets = false
+    @AppStorage(MenuChangeAlerts.onKey) private var menuAlerts = true
+    @AppStorage(TravelMode.onKey) private var travelMode = false
     @AppStorage(AppAccent.storageKey) private var accentRaw = AppAccent.standard.rawValue
     /// Bumped a moment after the accent changes, once this sheet's own tint has caught up, to rebuild its menu pickers.
     @State private var pickerRefresh = 0
@@ -199,6 +202,27 @@ struct SettingsView: View {
                 Toggle(isOn: $featureTips) { Label("Show tips for features I haven't tried", systemImage: "sparkles") }
                 NavigationLink { MacroColourSettings() } label: { Label("Target colours", systemImage: "paintpalette") }
                 NavigationLink { ReminderSettings() } label: { Label("Reminders", systemImage: "bell") }
+            }
+            Section {
+                Toggle(isOn: $adaptiveTargets) { Label("Adaptive targets", systemImage: "arrow.triangle.2.circlepath") }
+                    .disabled(!Premium.isUnlocked)
+                    .onChange(of: adaptiveTargets) {
+                        // Switched on again later, a hand-set target's pace is taken afresh from the target at the time.
+                        if adaptiveTargets { AppServices.checkAdaptiveTargets() } else { UserDefaults.standard.removeObject(forKey: AdaptiveTargets.paceKey) }
+                    }
+                if adaptiveTargets, let change = UserDefaults.standard.string(forKey: AdaptiveTargets.lastChangeKey) {
+                    LabeledContent("Last change", value: change)
+                }
+                Toggle(isOn: $menuAlerts) { Label("Menu change alerts", systemImage: "bell.badge") }
+                    .disabled(!Premium.isUnlocked)
+                    .onChange(of: menuAlerts) { if menuAlerts { Task { _ = await MealReminders.requestPermission() } } }
+                Toggle(isOn: $travelMode) { Label("Travel mode", systemImage: "airplane") }
+                    .disabled(!Premium.isUnlocked)
+                    // Looked at afresh, so the country you're in now counts on the next check.
+                    .onChange(of: travelMode) { UserDefaults.standard.removeObject(forKey: TravelMode.lastCountryKey) }
+                if !Premium.isUnlocked { PremiumPromptRow(message: String(localized: "These come with Even Leanrrr.")) }
+            } header: { Text("Smart extras") } footer: {
+                Text("Adaptive targets moves your calorie target once a week toward what your log and weigh-ins say you burn, plus the pace you chose in Calculate my macros (or, if you set your target yourself, the gap it already has), by up to 150 Cal at a time, and never below 1,200 Cal. It starts once there are 10 logged days and two weeks of weigh-ins. Menu change alerts tell you when a pinned food or an item in a saved meal changes or leaves the menu. Travel mode switches to the menus of the country you’re in, using your location while Leanrrr is open, and switches back when you’re home.")
             }
             Section {
                 Toggle(isOn: $liveDay) { Label("Calories on the Lock Screen", systemImage: "lock.iphone") }

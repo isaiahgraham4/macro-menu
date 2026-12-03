@@ -13,6 +13,9 @@ enum PremiumFeatures {
         ("chart.bar.fill", String(localized: "Macro colours"), String(localized: "Pick any colour for protein, carbs and fat, in the app and widgets.")),
         ("square.grid.2x2", String(localized: "Two more widgets"), String(localized: "Calories & macros, and All targets.")),
         ("bell.badge", String(localized: "Meal and water reminders"), String(localized: "Choose which meals remind you, and when, pick when your weekly review arrives, and get nudged to drink water.")),
+        ("arrow.triangle.2.circlepath", String(localized: "Adaptive targets"), String(localized: "Your calorie target moves each week to keep you on pace, from your log and weigh-ins.")),
+        ("exclamationmark.bubble", String(localized: "Menu change alerts"), String(localized: "Hear when a food you've pinned or saved changes or leaves the menu.")),
+        ("airplane", String(localized: "Travel mode"), String(localized: "Switch to local menus when you're overseas, and back again when you're home.")),
     ]
 }
 

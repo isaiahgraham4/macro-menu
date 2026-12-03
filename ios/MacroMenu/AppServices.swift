@@ -90,7 +90,10 @@ import UserNotifications
             for dataset in onlineDatasets {
                 guard let current = store.foodsInUse(dataset) else { continue }
                 if let newer = await MenuUpdates.check(dataset, current: current, force: force),
-                   let latest = store.foodsInUse(dataset), MenuUpdates.acceptable(newer, over: latest) { use(newer, for: dataset) }
+                   let latest = store.foodsInUse(dataset), MenuUpdates.acceptable(newer, over: latest) {
+                    await alertMenuChanges(old: latest, new: newer)
+                    use(newer, for: dataset)
+                }
             }
         }
         menuCheck = check
@@ -98,6 +101,49 @@ import UserNotifications
         menuCheck = nil
     }
     private static var menuCheck: Task<Void, Never>?
+
+    /// The foods someone cares about enough to hear when they change: pinned foods and the items in saved meals.
+    static var watchedFoods: [Food] { store.pinnedFoods + store.data.meals.flatMap { $0.items.map(\.food) } }
+
+    /// Even Leanrrr: a notification when a pinned food or saved-meal item changed or left the menu in this update.
+    private static func alertMenuChanges(old: MenuCatalog, new: MenuCatalog) async {
+        guard Premium.isUnlocked, UserDefaults.standard.object(forKey: MenuChangeAlerts.onKey) as? Bool ?? true,
+              let message = MenuChangeAlerts.message(MenuChangeAlerts.changes(watched: watchedFoods, old: old, new: new)) else { return }
+        let center = UNUserNotificationCenter.current()
+        guard ![.denied, .notDetermined].contains(await center.notificationSettings().authorizationStatus) else {
+            store.notice = message.title   // no notifications allowed: say it in the app instead
+            return
+        }
+        let content = UNMutableNotificationContent()
+        content.title = message.title
+        content.body = message.body
+        content.sound = .default
+        try? await center.add(UNNotificationRequest(identifier: MenuChangeAlerts.idPrefix + (new.revision ?? UUID().uuidString),
+                                                    content: content, trigger: nil))
+    }
+
+    /// Even Leanrrr: once a week, moves the calorie target toward measured maintenance plus the chosen pace.
+    /// Waits until there's enough logging and weigh-ins to measure maintenance; does nothing while it's off.
+    static func checkAdaptiveTargets(now: Date = Date()) {
+        let defaults = UserDefaults.standard
+        guard Premium.isUnlocked, defaults.bool(forKey: AdaptiveTargets.onKey),
+              AdaptiveTargets.isDue(lastCheck: defaults.object(forKey: AdaptiveTargets.lastCheckKey) as? Date, now: now),
+              let measured = WeightTrend.maintenance(logs: store.data.logs, points: WeightTrend.points(store.data.weightLog), now: now)
+        else { return }
+        defaults.set(now, forKey: AdaptiveTargets.lastCheckKey)
+        let values = store.goals.values
+        guard let current = values["cal"] else { return }
+        // Someone who typed their target in by hand keeps the deficit (or surplus) they chose.
+        let pace = AdaptiveTargets.pace(calculator: defaults.object(forKey: AdaptiveTargets.calculatorKey) as? Double,
+                                        saved: defaults.object(forKey: AdaptiveTargets.paceKey) as? Double,
+                                        current: current, maintenance: measured.calories)
+        if pace.derived { defaults.set(pace.pace, forKey: AdaptiveTargets.paceKey) }
+        guard let new = AdaptiveTargets.proposal(current: current, maintenance: measured.calories, adjustment: pace.pace),
+              store.applyEstimatedTargets(AdaptiveTargets.values(values, calories: new)) else { return }
+        let day = now.formatted(.dateTime.day().month(.abbreviated))
+        defaults.set(String(localized: "\(current.number) → \(new.number) Cal on \(day)"), forKey: AdaptiveTargets.lastChangeKey)
+        store.notice = String(localized: "Calorie target updated to \(new.number) Cal")
+    }
 
     private static func use(_ foods: MenuCatalog, for dataset: FoodDataset) {
         store.useFoods(foods, for: dataset)
@@ -118,14 +164,19 @@ import UserNotifications
 final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let weekly = response.notification.request.identifier.hasPrefix("reminder.weekly.")
+        let trial = response.notification.request.identifier == TrialReminder.id
         await MainActor.run {
             AppServices.nav.tab = .today
             if weekly { AppServices.nav.showWeeklyReview = true }
+            // Settings holds the Even Leanrrr row, which leads to Manage subscription.
+            if trial { AppServices.nav.requestedSheet = .settings }
         }
     }
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
         // iCloud's report alerts (moderator only) carry a "ck" payload and show even while Leanrrr is open.
         let report = notification.request.content.userInfo["ck"] != nil
-        return notification.request.identifier.hasPrefix("reminder.weekly.") || report ? [.banner, .list, .sound] : []
+        let trial = notification.request.identifier == TrialReminder.id
+            || notification.request.identifier.hasPrefix(MenuChangeAlerts.idPrefix)
+        return notification.request.identifier.hasPrefix("reminder.weekly.") || report || trial ? [.banner, .list, .sound] : []
     }
 }

@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import StoreKit
+import UserNotifications
 
 /// Whether this Apple Account has Leanr Premium, from StoreKit 2.
 /// Only transactions Apple has signed count, and the answer is worked out on the device. Leanr never sees payment details.
@@ -85,6 +86,46 @@ final class Purchases {
         packs = owned
         PremiumAccess.save(best)
         PartnerPacks.save(owned)
+        // Every answer from StoreKit rebooks (or clears) the trial reminder, so cancelling, converting early or
+        // starting a trial anywhere in the app keeps it right.
+        Task { await TrialReminderBooking.sync(best) }
         if wasUnlocked != isUnlocked || hadPacks != owned { onChange?() }
+    }
+}
+
+/// Books the day 5 trial reminder (see `TrialReminder`) as a local notification. Never asks for permission itself:
+/// the paywall asks when the trial starts, so a refresh in the background can't put up a prompt out of nowhere.
+enum TrialReminderBooking {
+    static func sync(_ entitlement: PremiumAccess.Entitlement?, now: Date = Date()) async {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [TrialReminder.id])
+        guard let fire = TrialReminder.fireDate(for: entitlement, now: now), let entitlement, let ends = entitlement.expires,
+              ![.denied, .notDetermined].contains(await center.notificationSettings().authorizationStatus) else { return }
+        await book(at: fire, ends: ends, price: await price(entitlement.productID))
+    }
+
+    /// "A$35.00/year", or nil when the App Store doesn't answer.
+    static func price(_ productID: String) async -> String? {
+        guard let product = try? await Product.products(for: [productID]).first else { return nil }
+        guard let period = product.subscription?.subscriptionPeriod else { return product.displayPrice }
+        let weekly = period.unit == .week || (period.unit == .day && period.value == 7)
+        let unit: String = switch period.unit {
+        case _ where weekly: String(localized: "week")
+        case .year: String(localized: "year")
+        case .month: String(localized: "month")
+        default: String(localized: "day")
+        }
+        return "\(product.displayPrice)/\(unit)"
+    }
+
+    static func book(at fire: Date, ends: Date, price: String?) async {
+        let content = UNMutableNotificationContent()
+        content.title = TrialReminder.title
+        content.body = TrialReminder.body(price: price, ends: ends)
+        content.sound = .default
+        let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: fire)
+        try? await UNUserNotificationCenter.current().add(UNNotificationRequest(
+            identifier: TrialReminder.id, content: content,
+            trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)))
     }
 }

@@ -774,7 +774,9 @@ struct TargetCalculator: View {
     var equation: Double { bmr * activity }
     /// Measured from your log and weight trend when there's enough data, otherwise the equation's estimate.
     var maintenance: Double { useMeasured ? measured?.calories ?? equation : equation }
-    var calories: Double { maintenance + adjustment }
+    /// Never below 1,200 Cal, however fast the chosen pace (see `CalorieFloor`).
+    var calories: Double { CalorieFloor.target(maintenance: maintenance, adjustment: adjustment) }
+    private var floorHolds: Bool { CalorieFloor.holds(maintenance: maintenance, adjustment: adjustment) }
     var protein: Double { weight * proteinPerKG }
     var fat: Double { calories * fatPercent / 100 / 9 }
     var carbs: Double { max(0,(calories - protein * 4 - fat * 9) / 4) }
@@ -850,7 +852,12 @@ struct TargetCalculator: View {
                     Text("Maintain").tag(0.0)
                     Text(imperial ? "Lose ~0.5 lb/week" : "Lose ~0.25 kg/week").tag(-275.0)
                     Text(imperial ? "Lose ~1 lb/week" : "Lose ~0.5 kg/week").tag(-550.0)
+                    Text(imperial ? "Lose ~1.5 lb/week" : "Lose ~0.75 kg/week").tag(-825.0)
+                    Text(imperial ? "Lose ~2 lb/week" : "Lose ~1 kg/week").tag(-1100.0)
                     Text(imperial ? "Gain ~0.5 lb/week" : "Gain ~0.25 kg/week").tag(275.0)
+                    Text(imperial ? "Gain ~1 lb/week" : "Gain ~0.5 kg/week").tag(550.0)
+                    Text(imperial ? "Gain ~1.5 lb/week" : "Gain ~0.75 kg/week").tag(825.0)
+                    Text(imperial ? "Gain ~2 lb/week" : "Gain ~1 kg/week").tag(1100.0)
                 }
                 NumberField(title: String(localized: "Protein (g/kg)"), value: $proteinPerKG)
                 NumberField(title: String(localized: "Fat share (%)"), value: $fatPercent)
@@ -859,6 +866,10 @@ struct TargetCalculator: View {
                 if valid {
                     LabeledContent(useMeasured && measured != nil ? "Measured maintenance" : "Estimated maintenance", value: String(localized: "\(maintenance.rounded().number) Cals/day"))
                     LabeledContent("Daily calorie target", value: String(localized: "\(calories.number) Cals"))
+                    if floorHolds {
+                        Text("Held at \(CalorieFloor.value.number) Cals, the lowest Leanrrr sets, so this pace will be slower than it says.")
+                            .font(.roboto(.caption)).foregroundStyle(.orange)
+                    }
                     LabeledContent("Protein", value: String(localized: "\(protein.number) g", comment: "Grams"))
                     LabeledContent("Carbs", value: String(localized: "\(carbs.number) g", comment: "Grams"))
                     LabeledContent("Fat", value: String(localized: "\(fat.number) g", comment: "Grams"))
