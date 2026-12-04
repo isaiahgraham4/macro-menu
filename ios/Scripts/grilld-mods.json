@@ -2281,6 +2281,93 @@
     "price": 0
    }
   ],
+  "grilld:the-harry": [
+   {
+    "key": "s:bun-traditional",
+    "id": "swap-to-traditional-bun",
+    "kind": "s",
+    "name": "Swap to Traditional Bun",
+    "kj": -40,
+    "p": -0.4,
+    "c": -0.9,
+    "f": -0.5,
+    "nut": {
+     "sat": 0.1,
+     "sugar": 0.0,
+     "fibre": 0.4,
+     "sodium": -34.0
+    },
+    "price": 0
+   },
+   {
+    "key": "s:bun-gluten-free",
+    "id": "swap-to-gluten-free-bun",
+    "kind": "s",
+    "name": "Swap to Gluten Free Bun",
+    "kj": 350,
+    "p": -2.2,
+    "c": 11.4,
+    "f": 3.9,
+    "nut": {
+     "sat": 4.2,
+     "sugar": 2.0,
+     "fibre": 5.9,
+     "sodium": 8.0
+    },
+    "price": 0
+   },
+   {
+    "key": "s:bun-no-bun",
+    "id": "no-bun",
+    "kind": "s",
+    "name": "No Bun",
+    "kj": -740,
+    "p": -5.7,
+    "c": -23.5,
+    "f": -5.1,
+    "nut": {
+     "sat": -0.5,
+     "sugar": -1.0,
+     "fibre": -7.0,
+     "sodium": -262.0
+    },
+    "price": 0
+   },
+   {
+    "key": "r:herbed-mayo",
+    "id": "no-herbed-mayo",
+    "kind": "r",
+    "name": "No Herbed Mayo",
+    "kj": -389,
+    "p": -0.3,
+    "c": -1.1,
+    "f": -9.8,
+    "nut": {
+     "sat": -0.6,
+     "sugar": -0.1,
+     "sodium": -84.9
+    },
+    "price": 0,
+    "est": true
+   },
+   {
+    "key": "r:tomato-relish",
+    "id": "no-tomato-relish",
+    "kind": "r",
+    "name": "No Tomato Relish",
+    "kj": -62,
+    "p": -0.1,
+    "c": -3.1,
+    "f": -0.1,
+    "nut": {
+     "sat": -0.0,
+     "sugar": -2.6,
+     "sodium": -39.0
+    },
+    "price": 0,
+    "est": true
+   }
+  ],
   "grilld:super-nourished": [
    {
     "key": "s:patty-beef-patty",
@@ -4603,6 +4690,7 @@
   "grilld:hotbird": "5210",
   "grilld:bird-brie": "204",
   "grilld:caesar-s-palace": "207",
+  "grilld:the-harry": "1004178",
   "grilld:super-nourished": "1004078",
   "grilld:sweet-holy-cluck": "1004061",
   "grilld:hula-hen": "1003965",

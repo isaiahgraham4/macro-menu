@@ -12029,6 +12029,13 @@
 ],
 "src": "name"
 },
+"thisbowl:add-poached-chicken-large-": {
+"al": [],
+"meat": [
+"chicken"
+],
+"src": "name"
+},
 "thisbowl:add-roasted-tofu": {
 "al": [
 "soy"
@@ -12041,7 +12048,28 @@
 ],
 "src": "labels"
 },
+"thisbowl:add-roasted-tofu-large-": {
+"al": [
+"soy"
+],
+"may": [
+"gluten",
+"peanut",
+"sesame",
+"wheat"
+],
+"src": "labels"
+},
 "thisbowl:add-salmon-sashimi": {
+"al": [
+"fish"
+],
+"meat": [
+"fish"
+],
+"src": "name"
+},
+"thisbowl:add-salmon-sashimi-large-": {
 "al": [
 "fish"
 ],

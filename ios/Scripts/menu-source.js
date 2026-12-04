@@ -26,7 +26,7 @@ const CHAINS = [
   {id:'brumbys', how:"Official nutrition and allergen information", name:"Brumby's Bakery", url:'https://www.brumbys.com.au/nutrition', src:"Brumby's nutrition & allergen information (checked 31 Oct 2026). Loaves are per serve, as listed. Catering platters and multi-packs are left out; where Brumby's lists an item both made in store and bought in, the made-in-store figures are used"},
   {id:'soul', how:"Official nutritional information and allergens", name:"Soul Origin", url:'https://www.soulorigin.com.au/', src:"Soul Origin Product Nutritional Information & Allergens (12 Nov 2026). Toast slices and Red Bull infusions are left out because the sheet's rows for them can't be read reliably. Regular Iced Matcha and Matcha Over Ice are left out: the sheet prints both at 752 kJ, less than the small size"},
   {id:'rolld', how:"Official nutritional information", name:"Roll'd", url:'https://rolld.com.au/pages/nutritional-dietary-allergen-information', src:"Roll'd Nitty Gritty nutritional information (16 Sep 2026). Some bún, phở and cơm rows print more energy than their macros add up to; those figures are kept as published. Rows more than about a third out are left out"},
-  {id:'thisbowl', how:"Official nutritional overview", name:"THISBOWL", url:'https://thisbowl.com/en-au/pages/nutritional-and-allergen-guides', src:"THISBOWL nutritional overview (as of 21 September 2026, read 3 Dec 2026), formerly Fishbowl. That overview prints no sugars, so sugars stay only on rows whose figures it left unchanged. Bowls are on brown rice and cabbage unless noted. Figures printed as less than 1 g are left blank, or counted as 0 for protein, carbs and fat"},
+  {id:'thisbowl', how:"Official nutritional overview", name:"THISBOWL", url:'https://thisbowl.com/en-au/pages/nutritional-and-allergen-guides', src:"THISBOWL nutritional overview (as of 2 Dec 2026, read 4 Dec 2026), formerly Fishbowl. That overview prints no sugars, so sugars stay only on rows whose figures it left unchanged. Bowls are on brown rice and cabbage unless noted. Figures printed as less than 1 g are left blank, or counted as 0 for protein, carbs and fat"},
   {id:'greenstreat', how:"Official website menu nutrition", name:"Greenstreat", url:'https://www.greenstreat.com.au/menu', src:"greenstreat.com.au menu nutrition and allergens (checked 24 Nov 2026). Meals are without dressing; dressings are add-ons per 30 g standard serve, which Greenstreat halves for light and doubles for heavy. Each meal's panel is the sum of its parts, so taking a part off, swapping the protein or rice, a burrito with no tortilla, and the meal's own dressing light or heavy come from the parts' own panels; Muscle Plate's parts add up to more than its panel, so it has no options. Kids' meals, meal packs and platters have no figures and are left out, and so are two parts listed twice with different figures (corn; shallots, peanuts & sesame seeds)"},
 ];
 // [name, category, kJ, protein g, carbs g, fat g, serve, {sat, sugar, fibre, sodium}?, price AUD?, 1 = 'from' price?] — null/missing = not published
@@ -1303,6 +1303,7 @@ const MENU = {
     ["HotBird", "main", 1680, 42.3, 27.2, 11.8, "Panini bun · 275 g", {"sat": 3.8, "sugar": 4.8, "fibre": 9, "sodium": 658}],
     ["Bird & Brie", "main", 2250, 45.7, 34.3, 24.9, "Panini bun · 275 g", {"sat": 6.4, "sugar": 11.1, "fibre": 8.4, "sodium": 528}],
     ["Caesar's Palace", "main", 2490, 55, 24.6, 29, "Panini bun · 290 g", {"sat": 8, "sugar": 3, "fibre": 8.2, "sodium": 576}],
+    ["The Harry", "main", 2710, 77.2, 31.3, 21.4, "Panini bun · 372 g", {"sat": 3.5, "sugar": 9.2, "fibre": 10.4, "sodium": 762}],
     ["Super Nourished", "main", 2870, 53.4, 14.8, 45.1, "SuperBun · 330 g", {"sat": 15.6, "sugar": 6.9, "fibre": 9.3, "sodium": 710}],
     ["Sweet Holy Cluck", "main", 2690, 28.4, 42.6, 32, "Panini bun · 225 g", {"sat": 6.9, "sugar": 7.2, "fibre": 8.6, "sodium": 1020}],
     ["Hula Hen", "main", 2570, 26.4, 50.4, 25.8, "Panini bun · 269 g", {"sat": 3.2, "sugar": 14.2, "fibre": 8.7, "sodium": 984}],
@@ -3062,8 +3063,11 @@ const MENU = {
     ["Brown Rice & Cabbage (regular)", "side", 463, 3.1, 21.5, 0, "one base", {"sugar": 1.6, "sodium": 8}],
     ["Brown Rice & Cabbage (large)", "side", 581, 3.9, 26.9, 0, "one base", {"sugar": 2, "sodium": 11}],
     ["Add Salmon Sashimi", "extra", 585, 12.2, 0, 10.2, "one protein", {"sat": 2.3, "sodium": 19}],
+    ["Add Salmon Sashimi (large)", "extra", 878, 18.3, 0, 15.3, "one large protein", {"sat": 3.5, "sodium": 29}],
     ["Add Poached Chicken", "extra", 351, 17.8, 0, 1.3, "one protein", {"sodium": 33}],
+    ["Add Poached Chicken (large)", "extra", 526, 26.8, 0, 1.9, "one large protein", {"sodium": 49}],
     ["Add Roasted Tofu", "extra", 570, 9.8, 0, 10, "one protein", {"sat": 1.2, "sodium": 147}],
+    ["Add Roasted Tofu (large)", "extra", 854, 14.8, 1.2, 15, "one large protein", {"sat": 1.8, "sodium": 221}],
     ["Add Miso-Glazed Salmon Fillet", "extra", 1110, 19.7, 9.6, 16, "one protein", {"sat": 3.6, "sugar": 7.8, "sodium": 695}],
     ["Add Beef Brisket", "extra", 744, 24.3, 1.4, 8.3, "one protein", {"sat": 3.7, "sugar": 1.4, "sodium": 350}],
     ["Add Miso-Glazed Eggplant", "extra", 375, 3, 13.4, 1.2, "one protein", {"sugar": 11.6, "sodium": 674}],

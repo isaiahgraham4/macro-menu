@@ -15016,6 +15016,20 @@
     "sesame"
    ]
   },
+  "grilld:the-harry": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "ingredients",
+   "al": [
+    "egg",
+    "gluten",
+    "wheat"
+   ],
+   "may": [
+    "sesame"
+   ]
+  },
   "grilld:super-nourished": {
    "meat": null,
    "src": null
@@ -26337,11 +26351,23 @@
    "meat": null,
    "src": null
   },
+  "thisbowl:add-salmon-sashimi-large-": {
+   "meat": null,
+   "src": null
+  },
   "thisbowl:add-poached-chicken": {
    "meat": null,
    "src": null
   },
+  "thisbowl:add-poached-chicken-large-": {
+   "meat": null,
+   "src": null
+  },
   "thisbowl:add-roasted-tofu": {
+   "meat": null,
+   "src": null
+  },
+  "thisbowl:add-roasted-tofu-large-": {
    "meat": null,
    "src": null
   },

@@ -18538,6 +18538,296 @@
      "NA"
     ]
    }
+  },
+  "1004178": {
+   "category": "Chicken",
+   "product": {
+    "id": 1004178,
+    "title": "The Harry",
+    "nutrition": {
+     "tableRows": []
+    },
+    "choices": [
+     {
+      "title": "Add Bun",
+      "items": [
+       {
+        "id": 1000,
+        "title": "Panini",
+        "nutrition": {
+         "tableRows": [
+          [
+           "",
+           "Ave. qty (per serve)",
+           "% Daily intake (per serve)",
+           "Ave. qty per 100g"
+          ],
+          [
+           "Energy",
+           "2710kJ",
+           "31%",
+           "728kJ"
+          ],
+          [
+           "Protein",
+           "77.2g",
+           "154%",
+           "20.8g"
+          ],
+          [
+           "Total fat",
+           "21.4g",
+           "31%",
+           "5.8g"
+          ],
+          [
+           "Saturated fat",
+           "3.5g",
+           "15%",
+           "0.9g"
+          ],
+          [
+           "Carbohydrate",
+           "31.3g",
+           "10%",
+           "8.4g"
+          ],
+          [
+           "Sugars",
+           "9.2g",
+           "10%",
+           "2.5g"
+          ],
+          [
+           "Dietary fibre",
+           "10.4g",
+           "35%",
+           "2.8g"
+          ],
+          [
+           "Sodium",
+           "762mg",
+           "33%",
+           "205mg"
+          ]
+         ]
+        }
+       },
+       {
+        "id": 1001,
+        "title": "Traditional",
+        "nutrition": {
+         "tableRows": [
+          [
+           "",
+           "Ave. qty (per serve)",
+           "% Daily intake (per serve)",
+           "Ave. qty per 100g"
+          ],
+          [
+           "Energy",
+           "2670kJ",
+           "31%",
+           "718kJ"
+          ],
+          [
+           "Protein",
+           "76.8g",
+           "154%",
+           "20.6g"
+          ],
+          [
+           "Total fat",
+           "20.9g",
+           "30%",
+           "5.6g"
+          ],
+          [
+           "Saturated fat",
+           "3.6g",
+           "15%",
+           "1g"
+          ],
+          [
+           "Carbohydrate",
+           "30.4g",
+           "10%",
+           "8.2g"
+          ],
+          [
+           "Sugars",
+           "9.2g",
+           "10%",
+           "2.5g"
+          ],
+          [
+           "Dietary fibre",
+           "10.8g",
+           "36%",
+           "2.9g"
+          ],
+          [
+           "Sodium",
+           "728mg",
+           "32%",
+           "196mg"
+          ]
+         ]
+        }
+       },
+       {
+        "id": 1002,
+        "title": "Gluten Free",
+        "nutrition": {
+         "tableRows": [
+          [
+           "",
+           "Ave. qty (per serve)",
+           "% Daily intake (per serve)",
+           "Ave. qty per 100g"
+          ],
+          [
+           "Energy",
+           "3060kJ",
+           "35%",
+           "770kJ"
+          ],
+          [
+           "Protein",
+           "75g",
+           "150%",
+           "18.9g"
+          ],
+          [
+           "Total fat",
+           "25.3g",
+           "36%",
+           "6.4g"
+          ],
+          [
+           "Saturated fat",
+           "7.7g",
+           "32%",
+           "1.9g"
+          ],
+          [
+           "Carbohydrate",
+           "42.7g",
+           "14%",
+           "10.8g"
+          ],
+          [
+           "Sugars",
+           "11.2g",
+           "12%",
+           "2.8g"
+          ],
+          [
+           "Dietary fibre",
+           "16.3g",
+           "54%",
+           "4.1g"
+          ],
+          [
+           "Sodium",
+           "770mg",
+           "33%",
+           "194mg"
+          ]
+         ]
+        }
+       },
+       {
+        "id": 1004,
+        "title": "No Bun",
+        "nutrition": {
+         "tableRows": [
+          [
+           "",
+           "Ave. qty (per serve)",
+           "% Daily intake (per serve)",
+           "Ave. qty per 100g"
+          ],
+          [
+           "Energy",
+           "1970kJ",
+           "23%",
+           "641kJ"
+          ],
+          [
+           "Protein",
+           "71.5g",
+           "143%",
+           "23.3g"
+          ],
+          [
+           "Total fat",
+           "16.3g",
+           "23%",
+           "5.3g"
+          ],
+          [
+           "Saturated fat",
+           "3g",
+           "13%",
+           "1g"
+          ],
+          [
+           "Carbohydrate",
+           "7.8g",
+           "3%",
+           "2.5g"
+          ],
+          [
+           "Sugars",
+           "8.2g",
+           "9%",
+           "2.7g"
+          ],
+          [
+           "Dietary fibre",
+           "3.4g",
+           "11%",
+           "1.1g"
+          ],
+          [
+           "Sodium",
+           "500mg",
+           "22%",
+           "163mg"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "subtractions": [
+     {
+      "title": "No Cos Lettuce"
+     },
+     {
+      "title": "No Herbed Mayo"
+     },
+     {
+      "title": "No Pickle"
+     },
+     {
+      "title": "No Relish"
+     },
+     {
+      "title": "No Spanish Onion"
+     },
+     {
+      "title": "No Tomato"
+     }
+    ],
+    "ingredients": "<p>Chicken Breast (Chicken Breast from RSPCA Approved Chickens), High Fibre Lo GI Panini Bun (<strong>Wheat</strong> Flour (contains thiamin, folic acid), Water, Canola Oil, Culture, <strong>Oat</strong> Fibre, <strong>Wheat</strong> Fibre (Gluten), Fresh Yeast, Iodised Salt, Thickeners (412, 1413 (<strong>Wheat</strong>)), Improver (contains enzyme)), Tomato, Tomato Relish (Tomato (54%), Sugar, Water, Onion, Apple Cider Vinegar, Starch (from Maize), Salt, Spices, Mustard Seed, Garlic, Citric Acid), Dill Pickles (Cucumber, Vinegar, Filtered Water, Salt, Sugar, Dill), Cos Lettuce, Herbed Mayo (Canola Oil, Pasteurised Free Range Whole <strong>Egg</strong>, Liquid Sugar, Water, White Vinegar, Mustard, Salt, Herbs &amp; Spices, Corn Starch, Lemon Juice, Acidity Regulator (Citric)), Spanish Onion.</p><p><strong>Contains Egg, Gluten (Wheat).</strong></p><p><strong>May contain Sesame.</strong></p><p><strong>Bun glycemic index: 50</strong></p>",
+    "attributes": [
+     "DF",
+     "GFR"
+    ]
+   }
   }
  }
 }

@@ -292,7 +292,7 @@ import UniformTypeIdentifiers
         defer { try? FileManager.default.removeItem(at: root) }
         let catalogURL = URL(fileURLWithPath: CommandLine.arguments[1])
         let catalog = try JSONDecoder().decode(MenuCatalog.self,from: Data(contentsOf: catalogURL))
-        assert(catalog.foods.count == 3165)
+        assert(catalog.foods.count == 3169)
         // Single pieces (single-pieces.py): one wing is the 3-pack divided by 3; KFC's own single piece isn't doubled up.
         let oneWing = catalog.foods.first { $0.id == "kfc:1-wicked-wing" }!, threeWings = catalog.foods.first { $0.id == "kfc:3-wicked-wings" }!
         assert(oneWing.kj == (threeWings.kj / 3).rounded() && oneWing.p == 7.5 && oneWing.serve == "1 piece · 41 g · 3 Wicked Wings ÷ 3")
@@ -384,7 +384,7 @@ import UniformTypeIdentifiers
         assert(Roulette.limits(dinnerDay, goals: dinnerDay.goalSets[0], now: dinnerTime) == nil)
         // Grill'd: every burger on its default bun, with bun and patty swaps that are differences between Grill'd's own panels.
         let grilld = catalog.foods.filter { $0.chain == "grilld" }
-        assert(grilld.count == 82 && grilld.allSatisfy { $0.c != nil && $0.f != nil })
+        assert(grilld.count == 83 && grilld.allSatisfy { $0.c != nil && $0.f != nil })
         // The lunchtime wraps (Nov 2026): Grill'd names them without "Wrap", so the build adds it.
         let classicWrap = grilld.first { $0.id == "grilld:the-classic-wrap" }!
         assert(classicWrap.name == "The Classic Wrap" && classicWrap.kj == 2170 && classicWrap.p == 24.2 && classicWrap.serve == "1 wrap · 270 g")
@@ -401,7 +401,7 @@ import UniformTypeIdentifiers
         let noMayo = simply.modifiers!.first { $0.name == "No Herbed Mayo" }!
         assert(noMayo.est == true && noMayo.kind == "r" && abs(noMayo.kj + 390) <= 2)
         let estimated: [Modifier] = grilld.flatMap { $0.modifiers ?? [] }.filter { $0.est == true }
-        assert(estimated.count == 34 && estimated.allSatisfy { (m: Modifier) -> Bool in m.kind == "r" && m.kj < 0 })
+        assert(estimated.count == 36 && estimated.allSatisfy { (m: Modifier) -> Bool in m.kind == "r" && m.kj < 0 })
         // One bun and one patty at a time.
         let bunGroups = Set(simply.modifiers!.filter { $0.key.hasPrefix("s:bun-") }.map(\.group))
         let pattyGroups = Set(simply.modifiers!.filter { $0.key.hasPrefix("s:patty-") }.map(\.group))
