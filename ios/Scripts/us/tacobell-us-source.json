@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "items": [
   {
    "code": "30179",
@@ -6142,6 +6142,57 @@
    "type": "Standard",
    "url": "/food/bowls/veggie-bowl",
    "err": "no nutrition label"
+  },
+  {
+   "code": "24200",
+   "name": "Naked Chicken Chalupa",
+   "category": "featured",
+   "type": "Standard",
+   "url": "/food/specialties/naked-chicken-chalupa",
+   "size": null,
+   "variant": "Naked Chicken Chalupa",
+   "label_url": "https://www.nutritionix.com/label/popup/item/10197/361103",
+   "unit": "Chalupa",
+   "values": {
+    "ServingPerContainer": 0.0,
+    "ServingUnitQuantity": 1.0,
+    "Calories": 427.0839,
+    "FatCalories": 221.2911,
+    "TotalFat": 26.59,
+    "SatFat": 5.8834,
+    "TransFat": 0.0605,
+    "PolyFat": 8.753,
+    "MonoFat": 11.5673,
+    "Cholesterol": 64.3247,
+    "Sodium": 1178.1187,
+    "TotalCarb": 28.4627,
+    "Fibers": 5.3429,
+    "Sugars": 0.8485,
+    "SugarAlcohol": 0.0,
+    "Proteins": 18.6743,
+    "VitaminA": 5.5239,
+    "VitaminC": 3.9803,
+    "Calcium": 62.2572,
+    "Iron": 0.7759,
+    "Potassium_2018": 376.8581,
+    "Caffeine": 0.0,
+    "VitaminD": 0.1521,
+    "AddedSugars": 0.0,
+    "ServingWeightGrams": 167.2619
+   },
+   "allergens": {
+    "Gluten": "warning",
+    "Milk": "warning",
+    "Eggs": "warning",
+    "Wheat": "warning",
+    "Fish": "free",
+    "Shellfish": "free",
+    "Tree Nuts": "free",
+    "Peanuts": "free",
+    "Soy": "free",
+    "MSG": "free",
+    "Sesame": "free"
+   }
   }
  ]
 }
