@@ -6513,6 +6513,324 @@
       "pages": [
         "McCafe-drinks"
       ]
+    },
+    {
+      "id": "200236",
+      "name": "Green Apple Flavour Popping Pearls",
+      "marketing": "Green Apple Flavour Popping Pearls",
+      "cats": [],
+      "n": {
+        "energy_kJ": 115,
+        "energy_kcal": 28,
+        "protein": 0,
+        "fat": 0,
+        "saturated_fat": 0,
+        "carbohydrate": 6.8,
+        "sugars": 5.9,
+        "sodium": 24,
+        "primary_serving_size": 30
+      },
+      "u": {
+        "energy_kJ": "kJ",
+        "energy_kcal": "kcal",
+        "protein": "g",
+        "fat": "g",
+        "saturated_fat": "g",
+        "carbohydrate": "g",
+        "sugars": "g",
+        "sodium": "mg",
+        "primary_serving_size": "g"
+      },
+      "item_al": "",
+      "item_may": "",
+      "flags": [],
+      "comp_al": [
+        ""
+      ],
+      "comp_may": [
+        ""
+      ],
+      "serve": {},
+      "sizes": [],
+      "pages": [
+        "featured",
+        "drinks"
+      ]
+    },
+    {
+      "id": "200285",
+      "name": "Everything Sundae McFlurry",
+      "marketing": "Everything Sundae McFlurry",
+      "cats": [],
+      "n": {
+        "energy_kJ": 2750,
+        "energy_kcal": 658,
+        "protein": 10.3,
+        "fat": 23,
+        "saturated_fat": 14.4,
+        "carbohydrate": 100,
+        "sugars": 80.1,
+        "sodium": 606,
+        "primary_serving_size": 250
+      },
+      "u": {
+        "energy_kJ": "kJ",
+        "energy_kcal": "kcal",
+        "protein": "g",
+        "fat": "g",
+        "saturated_fat": "g",
+        "carbohydrate": "g",
+        "sugars": "g",
+        "sodium": "mg",
+        "primary_serving_size": "g"
+      },
+      "item_al": "",
+      "item_may": "",
+      "flags": [],
+      "comp_al": [
+        "Milk.",
+        "Wheat, Gluten, Soy.",
+        "Milk, Soy.",
+        "Milk."
+      ],
+      "comp_may": [
+        "",
+        "Milk, Peanuts.",
+        "Gluten, Wheat, Peanuts, Almond, Brazil Nut, Cashew, Hazelnut, Macadamia, Pecan, Pine Nut, Pistachio, Walnut.",
+        ""
+      ],
+      "serve": {},
+      "sizes": [],
+      "pages": [
+        "featured",
+        "desserts"
+      ]
+    },
+    {
+      "id": "200286",
+      "name": "Chicken Big Mac",
+      "marketing": "Chicken Big Mac",
+      "cats": [],
+      "n": {
+        "energy_kJ": 3460,
+        "energy_kcal": 830,
+        "protein": 52.3,
+        "fat": 28.6,
+        "saturated_fat": 10.8,
+        "carbohydrate": 40.8,
+        "sugars": 7.8,
+        "sodium": 2211,
+        "primary_serving_size": 336
+      },
+      "u": {
+        "energy_kJ": "kJ",
+        "energy_kcal": "kcal",
+        "protein": "g",
+        "fat": "g",
+        "saturated_fat": "g",
+        "carbohydrate": "g",
+        "sugars": "g",
+        "sodium": "mg",
+        "primary_serving_size": "g"
+      },
+      "item_al": "",
+      "item_may": "",
+      "flags": [],
+      "comp_al": [
+        "Wheat, Gluten.",
+        "Gluten, Wheat, Sesame",
+        "Egg",
+        "",
+        "Milk, Soy.",
+        ""
+      ],
+      "comp_may": [
+        "CHICKEN PATTY is cooked in a McDonald's Vegetable Oil blend and may be cooked using the same equipment as products containing Gluten, Wheat, Egg, Milk, Soy.",
+        "Soy",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "serve": {},
+      "sizes": [],
+      "pages": [
+        "featured",
+        "burgers",
+        "chicken-fish"
+      ]
+    },
+    {
+      "id": "200287",
+      "name": "Small - Little Nero’s Pizza McShaker Fries",
+      "marketing": "Small - Little Nero’s Pizza McShaker Fries",
+      "cats": [],
+      "n": {
+        "energy_kJ": 884,
+        "energy_kcal": 211,
+        "protein": 3.6,
+        "fat": 10.3,
+        "saturated_fat": 0.9,
+        "carbohydrate": 24.7,
+        "sugars": 2,
+        "sodium": 445,
+        "primary_serving_size": 77
+      },
+      "u": {
+        "energy_kJ": "kJ",
+        "energy_kcal": "kcal",
+        "protein": "g",
+        "fat": "g",
+        "saturated_fat": "g",
+        "carbohydrate": "g",
+        "sugars": "g",
+        "sodium": "mg",
+        "primary_serving_size": "g"
+      },
+      "item_al": "",
+      "item_may": "",
+      "flags": [],
+      "comp_al": [
+        "",
+        "Milk, Soy."
+      ],
+      "comp_may": [
+        "FRIES are cooked in a McDonald's Vegetable Oil blend and may be cooked using the same equipment as products containing Gluten, Wheat, Egg, Milk, Soy. \nSalt added.",
+        ""
+      ],
+      "serve": {},
+      "sizes": [],
+      "pages": []
+    },
+    {
+      "id": "200288",
+      "name": "Medium - Little Nero’s Pizza McShaker Fries",
+      "marketing": "Medium - Little Nero’s Pizza McShaker Fries",
+      "cats": [],
+      "n": {
+        "energy_kJ": 1250,
+        "energy_kcal": 298,
+        "protein": 5,
+        "fat": 14.7,
+        "saturated_fat": 1.3,
+        "carbohydrate": 34.6,
+        "sugars": 2.2,
+        "sodium": 530,
+        "primary_serving_size": 109
+      },
+      "u": {
+        "energy_kJ": "kJ",
+        "energy_kcal": "kcal",
+        "protein": "g",
+        "fat": "g",
+        "saturated_fat": "g",
+        "carbohydrate": "g",
+        "sugars": "g",
+        "sodium": "mg",
+        "primary_serving_size": "g"
+      },
+      "item_al": "",
+      "item_may": "",
+      "flags": [],
+      "comp_al": [
+        "",
+        "Milk, Soy."
+      ],
+      "comp_may": [
+        "FRIES are cooked in a McDonald's Vegetable Oil blend and may be cooked using the same equipment as products containing Gluten, Wheat, Egg, Milk, Soy. \nSalt added.",
+        ""
+      ],
+      "serve": {},
+      "sizes": [],
+      "pages": [
+        "featured",
+        "sides"
+      ]
+    },
+    {
+      "id": "200289",
+      "name": "Large - Little Nero’s Pizza McShaker Fries",
+      "marketing": "Large - Little Nero’s Pizza McShaker Fries",
+      "cats": [],
+      "n": {
+        "energy_kJ": 1580,
+        "energy_kcal": 377,
+        "protein": 6.2,
+        "fat": 18.7,
+        "saturated_fat": 1.6,
+        "carbohydrate": 43.5,
+        "sugars": 2.3,
+        "sodium": 606,
+        "primary_serving_size": 138
+      },
+      "u": {
+        "energy_kJ": "kJ",
+        "energy_kcal": "kcal",
+        "protein": "g",
+        "fat": "g",
+        "saturated_fat": "g",
+        "carbohydrate": "g",
+        "sugars": "g",
+        "sodium": "mg",
+        "primary_serving_size": "g"
+      },
+      "item_al": "",
+      "item_may": "",
+      "flags": [],
+      "comp_al": [
+        "",
+        "Milk, Soy."
+      ],
+      "comp_may": [
+        "FRIES are cooked in a McDonald's Vegetable Oil blend and may be cooked using the same equipment as products containing Gluten, Wheat, Egg, Milk, Soy. \nSalt added.",
+        ""
+      ],
+      "serve": {},
+      "sizes": [],
+      "pages": []
+    },
+    {
+      "id": "200290",
+      "name": "Strawberry Flavoured Popping Pearls",
+      "marketing": "Strawberry Flavoured Popping Pearls",
+      "cats": [],
+      "n": {
+        "energy_kJ": 115,
+        "energy_kcal": 28,
+        "protein": 0,
+        "fat": 0,
+        "saturated_fat": 0,
+        "carbohydrate": 6.8,
+        "sugars": 6.4,
+        "sodium": 10,
+        "primary_serving_size": 27.3
+      },
+      "u": {
+        "energy_kJ": "kJ",
+        "energy_kcal": "kcal",
+        "protein": "g",
+        "fat": "g",
+        "saturated_fat": "g",
+        "carbohydrate": "g",
+        "sugars": "g",
+        "sodium": "mg",
+        "primary_serving_size": "g"
+      },
+      "item_al": "",
+      "item_may": "",
+      "flags": [],
+      "comp_al": [
+        ""
+      ],
+      "comp_may": [
+        ""
+      ],
+      "serve": {},
+      "sizes": [],
+      "pages": [
+        "featured",
+        "drinks"
+      ]
     }
   ]
 }

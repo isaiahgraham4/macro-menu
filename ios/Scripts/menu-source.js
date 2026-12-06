@@ -2286,6 +2286,9 @@ const MENU = {
     ["Warm Cinnamon Donut Sundae", "sweet", 1620, 4.7, 79.4, 4.9, "199 g", {"sat": 2.4, "sugar": 63, "sodium": 411}],
     ["Wicked Web (Orange)", "sweet", 1190, 4, 50.3, 10.7, "88 g", {"sat": 5.1, "sugar": 30.4, "sodium": 195}],
     ["Wicked Web (Purple)", "sweet", 1190, 4, 50.3, 10.7, "88 g", {"sat": 5.1, "sugar": 30.4, "sodium": 195}],
+    ["Hot Chips (130g)", "side", 1560, 4.1, 39.9, 21.2, "130 g", {"sat": 4.4, "sugar": 1.2, "sodium": 1330}],
+    ["Hot Chips (170g)", "side", 2030, 5.3, 51.4, 27.9, "170 g", {"sat": 5.9, "sugar": 1.4, "sodium": 1600}],
+    ["Sprinkle Cone", "sweet", 738, 2.7, 37.3, 1.4, "114 g", {"sat": 1.1, "sugar": 26.7, "sodium": 85}],
   ],
   michels:[
     ["Apple Cinnamon Muffin", "sweet", 2540, 8.3, 69.9, 32.7, "150 g", {"sat": 6.8, "sugar": 42.8, "sodium": 270}],

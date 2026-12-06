@@ -5384,6 +5384,28 @@
 "meat": [],
 "src": "ingredients"
 },
+"donutking:hot-chips-130g-": {
+"al": [
+"soy"
+],
+"may": [
+"gluten",
+"wheat"
+],
+"meat": [],
+"src": "ingredients"
+},
+"donutking:hot-chips-170g-": {
+"al": [
+"soy"
+],
+"may": [
+"gluten",
+"wheat"
+],
+"meat": [],
+"src": "ingredients"
+},
 "donutking:hot-chocolate-large-": {
 "al": [
 "milk"
@@ -6588,6 +6610,16 @@
 "may": [
 "sesame",
 "soy"
+],
+"meat": [],
+"src": "ingredients"
+},
+"donutking:sprinkle-cone": {
+"al": [
+"gluten",
+"milk",
+"soy",
+"wheat"
 ],
 "meat": [],
 "src": "ingredients"
