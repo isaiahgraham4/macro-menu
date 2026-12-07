@@ -292,7 +292,7 @@ import UniformTypeIdentifiers
         defer { try? FileManager.default.removeItem(at: root) }
         let catalogURL = URL(fileURLWithPath: CommandLine.arguments[1])
         let catalog = try JSONDecoder().decode(MenuCatalog.self,from: Data(contentsOf: catalogURL))
-        assert(catalog.foods.count == 3596)
+        assert(catalog.foods.count == 4133)
         // Single pieces (single-pieces.py): one wing is the 3-pack divided by 3; KFC's own single piece isn't doubled up.
         let oneWing = catalog.foods.first { $0.id == "kfc:1-wicked-wing" }!, threeWings = catalog.foods.first { $0.id == "kfc:3-wicked-wings" }!
         assert(oneWing.kj == (threeWings.kj / 3).rounded() && oneWing.p == 7.5 && oneWing.serve == "1 piece · 41 g · 3 Wicked Wings ÷ 3")
@@ -384,7 +384,7 @@ import UniformTypeIdentifiers
         assert(Roulette.limits(dinnerDay, goals: dinnerDay.goalSets[0], now: dinnerTime) == nil)
         // Grill'd: every burger on its default bun, with bun and patty swaps that are differences between Grill'd's own panels.
         let grilld = catalog.foods.filter { $0.chain == "grilld" }
-        assert(grilld.count == 83 && grilld.allSatisfy { $0.c != nil && $0.f != nil })
+        assert(grilld.count == 87 && grilld.allSatisfy { $0.c != nil && $0.f != nil })
         // The lunchtime wraps (Nov 2026): Grill'd names them without "Wrap", so the build adds it.
         let classicWrap = grilld.first { $0.id == "grilld:the-classic-wrap" }!
         assert(classicWrap.name == "The Classic Wrap" && classicWrap.kj == 2170 && classicWrap.p == 24.2 && classicWrap.serve == "1 wrap · 270 g")
@@ -442,6 +442,12 @@ import UniformTypeIdentifiers
         let bigMacMeal = catalog.foods.first { $0.id == "mcd:big-mac-meal" }!
         assert(bigMacMeal.serve.hasPrefix("Big Mac + Fries (medium) + Coca-Cola (medium)") && bigMacMeal.modifiers!.contains { $0.name == "Swap to Fries (large)" && $0.group == "meal-side" && $0.kj > 0 })
         assert(catalog.foods.first { $0.id == "hj:whopper-value-meal" }!.modifiers!.contains { $0.name == "Swap to Battered Onion Rings (medium)" })
+        // Domino's box: its published 4398 kJ (the mini pizza is the box less its two default sides); Subway's footlong combo has two cookies.
+        let meatloversBox = catalog.foods.first { $0.id == "dominos:mini-bbq-meatlovers-pizza-mix-n-match-box" }!
+        assert(meatloversBox.kj == 4398 && meatloversBox.modifiers!.filter { $0.group == "meal-side-1" }.count == 7)
+        let footlongCombo = catalog.foods.first { $0.id == "sub:footlong-chicken-strips-combo" }!
+        assert(footlongCombo.serve.hasSuffix("Chocolate Chip Cookie + Chocolate Chip Cookie") && footlongCombo.modifiers!.contains { $0.group == "meal-cookie-2" })
+        assert(catalog.foods.first { $0.id == "gyg:grilled-chicken-burrito-meal" }!.modifiers!.contains { $0.name == "Swap to Fries with Chipotle Seasoning (large)" })
         // Dietary needs: only items whose restaurant's words show they fit; unknown items are left out.
         let byID = Dictionary(catalog.foods.map { ($0.id, $0) }) { a, _ in a }
         let vegetarian = DietFilter(options: [.vegetarian]), noPork = DietFilter(options: [.noPork]), noBeef = DietFilter(options: [.noBeef])
@@ -575,7 +581,7 @@ import UniformTypeIdentifiers
         assert(AskLeanr.parse("under 700 at guzman", chainNames: chainNames, defaults: FindQuery()).query.calories == 700)
         // Schnitz: official panels only, so every item has protein, carbs and fat, and an order can be found there.
         let schnitz = catalog.foods.filter { $0.chain == "schnitz" }
-        assert(schnitz.count == 64 && schnitz.allSatisfy { $0.c != nil && $0.f != nil && !$0.mismatch })
+        assert(schnitz.count == 97 && schnitz.allSatisfy { $0.c != nil && $0.f != nil && !$0.mismatch })
         let schnitzOrder = MealFinder.find(catalog.foods, query: FindQuery(chains: ["schnitz"], calories: 900, protein: 45, maxItems: 2))
         assert(!schnitzOrder.isEmpty && schnitzOrder.allSatisfy { $0.items.allSatisfy { $0.food.chain == "schnitz" } && $0.total.cal <= 900 })
         assert(MealPhoto.chain(for: "Schnitz", chainNames: Dictionary(uniqueKeysWithValues: catalog.chains.map { ($0.id, $0.name) })) == "schnitz")

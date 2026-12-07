@@ -8831,6 +8831,175 @@
     "milk"
    ]
   },
+  "sub:daily-juice-orange-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:pump-water-750-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:pump-berry-water-750-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:powerade-flo-berry-ice-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:celsius-mango-lemonade-330-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:just-juice-apple-200-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:coca-cola-zero-sugar-zero-caffeine-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:powerade-grape-shocker-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:v-green-energy-drink-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:mt-franklin-lightly-sparkling-water-450-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:v-green-energy-drink-250-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:coca-cola-zero-sugar-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:v-energy-blue-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:coca-cola-diet-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:lipton-iced-tea-peach-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:lipton-iced-tea-lemon-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:sprite-zero-sugar-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:lipton-mango-iced-tea-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:coca-cola-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:celsius-raspberry-peach-330-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:fanta-orange-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:celsius-watermelon-lemonade-330-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:fanta-dreamy-cream-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:coca-cola-390-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:coca-cola-zero-sugar-390-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:sprite-390-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:coca-cola-vanilla-zero-sugar-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:coca-cola-vanilla-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:cascade-lemon-lime-bitters-330-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:sprite-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:raspberry-fanta-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:mt-franklin-spring-water-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:powerade-mountain-blast-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:rocky-road-cookie": {
+   "meat": null,
+   "src": null
+  },
   "gyg:grilled-chicken-burrito-bowl": {
    "meat": [
     "chicken"
@@ -13185,6 +13354,61 @@
     "sulphites"
    ]
   },
+  "gyg:coke-390-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:coke-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:coke-no-sugar-390-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:coke-no-sugar-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:sprite-390-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:sprite-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:sprite-zero-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:mount-franklin-still-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:mount-franklin-sparkling-400-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:charlie-s-apple-juice-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:charlie-s-orange-juice-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
   "nandos:perfect-pair": {
    "meat": null,
    "src": "name",
@@ -16748,6 +16972,61 @@
     "wheat"
    ]
   },
+  "schnitz:pepsi-max-450-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:pepsi-450-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:solo-450-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:pepsi-max-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:pepsi-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:solo-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:sunkist-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:mountain-dew-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:lemon-orange-solo-zero-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:cool-ridge-water-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:cool-ridge-sparkling-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
   "rr:quarter-chicken-roast-": {
    "meat": null,
    "src": null,
@@ -18832,6 +19111,212 @@
    "may": [
     "egg"
    ]
+  },
+  "dominos:mini-garlic-bread": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:southern-fried-chicken-bites-10-": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:crispy-chips-box-size-": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:triple-cheese-bites-2-": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:bbq-chicken-wings-2-": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:oven-roasted-chicken-wings-2-": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-churros-with-chocolate-dipping-sauce-4-": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:coca-cola-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:coca-cola-zero-sugar-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:sprite-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:fanta-orange-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:coca-cola-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:coca-cola-zero-sugar-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:sprite-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:fanta-orange-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:mount-franklin-water-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:coca-cola-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:coca-cola-zero-sugar-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:sprite-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:fanta-orange-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:fanta-lemon-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "dominos:mini-bbq-meatlovers-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-supreme-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-peri-peri-chicken-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-spicy-peppy-paneer-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-mega-meatlovers-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-wagyu-pepperoni-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-surf-turf-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-steak-carnivore-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-bbq-chicken-bacon-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-chicken-camembert-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-garlic-prawn-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-the-lot-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-bbq-steak-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-butter-chicken-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-chicken-supreme-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-double-bacon-cheeseburger-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-hot-honey-pepperoni-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-double-beef-onion-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-godfather-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-hawaiian-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-loaded-pepperoni-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-spicy-veg-supreme-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-bbq-sausage-onion-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-ham-cheese-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-margherita-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-pepperoni-pizza": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-simply-cheese-pizza": {
+   "meat": null,
+   "src": null
   },
   "zam:classic-burrito-barbacoa-beef-": {
    "meat": [
@@ -26217,6 +26702,11 @@
    "meat": null,
    "src": null
   },
+  "soul:coke-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
   "rolld:bbq-chicken-banh-mi": {
    "meat": null,
    "src": null
@@ -26515,6 +27005,76 @@
   "rolld:tofu-g-i-salad": {
    "meat": null,
    "src": null
+  },
+  "rolld:water-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:lightly-sparkling-water-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:pepsi-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:pepsi-max-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:solo-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:pepsi-max-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:pepsi-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:sunkist-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:solo-zero-sugar-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:lipton-ice-tea-lemon-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:lipton-ice-tea-peach-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:red-bull-original-250-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:charlies-orange-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:charlies-apple-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
   },
   "thisbowl:yuzu-days-chicken-regular-": {
    "meat": null,
@@ -28789,6 +29349,1906 @@
     "sulphites",
     "wheat"
    ]
+  },
+  "sub:6-chicken-strips-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-rotisserie-style-chicken-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-sweet-onion-chicken-teriyaki-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-turkey-on-rye-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-honey-mustard-leg-ham-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-tuna-mayo-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-chicken-bacon-ranch-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-chicken-schnitzel-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-chicken-classic-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-bbq-southern-style-chicken-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-chipotle-steak-melt-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-philly-style-three-cheese-steak-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-italian-b-m-t-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-italian-meatball-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-pizza-melt-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-seafood-sensation-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-smashed-falafel-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-veggie-delite-with-avo-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-chicken-strips-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-rotisserie-style-chicken-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-sweet-onion-chicken-teriyaki-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-korean-style-bbq-steak-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-korean-style-bbq-steak-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:korean-style-bbq-steak-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:korean-style-bbq-steak-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:korean-style-bbq-steak-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:korean-style-bbq-steak-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-peri-peri-style-chicken-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-peri-peri-style-chicken-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:peri-peri-style-chicken-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:peri-peri-style-chicken-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:peri-peri-style-chicken-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:peri-peri-style-chicken-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-turkey-on-rye-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-strips-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-bacon-ranch-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:sweet-onion-chicken-teriyaki-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:turkey-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-schnitzel-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chipotle-steak-melt-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:tuna-mayo-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:honey-mustard-leg-ham-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-strips-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-bacon-ranch-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:sweet-onion-chicken-teriyaki-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:turkey-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-teriyaki-rice-bowl-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-teriyaki-rice-bowl-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:green-goddess-chicken-rice-bowl-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:green-goddess-chicken-rice-bowl-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:korean-style-bbq-steak-rice-bowl-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:korean-style-bbq-steak-rice-bowl-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:japanese-style-chicken-rice-bowl-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:japanese-style-chicken-rice-bowl-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:sweet-onion-chicken-teriyaki-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-bacon-ranch-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:sweet-onion-chicken-teriyaki-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-bacon-ranch-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-bbq-southern-style-chicken-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-chicken-bacon-ranch-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-chicken-classic-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-chicken-schnitzel-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-chipotle-steak-melt-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-honey-mustard-leg-ham-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-italian-b-m-t-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-italian-meatball-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-philly-style-three-cheese-steak-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-pizza-melt-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-seafood-sensation-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-smashed-falafel-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-tuna-mayo-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-veggie-delite-with-avo-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:6-veggie-patty-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:footlong-veggie-patty-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:bbq-southern-style-chicken-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-classic-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-schnitzel-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-strips-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chipotle-steak-melt-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:honey-mustard-leg-ham-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:italian-b-m-t-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:italian-meatball-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:pizza-melt-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:seafood-sensation-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:smashed-falafel-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:tuna-mayo-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:turkey-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:veggie-delite-with-avo-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:veggie-patty-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:bbq-southern-style-chicken-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-classic-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-schnitzel-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-strips-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chipotle-steak-melt-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:honey-mustard-leg-ham-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:italian-b-m-t-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:italian-meatball-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:pizza-melt-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:seafood-sensation-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:smashed-falafel-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:tuna-mayo-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:turkey-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:veggie-delite-with-avo-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:veggie-patty-wrap-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:bbq-southern-style-chicken-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-classic-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:italian-b-m-t-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:italian-meatball-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:pizza-melt-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:seafood-sensation-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:smashed-falafel-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:veggie-delite-with-avo-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:veggie-patty-salad-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:bbq-southern-style-chicken-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-classic-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chicken-schnitzel-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:chipotle-steak-melt-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:honey-mustard-leg-ham-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:italian-b-m-t-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:italian-meatball-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:pizza-melt-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:seafood-sensation-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:smashed-falafel-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:tuna-mayo-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:veggie-delite-with-avo-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:veggie-patty-salad-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:green-goddess-falafel-rice-bowl-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:green-goddess-falafel-rice-bowl-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "sub:mexican-style-brekkie-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "sub:steak-egg-brekkie-6-combo": {
+   "meat": null,
+   "src": null
+  },
+  "grilld:beef-dynamic-big-kids-pack": {
+   "meat": null,
+   "src": null
+  },
+  "grilld:chicken-dynamic-big-kids-pack": {
+   "meat": null,
+   "src": null
+  },
+  "grilld:veggie-dynamic-big-kids-pack": {
+   "meat": null,
+   "src": null
+  },
+  "grilld:dynamic-beef-cheeseburger-big-kids-pack": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:plain-simple-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:plain-simple-wrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:basic-instinct-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:basic-instinct-wrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:omg-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:omg-wrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:garden-of-eden-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:garden-of-eden-wrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:american-dream-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:american-dream-wrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:status-quo-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:status-quo-wrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:spice-of-life-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:spice-of-life-wrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:the-aussie-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:the-aussie-wrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:the-hawaiian-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:the-hawaiian-wrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:the-swiss-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:the-swiss-wrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:royal-chip-butty-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "schnitz:royal-chip-butty-wrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:sliced-rare-beef-ph-bowl-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:poached-chicken-ph-bowl-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:mixed-beef-chicken-ph-bowl-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:mushroom-tofu-ph-bowl-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:spicy-beef-bbh-bowl-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:chicken-curry-ph-bowl-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:bbq-chicken-b-n-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:lemongrass-beef-b-n-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:roast-pork-crackling-b-n-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:crispy-flathead-b-n-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:tofu-vegetable-spring-rolls-b-n-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:bbq-chicken-c-m-rice-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:tofu-g-i-salad-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:bbq-chicken-bao-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:bbq-chicken-banh-mi-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:crispy-chicken-banh-mi-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:roast-pork-crackling-banh-mi-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:lemongrass-beef-banh-mi-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:tofu-banh-mi-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:crispy-flathead-banh-mi-meal": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:2-fresh-rolls-drink": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:3-fresh-rolls-drink": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:4-fresh-rolls-drink": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:house-special-2-fresh-rolls-ph-cup-drink": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:bbq-chicken-banh-mi-bundle": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:crispy-chicken-banh-mi-bundle": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:roast-pork-crackling-banh-mi-bundle": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:lemongrass-beef-banh-mi-bundle": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:tofu-banh-mi-bundle": {
+   "meat": null,
+   "src": null
+  },
+  "rolld:crispy-flathead-banh-mi-bundle": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-bbq-meatlovers-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-bbq-meatlovers-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-supreme-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-supreme-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-peri-peri-chicken-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-peri-peri-chicken-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-spicy-peppy-paneer-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-spicy-peppy-paneer-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-mega-meatlovers-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-mega-meatlovers-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-wagyu-pepperoni-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-wagyu-pepperoni-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-surf-turf-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-surf-turf-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-steak-carnivore-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-steak-carnivore-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-bbq-chicken-bacon-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-bbq-chicken-bacon-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-chicken-camembert-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-chicken-camembert-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-garlic-prawn-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-garlic-prawn-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-the-lot-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-the-lot-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-bbq-steak-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-bbq-steak-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-butter-chicken-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-butter-chicken-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-chicken-supreme-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-chicken-supreme-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-double-bacon-cheeseburger-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-double-bacon-cheeseburger-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-hot-honey-pepperoni-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-hot-honey-pepperoni-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-double-beef-onion-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-double-beef-onion-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-godfather-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-godfather-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-hawaiian-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-hawaiian-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-loaded-pepperoni-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-loaded-pepperoni-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-spicy-veg-supreme-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-spicy-veg-supreme-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-bbq-sausage-onion-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-bbq-sausage-onion-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-ham-cheese-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-ham-cheese-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-margherita-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-margherita-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-pepperoni-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-pepperoni-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-simply-cheese-pizza-mix-n-match-box": {
+   "meat": null,
+   "src": null
+  },
+  "dominos:mini-simply-cheese-pizza-mix-n-match-box-drink": {
+   "meat": null,
+   "src": null
+  },
+  "soul:chicken-avocado-panini-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:chicken-schnitzel-panini-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:chorizo-panini-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:chorizo-halal-panini-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:grilled-chicken-panini-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:plant-based-avocado-schnitzel-panini-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:mortadella-pesto-panini-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:salami-classico-panini-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:salami-classico-panini-halal-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:chicken-avocado-panini-extra-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:chicken-schnitzel-panini-extra-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:chorizo-panini-extra-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:chorizo-halal-panini-extra-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:grilled-chicken-panini-extra-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:plant-based-avocado-schnitzel-panini-extra-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:mortadella-pesto-panini-extra-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:salami-classico-panini-extra-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "soul:salami-classico-panini-halal-extra-big-hitter-combo": {
+   "meat": null,
+   "src": null
+  },
+  "gyg:grilled-chicken-burrito-bowl-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:ground-beef-burrito-bowl-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-pork-burrito-bowl-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:saut-ed-vegetables-with-guacamole-burrito-bowl-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:pulled-shiitake-mushroom-burrito-bowl-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:shredded-beef-brisket-burrito-bowl-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-burrito-bowl-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:grilled-chicken-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:ground-beef-burrito-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-pork-burrito-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:saut-ed-vegetables-with-guacamole-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:pulled-shiitake-mushroom-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:shredded-beef-brisket-burrito-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-burrito-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:crispy-chicken-tenders-caesar-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:grilled-chicken-caesar-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-caesar-burrito-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:pulled-shiitake-mushroom-caesar-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:grilled-chicken-cali-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:ground-beef-cali-burrito-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-pork-cali-burrito-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:crispy-chicken-tenders-caesar-cali-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:grilled-chicken-caesar-cali-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-caesar-cali-burrito-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:pulled-shiitake-mushroom-caesar-cali-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:honey-habanero-tender-cali-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:grilled-chicken-enchilada-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:ground-beef-enchilada-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-pork-enchilada-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:saut-ed-vegetables-with-guacamole-enchilada-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:pulled-shiitake-mushroom-enchilada-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:shredded-beef-brisket-enchilada-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-enchilada-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:saut-ed-vegetables-cali-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:pulled-shiitake-mushroom-cali-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:shredded-beef-brisket-cali-burrito-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-cali-burrito-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:grilled-chicken-nachos-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:ground-beef-nachos-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-pork-nachos-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:saut-ed-vegetables-nachos-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:pulled-shiitake-mushroom-nachos-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:shredded-beef-brisket-nachos-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-nachos-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:cheese-quesadilla-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:grilled-chicken-quesadilla-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:ground-beef-quesadilla-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-pork-quesadilla-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-shiitake-mushroom-quesadilla-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:saut-ed-vegetables-with-guacamole-quesadilla-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:shredded-beef-brisket-quesadilla-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-quesadilla-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:grilled-chicken-quesadilla-plus-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:ground-beef-quesadilla-plus-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-pork-quesadilla-plus-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-shiitake-mushroom-quesadilla-plus-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:saut-ed-vegetables-with-guacamole-quesadilla-plus-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:shredded-beef-brisket-quesadilla-plus-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-quesadilla-plus-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:crispy-chicken-tenders-caesar-salad-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:grilled-chicken-caesar-salad-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-caesar-salad-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:pulled-shiitake-mushroom-caesar-salad-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:grilled-chicken-mini-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:ground-beef-mini-burrito-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-pork-mini-burrito-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:saut-ed-vegetables-with-guacamole-mini-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:pulled-shiitake-mushroom-mini-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:shredded-beef-brisket-mini-burrito-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-mini-burrito-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:grilled-chicken-mini-bowl-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:ground-beef-mini-bowl-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-pork-mini-bowl-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:saut-ed-vegetables-with-guacamole-mini-bowl-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:pulled-shiitake-mushroom-mini-bowl-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:shredded-beef-brisket-mini-bowl-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-mini-bowl-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:crispy-chicken-tenders-mini-caesar-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:grilled-chicken-mini-caesar-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-mini-caesar-burrito-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:pulled-shiitake-mushroom-mini-caesar-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:crispy-chicken-tenders-mini-caesar-cali-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:grilled-chicken-mini-caesar-cali-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-mini-caesar-cali-burrito-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:pulled-shiitake-mushroom-mini-caesar-cali-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:grilled-chicken-mini-cali-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:ground-beef-mini-cali-burrito-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-pork-mini-cali-burrito-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:saut-ed-vegetables-mini-cali-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:pulled-shiitake-mushroom-mini-cali-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:shredded-beef-brisket-mini-cali-burrito-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-mini-cali-burrito-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:grilled-chicken-mini-enchilada-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:ground-beef-mini-enchilada-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-pork-mini-enchilada-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:saut-ed-vegetables-with-guacamole-mini-enchilada-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:pulled-shiitake-mushroom-mini-enchilada-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:shredded-beef-brisket-mini-enchilada-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-mini-enchilada-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:grilled-chicken-mini-nachos-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:ground-beef-mini-nachos-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:pulled-pork-mini-nachos-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:saut-ed-vegetables-mini-nachos-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:pulled-shiitake-mushroom-mini-nachos-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:shredded-beef-brisket-mini-nachos-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-mini-nachos-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:crispy-chicken-tenders-mini-caesar-salad-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:grilled-chicken-mini-caesar-salad-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:bbq-beef-rib-mini-caesar-salad-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:pulled-shiitake-mushroom-mini-caesar-salad-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:crispy-chicken-tender-cali-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:crispy-chicken-tender-mini-cali-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:brekkie-burrito-with-bacon-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:brekkie-burrito-with-free-range-chicken-chorizo-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:brekkie-burrito-with-saut-ed-vegetables-with-guacamole-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:brekkie-burrito-with-pulled-shiitake-mushroom-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:big-brekkie-burrito-with-bacon-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:big-brekkie-burrito-with-free-range-chicken-chorizo-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:big-brekkie-burrito-with-saut-ed-vegetables-with-guacamole-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:big-brekkie-burrito-with-pulled-shiitake-mushroom-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:brekkie-bowl-with-bacon-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:brekkie-bowl-with-free-range-chicken-chorizo-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:brekkie-bowl-with-saut-ed-vegetables-with-guacamole-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:brekkie-bowl-with-pulled-shiitake-mushroom-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:brekkie-quesadilla-plus-with-bacon-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:brekkie-quesadilla-plus-with-free-range-chicken-chorizo-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:brekkie-quesadilla-plus-with-saut-ed-vegetables-with-guacamole-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:brekkie-quesadilla-plus-with-pulled-shiitake-mushroom-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:brekkie-taco-with-bacon-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:brekkie-taco-with-free-range-chicken-chorizo-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:brekkie-taco-with-saut-ed-vegetables-with-guacamole-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:brekkie-taco-with-pulled-shiitake-mushroom-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:brekkie-quesadilla-with-bacon-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:brekkie-quesadilla-with-free-range-chicken-chorizo-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:brekkie-quesadilla-with-saut-ed-vegetables-with-guacamole-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:brekkie-quesadilla-with-pulled-shiitake-mushroom-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:chicken-mini-meal-grilled-chicken-mini-burrito": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:chicken-mini-meal-grilled-chicken-mini-bowl": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-grilled-chicken-burrito-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-ground-beef-burrito-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-pulled-pork-burrito-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-shredded-beef-brisket-burrito-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-pulled-shiitake-mushroom-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:little-g-s-saut-ed-vegetables-with-guacamole-burrito-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:little-g-s-bbq-beef-rib-burrito-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:little-g-s-grilled-chicken-bowl-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-ground-beef-bowl-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-pulled-pork-bowl-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-shredded-beef-brisket-bowl-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-pulled-shiitake-mushroom-bowl-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:little-g-s-saut-ed-vegetables-with-guacamole-bowl-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:little-g-s-bbq-beef-rib-bowl-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:little-g-s-grilled-chicken-nachos-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-ground-beef-nachos-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-pulled-pork-nachos-meal": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-shredded-beef-brisket-nachos-meal": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "gyg:little-g-s-pulled-shiitake-mushroom-nachos-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:little-g-s-saut-ed-vegetables-with-guacamole-nachos-meal": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:little-g-s-bbq-beef-rib-nachos-meal": {
+   "meat": null,
+   "src": "name"
+  },
+  "gyg:friends-fiesta-for-2": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
   }
  }
 }
