@@ -50,7 +50,7 @@ struct ContentView: View {
     @State private var travelSwitched: MenuRegion?
     /// Where travel mode last looked up the country. Apple throttles lookups, so it only asks again after a real move.
     @State private var travelLookedUp: CLLocation?
-    /// DEBUG: `-demoNewOnboarding` opens the redesigned first run that ends on the hard paywall.
+    /// DEBUG: `-demoNewOnboarding` opens the first run that ends on the hard paywall again, even after onboarding is done.
     @State private var revampDemo: Bool = {
         #if DEBUG
         CommandLine.arguments.contains("-demoNewOnboarding")
@@ -179,7 +179,9 @@ struct ContentView: View {
         .fullScreenCover(isPresented: Binding(get: { !onboardingCompleted || revampDemo },
                                               set: { if !$0 { revampDemo = false; finishOnboarding() } })) {
             Group {
-                if revampDemo {
+                // New installs go through the first run that ends on the hard paywall. The older onboarding is only
+                // left for when subscriptions are switched off, since the paywall would then have nothing to sell.
+                if revampDemo || Premium.subscriptionsEnabled {
                     OnboardingRevamp { revampDemo = false; finishOnboarding() }
                 } else {
                     LeanrOnboarding { finishOnboarding() }

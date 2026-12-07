@@ -2,7 +2,8 @@ import SwiftUI
 import StoreKit
 
 // A redesigned first run that ends on a hard paywall: no way into the app without Even Leanrrr (trial, plan or Lifetime).
-// DEBUG only for now, opened with `-demoNewOnboarding`. The shipping app still uses `LeanrOnboarding` and the free tier.
+// Every new install sees it (from Build 169, 7 Dec 2026). `-demoNewOnboarding` reopens it in DEBUG after onboarding is done.
+// People who finished onboarding before that keep the free tier; `LeanrOnboarding` is only used if subscriptions are switched off.
 
 /// The answers from the first run, used to word the plan screen.
 private enum Goal: String, CaseIterable, Identifiable {
