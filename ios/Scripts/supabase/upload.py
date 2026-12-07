@@ -10,6 +10,7 @@ An upload replaces the whole dataset, so edits made in the Supabase dashboard si
 pull first if anyone has edited there. Phones only switch to a dataset that is newer than the one they have and passes
 the same checks as a bundled one.
 """
+import json
 import sys
 from datetime import datetime, timezone
 
@@ -17,6 +18,7 @@ from leanrrr_data import (APP, DATASETS, SIDECAR, fingerprint, read_bundled, rea
                           upload_key, write_food_lists)
 
 PART = 400  # rows per request: well inside the 3-second limit on each call
+PART_BYTES = 250_000  # and at most about this much JSON
 
 
 def now_iso():
@@ -73,9 +75,16 @@ def main(args):
                 lists[name] = {"revision": revision, "published": remote["published"]}
             continue
         request("POST", "/rest/v1/rpc/stage_upload", {"key": key, "dataset": name, "kind": "chain", "start": 0, "items": chains})
-        for start in range(0, len(foods), PART):
+        start = 0
+        while start < len(foods):
+            # Meals carry dozens of swaps each, so a part is also capped by size, not just by rows.
+            end, size = start, 0
+            while end < len(foods) and end - start < PART and (size < PART_BYTES or end == start):
+                size += len(json.dumps(foods[end]))
+                end += 1
             request("POST", "/rest/v1/rpc/stage_upload",
-                    {"key": key, "dataset": name, "kind": "food", "start": start, "items": foods[start:start + PART]})
+                    {"key": key, "dataset": name, "kind": "food", "start": start, "items": foods[start:end]})
+            start = end
         result = request("POST", "/rest/v1/rpc/commit_upload", {
             "key": key, "dataset": name, "file": DATASETS[name], "format": data.get("format", 1),
             "country": data.get("country"), "revision": revision, "published": published})
