@@ -292,7 +292,7 @@ import UniformTypeIdentifiers
         defer { try? FileManager.default.removeItem(at: root) }
         let catalogURL = URL(fileURLWithPath: CommandLine.arguments[1])
         let catalog = try JSONDecoder().decode(MenuCatalog.self,from: Data(contentsOf: catalogURL))
-        assert(catalog.foods.count == 3172)
+        assert(catalog.foods.count == 3596)
         // Single pieces (single-pieces.py): one wing is the 3-pack divided by 3; KFC's own single piece isn't doubled up.
         let oneWing = catalog.foods.first { $0.id == "kfc:1-wicked-wing" }!, threeWings = catalog.foods.first { $0.id == "kfc:3-wicked-wings" }!
         assert(oneWing.kj == (threeWings.kj / 3).rounded() && oneWing.p == 7.5 && oneWing.serve == "1 piece · 41 g · 3 Wicked Wings ÷ 3")
@@ -409,7 +409,7 @@ import UniformTypeIdentifiers
         assert(MealPhoto.chain(for: "Grill'd", chainNames: Dictionary(uniqueKeysWithValues: catalog.chains.map { ($0.id, $0.name) })) == "grilld")
         // Nando's: every protein, style, extra and removal is a Nando's panel, so none are estimates.
         let nandos = catalog.foods.filter { $0.chain == "nandos" }
-        assert(nandos.count == 61 && nandos.allSatisfy { $0.c != nil && $0.f != nil })
+        assert(nandos.count == 79 && nandos.allSatisfy { $0.c != nil && $0.f != nil })
         let classic = nandos.first { $0.name == "PERinaise Classic" }!
         assert(classic.kj == 2300 && classic.serve.hasPrefix("Chicken Leg Fillets · Portuguese Roll"))
         let toBreast = classic.modifiers!.first { $0.name == "Swap to Chicken Breast" }!
@@ -428,6 +428,20 @@ import UniformTypeIdentifiers
         let prego = bondi.first { $0.name == "Add Prego" }!
         assert(prego.kj == 330 && prego.est != true && prego.f == 6)
         assert(bondi.contains { $0.name == "Add Bacon" && $0.est == true })
+        // Meals (meals.py): KFC's published total; each slot's swaps are one group, so a side is swapped once, not stacked.
+        let zingerBox = catalog.foods.first { $0.id == "kfc:zinger-burger-box-regular" }!
+        assert(zingerBox.kj == 4289 && zingerBox.serve.hasPrefix("Zinger Burger + 2 × 1 Piece Wicked Boneless + Chips (regular)"))
+        let gravyForChips = zingerBox.modifiers!.first { $0.name == "Swap Potato & Gravy (regular) for Chips (regular)" }!
+        assert(gravyForChips.group == "meal-side-2" && gravyForChips.kj == 919)
+        assert(zingerBox.modifiers!.contains { $0.name == "Swap to Pepsi Max (large)" && $0.group == "meal-drink" })
+        let mealSwaps = catalog.foods.flatMap { $0.modifiers ?? [] }.filter { $0.key.hasPrefix("s:meal-") }
+        assert(mealSwaps.count > 3000 && mealSwaps.allSatisfy { $0.kind == "s" && $0.group == $0.id && $0.id.hasPrefix("meal-") })
+        assert(catalog.foods.first { $0.id == "rr:chips-small-" }!.kj == 1010)
+        assert(catalog.foods.first { $0.id == "rr:chicken-blt-box" }!.modifiers!.contains { $0.name == "Swap to Chicken BLT Burger (roast)" })
+        // McDonald's and Hungry Jack's meals come medium; the other sizes of fries and drinks are the upsize swaps.
+        let bigMacMeal = catalog.foods.first { $0.id == "mcd:big-mac-meal" }!
+        assert(bigMacMeal.serve.hasPrefix("Big Mac + Fries (medium) + Coca-Cola (medium)") && bigMacMeal.modifiers!.contains { $0.name == "Swap to Fries (large)" && $0.group == "meal-side" && $0.kj > 0 })
+        assert(catalog.foods.first { $0.id == "hj:whopper-value-meal" }!.modifiers!.contains { $0.name == "Swap to Battered Onion Rings (medium)" })
         // Dietary needs: only items whose restaurant's words show they fit; unknown items are left out.
         let byID = Dictionary(catalog.foods.map { ($0.id, $0) }) { a, _ in a }
         let vegetarian = DietFilter(options: [.vegetarian]), noPork = DietFilter(options: [.noPork]), noBeef = DietFilter(options: [.noBeef])

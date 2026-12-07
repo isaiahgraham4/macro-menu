@@ -11655,6 +11655,34 @@
    "may": [],
    "src": "guide"
   },
+  "oporto:spicy-chicken-bolas-regular-": {
+   "al": [
+    "egg",
+    "fish",
+    "gluten",
+    "shellfish",
+    "wheat"
+   ],
+   "may": [
+    "milk",
+    "soy"
+   ],
+   "src": "guide"
+  },
+  "oporto:spicy-chicken-bolas-large-": {
+   "al": [
+    "egg",
+    "fish",
+    "gluten",
+    "shellfish",
+    "wheat"
+   ],
+   "may": [
+    "milk",
+    "soy"
+   ],
+   "src": "guide"
+  },
   "spud:the-festival": {
    "al": [
     "milk"
@@ -16798,6 +16826,45 @@
    "al": [
     "milk",
     "treenut"
+   ],
+   "may": [],
+   "src": "guide"
+  },
+  "hj:nbl-slam-dunk-pack": {
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "sulphites",
+    "wheat"
+   ],
+   "may": [],
+   "src": "guide"
+  },
+  "hj:family-bundle": {
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "sulphites",
+    "wheat"
+   ],
+   "may": [],
+   "src": "guide"
+  },
+  "hj:mega-feast-bundle": {
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "sulphites",
+    "wheat"
    ],
    "may": [],
    "src": "guide"

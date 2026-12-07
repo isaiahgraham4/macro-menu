@@ -323,6 +323,14 @@ if (!SHOW_PRICES) {
   data.chains = split.chains;
   data.foods = split.foods;
 }
+// Meals (combos, value meals, boxes, kids meals) from meals.py: each part's published figures added up, with swaps for
+// the side, drink and size worth the difference between the parts.
+{
+  const meals = JSON.parse(require('child_process').execFileSync('python3', [path.join(__dirname, 'meals.py')],
+    {input: JSON.stringify({chains: data.chains, foods: data.foods}), stdio: ['pipe', 'pipe', 'inherit'], maxBuffer: 1 << 28}));
+  data.chains = meals.chains;
+  data.foods = meals.foods;
+}
 const crypto = require('crypto');
 const bundledPath = path.join(root, 'ios/MacroMenu/MenuData.json');
 const revision = crypto.createHash('sha256').update(JSON.stringify({chains: data.chains, foods: data.foods})).digest('hex').slice(0, 16);

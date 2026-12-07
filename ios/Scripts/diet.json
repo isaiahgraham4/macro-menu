@@ -4125,6 +4125,11 @@
    "vg": "vegetarian",
    "al": []
   },
+  "kfc:water-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
   "kfc:1-piece-wicked-boneless": {
    "meat": null,
    "src": null
@@ -4530,6 +4535,16 @@
    "al": [
     "milk"
    ]
+  },
+  "kfc:pepsi-max-large-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "kfc:pepsi-max-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
   },
   "hj:whopper": {
    "meat": [
@@ -5836,6 +5851,10 @@
    "src": null
   },
   "hj:18-nuggets": {
+   "meat": null,
+   "src": null
+  },
+  "hj:8-nuggets": {
    "meat": null,
    "src": null
   },
@@ -14612,6 +14631,191 @@
     "egg"
    ]
   },
+  "oporto:chips-small-": {
+   "meat": null,
+   "src": "description"
+  },
+  "oporto:spicy-chicken-bolas-small-": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:spicy-chicken-bolas-regular-": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description",
+   "al": [
+    "egg",
+    "fish",
+    "gluten",
+    "shellfish",
+    "wheat"
+   ],
+   "may": [
+    "milk",
+    "soy"
+   ]
+  },
+  "oporto:spicy-chicken-bolas-large-": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description",
+   "al": [
+    "egg",
+    "fish",
+    "gluten",
+    "shellfish",
+    "wheat"
+   ],
+   "may": [
+    "milk",
+    "soy"
+   ]
+  },
+  "oporto:2-crispy-chicken-strips": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:1-crispy-chicken-strip": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:5-crispy-chicken-strips": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:8-crispy-chicken-strips": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:2-chicken-tenders": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:small-pita": {
+   "meat": [],
+   "src": "description",
+   "vg": "vegetarian"
+  },
+  "oporto:large-pita": {
+   "meat": [],
+   "src": "description",
+   "vg": "vegetarian"
+  },
+  "oporto:pepsi-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:pepsi-max-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:solo-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:sunkist-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:mountain-dew-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:7up-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:pepsi-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:pepsi-max-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:pepsi-max-no-sugar-vanilla-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:solo-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:solo-no-sugar-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:sunkist-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:mountain-dew-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:7up-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:charlie-s-apple-juice-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:charlie-s-orange-juice-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:peach-ice-tea": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:red-bull-250-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:water-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:sparkling-water-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "oporto:pop-tops-water-250-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
   "spud:create-your-own-base-butter-": {
    "meat": null,
    "src": null
@@ -17404,6 +17608,155 @@
     "soy",
     "wheat"
    ]
+  },
+  "rr:chips-small-": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:pepsi-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:pepsi-max-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:vanilla-pepsi-max-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:solo-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:sunkist-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:mountain-dew-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:7up-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:pepsi-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:pepsi-max-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:vanilla-pepsi-max-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:solo-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:sunkist-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:sunkist-zero-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:mountain-dew-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:7up-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:pepsi-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:pepsi-max-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:vanilla-pepsi-max-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:solo-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:sunkist-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:mountain-dew-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:7up-1-25-l-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:red-bull-250-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:apple-juice": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:orange-juice": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:kids-apple-juice": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:water-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:sparkling-water": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rr:kids-water": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
   },
   "dominos:margherita-1-slice-": {
    "meat": [],
@@ -26889,6 +27242,1553 @@
   "greenstreat:spicy-peanut-dressing": {
    "meat": null,
    "src": null
+  },
+  "nandos:peri-chip-wrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:smoky-churrasco-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:perinaise-classic-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:supremo-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:the-halloumi-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:avo-goodness-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:double-cheese-bacon-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:1-4-peri-peri-chicken-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:1-2-peri-peri-chicken-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:4-peri-peri-grilled-tenders-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:8-bbq-ribs-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:mediterranean-salad-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:mediterranean-salad-with-chicken-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:peri-harvest-bowl-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:peri-harvest-bowl-with-chicken-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:avo-parmesan-crunch-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:avo-parmesan-crunch-with-chicken-meal": {
+   "meat": null,
+   "src": null
+  },
+  "nandos:paella-with-chicken-meal": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:family-feast": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-burger-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-burger-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:6-nugget-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:6-nugget-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:10-nugget-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:10-nugget-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:3-piece-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:3-piece-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:big-dinner": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-bacon-cheese-burger-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-bacon-cheese-burger-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:3-wicked-wings-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:3-wicked-wings-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:6-wicked-wings-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:6-wicked-wings-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:regular-popcorn-chicken-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:regular-popcorn-chicken-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:maxi-popcorn-chicken-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:maxi-popcorn-chicken-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-crunch-burger-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-crunch-burger-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-crunch-bowl-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-crunch-bowl-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:10-wicked-wings-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:10-wicked-wings-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:3-pieces-wicked-boneless-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:3-pieces-wicked-boneless-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:6-pieces-wicked-boneless-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:6-pieces-wicked-boneless-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-burger-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-burger-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-stacker-burger-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-stacker-burger-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-bacon-cheese-burger-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-bacon-cheese-burger-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-crunch-burger-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-crunch-burger-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-crunch-twister-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-crunch-twister-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:kids-meal-with-nuggets": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:kids-meal-with-snack-popcorn-chicken": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:6-wicked-wings-lunch": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "kfc:zinger-stacker-burger-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-stacker-burger-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:giant-feast": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:snack-popcorn-chicken-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:snack-popcorn-chicken-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crispy-burger-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crispy-burger-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crispy-bacon-cheese-burger-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crispy-bacon-cheese-burger-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crispy-bbq-bacon-stacker-burger-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crispy-bbq-bacon-stacker-burger-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crispy-burger-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crispy-burger-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crispy-bacon-cheese-burger-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crispy-bacon-cheese-burger-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crispy-bbq-bacon-stacker-burger-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crispy-bbq-bacon-stacker-burger-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:double-combo-meal-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:double-combo-meal-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:burger-feast": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-crunch-twister-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:zinger-crunch-twister-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:3-piece-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:3-piece-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:big-bash-feed": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:3-original-tenders-dip-d-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:3-original-tenders-dip-d-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:5-original-tenders-dip-d-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:5-original-tenders-dip-d-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:3-original-tenders-dip-d-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:3-original-tenders-dip-d-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:5-original-tenders-dip-d-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:5-original-tenders-dip-d-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:5-boxfull": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:10-boxfull-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:10-boxfull-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:double-tender-burger-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:double-tender-burger-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:25-95-burger-dinner": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crunch-twister-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crunch-twister-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crunch-twister-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-crunch-twister-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:mega-burger-feast": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:kids-meal-with-bbq-slider": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:mega-chicken-box-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:mega-chicken-box-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:15-boxfull-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:15-boxfull-large": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-tenders-crunch-bowl-combo-regular": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:original-tenders-crunch-bowl-combo-large": {
+   "meat": null,
+   "src": null
+  },
+  "rr:quarter-roast-pack": {
+   "meat": null,
+   "src": null
+  },
+  "rr:chicken-blt-box": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:reds-box": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:spicy-box": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:cheesy-bacon-box": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:rooster-roll-box": {
+   "meat": null,
+   "src": null
+  },
+  "rr:flayva-wrap-box": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:rippa-box": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:chilli-aioli-rippa-box": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:hot-honey-satisfryer": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:satisfryer": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:reds-hot-satisfryer": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:trop-box": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:quarter-chicken-combo": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "rr:half-chicken-combo": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "rr:fried-combo": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "rr:hot-honey-fried-combo": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "rr:reds-hot-fried-combo": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "rr:fried-pack": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:hot-honey-fried-pack": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:reds-hot-fried-pack": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:burger-pack": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "rr:roast-pack": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:roast-chicken-2-sides": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "rr:roast-chicken-3-sides": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "rr:roast-chicken-4-sides": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "rr:kids-cheeseburger-meal": {
+   "meat": null,
+   "src": "description"
+  },
+  "rr:kids-3-nuggets-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "rr:kids-6-nuggets-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "rr:chicken-blt-burger-fillet-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:chicken-blt-burger-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:reds-burger-fillet-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:reds-burger-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:spicy-burger-fillet-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:spicy-burger-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:cheesy-bacon-burger-fillet-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:cheesy-bacon-burger-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:rooster-roll-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:flayva-wrap-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:rippa-roll-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:chilli-aioli-rippa-roll-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:6-nuggets-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:6-cheesy-nuggets-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:10-cheesy-nuggets-combo": {
+   "meat": null,
+   "src": null
+  },
+  "rr:10-nuggets-combo": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:breakfast-bowl-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:breakfast-deluxe-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:breakfast-rappa-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:chicken-egg-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:bacon-egg-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:chicken-bacon-egg-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:bondi-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:otropo-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:oprego-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:halloumi-chicken-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:veggie-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:fresh-pulled-chicken-roll-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:chicken-rappa-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:bondi-rappa-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:halloumi-chicken-rappa-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:pulled-chicken-bowl-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:chicken-salad-bowl-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:crispy-chicken-strips-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:chicken-rappsnacker-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:chicken-tenders-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:chicken-cheese-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:whole-chicken-2-large-chips": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:quarter-chicken-box": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:half-chicken-box": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:chicken-rappa-strip-box": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:antonio-s-best-of-both-box": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:45-amigos-bundle": {
+   "meat": [],
+   "src": "description",
+   "vg": "vegetarian"
+  },
+  "oporto:whole-chicken-feed": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:double-chicken-feed": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:familia-feast": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:meal-for-2": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:burger-meal-for-4": {
+   "meat": [],
+   "src": "description",
+   "vg": "vegetarian"
+  },
+  "oporto:fresh-pulled-chicken-roll-meal-for-2": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:kid-o-s-chicken-cheese-burger-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:kid-o-s-crispy-chicken-strips-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:kid-o-s-grilled-chicken-rappsnacker-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:kid-o-s-grilled-chicken-tenders-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:chilli-pulled-chicken-loaded-chips-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "oporto:bbq-pulled-chicken-loaded-chips-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "description"
+  },
+  "mcd:hamburger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:cheeseburger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:double-cheeseburger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:big-mac-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:quarter-pounder-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:double-quarter-pounder-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:mcchicken-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:filet-o-fish-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:chicken-n-cheese-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:chicken-mcnuggets-6-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:chicken-mcnuggets-20-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:chicken-mcnuggets-10-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:triple-cheeseburger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:double-filet-o-fish-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:double-mcchicken-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:double-big-mac-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:mcspicy-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:chicken-mcwings-3-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:classic-chicken-mcwrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:spicy-chicken-mcwrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:mccrispy-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:mccrispy-deluxe-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:big-arch-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:quarter-pounder-deluxe-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:nashville-shaker-mcwings-10-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:nashville-shaker-mcwings-5-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:nashville-shaker-mcwings-3-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:quarter-pounder-bbq-bacon-crispy-onions-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:double-quarter-pounder-deluxe-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:double-quarter-pounder-bbq-bacon-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:nashville-mcspicy-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:nashville-mccrispy-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:nashville-mcwrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:half-half-chicken-mcnuggets-10-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:half-half-chicken-mcnuggets-20-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:half-half-chicken-mcnuggets-6-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:spicy-chicken-mcnuggets-20-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:spicy-chicken-mcnuggets-10-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:spicy-chicken-mcnuggets-6-pc-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:mcrib-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:mcrib-deluxe-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:mcspicy-deluxe-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:bacon-egg-mcmuffin-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:sausage-egg-mcmuffin-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:sausage-mcmuffin-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:double-bacon-egg-mcmuffin-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:double-sausage-egg-mcmuffin-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:double-sausage-mcmuffin-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:mighty-mcmuffin-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:big-brekkie-burger-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:chicken-mcmuffin-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:chicken-bacon-mcmuffin-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:mega-brekkie-mcwrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:deluxe-sausage-egg-mcmuffin-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:deluxe-mighty-mcmuffin-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:deluxe-bacon-egg-mcmuffin-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:deluxe-brekkie-mcwrap-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:hamburger-happy-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:cheeseburger-happy-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:chicken-mcnuggets-3-pc-happy-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:chicken-mcnuggets-6-pc-happy-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:crispy-chicken-snack-wrap-happy-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:big-mac-home-alone-meal": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:chicken-mcnuggets-10-pc-home-alone-meal": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "mcd:macca-s-mega-meal-with-big-mac": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:macca-s-mega-meal-with-quarter-pounder": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:macca-s-mega-meal-with-mcchicken": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:macca-s-mega-meal-with-filet-o-fish": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:macca-s-bundle-for-2": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:macca-s-bundle-for-4": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:macca-s-bundle-for-6": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:coffee-add-on": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:mcsmart-saver": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:mcsmart-meal-with-cheeseburger": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:mcsmart-meal-with-chicken-n-cheese": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:mcsmart-plus": {
+   "meat": null,
+   "src": null
+  },
+  "mcd:the-big-breakfast-deal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:whopper-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:whopper-with-cheese-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:double-whopper-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:double-whopper-with-cheese-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:whopper-junior-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:whopper-junior-with-cheese-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:ultimate-double-whopper-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:angry-whopper-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:cheeseburger-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:double-cheeseburger-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:triple-cheeseburger-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:bacon-deluxe-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:bbq-cheeseburger-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-masters-angus-bacon-cheese-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-masters-double-angus-bacon-cheese-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:chicken-royale-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grilled-chicken-with-bacon-cheese-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grilled-chicken-burger-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:triple-whopper-with-cheese-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:plant-based-whopper-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:plant-based-whopper-with-cheese-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:hamburger-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:classic-jack-s-fried-chicken-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:spicy-jack-s-fried-chicken-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:cheesy-bacon-classic-jack-s-fried-chicken-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:cheesy-bacon-spicy-jack-s-fried-chicken-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:spicy-grilled-chicken-burger-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-masters-chicago-angus-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:plant-based-angry-whopper-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-masters-double-chicago-angus-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:veggie-whopper-with-cheese-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:angry-veggie-whopper-cheese-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-masters-smoky-chipotle-angus-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-masters-double-smoky-chipotle-angus-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:cheesy-cheeseburger-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-masters-cowboy-angus-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-masters-double-cowboy-angus-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:korean-bbq-saucy-jack-s-fried-chicken-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:3-jack-s-fried-chicken-tenders-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:5-jack-s-fried-chicken-tenders-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:creamy-pepper-tender-snack-wrap-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:spicy-tender-snack-wrap-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:smoky-bbq-tender-snack-wrap-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:3-korean-bbq-saucy-tenders-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:5-korean-bbq-saucy-tenders-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:bbq-brekky-wrap-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:ham-cheese-toastie-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:ham-cheese-tomato-toastie-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:cheese-toastie-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:big-bbq-brekky-wrap-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:jack-s-brekky-roll-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:sausage-egg-turkish-brekky-roll-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:mega-bbq-brekky-wrap-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:eggs-benny-brekky-roll-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:eggs-benny-brekky-wrap-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:french-toast-fingers-4-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:french-toast-fingers-6-value-meal": {
+   "meat": null,
+   "src": null
+  },
+  "hj:6-nuggets-value-meal-medium": {
+   "meat": null,
+   "src": null
+  },
+  "hj:6-nuggets-value-meal-large": {
+   "meat": null,
+   "src": null
+  },
+  "hj:12-nuggets-value-meal-medium": {
+   "meat": null,
+   "src": null
+  },
+  "hj:12-nuggets-value-meal-large": {
+   "meat": null,
+   "src": null
+  },
+  "hj:cheeseburger-kids-pack": {
+   "meat": null,
+   "src": null
+  },
+  "hj:3-nuggets-kids-pack": {
+   "meat": null,
+   "src": null
+  },
+  "hj:6-nuggets-kids-pack": {
+   "meat": null,
+   "src": null
+  },
+  "hj:hamburger-kids-pack": {
+   "meat": null,
+   "src": null
+  },
+  "hj:chicken-royale-super-stunner": {
+   "meat": null,
+   "src": null
+  },
+  "hj:cheeseburger-super-stunner": {
+   "meat": null,
+   "src": null
+  },
+  "hj:double-cheeseburger-super-stunner": {
+   "meat": null,
+   "src": null
+  },
+  "hj:triple-cheeseburger-super-stunner": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-masters-cowboy-angus-hunger-tamers": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-masters-double-cowboy-angus-hunger-tamers": {
+   "meat": null,
+   "src": null
+  },
+  "hj:whopper-hunger-tamers": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grilled-chicken-bacon-cheese-hunger-tamers": {
+   "meat": null,
+   "src": null
+  },
+  "hj:bacon-deluxe-hunger-tamers": {
+   "meat": null,
+   "src": null
+  },
+  "hj:jack-s-fried-chicken-hunger-tamers": {
+   "meat": null,
+   "src": null
+  },
+  "hj:whopper-cheese-hunger-tamers": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-masters-smoky-chipotle-angus-hunger-tamers": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-masters-double-smoky-chipotle-angus-hunger-tamers": {
+   "meat": null,
+   "src": null
+  },
+  "hj:korean-bbq-saucy-jack-s-fried-chicken-hunger-tamers": {
+   "meat": null,
+   "src": null
+  },
+  "hj:grill-chk-hunger-tamers": {
+   "meat": null,
+   "src": null
+  },
+  "hj:nbl-slam-dunk-pack": {
+   "meat": null,
+   "src": null,
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "sulphites",
+    "wheat"
+   ]
+  },
+  "hj:nbl-jack-s-fried-chicken-slam-dunk-pack": {
+   "meat": null,
+   "src": null
+  },
+  "hj:family-bundle": {
+   "meat": null,
+   "src": null,
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "sulphites",
+    "wheat"
+   ]
+  },
+  "hj:jack-s-fried-chicken-family-bundle": {
+   "meat": null,
+   "src": null
+  },
+  "hj:mega-feast-bundle": {
+   "meat": null,
+   "src": null,
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "sulphites",
+    "wheat"
+   ]
   }
  }
 }
