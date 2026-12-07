@@ -3,8 +3,8 @@
  "name": "itsu",
  "how": "Official product pages",
  "url": "https://www.itsu.com/menu/",
- "src": "itsu.com product pages, UK menu (2026-12-06), per item as sold; itsu publishes kcal only. Sushi figures leave out the bottle of soy sauce, as itsu says. Left out 28: 2 alcoholic drinks, 0 with no figures, 19 milk coffees and matcha lattes that itsu lists without the milk, 1 of 60 kcal or more whose kcal is over a third away from their macros (Miso with Benefits (83 kcal, macros 136)), 6 pages that could not be read. Allergens and may-contain are itsu's own lists.",
- "checked": "2026-12-06",
+ "src": "itsu.com product pages, UK menu (2026-12-07), per item as sold; itsu publishes kcal only. Sushi figures leave out the bottle of soy sauce, as itsu says. Left out 22: 2 alcoholic drinks, 0 with no figures, 19 milk coffees and matcha lattes that itsu lists without the milk, 1 of 60 kcal or more whose kcal is over a third away from their macros (Miso with Benefits (83 kcal, macros 136)). Allergens and may-contain are itsu's own lists.",
+ "checked": "2026-12-07",
  "energy": "cal",
  "halal": false,
  "items": [
@@ -463,6 +463,32 @@
    "fibre": 8.4,
    "sodium": null,
    "salt": 2.07,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy",
+    "sesame"
+   ],
+   "may": [
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken Noodle Soup",
+   "cat": "main",
+   "serve": "1 serving",
+   "cal": 316,
+   "kj": null,
+   "p": 18.7,
+   "c": 36.8,
+   "f": 9.8,
+   "sat": 1.7,
+   "sugar": 4.2,
+   "fibre": 2.6,
+   "sodium": null,
+   "salt": 1.28,
    "contains": [
     "gluten",
     "wheat",
@@ -1058,6 +1084,32 @@
    "meat": null
   },
   {
+   "name": "Thai Chicken Curry",
+   "cat": "main",
+   "serve": "1 serving",
+   "cal": 710,
+   "kj": null,
+   "p": 35.3,
+   "c": 66.5,
+   "f": 31.8,
+   "sat": 17.4,
+   "sugar": 9,
+   "fibre": 7.8,
+   "sodium": null,
+   "salt": 0.75,
+   "contains": [
+    "soy",
+    "sesame"
+   ],
+   "may": [
+    "gluten",
+    "milk",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
    "name": "Thai King Prawn Curry",
    "cat": "main",
    "serve": "1 serving",
@@ -1105,6 +1157,59 @@
     "sesame"
    ],
    "may": [
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Thai Salmon Curry",
+   "cat": "main",
+   "serve": "1 serving",
+   "cal": 780,
+   "kj": null,
+   "p": 30.2,
+   "c": 72.8,
+   "f": 39.5,
+   "sat": 19.4,
+   "sugar": 8,
+   "fibre": 4.4,
+   "sodium": null,
+   "salt": 2.18,
+   "contains": [
+    "soy",
+    "sesame",
+    "fish"
+   ],
+   "may": [
+    "gluten",
+    "milk",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Thai Veggie'balls Curry",
+   "cat": "main",
+   "serve": "1 serving",
+   "cal": 790,
+   "kj": null,
+   "p": 23.8,
+   "c": 71.4,
+   "f": 36,
+   "sat": 18.3,
+   "sugar": 11.3,
+   "fibre": 10.1,
+   "sodium": null,
+   "salt": 2.65,
+   "contains": [
+    "soy",
+    "sesame"
+   ],
+   "may": [
+    "gluten",
+    "milk",
     "sulphites"
    ],
    "vg": null,
@@ -1677,6 +1782,33 @@
    ],
    "may": [
     "gluten",
+    "milk",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Veggie'balls Teriyaki",
+   "cat": "main",
+   "serve": "1 serving",
+   "cal": 623,
+   "kj": null,
+   "p": 20.3,
+   "c": 80.4,
+   "f": 16.2,
+   "sat": 1.7,
+   "sugar": 19.4,
+   "fibre": 8.8,
+   "sodium": null,
+   "salt": 2.0,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy",
+    "sesame"
+   ],
+   "may": [
     "milk",
     "sulphites"
    ],
@@ -2398,6 +2530,25 @@
    "fibre": 0.8,
    "sodium": null,
    "salt": 0.01,
+   "contains": [],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Green Tea",
+   "cat": "drink",
+   "serve": "1 serving",
+   "cal": 2,
+   "kj": null,
+   "p": 0.1,
+   "c": 0.5,
+   "f": 0,
+   "sat": 0,
+   "sugar": 0.2,
+   "fibre": 0,
+   "sodium": null,
+   "salt": 0,
    "contains": [],
    "may": [],
    "vg": null,
