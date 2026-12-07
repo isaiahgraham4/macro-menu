@@ -211,6 +211,12 @@ final class AppStore {
         Dictionary((catalog.chains + supermarketChains).map { ($0.id, $0.name) }) { a, _ in a }
             .merging([Food.everyday: chainName(Food.everyday), Food.community: chainName(Food.community)]) { a, _ in a }
     }
+    /// The restaurant the newest item in a meal comes from, so the next search opens on its menu.
+    /// Nil when that item is a supermarket, everyday, community or your own food.
+    func restaurant(of items: [Portion]) -> String? {
+        guard let id = items.last?.food.chain, catalog.chains.contains(where: { $0.id == id }) else { return nil }
+        return id
+    }
     private func write(_ updated: AppData) throws {
         guard loadError == nil, updated.isValid else { throw CocoaError(.fileReadCorruptFile) }
         let bytes = try JSONEncoder().encode(updated)

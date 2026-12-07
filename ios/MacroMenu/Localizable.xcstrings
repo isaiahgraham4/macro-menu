@@ -17452,6 +17452,7 @@
       }
     },
     "Changes which restaurants Leanrrr shows. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia." : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -18266,6 +18267,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Even Leanrrr 可自选吃饭和喝水提醒。"
+          }
+        }
+      }
+    },
+    "Choosing your restaurant order comes with Even Leanrrr." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choosing your restaurant order comes with Even Leanrrr."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir el orden de restaurantes viene con Even Leanrrr."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir l’ordre des restaurants vient avec Even Leanrrr."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रेस्टोरेंट का क्रम चुनना Even Leanrrr के साथ मिलता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even Leanrrr 包含自定义餐厅顺序。"
           }
         }
       }
@@ -20573,6 +20608,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "国家/地区"
+          }
+        }
+      }
+    },
+    "Country changes which restaurants Leanrrr shows. Restaurant order puts the ones you use most first. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Country changes which restaurants Leanrrr shows. Restaurant order puts the ones you use most first. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "País cambia qué restaurantes muestra Leanrrr. Orden de restaurantes pone primero los que más usas. Los alimentos que registraste o guardaste conservan sus números. Las comidas preparadas y snacks de supermercado están en Australia, Nueva Zelanda, EE. UU., Canadá, el Reino Unido y Sudáfrica. Comida rápida casera solo está disponible en Australia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pays change les restaurants affichés par Leanrrr. Ordre des restaurants met en premier ceux que vous utilisez le plus. Les aliments consignés ou enregistrés gardent leurs valeurs. Les plats préparés et collations d’épicerie sont offerts en Australie, en Nouvelle-Zélande, aux États-Unis, au Canada, au Royaume-Uni et en Afrique du Sud. La Cuisine façon resto n’est offerte qu’en Australie."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "देश से तय होता है कि Leanrrr कौन-से रेस्टोरेंट दिखाए। रेस्टोरेंट का क्रम आपके सबसे ज़्यादा इस्तेमाल होने वाले रेस्टोरेंट सबसे पहले रखता है। आपके लॉग या सेव किए खानों के आँकड़े वही रहते हैं। सुपरमार्केट के रेडी मील और स्नैक्स ऑस्ट्रेलिया, न्यूज़ीलैंड, अमेरिका, कनाडा, यूनाइटेड किंगडम और दक्षिण अफ़्रीका में हैं। कॉपीकैट किचन सिर्फ़ ऑस्ट्रेलिया में है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“国家/地区”决定 Leanrrr 显示哪些餐厅。“餐厅顺序”让你最常用的餐厅排在最前。已记录或已保存的食物数据不变。超市即食餐和零食覆盖澳大利亚、新西兰、美国、加拿大、英国和南非。复刻厨房仅在澳大利亚提供。"
           }
         }
       }
@@ -43563,6 +43632,40 @@
         }
       }
     },
+    "Other restaurants" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other restaurants"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otros restaurantes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres restaurants"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दूसरे रेस्टोरेंट"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "其他餐厅"
+          }
+        }
+      }
+    },
     "Others find shared foods in search and when they scan the barcode. Your name isn't shown. Turn this off or delete the food to take it down." : {
       "localizations" : {
         "es" : {
@@ -46350,6 +46453,74 @@
         }
       }
     },
+    "Put %@ first" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put %@ first"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poner %@ primero"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre %@ en premier"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ को सबसे पहले रखें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将%@放到最前"
+          }
+        }
+      }
+    },
+    "Put the restaurants you use most first when you filter and choose foods." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put the restaurants you use most first when you filter and choose foods."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pon primero los restaurantes que más usas al filtrar y elegir alimentos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettez en premier les restaurants que vous utilisez le plus quand vous filtrez et choisissez des aliments."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़िल्टर करते और खाना चुनते समय अपने सबसे ज़्यादा इस्तेमाल होने वाले रेस्टोरेंट सबसे पहले रखें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筛选和选择食物时，让你最常用的餐厅排在最前。"
+          }
+        }
+      }
+    },
     "Puts everything in %@ into one recipe in My foods, so you can log it again in one go and change the amounts each time." : {
       "localizations" : {
         "es" : {
@@ -48323,6 +48494,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "餐厅营养信息"
+          }
+        }
+      }
+    },
+    "Restaurant order" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurant order"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orden de restaurantes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordre des restaurants"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रेस्टोरेंट का क्रम"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "餐厅顺序"
           }
         }
       }
@@ -52109,6 +52314,40 @@
         }
       }
     },
+    "Shown first" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shown first"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primero"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affichés en premier"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सबसे पहले दिखेंगे"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "优先显示"
+          }
+        }
+      }
+    },
     "Shows %@ restaurant menus" : {
       "localizations" : {
         "es" : {
@@ -55536,6 +55775,40 @@
         }
       }
     },
+    "Tap + on a restaurant below to put it first in the restaurant filters on Find and when choosing a food." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap + on a restaurant below to put it first in the restaurant filters on Find and when choosing a food."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca + en un restaurante de abajo para ponerlo primero en los filtros de restaurantes de Buscar y al elegir un alimento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez + sur un restaurant ci-dessous pour le mettre en premier dans les filtres de restaurants de Trouver et quand vous choisissez un aliment."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी रेस्टोरेंट को खोजें के रेस्टोरेंट फ़िल्टर में और खाना चुनते समय सबसे पहले रखने के लिए नीचे उसके + पर टैप करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点下方餐厅旁的 +，即可让它在“发现”的餐厅筛选和选择食物时排在最前。"
+          }
+        }
+      }
+    },
     "Tap + to add it to %@." : {
       "localizations" : {
         "es" : {
@@ -57765,6 +58038,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这些是活动热量，即你走动和锻炼时消耗的能量，不包括身体静息时消耗的热量。"
+          }
+        }
+      }
+    },
+    "These come first in the restaurant filters on Find and when choosing a food. Drag to change the order." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These come first in the restaurant filters on Find and when choosing a food. Drag to change the order."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparecen primero en los filtros de restaurantes de Buscar y al elegir un alimento. Arrastra para cambiar el orden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils apparaissent en premier dans les filtres de restaurants de Trouver et quand vous choisissez un aliment. Faites glisser pour changer l’ordre."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ये खोजें के रेस्टोरेंट फ़िल्टर में और खाना चुनते समय सबसे पहले दिखेंगे। क्रम बदलने के लिए खींचें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这些餐厅会在“发现”的餐厅筛选和选择食物时排在最前。拖动可调整顺序。"
           }
         }
       }

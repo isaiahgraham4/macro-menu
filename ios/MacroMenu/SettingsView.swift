@@ -189,8 +189,9 @@ struct SettingsView: View {
                     ForEach(MenuRegion.allCases) { Text($0.name).tag($0) }
                 } label: { Label("Country", systemImage: "globe") }
                 .id(pickerRefresh)
+                NavigationLink { RestaurantOrderView() } label: { Label("Restaurant order", systemImage: "list.number") }
             } header: { Text("Restaurant menus") } footer: {
-                Text("Changes which restaurants Leanrrr shows. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia.")
+                Text("Country changes which restaurants Leanrrr shows. Restaurant order puts the ones you use most first. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia.")
             }
             Section("Targets") {
                 NavigationLink { TargetsView() } label: { Label("Targets & target sets", systemImage: "target") }

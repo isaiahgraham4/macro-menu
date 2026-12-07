@@ -127,7 +127,7 @@ struct MealView: View {
         }.navigationTitle("This meal")
             .toolbar { if !store.data.tray.isEmpty { Button("Clear", role: .destructive) { clear = true } } }
             .confirmationDialog("Clear this meal?", isPresented: $clear, titleVisibility: .visible) { Button("Clear meal", role: .destructive) { store.change(undo: String(localized: "Cleared your meal")) { $0.tray = [] } } }
-            .sheet(isPresented: $picking) { NavigationStack { BrowseView(pick: { portion in store.add([portion]); picking = false }, pickTitle: String(localized: "Add to meal"), quickAddLabel: String(localized: "Add")).toolbar { Button("Done") { picking = false } } } }
+            .sheet(isPresented: $picking) { NavigationStack { BrowseView(pick: { portion in store.add([portion]); picking = false }, pickTitle: String(localized: "Add to meal"), quickAddLabel: String(localized: "Add"), startChain: store.restaurant(of: store.data.tray)).toolbar { Button("Done") { picking = false } } } }
             .task(id: LeftTodayModel.key(store, enabled: suggestionsOn)) { await left.refresh(store, enabled: suggestionsOn) }
             // A packet's barcode goes straight into the meal; the editor is there if the serving needs changing.
             .sheet(isPresented: $scanning) {
@@ -293,7 +293,7 @@ struct SavedMealEditor: View {
                     else { draft.items.append(fresh) }
                     draft.items = combined(draft.items)
                     picking = false
-                }, pickTitle: trimmedName.isEmpty ? String(localized: "Add to meal") : String(localized: "Add to \(trimmedName)"), quickAddLabel: String(localized: "Add"))
+                }, pickTitle: trimmedName.isEmpty ? String(localized: "Add to meal") : String(localized: "Add to \(trimmedName)"), quickAddLabel: String(localized: "Add"), startChain: store.restaurant(of: draft.items))
                 .toolbar { Button("Done") { picking = false } }
             }
         }

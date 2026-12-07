@@ -16,6 +16,7 @@ struct FindView: View {
     @State private var cooking = false
     @State private var moreOpen = false
     @AppStorage(DietFilter.storageKey) private var dietRaw = ""
+    @AppStorage(RestaurantOrder.storageKey) private var restaurantOrder = ""
     @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
         LeanrList {
@@ -105,7 +106,7 @@ struct FindView: View {
             Section {
                 ChipRow {
                     Chip(title: String(localized: "All"), selected: query.chains.isEmpty) { query.chains = [] }
-                    ForEach(query.supermarket ? store.supermarketChains : store.catalog.chains) { chain in
+                    ForEach(query.supermarket ? store.supermarketChains : RestaurantOrder.sorted(store.catalog.chains, raw: restaurantOrder)) { chain in
                         Chip(title: chain.name, selected: query.chains.contains(chain.id)) {
                             if query.chains.contains(chain.id) { query.chains.remove(chain.id) } else { query.chains.insert(chain.id) }
                         }
@@ -238,6 +239,7 @@ struct BrowseView: View {
     @State private var sort = "density"
     @AppStorage(RecentSearches.storageKey) private var recent = ""
     @AppStorage(DietFilter.storageKey) private var dietRaw = ""
+    @AppStorage(RestaurantOrder.storageKey) private var restaurantOrder = ""
     var pick: ((Portion) -> Void)?
     /// What choosing a food does, for the button on its details, e.g. "Log to Lunch".
     var pickTitle = String(localized: "Use this portion")
@@ -247,6 +249,9 @@ struct BrowseView: View {
     var startSearching = false
     /// Words to search for straight away, such as a food seen in a photo.
     var initialSearch = ""
+    /// A restaurant to open on, such as the one the meal being built comes from.
+    var startChain: String?
+    @State private var startedOnChain = false
     @State private var searchShown = false
     /// Bumped by the keyboard's Search key when nothing on a menu matches, to search packaged foods instead.
     @State private var searchPackaged = 0
@@ -301,13 +306,21 @@ struct BrowseView: View {
                 } footer: { Text("Tap + on a food to log it there. Pick Yesterday for something you forgot.") }
             }
             Section {
+                // Opened on a restaurant: its chip leads the row, so it's clear why the list is narrowed.
+                let places = store.supermarketChains + store.catalog.chains
+                let lead = places.first { $0.id == startChain }
+                // Then the restaurants you put first in Settings, ahead of everything else.
+                let favourites = RestaurantOrder.favourites(store.catalog.chains, raw: restaurantOrder).filter { $0.id != lead?.id }
+                let rest = places.filter { place in place.id != lead?.id && !favourites.contains { $0.id == place.id } }
                 ChipRow {
+                    if let lead { Chip(title: lead.name, selected: chain == lead.id) { chain = chain == lead.id ? "all" : lead.id } }
                     Chip(title: String(localized: "All"), selected: chain == "all") { chain = "all" }
+                    ForEach(favourites) { item in Chip(title: item.name, selected: chain == item.id) { chain = chain == item.id ? "all" : item.id } }
                     Chip(title: String(localized: "Everyday foods"), selected: chain == Food.everyday) { chain = chain == Food.everyday ? "all" : Food.everyday }
                     if !store.community.isEmpty {
                         Chip(title: String(localized: "Community"), selected: chain == Food.community) { chain = chain == Food.community ? "all" : Food.community }
                     }
-                    ForEach(store.supermarketChains + store.catalog.chains) { item in Chip(title: item.name, selected: chain == item.id) { chain = chain == item.id ? "all" : item.id } }
+                    ForEach(rest) { item in Chip(title: item.name, selected: chain == item.id) { chain = chain == item.id ? "all" : item.id } }
                 }
                 ChipRow {
                     ForEach(BrowseView.categories, id: \.0) { tag, label in Chip(title: label, selected: category == tag) { category = tag } }
@@ -376,6 +389,8 @@ struct BrowseView: View {
         }.searchable(text: $search, isPresented: $searchShown, prompt: "Food, product or restaurant")
             .onAppear {
                 if search.isEmpty && !initialSearch.isEmpty { search = initialSearch }
+                // Only the first time, so tapping All and coming back from a food keeps All.
+                if !startedOnChain, let startChain { chain = startChain; startedOnChain = true }
                 if startSearching && search.isEmpty { searchShown = true }
             }
             .task(id: Key(request: request, custom: store.data.foods, catalog: store.catalog.revision ?? String(store.catalog.foods.count), diet: dietRaw, community: store.communityRevision)) { await update(request) }

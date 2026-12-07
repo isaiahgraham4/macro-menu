@@ -16,6 +16,7 @@ enum PremiumFeatures {
         ("arrow.triangle.2.circlepath", String(localized: "Adaptive targets"), String(localized: "Your calorie target moves each week to keep you on pace, from your log and weigh-ins.")),
         ("exclamationmark.bubble", String(localized: "Menu change alerts"), String(localized: "Hear when a food you've pinned or saved changes or leaves the menu.")),
         ("airplane", String(localized: "Travel mode"), String(localized: "Switch to local menus when you're overseas, and back again when you're home.")),
+        ("list.number", String(localized: "Restaurant order"), String(localized: "Put the restaurants you use most first when you filter and choose foods.")),
     ]
 }
 
