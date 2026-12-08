@@ -667,39 +667,6 @@
    ],
    "may": []
   },
-  "GARLIC PARMESAN SUB": {
-   "al": [
-    "egg",
-    "gluten",
-    "milk",
-    "sesame",
-    "soy",
-    "wheat"
-   ],
-   "may": []
-  },
-  "HOT HONEY HABANERO SUB": {
-   "al": [
-    "egg",
-    "gluten",
-    "milk",
-    "sesame",
-    "soy",
-    "wheat"
-   ],
-   "may": []
-  },
-  "SUPERCHARGED SUB": {
-   "al": [
-    "egg",
-    "gluten",
-    "milk",
-    "sesame",
-    "soy",
-    "wheat"
-   ],
-   "may": []
-  },
   "ZINGER® BREKKIE TOWER": {
    "al": [
     "egg",
@@ -821,6 +788,54 @@
     "egg",
     "gluten",
     "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": []
+  },
+  "DOOM BURGER": {
+   "al": [
+    "egg",
+    "gluten",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": []
+  },
+  "DOOM ORIGINAL CRISPY BURGER": {
+   "al": [
+    "egg",
+    "gluten",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": []
+  },
+  "3 DOOM DRIP'D WINGS": {
+   "al": [
+    "gluten",
+    "wheat"
+   ],
+   "may": [
+    "egg",
+    "soy"
+   ]
+  },
+  "DOOM KRUNCH SHAKE": {
+   "al": [
+    "gluten",
+    "wheat"
+   ],
+   "may": [
+    "soy"
+   ]
+  },
+  "DOOM LOADED CHIPS": {
+   "al": [
+    "egg",
+    "gluten",
     "soy",
     "wheat"
    ],

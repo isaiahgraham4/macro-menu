@@ -3397,45 +3397,77 @@
     "wheat"
    ]
   },
-  "kfc:garlic-parmesan-sub": {
-   "meat": null,
-   "src": null,
-   "al": [
-    "egg",
-    "gluten",
-    "milk",
-    "sesame",
-    "soy",
-    "wheat"
-   ]
-  },
-  "kfc:hot-honey-habanero-sub": {
-   "meat": null,
-   "src": null,
-   "al": [
-    "egg",
-    "gluten",
-    "milk",
-    "sesame",
-    "soy",
-    "wheat"
-   ]
-  },
-  "kfc:supercharged-sub": {
-   "meat": null,
-   "src": null,
-   "al": [
-    "egg",
-    "gluten",
-    "milk",
-    "sesame",
-    "soy",
-    "wheat"
-   ]
-  },
   "kfc:pickle-sauce-dunk-tub": {
    "meat": null,
    "src": null
+  },
+  "kfc:doom-burger": {
+   "meat": null,
+   "src": null,
+   "al": [
+    "egg",
+    "gluten",
+    "sesame",
+    "soy",
+    "wheat"
+   ]
+  },
+  "kfc:doom-original-crispy-burger": {
+   "meat": null,
+   "src": null,
+   "al": [
+    "egg",
+    "gluten",
+    "sesame",
+    "soy",
+    "wheat"
+   ]
+  },
+  "kfc:1-doom-drip-d-wing": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "kfc:3-doom-drip-d-wings": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name",
+   "al": [
+    "gluten",
+    "wheat"
+   ],
+   "may": [
+    "egg",
+    "soy"
+   ]
+  },
+  "kfc:doom-loaded-chips": {
+   "meat": null,
+   "src": null,
+   "al": [
+    "egg",
+    "gluten",
+    "soy",
+    "wheat"
+   ]
+  },
+  "kfc:doom-dust": {
+   "meat": null,
+   "src": null
+  },
+  "kfc:doom-krunch-shake": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian",
+   "al": [
+    "gluten",
+    "wheat"
+   ],
+   "may": [
+    "soy"
+   ]
   },
   "kfc:zinger-brekkie-tower": {
    "meat": [
@@ -4769,6 +4801,42 @@
    ]
   },
   "hj:korean-bbq-saucy-jack-s-fried-chicken": {
+   "meat": null,
+   "src": null
+  },
+  "hj:aussie-whopper": {
+   "meat": null,
+   "src": null
+  },
+  "hj:double-aussie-whopper": {
+   "meat": null,
+   "src": null
+  },
+  "hj:double-tropical-whopper": {
+   "meat": null,
+   "src": null
+  },
+  "hj:tropical-angus": {
+   "meat": null,
+   "src": null
+  },
+  "hj:double-tropical-angus": {
+   "meat": null,
+   "src": null
+  },
+  "hj:aussie-jack-s-fried-chicken": {
+   "meat": null,
+   "src": null
+  },
+  "hj:tropical-jack-s-fried-chicken": {
+   "meat": null,
+   "src": null
+  },
+  "hj:aussie-grilled-chicken": {
+   "meat": null,
+   "src": null
+  },
+  "hj:tropical-grilled-chicken": {
    "meat": null,
    "src": null
   },
@@ -6546,6 +6614,15 @@
     "sesame",
     "soy"
    ]
+  },
+  "hj:nerds-storm": {
+   "meat": null,
+   "src": null
+  },
+  "hj:nerds-shake": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
   },
   "hj:chocolate-sundae-small-": {
    "meat": [],
@@ -14139,6 +14216,22 @@
     "sulphites"
    ]
   },
+  "oporto:the-og-crispy": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:crispy-summer-burger": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:crispy-summer-salad": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:100-chicken-breast-bites-with-prego-sauce": {
+   "meat": null,
+   "src": null
+  },
   "oporto:halloumi-chicken-burger": {
    "meat": [
     "chicken"
@@ -14341,6 +14434,14 @@
     "soy",
     "treenut"
    ]
+  },
+  "oporto:choc-bola-de-berlim": {
+   "meat": null,
+   "src": null
+  },
+  "oporto:molotof": {
+   "meat": null,
+   "src": null
   },
   "oporto:pulled-chicken-bowl": {
    "meat": [
