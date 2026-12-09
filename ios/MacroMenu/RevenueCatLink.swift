@@ -42,4 +42,19 @@ import RevenueCat
         guard configured else { return }
         _ = try? await RevenueCat.Purchases.shared.syncPurchases()
     }
+
+    /// First-run progress for new installs (how far through onboarding, what the paywall loaded, what was tapped and
+    /// how it ended), so the dashboard shows where people stop before the free week. Fixed labels only: never anything
+    /// typed or logged in the app. Stored as attributes on the same random ID; the SDK sends them when the app goes to
+    /// the background, so someone who closes the app at the paywall is still counted.
+    static func note(_ values: [String: String]) {
+        guard configured else { return }
+        RevenueCat.Purchases.shared.attribution.setAttributes(values)
+    }
+
+    /// Sends noted attributes now rather than at the next backgrounding.
+    static func flush() async {
+        guard configured else { return }
+        _ = try? await RevenueCat.Purchases.shared.syncAttributesAndOfferingsIfNeeded()
+    }
 }

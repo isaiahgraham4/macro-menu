@@ -115,6 +115,8 @@ struct OnboardingRevamp: View {
         .background { LeanrBackground() }
         .font(.roboto())
         .interactiveDismissDisabled()
+        // "3 eatOut": the step a new install was last on, for RevenueCat (see RevenueCatLink.note).
+        .onChange(of: step, initial: true) { RevenueCatLink.note(["onboarding_step": "\(step.rawValue + 1) \(step)"]) }
         .alert("Couldn’t load that menu", isPresented: $countryFailed) {
             Button("OK", role: .cancel) {}
         } message: { Text("Try again, or choose another country and change it later in Settings.") }
@@ -694,7 +696,11 @@ struct HardPaywallView: View {
         // The simulator often can't reach the store; show the trial layout so it can still be judged.
         trialPlans = [PremiumAccess.yearly, PremiumAccess.monthly, PremiumAccess.weekly]
         #endif
-        guard let found = try? await Product.products(for: PremiumAccess.productIDs), !found.isEmpty else { return }
+        guard let found = try? await Product.products(for: PremiumAccess.productIDs), !found.isEmpty else {
+            RevenueCatLink.note(["paywall_plans": "none loaded"])
+            await RevenueCatLink.flush()
+            return
+        }
         products = Dictionary(found.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         var eligible: Set<String> = []
         for product in found {
@@ -703,6 +709,8 @@ struct HardPaywallView: View {
             eligible.insert(product.id)
         }
         trialPlans = eligible
+        RevenueCatLink.note(["paywall_plans": "\(found.count) loaded, \(eligible.count) with free week"])
+        await RevenueCatLink.flush()
         #if DEBUG
         // `-demoNoTrial` shows the paywall as someone who's had the free week before sees it.
         if CommandLine.arguments.contains("-demoNoTrial") { trialPlans = [] }
@@ -742,15 +750,30 @@ struct HardPaywallView: View {
         #endif
     }
 
+    /// "yearly" from "….premium.yearly", for the RevenueCat notes.
+    private func planName(_ id: String) -> String { id.split(separator: ".").last.map(String.init) ?? id }
+
     private func buy() async {
-        guard let product else { problem = String(localized: "The App Store isn’t answering right now. Check your connection and try again."); return }
+        guard let product else {
+            RevenueCatLink.note(["paywall_tap": planName(selected), "paywall_result": "store not answering"])
+            problem = String(localized: "The App Store isn’t answering right now. Check your connection and try again.")
+            return
+        }
         // Taken before the purchase sheet, in case the selection changes underneath it.
         let startsTrial = hasTrial
+        RevenueCatLink.note(["paywall_tap": planName(product.id) + (startsTrial ? " (free week)" : "")])
         buying = true
         defer { buying = false }
         do {
             let result = try await product.purchase()
             await RevenueCatLink.record(result)
+            let outcome = switch result {
+            case .success: startsTrial ? "started free week" : "purchased"
+            case .userCancelled: "cancelled"
+            case .pending: "pending (Ask to Buy or bank)"
+            @unknown default: "unknown"
+            }
+            RevenueCatLink.note(["paywall_result": outcome])
             if case .success(let verification) = result {
                 if case .verified(let transaction) = verification { await transaction.finish() }
                 // The timeline promises a day 5 reminder, so ask now; the refresh below books it.
@@ -758,6 +781,7 @@ struct HardPaywallView: View {
                 await purchases.refresh()
             }
         } catch {
+            RevenueCatLink.note(["paywall_result": "error: " + String(String(describing: error).prefix(120))])
             problem = error.localizedDescription
         }
     }
@@ -765,8 +789,12 @@ struct HardPaywallView: View {
     private func restore() async {
         do {
             try await purchases.restore()
+            RevenueCatLink.note(["paywall_restore": Premium.isUnlocked ? "found" : "nothing found"])
             if Premium.isUnlocked { leaveIfUnlocked() } else { problem = String(localized: "No Even Leanrrr purchase found on this Apple Account.") }
-        } catch { problem = error.localizedDescription }
+        } catch {
+            RevenueCatLink.note(["paywall_restore": "error"])
+            problem = error.localizedDescription
+        }
     }
 }
 

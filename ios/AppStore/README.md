@@ -49,7 +49,7 @@ Before each new upload, raise the build number (`CURRENT_PROJECT_VERSION`) in th
   privacy answers don't change. Naming the foods uses Apple Intelligence's on-device model (iOS 27, where the iPhone has it)
   and otherwise Apple's built-in Vision image classifier (`MealVision.swift`, `VisionFoodLabels.swift`), which works on
   every supported iPhone. Restaurant items are never ticked from a photo unless the photo shows that restaurant's brand.
-- No third-party SDKs, analytics, ads, cookies or web views. Network requests go only to Apple, Open Food Facts
+- No ads, cookies, tracking or web views. The only third-party SDK is RevenueCat (purchases plus first-run setup progress, since Build 175). Network requests go only to Apple, Open Food Facts
   (a barcode number, or search words when the user taps Search packaged foods), GitHub (downloading the menu file,
   which carries nothing about the user) and, only when the user imports a recipe from a link, that recipe page itself
   (a plain HTTPS request for the page), without cookies. None of these count as collection, so the answer stays
