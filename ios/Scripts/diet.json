@@ -9077,6 +9077,55 @@
    "meat": null,
    "src": null
   },
+  "sub:doritos-cheese-supreme-45-g-": {
+   "meat": null,
+   "src": null
+  },
+  "sub:doritos-flamin-hot-cheese-supreme-45-g-": {
+   "meat": null,
+   "src": null
+  },
+  "sub:red-rock-deli-sweet-chilli-sour-cream-45-g-": {
+   "meat": null,
+   "src": null
+  },
+  "sub:red-rock-deli-honey-soy-chicken-45-g-": {
+   "meat": null,
+   "src": null
+  },
+  "sub:smith-s-crinkle-cut-original-45-g-": {
+   "meat": null,
+   "src": null
+  },
+  "sub:smith-s-crinkle-cut-salt-vinegar-45-g-": {
+   "meat": null,
+   "src": null
+  },
+  "sub:dairy-farmers-protein-smoothie-chocolate-400-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:dairy-farmers-protein-smoothie-banana-honey-400-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:dare-iced-coffee-double-espresso-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:farmers-union-iced-coffee-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "sub:coca-cola-zero-sugar-ice-cream-float-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
   "gyg:grilled-chicken-burrito-bowl": {
    "meat": [
     "chicken"
@@ -13486,6 +13535,191 @@
    "src": "name",
    "vg": "vegetarian"
   },
+  "gyg:jarritos-guava-370-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:ginger-beer-375-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:peach-ice-tea-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:h2coco-pure-coconut-water-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:monster-energy-zero-ultra-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:latte-small-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:latte-medium-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:latte-large-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:cappuccino-small-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:cappuccino-medium-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:cappuccino-large-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:flat-white-small-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:flat-white-medium-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:flat-white-large-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:long-black-small-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:long-black-medium-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:mocha-small-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:mocha-medium-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:mocha-large-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:hot-chocolate-small-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:hot-chocolate-medium-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:hot-chocolate-large-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:english-tea-small-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:english-tea-medium-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:earl-grey-tea-small-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:earl-grey-tea-medium-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:green-tea-small-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:green-tea-medium-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:peppermint-tea-small-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:peppermint-tea-medium-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:peppermint-tea-large-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:iced-latte-large-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:iced-long-black-medium-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:iced-long-black-large-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:espresso": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:piccolo": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:macchiato": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
   "nandos:perfect-pair": {
    "meat": null,
    "src": "name",
@@ -17124,6 +17358,41 @@
    "vg": "vegetarian"
   },
   "schnitz:cool-ridge-sparkling-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:schweppes-lemonade-450-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:schweppes-lemonade-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:schweppes-lemon-lime-bitters-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:agrum-blood-orange-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:ginger-beer-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:cream-soda-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "schnitz:raspberry-600-ml-": {
    "meat": [],
    "src": "name",
    "vg": "vegetarian"
@@ -21554,6 +21823,341 @@
    "src": "labels",
    "al": [],
    "vg": "vegan"
+  },
+  "zam:pop-tops-apple-250-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:pop-tops-water-250-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:remedy-kombucha-pineapple-lime-330-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-quesadilla-with-corn-chips-barbacoa-beef-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-with-corn-chips-grilled-chicken-": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-with-corn-chips-pork-": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-with-corn-chips-lamb-": {
+   "meat": [
+    "lamb"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-with-corn-chips-classic-beef-mince-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-with-corn-chips-pulled-mushroom-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-cheese-quesadilla-with-corn-chips": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-quesadilla-with-hot-chips-barbacoa-beef-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-with-hot-chips-grilled-chicken-": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-with-hot-chips-pork-": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-with-hot-chips-lamb-": {
+   "meat": [
+    "lamb"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-with-hot-chips-classic-beef-mince-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-with-hot-chips-pulled-mushroom-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-cheese-quesadilla-with-hot-chips": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-nachos-barbacoa-beef-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-grilled-chicken-": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-pork-": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-lamb-": {
+   "meat": [
+    "lamb"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-classic-beef-mince-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-pulled-mushroom-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-nachos-vegetarian-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-nachos-with-hot-chips-barbacoa-beef-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-with-hot-chips-grilled-chicken-": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-with-hot-chips-pork-": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-with-hot-chips-lamb-": {
+   "meat": [
+    "lamb"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-with-hot-chips-classic-beef-mince-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-with-hot-chips-pulled-mushroom-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-nachos-with-hot-chips-vegetarian-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-burrito-with-corn-chips-barbacoa-beef-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-with-corn-chips-grilled-chicken-": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-with-corn-chips-pork-": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-with-corn-chips-lamb-": {
+   "meat": [
+    "lamb"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-with-corn-chips-classic-beef-mince-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-with-corn-chips-pulled-mushroom-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-burrito-with-corn-chips-vegetarian-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-burrito-with-hot-chips-barbacoa-beef-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-with-hot-chips-grilled-chicken-": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-with-hot-chips-pork-": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-with-hot-chips-lamb-": {
+   "meat": [
+    "lamb"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-with-hot-chips-classic-beef-mince-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-with-hot-chips-pulled-mushroom-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-burrito-with-hot-chips-vegetarian-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-bowl-with-corn-chips-barbacoa-beef-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-with-corn-chips-grilled-chicken-": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-with-corn-chips-pork-": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-with-corn-chips-lamb-": {
+   "meat": [
+    "lamb"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-with-corn-chips-classic-beef-mince-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-with-corn-chips-pulled-mushroom-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-bowl-with-corn-chips-vegetarian-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-bowl-with-hot-chips-barbacoa-beef-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-with-hot-chips-grilled-chicken-": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-with-hot-chips-pork-": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-with-hot-chips-lamb-": {
+   "meat": [
+    "lamb"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-with-hot-chips-classic-beef-mince-": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-with-hot-chips-pulled-mushroom-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-bowl-with-hot-chips-vegetarian-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
   },
   "boost:banana-buzz-original-": {
    "meat": [],
@@ -27177,6 +27781,81 @@
    "src": "name",
    "vg": "vegetarian"
   },
+  "rolld:lemonade-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:ginger-beer-300-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:lemonade-zero-sugar-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:lipton-ice-tea-no-sugar-lemon-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:lipton-ice-tea-no-sugar-peach-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:lipton-sparkling-no-sugar-berry-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:lipton-sparkling-no-sugar-tropical-600-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:red-bull-sugar-free-250-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:solo-energy-lemon-250-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:solo-energy-zero-sugar-250-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:ginger-lemon-kombucha-330-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:raspberry-lemonade-kombucha-330-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:wild-berry-kombucha-330-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:remedy-sodaly-yuzu-lemon-330-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "rolld:remedy-sodaly-pineapple-330-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
   "thisbowl:yuzu-days-chicken-regular-": {
    "meat": null,
    "src": null
@@ -27656,6 +28335,41 @@
    "vg": "vegetarian"
   },
   "greenstreat:al-green-smoothie": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "greenstreat:beloka-sparkling-water-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "greenstreat:beloka-still-water-500-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "greenstreat:nudie-orange-juice-200-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "greenstreat:nudie-apple-juice-200-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "greenstreat:nudie-tropical-200-ml-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "greenstreat:solo-original-zero-sugar-375-ml-can-": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "greenstreat:pepsi-max-375-ml-can-": {
    "meat": [],
    "src": "name",
    "vg": "vegetarian"
@@ -31350,6 +32064,208 @@
    "meat": [],
    "src": "name",
    "vg": "vegetarian"
+  },
+  "gyg:12-brekkie-bundle-brekkie-burrito-with-bacon": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "gyg:12-brekkie-bundle-brekkie-burrito-with-free-range-chicken-chorizo": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "gyg:12-brekkie-bundle-brekkie-burrito-with-saut-ed-vegetables-with-guacamole": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "gyg:12-brekkie-bundle-brekkie-burrito-with-pulled-shiitake-mushroom": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-quesadilla-zam-box-barbacoa-beef": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-zam-box-grilled-chicken": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-zam-box-pork": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-zam-box-lamb": {
+   "meat": [
+    "lamb"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-zam-box-classic-beef-mince": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-quesadilla-zam-box-pulled-mushroom": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-cheese-quesadilla-zam-box": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-nachos-zam-box-barbacoa-beef": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-zam-box-grilled-chicken": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-zam-box-pork": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-zam-box-lamb": {
+   "meat": [
+    "lamb"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-zam-box-classic-beef-mince": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-nachos-zam-box-pulled-mushroom": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-nachos-zam-box-vegetarian": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-burrito-zam-box-barbacoa-beef": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-zam-box-grilled-chicken": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-zam-box-pork": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-zam-box-lamb": {
+   "meat": [
+    "lamb"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-zam-box-classic-beef-mince": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-burrito-zam-box-pulled-mushroom": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-burrito-zam-box-vegetarian": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-bowl-zam-box-barbacoa-beef": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-zam-box-grilled-chicken": {
+   "meat": [
+    "chicken"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-zam-box-pork": {
+   "meat": [
+    "pork"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-zam-box-lamb": {
+   "meat": [
+    "lamb"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-zam-box-classic-beef-mince": {
+   "meat": [
+    "beef"
+   ],
+   "src": "name"
+  },
+  "zam:kids-bowl-zam-box-pulled-mushroom": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "zam:kids-bowl-zam-box-vegetarian": {
+   "meat": [],
+   "src": "name",
+   "vg": "vegetarian"
+  },
+  "greenstreat:pesto-plate-protein-combo": {
+   "meat": null,
+   "src": null
+  },
+  "greenstreat:chicken-satay-power-plate-protein-combo": {
+   "meat": null,
+   "src": null
+  },
+  "greenstreat:satay-plant-power-plate-protein-combo": {
+   "meat": null,
+   "src": null
+  },
+  "greenstreat:texan-plate-protein-combo": {
+   "meat": null,
+   "src": null
+  },
+  "greenstreat:muscle-plate-protein-combo": {
+   "meat": null,
+   "src": null
   }
  }
 }

@@ -42,6 +42,9 @@ import menu_feeds  # noqa: E402  (us-menu put this folder on sys.path)
 _pieces_spec = importlib.util.spec_from_file_location('single_pieces', HERE.parent / 'single-pieces.py')
 single_pieces = importlib.util.module_from_spec(_pieces_spec)
 _pieces_spec.loader.exec_module(single_pieces)
+_meals_spec = importlib.util.spec_from_file_location('meals', HERE.parent / 'meals.py')
+meals = importlib.util.module_from_spec(_meals_spec)
+_meals_spec.loader.exec_module(meals)
 
 # Meats from names, for these menus' own words. First pattern per meat; names that say "vegan" or "plant based" have none.
 us.MEATS[:] = [
@@ -1310,6 +1313,11 @@ def build(country, chains):
                 rows.append(r)
         foods += rows
     foods, split, _ = single_pieces.add_single_pieces(foods, log=lambda line: print(f'  {country}' + line[1:]))
+    region = {'UK': 'GB'}.get(country, country)
+    foods = meals.add_parts(foods, region)
+    foods, meal_chains, added = meals.add_meals(foods, meals.load(region), log=lambda line: print(f'  {country} {line}'))
+    if added:
+        print(f'  {country}: added {len(added)} meals')
     ids = [f['id'] for f in foods]
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
@@ -1320,6 +1328,7 @@ def build(country, chains):
     when = lambda c: datetime.strptime(CHECKED[c], '%Y-%m-%d').strftime('%-d %b %Y')
     meta = [{'id': 'mine', 'name': 'My foods'}] + [dict(c, src=c['src'].format(checked=when(c['id']))) for c, _ in chains]
     meta = [dict(c, src=single_pieces.noted(c['src'])) if c['id'] in split else c for c in meta]
+    meta = [dict(c, src=meals.noted(c['src'])) if c['id'] in meal_chains else c for c in meta]
     out = APP / f'MenuData-{country}.json'
     revision = hashlib.sha256(json.dumps({'chains': meta, 'foods': foods}, sort_keys=True).encode()).hexdigest()[:16]
     published = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')

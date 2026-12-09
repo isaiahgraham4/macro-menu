@@ -32,6 +32,16 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTM
 
 MEALS = {"SALADS": "Salad", "WARM BOWLS": "Bowl", "BURRITOS": "Burrito", "PROTEIN PLATES": "Plate"}
 # Parts sold as add-ons on a meal; bases and standards are sides, so a build-your-own can be put together.
+PACKAGED_DRINKS = [
+    ["Beloka Sparkling Water (500 mL)", "drink", 0, 0, 0, 0, "Beloka's mineral analysis", {"sat": 0, "sugar": 0, "sodium": 37}],
+    ["Beloka Still Water (500 mL)", "drink", 0, 0, 0, 0, "water", {"sat": 0, "sugar": 0}],
+    ["Nudie Orange Juice (200 mL)", "drink", 368, 0, 20.6, 0, "Nudie label as Coles shows it, per 100 mL x 200", {"sat": 0, "sugar": 16, "sodium": 0}],
+    ["Nudie Apple Juice (200 mL)", "drink", 446, 0, 26.2, 0, "Nudie label as Coles shows it", {"sat": 0, "sugar": 23.6, "sodium": 12}],
+    ["Nudie Tropical (200 mL)", "drink", 466, 0, 27, 0, "Nudie label as Coles shows it", {"sat": 0, "sugar": 24.6, "sodium": 0}],
+    ["Solo Original Zero Sugar (375 mL can)", "drink", 38, 0, 0, 0, "Solo label as IGA shows it", {"sat": 0, "sugar": 0, "sodium": 90}],
+    ["Pepsi Max (375 mL can)", "drink", 6, 0.2, 0.2, 0, "Pepsi Max label as IGA shows it", {"sat": 0, "sugar": 0, "sodium": 49}],
+]
+
 EXTRAS = {"PROTEINS": "Add ", "PREMIUMS": "Add ", "DRESSINGS": ""}
 SIDES = ("BASES", "STANDARDS")
 ALLERGENS = {"Dairy": "milk", "Egg": "egg", "Soy": "soy", "Sesame": "sesame", "Peanuts": "peanut", "Tree nuts": "treenut",
@@ -309,6 +319,10 @@ def build():
             diet[fid] = info
 
     mods = meal_options(source["items"], names, rows)
+    # Packaged drinks for the Protein Combo. Greenstreat's ordering site shows only the pack (size read off the photo), so
+    # these are the makers' own labels (Coles/IGA product pages reproduce them; Beloka from its mineral analysis).
+    have = {r[0] for r in rows}
+    rows += [d for d in PACKAGED_DRINKS if d[0] not in have]
     MODS.write_text(json.dumps({"fetched": source["fetched"], "modifiers": mods}, indent=1, ensure_ascii=False) + "\n")
 
     def js(row):

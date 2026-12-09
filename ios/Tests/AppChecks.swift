@@ -78,6 +78,8 @@ import UniformTypeIdentifiers
                                       "us-deltaco", "us-epl", "us-jitb", "us-innout", "us-hardees", "us-carlsjr", "us-chipotle", "us-jimmyjohns", "us-firehouse",
                                       "us-krispykreme", "us-jacks"]))
         assert(us.foods.allSatisfy { $0.isValid && chains.contains($0.chain) } && Set(us.foods.map(\.id)).count == us.foods.count)
+        let cfaMeal = us.foods.first { $0.id == "us-cfa:chick-fil-a-chicken-sandwich-meal" }!
+        assert(cfaMeal.kj == 4225 && cfaMeal.modifiers!.filter { $0.group == "meal-drink" }.count > 5)
         assert(Set(us.foods.map(\.id)).isDisjoint(with: australia.foods.map(\.id)))   // logs from either menu never collide
         for region in [MenuRegion.australia, .unitedStates] {
             assert(region.quiz.allSatisfy { item in (region == .australia ? australia : us).foods.contains { $0.id == item.id } })
@@ -128,6 +130,8 @@ import UniformTypeIdentifiers
             assert(MenuRegion.chain("mcd", in: names) == region.chainPrefix + "mcd" && MenuRegion.chain("oporto", in: names) == nil)
             let meals = MealFinder.find(menu.foods, query: FindQuery(chains: [region.chainPrefix + "mcd"], calories: 700, protein: 30))
             assert(!meals.isEmpty && meals.allSatisfy { $0.chain == region.chainPrefix + "mcd" && $0.total.cal <= 700 }, "\(region) finder")
+            // Every region has meals (combos, value meals, kids meals) built from its parts, with swaps.
+            assert(menu.foods.filter { $0.modifiers?.contains { $0.key.hasPrefix("s:meal-") } == true }.count > 20, "\(region) meals")
         }
         let canada = Dictionary(uniqueKeysWithValues: try JSONDecoder().decode(MenuCatalog.self, from: Data(contentsOf: catalogURL.deletingLastPathComponent().appending(path: "MenuData-CA.json"))).chains.map { ($0.id, $0.name) })
         assert(AskLeanr.parse("breakfast at timmies", chainNames: canada, defaults: FindQuery()).query.chains == ["ca-tims"])
@@ -292,7 +296,7 @@ import UniformTypeIdentifiers
         defer { try? FileManager.default.removeItem(at: root) }
         let catalogURL = URL(fileURLWithPath: CommandLine.arguments[1])
         let catalog = try JSONDecoder().decode(MenuCatalog.self,from: Data(contentsOf: catalogURL))
-        assert(catalog.foods.count == 4154)
+        assert(catalog.foods.count == 4327)
         // Single pieces (single-pieces.py): one wing is the 3-pack divided by 3; KFC's own single piece isn't doubled up.
         let oneWing = catalog.foods.first { $0.id == "kfc:1-wicked-wing" }!, threeWings = catalog.foods.first { $0.id == "kfc:3-wicked-wings" }!
         assert(oneWing.kj == (threeWings.kj / 3).rounded() && oneWing.p == 7.5 && oneWing.serve == "1 piece · 41 g · 3 Wicked Wings ÷ 3")
@@ -448,6 +452,13 @@ import UniformTypeIdentifiers
         let footlongCombo = catalog.foods.first { $0.id == "sub:footlong-chicken-strips-combo" }!
         assert(footlongCombo.serve.hasSuffix("Chocolate Chip Cookie + Chocolate Chip Cookie") && footlongCombo.modifiers!.contains { $0.group == "meal-cookie-2" })
         assert(catalog.foods.first { $0.id == "gyg:grilled-chicken-burrito-meal" }!.modifiers!.contains { $0.name == "Swap to Fries with Chipotle Seasoning (large)" })
+        // Zambrero's kids box (its published food plus the Pop Tops), GYG's Brekkie Bundle (coffee as McCafé publishes it), Greenstreat's Protein Combo.
+        let zamBox = catalog.foods.first { $0.id == "zam:kids-burrito-zam-box-grilled-chicken" }!
+        assert(zamBox.kj == 3023 && zamBox.modifiers!.contains { $0.name == "Swap to Kids Burrito with Hot Chips (Grilled Chicken)" && $0.group == "meal-box" })
+        let brekkie = catalog.foods.first { $0.id == "gyg:12-brekkie-bundle-brekkie-burrito-with-bacon" }!
+        assert(brekkie.kj == 3126 && brekkie.modifiers!.contains { $0.name == "Swap to Long Black (small)" && $0.group == "meal-coffee" })
+        assert(catalog.foods.first { $0.id == "greenstreat:muscle-plate-protein-combo" }!.modifiers!.contains { $0.name == "Swap to Beloka Still Water (500 mL)" })
+        assert(catalog.foods.first { $0.id == "schnitz:plain-simple-burger-meal" }!.modifiers!.contains { $0.name == "Swap to Schweppes Lemonade (450 mL)" && $0.group == "meal-drink" })
         // Dietary needs: only items whose restaurant's words show they fit; unknown items are left out.
         let byID = Dictionary(catalog.foods.map { ($0.id, $0) }) { a, _ in a }
         let vegetarian = DietFilter(options: [.vegetarian]), noPork = DietFilter(options: [.noPork]), noBeef = DietFilter(options: [.noBeef])
@@ -581,7 +592,7 @@ import UniformTypeIdentifiers
         assert(AskLeanr.parse("under 700 at guzman", chainNames: chainNames, defaults: FindQuery()).query.calories == 700)
         // Schnitz: official panels only, so every item has protein, carbs and fat, and an order can be found there.
         let schnitz = catalog.foods.filter { $0.chain == "schnitz" }
-        assert(schnitz.count == 97 && schnitz.allSatisfy { $0.c != nil && $0.f != nil && !$0.mismatch })
+        assert(schnitz.count == 104 && schnitz.allSatisfy { $0.c != nil && $0.f != nil && !$0.mismatch })
         let schnitzOrder = MealFinder.find(catalog.foods, query: FindQuery(chains: ["schnitz"], calories: 900, protein: 45, maxItems: 2))
         assert(!schnitzOrder.isEmpty && schnitzOrder.allSatisfy { $0.items.allSatisfy { $0.food.chain == "schnitz" } && $0.total.cal <= 900 })
         assert(MealPhoto.chain(for: "Schnitz", chainNames: Dictionary(uniqueKeysWithValues: catalog.chains.map { ($0.id, $0.name) })) == "schnitz")

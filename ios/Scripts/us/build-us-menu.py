@@ -596,6 +596,9 @@ def shared_chains():
 _pieces_spec = importlib.util.spec_from_file_location('single_pieces', pathlib.Path(__file__).resolve().parent.parent / 'single-pieces.py')
 single_pieces = importlib.util.module_from_spec(_pieces_spec)
 _pieces_spec.loader.exec_module(single_pieces)
+_meals_spec = importlib.util.spec_from_file_location('meals', pathlib.Path(__file__).resolve().parent.parent / 'meals.py')
+meals = importlib.util.module_from_spec(_meals_spec)
+_meals_spec.loader.exec_module(meals)
 
 
 def main():
@@ -610,6 +613,10 @@ def main():
         foods += rows
         checked[meta['id']] = datetime.strptime(when, '%Y-%m-%d').strftime('%-d %b %Y')
     foods, split, _ = single_pieces.add_single_pieces(foods)
+    foods = meals.add_parts(foods, 'US')
+    foods, meal_chains, added = meals.add_meals(foods, meals.load('US'))
+    if added:
+        print(f'Added {len(added)} meals.')
     ids = [f['id'] for f in foods]
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
@@ -620,6 +627,7 @@ def main():
     chains = [dict(c, src=c['src'].format(checked=checked[c['id']], **CHAIN_EXTRA.get(c['id'], {}))) if 'src' in c else c
               for c in CHAINS + [meta for meta, _, _ in shared]]
     chains = [dict(c, src=single_pieces.noted(c['src'])) if c['id'] in split else c for c in chains]
+    chains = [dict(c, src=meals.noted(c['src'])) if c['id'] in meal_chains else c for c in chains]
     revision = hashlib.sha256(json.dumps({'chains': chains, 'foods': foods}, sort_keys=True).encode()).hexdigest()[:16]
     published = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
     try:

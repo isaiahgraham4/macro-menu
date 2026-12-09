@@ -108,7 +108,7 @@ def difference(new, old):
 def combined_diet(parts):
     """Dietary info for a meal from its parts, or None when a part has none at all."""
     diets = [p.get('diet') for p in parts]
-    if not all(diets):
+    if not diets or not all(diets):
         return None
     out = {}
     if all(d.get('meat') is not None for d in diets):
@@ -276,6 +276,37 @@ def noted(src):
 
 def load(region):
     return json.loads(DEFS.read_text()).get(region, {})
+
+
+PARTS = HERE / 'meal-parts.json'
+
+
+def add_parts(foods, region):
+    """Overseas menus: parts a meal needs that the menu's source leaves out (the small drink, the kids side), from
+    meal-parts.json {"US": [{"chain", "name", "cat", "cal" or "kj", "p", "c", "f", "serve", "nut", "like"?, "why"}]}.
+    Each carries the restaurant's (or the product maker's) published figures; "like" copies another row's dietary info."""
+    rows = json.loads(PARTS.read_text()).get(region, []) if PARTS.exists() else []
+    by_id = {f['id']: f for f in foods}
+    out = list(foods)
+    for r in rows:
+        fid = f"{r['chain']}:{slug(r['name'])}"
+        if fid in by_id:
+            raise SystemExit(f'meal-parts.json: {fid} is already on the {region} menu')
+        kj = r.get('kj') if r.get('kj') is not None else round(r['cal'] * 4.184)
+        food = {'id': fid, 'chain': r['chain'], 'name': r['name'], 'cat': r['cat'], 'kj': round(kj)}
+        food['cal'] = r['cal'] if r.get('cal') is not None else round(kj / 4.184)
+        food.update({k: r.get(k) for k in ('p', 'c', 'f')})
+        food['serve'] = r.get('serve') or '1 serving'
+        nut = {k: v for k, v in (r.get('nut') or {}).items() if v is not None}
+        if nut:
+            food['nut'] = nut
+        like = by_id.get(r.get('like') or '')
+        if like and like.get('diet'):
+            food['diet'] = dict(like['diet'])
+        food['modifiers'] = []
+        out.append(food)
+        by_id[fid] = food
+    return out
 
 
 if __name__ == '__main__':

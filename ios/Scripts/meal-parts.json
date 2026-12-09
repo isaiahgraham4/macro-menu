@@ -1,0 +1,4501 @@
+{
+ "US": [
+  {
+   "chain": "us-mcd",
+   "name": "1% Low Fat Milk Jug",
+   "cat": "drink",
+   "p": 8.0,
+   "c": 12.0,
+   "f": 2.0,
+   "serve": "1 jug",
+   "nut": {
+    "sat": 1.5,
+    "sugar": 11.0,
+    "fibre": null,
+    "sodium": 80.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=200610",
+   "cal": 100
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Coca-Cola (large, no ice)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 100.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 100.0,
+    "fibre": null,
+    "sodium": 95.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=201298",
+   "cal": 380
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Coca-Cola Zero Sugar (large, no ice)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 100.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=201168",
+   "cal": 0
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Coca-Cola Zero Sugar (medium, no ice)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "medium",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 70.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=201657",
+   "cal": 0
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Dr Pepper (large, no ice)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 98.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 96.0,
+    "fibre": null,
+    "sodium": 110.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=200934",
+   "cal": 360
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Dr Pepper (medium, no ice)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 68.0,
+   "f": 0.0,
+   "serve": "medium",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 67.0,
+    "fibre": null,
+    "sodium": 75.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=200863",
+   "cal": 250
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Fanta Orange (large, no ice)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 101.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 99.0,
+    "fibre": null,
+    "sodium": 100.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=203062",
+   "cal": 380
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Fanta Orange (medium, no ice)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 71.0,
+   "f": 0.0,
+   "serve": "medium",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 69.0,
+    "fibre": null,
+    "sodium": 70.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=203059",
+   "cal": 270
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Hi-C Orange (large, no ice)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 104.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 104.0,
+    "fibre": null,
+    "sodium": 100.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=203554",
+   "cal": 410
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Hi-C Orange (medium, no ice)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 73.0,
+   "f": 0.0,
+   "serve": "medium",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 73.0,
+    "fibre": null,
+    "sodium": 70.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=203568",
+   "cal": 280
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Reduced Sugar Low Fat Chocolate Milk Jug",
+   "cat": "drink",
+   "p": 9.0,
+   "c": 18.0,
+   "f": 2.5,
+   "serve": "1 jug",
+   "nut": {
+    "sat": 1.5,
+    "sugar": 14.0,
+    "fibre": null,
+    "sodium": 85.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=200607",
+   "cal": 130
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Sprite (large, no ice)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 91.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 91.0,
+    "fibre": null,
+    "sodium": 170.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=200950",
+   "cal": 350
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Sprite (medium, no ice)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 64.0,
+   "f": 0.0,
+   "serve": "medium",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 64.0,
+    "fibre": null,
+    "sodium": 120.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=201228",
+   "cal": 250
+  },
+  {
+   "chain": "us-mcd",
+   "name": "Sweet Tea (medium, no ice)",
+   "cat": "drink",
+   "p": 1.0,
+   "c": 50.0,
+   "f": 0.0,
+   "serve": "medium",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 47.0,
+    "fibre": null,
+    "sodium": 20.0
+   },
+   "why": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=202144",
+   "cal": 200
+  },
+  {
+   "chain": "us-bk",
+   "name": "Fanta Strawberry (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 93.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 93.0,
+    "fibre": null,
+    "sodium": 80.0
+   },
+   "why": "bk.com ordering menu nutrition (Sanity prod_bk_us item_82006)",
+   "cal": 350
+  },
+  {
+   "chain": "us-bk",
+   "name": "Fanta Strawberry (medium)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 78.0,
+   "f": 0.0,
+   "serve": "medium",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 78.0,
+    "fibre": null,
+    "sodium": 65.0
+   },
+   "why": "bk.com ordering menu nutrition (Sanity prod_bk_us item_82005)",
+   "cal": 300
+  },
+  {
+   "chain": "us-bk",
+   "name": "Fanta Strawberry (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 52.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 52.0,
+    "fibre": null,
+    "sodium": 45.0
+   },
+   "why": "bk.com ordering menu nutrition (Sanity prod_bk_us item_82003)",
+   "cal": 200
+  },
+  {
+   "chain": "us-bk",
+   "name": "Hi-C Orange Freezee King (medium)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 50.0,
+   "f": 0.0,
+   "serve": "medium",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 50.0,
+    "fibre": null,
+    "sodium": 110.0
+   },
+   "why": "bk.com ordering menu nutrition (Sanity prod_bk_us item_99556)",
+   "cal": 190
+  },
+  {
+   "chain": "us-bk",
+   "name": "Mello Yello Zero (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 1.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 90.0
+   },
+   "why": "bk.com ordering menu nutrition (Sanity prod_bk_us item_43148)",
+   "cal": 0
+  },
+  {
+   "chain": "us-bk",
+   "name": "Mello Yello Zero (medium)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 1.0,
+   "f": 0.0,
+   "serve": "medium",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 75.0
+   },
+   "why": "bk.com ordering menu nutrition (Sanity prod_bk_us item_43147)",
+   "cal": 0
+  },
+  {
+   "chain": "us-bk",
+   "name": "Mello Yello Zero (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 50.0
+   },
+   "why": "bk.com ordering menu nutrition (Sanity prod_bk_us item_43146)",
+   "cal": 0
+  },
+  {
+   "chain": "us-bk",
+   "name": "Mello Yello Zero (value)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 1.0,
+   "f": 0.0,
+   "serve": "value",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 40.0
+   },
+   "why": "bk.com ordering menu nutrition (Sanity prod_bk_us item_43144)",
+   "cal": 0
+  },
+  {
+   "chain": "us-tacobell",
+   "name": "Lipton Unsweetened Iced Tea (large)",
+   "cat": "drink",
+   "p": 0,
+   "c": 0.0,
+   "f": 0,
+   "serve": "large · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 0.0
+   },
+   "why": "https://www.tacobell.com/food/drinks/lipton-unsweetened-iced-tea (calories only; no label linked)",
+   "cal": 0
+  },
+  {
+   "chain": "us-tacobell",
+   "name": "Lipton Unsweetened Iced Tea (medium)",
+   "cat": "drink",
+   "p": 0,
+   "c": 0.0,
+   "f": 0,
+   "serve": "medium · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 0.0
+   },
+   "why": "https://www.tacobell.com/food/drinks/lipton-unsweetened-iced-tea (calories only; no label linked)",
+   "cal": 0
+  },
+  {
+   "chain": "us-tacobell",
+   "name": "Mtn Dew Zero (large)",
+   "cat": "drink",
+   "p": 0,
+   "c": 0.0,
+   "f": 0,
+   "serve": "large 30 oz · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 0.0
+   },
+   "why": "https://www.tacobell.com/food/drinks/mtn-dew-zero (calories only; no label linked)",
+   "cal": 0
+  },
+  {
+   "chain": "us-tacobell",
+   "name": "Mtn Dew Zero (medium)",
+   "cat": "drink",
+   "p": 0,
+   "c": 0.0,
+   "f": 0,
+   "serve": "medium 20 oz · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 0.0
+   },
+   "why": "https://www.tacobell.com/food/drinks/mtn-dew-zero (calories only; no label linked)",
+   "cal": 0
+  },
+  {
+   "chain": "us-tacobell",
+   "name": "Pineapple Freeze (large)",
+   "cat": "drink",
+   "p": 0,
+   "c": 46.8,
+   "f": 0,
+   "serve": "large · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 46.8
+   },
+   "why": "https://www.tacobell.com/food/drinks/pineapple-freeze (calories only; no label linked)",
+   "cal": 190
+  },
+  {
+   "chain": "us-tacobell",
+   "name": "Pineapple Freeze (regular)",
+   "cat": "drink",
+   "p": 0,
+   "c": 39.4,
+   "f": 0,
+   "serve": "regular · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 39.4
+   },
+   "why": "https://www.tacobell.com/food/drinks/pineapple-freeze (calories only; no label linked)",
+   "cal": 160
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Apple Cranberry Sweet Tea (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 46.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 26.0,
+    "fibre": null,
+    "sodium": 10.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_81222)",
+   "cal": 190
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Apple Cranberry Unsweet Tea (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 11.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 3.0,
+    "fibre": null,
+    "sodium": 10.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_81223)",
+   "cal": 50
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Big Red (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 113.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": null,
+    "sugar": 112.0,
+    "fibre": null,
+    "sodium": 125.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_100178)",
+   "cal": 420
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Big Red (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 57.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": null,
+    "sugar": 56.0,
+    "fibre": null,
+    "sodium": 80.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_100175)",
+   "cal": 260
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Blackened Tender Blackened Ranch Wrap",
+   "cat": "main",
+   "p": 17.0,
+   "c": 27.0,
+   "f": 20.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 7.0,
+    "sugar": 3.0,
+    "fibre": null,
+    "sodium": 1170.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_101833)",
+   "cal": 360
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Blackened Tender Wrap",
+   "cat": "main",
+   "p": 17.0,
+   "c": 26.0,
+   "f": 27.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 8.0,
+    "sugar": 2.0,
+    "fibre": null,
+    "sodium": 1090.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_89676)",
+   "cal": 420
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Blackened Tender Wrap, Spicy",
+   "cat": "main",
+   "p": 17.0,
+   "c": 26.0,
+   "f": 27.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 8.0,
+    "sugar": 2.0,
+    "fibre": null,
+    "sodium": 1150.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_89677)",
+   "cal": 410
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Bottled Water",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "1 bottle",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40842)",
+   "cal": 0
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Buffalo Butterfly Shrimp (4 pc)",
+   "cat": "main",
+   "p": 7.0,
+   "c": 16.0,
+   "f": 10.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 5.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 800.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_98453)",
+   "cal": 190
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Butterfly Shrimp (4 pc)",
+   "cat": "main",
+   "p": 7.0,
+   "c": 15.0,
+   "f": 10.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 4.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 570.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_46755)",
+   "cal": 180
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Chicken Sandwich, Classic Bacon & Cheese",
+   "cat": "main",
+   "p": 36.0,
+   "c": 51.0,
+   "f": 53.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 19.0,
+    "sugar": 8.0,
+    "fibre": null,
+    "sodium": 1710.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_62626)",
+   "cal": 830
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Chicken Sandwich, Spicy Bacon & Cheese",
+   "cat": "main",
+   "p": 36.0,
+   "c": 51.0,
+   "f": 53.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 19.0,
+    "sugar": 8.0,
+    "fibre": null,
+    "sodium": 1710.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_62799)",
+   "cal": 830
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Chilled Apple Cranberry Premium Lemonade (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 92.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 72.0,
+    "fibre": null,
+    "sodium": 5.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_81227)",
+   "cal": 360
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Chilled Mango Premium Lemonade (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 90.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 86.0,
+    "fibre": null,
+    "sodium": 10.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_64255)",
+   "cal": 350
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Chilled Pineapple Premium Lemonade (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 70.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 67.0,
+    "fibre": null,
+    "sodium": 5.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_72848)",
+   "cal": 270
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Chilled Strawberry Premium Lemonade (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 92.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 88.0,
+    "fibre": null,
+    "sodium": 5.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_53891)",
+   "cal": 360
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Coca-Cola (bottle)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 65.0,
+   "f": 0.0,
+   "serve": "1 bottle",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 65.0,
+    "fibre": null,
+    "sodium": 75.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_44115)",
+   "cal": 240
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Coca-Cola Zero Sugar (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 140.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40849)",
+   "cal": 0
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Coca-Cola Zero Sugar (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 70.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40847)",
+   "cal": 0
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Coca-Cola Zero Sugar (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 53.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40850)",
+   "cal": 0
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Coke (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 147.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 147.0,
+    "fibre": null,
+    "sodium": 130.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40845)",
+   "cal": 540
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Coke (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 53.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 53.0,
+    "fibre": null,
+    "sodium": 50.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40846)",
+   "cal": 200
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Diet Coke (bottle)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "1 bottle",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 70.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_44116)",
+   "cal": 0
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Diet Coke (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 1.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 180.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40853)",
+   "cal": 0
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Diet Coke (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 50.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40854)",
+   "cal": 0
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Diet Dr Pepper (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": null,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 190.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_100179)",
+   "cal": 0
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Diet Dr Pepper (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": null,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 120.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_100176)",
+   "cal": 0
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Diet Pepsi (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 205.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40857)",
+   "cal": 0
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Dr Pepper (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 143.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 140.0,
+    "fibre": null,
+    "sodium": 160.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40861)",
+   "cal": 530
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Dr Pepper (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 52.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 51.0,
+    "fibre": null,
+    "sodium": 60.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40862)",
+   "cal": 190
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Fanta Orange (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 160.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 157.0,
+    "fibre": null,
+    "sodium": 150.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40868)",
+   "cal": 580
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Fanta Orange (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 58.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 57.0,
+    "fibre": null,
+    "sodium": 55.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40869)",
+   "cal": 210
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Fanta Strawberry (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 164.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 162.0,
+    "fibre": null,
+    "sodium": 190.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40872)",
+   "cal": 600
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Fanta Strawberry (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 60.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 51.0,
+    "fibre": null,
+    "sodium": 70.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40873)",
+   "cal": 220
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Frozen Apple Cranberry Premium Lemonade (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 125.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 103.0,
+    "fibre": null,
+    "sodium": 5.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_81228)",
+   "cal": 490
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Frozen Mango Premium Lemonade (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 124.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 118.0,
+    "fibre": null,
+    "sodium": 10.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_64240)",
+   "cal": 480
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Frozen Pineapple Premium Lemonade (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 104.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 98.0,
+    "fibre": null,
+    "sodium": 5.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_72847)",
+   "cal": 400
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Frozen Strawberry Premium Lemonade (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 125.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 119.0,
+    "fibre": null,
+    "sodium": 10.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_51575)",
+   "cal": 480
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Garlic Parm Butterfly Shrimp (4 pc)",
+   "cat": "main",
+   "p": 7.0,
+   "c": 16.0,
+   "f": 10.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": null,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 680.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_98449)",
+   "cal": 190
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Ghost Pepper Butterfly Shrimp (4 pc)",
+   "cat": "main",
+   "p": 7.0,
+   "c": 16.0,
+   "f": 10.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 5.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 790.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_98454)",
+   "cal": 190
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Ginger Ale (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 96.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": null,
+    "sugar": 95.0,
+    "fibre": null,
+    "sodium": 135.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_100177)",
+   "cal": 360
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Ginger Ale (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 60.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": null,
+    "sugar": 59.0,
+    "fibre": null,
+    "sodium": 85.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_100174)",
+   "cal": 230
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "GoGo squeeZ AppleSauce",
+   "cat": "side",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "1 pouch (90 g)",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 1.19
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_55110)",
+   "cal": 70
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Gold Peak Sweet Tea (bottle)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 48.0,
+   "f": 0.0,
+   "serve": "1 bottle",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 48.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_44118)",
+   "cal": 190
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Hawaiian Punch (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 165.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 163.0,
+    "fibre": null,
+    "sodium": 180.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_46557)",
+   "cal": 620
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Hawaiian Punch (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 83.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 82.0,
+    "fibre": null,
+    "sodium": 100.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_46555)",
+   "cal": 310
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Hi-C Flashin' Fruit Punch (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 171.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 166.0,
+    "fibre": null,
+    "sodium": 135.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40884)",
+   "cal": 670
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Hi-C Flashin' Fruit Punch (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 86.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 83.0,
+    "fibre": null,
+    "sodium": 65.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40882)",
+   "cal": 330
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Hi-C Flashin' Fruit Punch (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 62.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 61.0,
+    "fibre": null,
+    "sodium": 50.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40885)",
+   "cal": 240
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Honey BBQ Chicken Sandwich",
+   "cat": "main",
+   "p": 26.0,
+   "c": 78.0,
+   "f": 24.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 11.0,
+    "sugar": 27.0,
+    "fibre": null,
+    "sodium": 2020.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_101569)",
+   "cal": 630
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Honey BBQ Chicken Sandwich with Bacon & Cheese",
+   "cat": "main",
+   "p": 34.0,
+   "c": 79.0,
+   "f": 38.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 18.0,
+    "sugar": 27.0,
+    "fibre": null,
+    "sodium": 2470.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_101572)",
+   "cal": 790
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Honey Chicken Biscuit with Bacon & Cheese",
+   "cat": "main",
+   "p": 32.0,
+   "c": 68.0,
+   "f": 55.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 26.0,
+    "sugar": 15.0,
+    "fibre": null,
+    "sodium": 2190.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_107321)",
+   "cal": 890
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Lemon Pepper Butterfly Shrimp (4 pc)",
+   "cat": "main",
+   "p": 7.0,
+   "c": 16.0,
+   "f": 10.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 4.0,
+    "sugar": 1.0,
+    "fibre": null,
+    "sodium": 800.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_98451)",
+   "cal": 190
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "MUG Root Beer (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 143.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 143.0,
+    "fibre": null,
+    "sodium": 160.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40913)",
+   "cal": 530
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "MUG Root Beer (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 72.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 72.0,
+    "fibre": null,
+    "sodium": 80.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40911)",
+   "cal": 260
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Mac N Cheese (regular)",
+   "cat": "side",
+   "p": 9.0,
+   "c": 13.0,
+   "f": 18.0,
+   "serve": "regular",
+   "nut": {
+    "sat": null,
+    "sugar": null,
+    "fibre": null,
+    "sodium": 520.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_114462)",
+   "cal": 250
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Mango Sweet Tea (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 48.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 35.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_77076)",
+   "cal": 190
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Mango Unsweet Tea (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 10.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 10.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_77077)",
+   "cal": 40
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Mello Yello (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 137.75,
+   "f": 0.005,
+   "serve": "large",
+   "nut": {
+    "sat": 0.001,
+    "sugar": 137.75,
+    "fibre": null,
+    "sodium": 159.98
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40897)",
+   "cal": 543.884
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Mello Yello (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 72.5,
+   "f": 0.002,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 72.5,
+    "fibre": null,
+    "sodium": 84.2
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40895)",
+   "cal": 286.255
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Minute Maid Apple Juice",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "1 box",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_55109)",
+   "cal": 80
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Minute Maid Lemonade (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 142.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 135.0,
+    "fibre": null,
+    "sodium": 370.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40890)",
+   "cal": 540
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Minute Maid Lemonade (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 53.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 49.0,
+    "fibre": null,
+    "sodium": 135.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40891)",
+   "cal": 200
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Mountain Dew (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 161.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 161.0,
+    "fibre": null,
+    "sodium": 185.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40903)",
+   "cal": 600
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Mountain Dew (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 59.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 58.0,
+    "fibre": null,
+    "sodium": 70.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40904)",
+   "cal": 220
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Pepsi (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 152.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 151.0,
+    "fibre": null,
+    "sodium": 120.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40909)",
+   "cal": 560
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Pineapple Sweet Tea (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 55.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": null,
+    "sugar": 40.0,
+    "fibre": null,
+    "sodium": 72.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_105466)",
+   "cal": 220
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Sierra Mist (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 149.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 149.0,
+    "fibre": null,
+    "sodium": 120.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40916)",
+   "cal": 560
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Sierra Mist (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 74.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 74.0,
+    "fibre": null,
+    "sodium": 60.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40914)",
+   "cal": 280
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Sierra Mist (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 54.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 54.0,
+    "fibre": null,
+    "sodium": 45.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40917)",
+   "cal": 200
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Sprite (bottle)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 64.0,
+   "f": 0.0,
+   "serve": "1 bottle",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 64.0,
+    "fibre": null,
+    "sodium": 110.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_44117)",
+   "cal": 230
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Sprite (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 142.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 140.0,
+    "fibre": null,
+    "sodium": 250.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40920)",
+   "cal": 520
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Sprite (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 51.0,
+   "f": 0.0,
+   "serve": "small",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 51.0,
+    "fibre": null,
+    "sodium": 90.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40921)",
+   "cal": 190
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Squirt Grapefruit (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 103.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": null,
+    "sugar": 101.0,
+    "fibre": null,
+    "sodium": 125.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_100169)",
+   "cal": 380
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Squirt Grapefruit (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 64.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": null,
+    "sugar": 63.0,
+    "fibre": null,
+    "sodium": 80.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_100165)",
+   "cal": 240
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Strawberry Sweet Tea (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 48.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 35.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_77075)",
+   "cal": 190
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Strawberry Unsweet Tea (regular)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 10.0,
+   "f": 0.0,
+   "serve": "regular",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 10.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_77078)",
+   "cal": 40
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Sweet Tea (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 90.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 90.0,
+    "fibre": null,
+    "sodium": 20.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40924)",
+   "cal": 360
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Tenders - Classic (2 pc)",
+   "cat": "main",
+   "p": 22.0,
+   "c": 12.0,
+   "f": 13.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 6.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 910.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_43280)",
+   "cal": 250
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Tenders - Spicy (2 pc)",
+   "cat": "main",
+   "p": 23.0,
+   "c": 16.0,
+   "f": 11.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 5.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 1130.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_43281)",
+   "cal": 260
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Tenders, Blackened (2 pc)",
+   "cat": "main",
+   "p": 19.0,
+   "c": 1.0,
+   "f": 4.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 2.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 570.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_43282)",
+   "cal": 110
+  },
+  {
+   "chain": "us-popeyes",
+   "name": "Unsweetened Tea (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "large",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "popeyes.com ordering menu nutrition (Sanity prod_plk_us item_40930)",
+   "cal": 0
+  },
+  {
+   "chain": "us-jitb",
+   "name": "Halfsies (Munchie Meal size)",
+   "cat": "side",
+   "p": 5.0,
+   "c": 53.0,
+   "f": 24.0,
+   "serve": "140 g",
+   "nut": {
+    "sat": 2.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 930.0
+   },
+   "why": "Jack in the Box Nutrition Facts poster linked from https://www.jackinthebox.com/menu (nutritionUrl: https://cdn.sanity.io/files/j2jr32rk/content-production/5cbdb27f7f3cd5978732e01d566d4e11e064f0e4.pdf) - 'Halfsies (in Munchie Meal)' row",
+   "cal": 450
+  },
+  {
+   "chain": "us-panda",
+   "name": "The Original Orange Chicken (Cub size)",
+   "cat": "main",
+   "p": 12.0,
+   "c": 41.0,
+   "f": 16.0,
+   "serve": "4 oz",
+   "nut": {
+    "sat": 3.0,
+    "sugar": 16.0,
+    "fibre": null,
+    "sodium": 650.0
+   },
+   "why": "Panda Express nutrition table, Cub Meal section (https://www.pandaexpress.com/nutritioninformation)",
+   "cal": 360
+  },
+  {
+   "chain": "us-panda",
+   "name": "Grilled Teriyaki Chicken (Cub size)",
+   "cat": "main",
+   "p": 20.0,
+   "c": 7.0,
+   "f": 5.0,
+   "serve": "3.3 oz",
+   "nut": {
+    "sat": 1.0,
+    "sugar": 5.0,
+    "fibre": null,
+    "sodium": 330.0
+   },
+   "why": "Panda Express nutrition table, Cub Meal section (https://www.pandaexpress.com/nutritioninformation)",
+   "cal": 150
+  },
+  {
+   "chain": "us-panda",
+   "name": "Broccoli Beef (Cub size)",
+   "cat": "main",
+   "p": 13.0,
+   "c": 10.0,
+   "f": 5.0,
+   "serve": "4.7 oz",
+   "nut": {
+    "sat": 2.0,
+    "sugar": 5.0,
+    "fibre": null,
+    "sodium": 450.0
+   },
+   "why": "Panda Express nutrition table, Cub Meal section (https://www.pandaexpress.com/nutritioninformation)",
+   "cal": 140
+  },
+  {
+   "chain": "us-panda",
+   "name": "White Steamed Rice (Cub size)",
+   "cat": "side",
+   "p": 2.0,
+   "c": 27.0,
+   "f": 0.0,
+   "serve": "2.5 oz",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "Panda Express nutrition table, Cub Meal section (https://www.pandaexpress.com/nutritioninformation)",
+   "cal": 120
+  },
+  {
+   "chain": "us-panda",
+   "name": "Chow Mein (Cub size)",
+   "cat": "side",
+   "p": 3.0,
+   "c": 17.0,
+   "f": 2.0,
+   "serve": "2.3 oz",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 2.0,
+    "fibre": null,
+    "sodium": 200.0
+   },
+   "why": "Panda Express nutrition table, Cub Meal section (https://www.pandaexpress.com/nutritioninformation)",
+   "cal": 100
+  },
+  {
+   "chain": "us-panda",
+   "name": "Super Greens (Cub size)",
+   "cat": "side",
+   "p": 2.0,
+   "c": 4.0,
+   "f": 2.0,
+   "serve": "2.6 oz",
+   "nut": {
+    "sat": 1.0,
+    "sugar": 2.0,
+    "fibre": null,
+    "sodium": 170.0
+   },
+   "why": "Panda Express nutrition table, Cub Meal section (https://www.pandaexpress.com/nutritioninformation)",
+   "cal": 45
+  },
+  {
+   "chain": "us-panda",
+   "name": "Honest Kid's Appley Ever After Juice",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 9.0,
+   "f": 0.0,
+   "serve": "6 oz",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 8.0,
+    "fibre": null,
+    "sodium": 15.0
+   },
+   "why": "Panda Express nutrition table, Cub Meal section (https://www.pandaexpress.com/nutritioninformation)",
+   "cal": 35
+  },
+  {
+   "chain": "us-panda",
+   "name": "Water (bottled)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "16 oz",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "Panda Express nutrition table, Cub Meal section (https://www.pandaexpress.com/nutritioninformation)",
+   "cal": 0
+  },
+  {
+   "chain": "us-deltaco",
+   "name": "3 Pc. Crispy Chicken & Fries Box (Ranch Dipping Sauce)",
+   "cat": "main",
+   "p": 20.0,
+   "c": 47.0,
+   "f": 50.0,
+   "serve": "270 g",
+   "nut": {
+    "sat": 9.0,
+    "sugar": 2.0,
+    "fibre": null,
+    "sodium": 1820.0
+   },
+   "why": "Del Taco Nutritional List PDF, Nov 2026",
+   "cal": 710
+  },
+  {
+   "chain": "us-deltaco",
+   "name": "3 Pc. Crispy Chicken & Fries Box (Chipotle Dipping Sauce)",
+   "cat": "main",
+   "p": 18.0,
+   "c": 45.0,
+   "f": 51.0,
+   "serve": "270 g",
+   "nut": {
+    "sat": 9.0,
+    "sugar": 2.0,
+    "fibre": null,
+    "sodium": 1770.0
+   },
+   "why": "Del Taco Nutritional List PDF, Nov 2026",
+   "cal": 720
+  },
+  {
+   "chain": "us-epl",
+   "name": "Classic Chicken Burrito",
+   "cat": "main",
+   "p": 25.0,
+   "c": 66.0,
+   "f": 13.0,
+   "serve": "10.4 oz",
+   "nut": {
+    "sat": 5.0,
+    "sugar": 2.0,
+    "fibre": null,
+    "sodium": 1450.0
+   },
+   "why": "El Pollo Loco Nutrition Guide PDF (Fire-Grilled Combos, entrée only)",
+   "cal": 480
+  },
+  {
+   "chain": "us-epl",
+   "name": "Cheese Quesadilla (kids)",
+   "cat": "main",
+   "p": 25.0,
+   "c": 37.0,
+   "f": 30.0,
+   "serve": "5.5 oz",
+   "nut": {
+    "sat": 18.0,
+    "sugar": 1.0,
+    "fibre": null,
+    "sodium": 950.0
+   },
+   "why": "El Pollo Loco Nutrition Guide PDF, Kids Meals (Entrée Only)",
+   "cal": 530
+  },
+  {
+   "chain": "us-epl",
+   "name": "Bottled Water",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "1 bottle",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "El Pollo Loco (water; no figures needed)",
+   "cal": 0
+  },
+  {
+   "chain": "us-firehouse",
+   "name": "Kid's Turkey Sub",
+   "cat": "main",
+   "p": 17.0,
+   "c": 24.0,
+   "f": 6.0,
+   "serve": "1 kid's sub",
+   "nut": {
+    "sat": 2.0,
+    "sugar": 2.0,
+    "fibre": null,
+    "sodium": 700.0
+   },
+   "why": "Firehouse Subs Interactive Nutrition Menu (nutritionix.com/firehouse-subs/menu/premium)",
+   "cal": 210
+  },
+  {
+   "chain": "us-firehouse",
+   "name": "Kid's Ham Sub",
+   "cat": "main",
+   "p": 18.0,
+   "c": 30.0,
+   "f": 6.0,
+   "serve": "1 kid's sub",
+   "nut": {
+    "sat": 2.5,
+    "sugar": 9.0,
+    "fibre": null,
+    "sodium": 670.0
+   },
+   "why": "Firehouse Subs Interactive Nutrition Menu (nutritionix.com/firehouse-subs/menu/premium)",
+   "cal": 240
+  },
+  {
+   "chain": "us-firehouse",
+   "name": "Kid's Grilled Cheese",
+   "cat": "main",
+   "p": 12.0,
+   "c": 32.0,
+   "f": 27.0,
+   "serve": "1 kid's sub",
+   "nut": {
+    "sat": 9.0,
+    "sugar": 2.0,
+    "fibre": null,
+    "sodium": 720.0
+   },
+   "why": "Firehouse Subs Interactive Nutrition Menu (nutritionix.com/firehouse-subs/menu/premium)",
+   "cal": 440
+  },
+  {
+   "chain": "us-firehouse",
+   "name": "Kid's Meatball",
+   "cat": "main",
+   "p": 16.0,
+   "c": 27.0,
+   "f": 20.0,
+   "serve": "1 kid's sub",
+   "nut": {
+    "sat": 8.0,
+    "sugar": 3.0,
+    "fibre": null,
+    "sodium": 770.0
+   },
+   "why": "Firehouse Subs Interactive Nutrition Menu (nutritionix.com/firehouse-subs/menu/premium)",
+   "cal": 350
+  },
+  {
+   "chain": "us-firehouse",
+   "name": "Coca-Cola (12 oz)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 40.0,
+   "f": 0.0,
+   "serve": "12 oz cup",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 40.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "Firehouse Subs Interactive Nutrition Menu (nutritionix.com/firehouse-subs/menu/premium), 12 oz Beverages",
+   "cal": 150
+  },
+  {
+   "chain": "us-firehouse",
+   "name": "Diet Coke (12 oz)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "12 oz cup",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "Firehouse Subs Interactive Nutrition Menu (nutritionix.com/firehouse-subs/menu/premium), 12 oz Beverages",
+   "cal": 0
+  },
+  {
+   "chain": "us-firehouse",
+   "name": "Sprite (12 oz)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 39.0,
+   "f": 0.0,
+   "serve": "12 oz cup",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 39.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "Firehouse Subs Interactive Nutrition Menu (nutritionix.com/firehouse-subs/menu/premium), 12 oz Beverages",
+   "cal": 150
+  },
+  {
+   "chain": "us-firehouse",
+   "name": "Hi-C Fruit Punch (12 oz)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 45.0,
+   "f": 0.0,
+   "serve": "12 oz cup",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 45.0,
+    "fibre": null,
+    "sodium": 0.0
+   },
+   "why": "Firehouse Subs Interactive Nutrition Menu (nutritionix.com/firehouse-subs/menu/premium), 12 oz Beverages",
+   "cal": 180
+  },
+  {
+   "chain": "us-firehouse",
+   "name": "Minute Maid Lemonade (12 oz)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 42.0,
+   "f": 0.0,
+   "serve": "12 oz cup",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 42.0,
+    "fibre": null,
+    "sodium": 35.0
+   },
+   "why": "Firehouse Subs Interactive Nutrition Menu (nutritionix.com/firehouse-subs/menu/premium), 12 oz Beverages",
+   "cal": 160
+  },
+  {
+   "chain": "us-firehouse",
+   "name": "1% Milk (kids)",
+   "cat": "drink",
+   "p": 7.0,
+   "c": 10.0,
+   "f": 2.0,
+   "serve": "1 carton",
+   "nut": {
+    "sat": 1.5,
+    "sugar": 10.0,
+    "fibre": null,
+    "sodium": 105.0
+   },
+   "why": "Firehouse Subs Interactive Nutrition Menu (nutritionix.com/firehouse-subs/menu/premium), Kids Beverages",
+   "cal": 90
+  },
+  {
+   "chain": "us-firehouse",
+   "name": "1% Chocolate Milk (kids)",
+   "cat": "drink",
+   "p": 7.0,
+   "c": 26.0,
+   "f": 2.5,
+   "serve": "1 carton",
+   "nut": {
+    "sat": 1.5,
+    "sugar": 23.0,
+    "fibre": null,
+    "sodium": 170.0
+   },
+   "why": "Firehouse Subs Interactive Nutrition Menu (nutritionix.com/firehouse-subs/menu/premium), Kids Beverages",
+   "cal": 150
+  },
+  {
+   "chain": "us-firehouse",
+   "name": "Apple Juice (kids)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 24.0,
+   "f": 0.0,
+   "serve": "1 box",
+   "nut": {
+    "sat": 0.0,
+    "sugar": null,
+    "fibre": null,
+    "sodium": 15.0
+   },
+   "why": "Firehouse Subs Interactive Nutrition Menu (nutritionix.com/firehouse-subs/menu/premium), Kids Beverages (sugar cell reads 2 g, which looks wrong, so left null)",
+   "cal": 100
+  }
+ ],
+ "CA": [
+  {
+   "chain": "ca-mcd",
+   "name": "Grilled Cheese sandwich",
+   "cat": "main",
+   "p": 10.0,
+   "c": 28.0,
+   "f": 10.0,
+   "serve": "78 g",
+   "nut": {
+    "sat": 6.0,
+    "sugar": 5.0,
+    "fibre": null,
+    "sodium": 600.0
+   },
+   "why": "https://www.mcdonalds.com/ca/en-ca/product/grilled-cheese-sandwich.html (McDonald's Canada)",
+   "cal": 240,
+   "kj": 1020.0
+  },
+  {
+   "chain": "ca-mcd",
+   "name": "Lettuce and Tomato Snack Wrap",
+   "cat": "main",
+   "p": 4.0,
+   "c": 22.0,
+   "f": 7.0,
+   "serve": "83 g",
+   "nut": {
+    "sat": 2.5,
+    "sugar": 1.0,
+    "fibre": null,
+    "sodium": 160.0
+   },
+   "why": "https://www.mcdonalds.com/ca/en-ca/product/happy-meal-lettuce-and-tomato-snack-wrap.html (McDonald's Canada)",
+   "cal": 170,
+   "kj": 700.0
+  },
+  {
+   "chain": "ca-mcd",
+   "name": "Cantaloupe Chunks",
+   "cat": "side",
+   "p": 1.0,
+   "c": 10.0,
+   "f": 0.0,
+   "serve": "85 g",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 9.0,
+    "fibre": null,
+    "sodium": 10.0
+   },
+   "why": "https://www.mcdonalds.com/ca/en-ca/product/cantaloupe-chunks.html (McDonald's Canada)",
+   "cal": 45,
+   "kj": 180.0
+  },
+  {
+   "chain": "ca-mcd",
+   "name": "Barbeque Sauce",
+   "cat": "extra",
+   "p": 0.3,
+   "c": 10.0,
+   "f": 0.0,
+   "serve": "28 g",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 7.0,
+    "fibre": null,
+    "sodium": 270.0
+   },
+   "why": "https://www.mcdonalds.com/ca/en-ca/product/chicken-mcnuggets-barbeque-sauce.html (McDonald's Canada)",
+   "cal": 40,
+   "kj": 170.0
+  },
+  {
+   "chain": "ca-mcd",
+   "name": "Sweet 'N Sour Sauce",
+   "cat": "extra",
+   "p": 0.1,
+   "c": 11.0,
+   "f": 0.0,
+   "serve": "28 g",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 8.0,
+    "fibre": null,
+    "sodium": 170.0
+   },
+   "why": "https://www.mcdonalds.com/ca/en-ca/product/chicken-mcnuggets-sweet-sour-sauce.html (McDonald's Canada)",
+   "cal": 45,
+   "kj": 200.0
+  },
+  {
+   "chain": "ca-mcd",
+   "name": "Hot Mustard Sauce",
+   "cat": "extra",
+   "p": 1.0,
+   "c": 8.0,
+   "f": 3.0,
+   "serve": "28 g",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 6.0,
+    "fibre": null,
+    "sodium": 220.0
+   },
+   "why": "https://www.mcdonalds.com/ca/en-ca/product/chicken-mcnuggets-hot-mustard-sauce.html (McDonald's Canada)",
+   "cal": 60,
+   "kj": 250.0
+  },
+  {
+   "chain": "ca-mcd",
+   "name": "Spicy Habanero Sauce",
+   "cat": "extra",
+   "p": 0.3,
+   "c": 1.0,
+   "f": 11.0,
+   "serve": "22 g",
+   "nut": {
+    "sat": 1.0,
+    "sugar": 1.0,
+    "fibre": null,
+    "sodium": 140.0
+   },
+   "why": "https://www.mcdonalds.com/ca/en-ca/product/spicy-habanero-mcnugget-dipping-sauce.html (McDonald's Canada)",
+   "cal": 110,
+   "kj": 440.0
+  },
+  {
+   "chain": "ca-mcd",
+   "name": "Spicy Buffalo Sauce",
+   "cat": "extra",
+   "p": 0.1,
+   "c": 1.0,
+   "f": 3.0,
+   "serve": "22 g",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 510.0
+   },
+   "why": "https://www.mcdonalds.com/ca/en-ca/product/spicy-buffalo-dipping-sauce.html (McDonald's Canada)",
+   "cal": 35,
+   "kj": 140.0
+  },
+  {
+   "chain": "ca-mcd",
+   "name": "Honey BBQ Sauce",
+   "cat": "extra",
+   "p": 0.3,
+   "c": 12.0,
+   "f": 0.0,
+   "serve": "26 g",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 11.0,
+    "fibre": null,
+    "sodium": 160.0
+   },
+   "why": "https://www.mcdonalds.com/ca/en-ca/product/honey-bbq-dip-cup.html (McDonald's Canada)",
+   "cal": 45,
+   "kj": 200.0
+  },
+  {
+   "chain": "ca-tims",
+   "name": "ELF Cola Donut",
+   "cat": "sweet",
+   "p": 4.0,
+   "c": 39.0,
+   "f": 9.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 3.0,
+    "sugar": 15.0,
+    "fibre": null,
+    "sodium": 230.0
+   },
+   "why": "https://www.timhortons.ca/menu (Tims online menu nutrition, item 'ELF Cola Donut')",
+   "cal": 260
+  },
+  {
+   "chain": "ca-tims",
+   "name": "Medium Coke",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 31.0,
+   "f": 0.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 31.0,
+    "fibre": null,
+    "sodium": 20.0
+   },
+   "why": "https://www.timhortons.ca/menu (Tims online menu nutrition, fountain 'Medium Coke'; figure as published)",
+   "cal": 110
+  },
+  {
+   "chain": "ca-tims",
+   "name": "Medium Diet Coke",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 30.0
+   },
+   "why": "https://www.timhortons.ca/menu (Tims online menu nutrition, fountain 'Medium Diet Coke')",
+   "cal": 1
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "2Pc Signature Chicken",
+   "cat": "main",
+   "p": 40.0,
+   "c": 11.1,
+   "f": 25.4,
+   "serve": "2 pieces, mixed white & dark",
+   "nut": {
+    "sat": 7.7,
+    "sugar": 2.6,
+    "fibre": null,
+    "sodium": 1070.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 420
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "3Pc Signature Chicken",
+   "cat": "main",
+   "p": 60.0,
+   "c": 16.6,
+   "f": 38.0,
+   "serve": "3 pieces, mixed white & dark",
+   "nut": {
+    "sat": 11.5,
+    "sugar": 3.9,
+    "fibre": null,
+    "sodium": 1604.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 620
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "4Pc Signature Chicken",
+   "cat": "main",
+   "p": 79.9,
+   "c": 22.2,
+   "f": 50.7,
+   "serve": "4 pieces, mixed white & dark",
+   "nut": {
+    "sat": 15.4,
+    "sugar": 5.2,
+    "fibre": null,
+    "sodium": 2139.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 830
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "5Pc Tenders",
+   "cat": "main",
+   "p": 51.6,
+   "c": 35.8,
+   "f": 24.8,
+   "serve": "5 pieces",
+   "nut": {
+    "sat": 7.7,
+    "sugar": 4.1,
+    "fibre": null,
+    "sodium": 2888.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 570
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "12Pc Nuggets",
+   "cat": "main",
+   "p": 44.0,
+   "c": 33.0,
+   "f": 52.0,
+   "serve": "12 pieces",
+   "nut": {
+    "sat": 16.0,
+    "sugar": 4.0,
+    "fibre": null,
+    "sodium": 2020.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 770
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Classic Chicken Wrap",
+   "cat": "main",
+   "p": 26.0,
+   "c": 52.0,
+   "f": 37.0,
+   "serve": "1 wrap",
+   "nut": {
+    "sat": 7.0,
+    "sugar": 2.0,
+    "fibre": null,
+    "sodium": 1800.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 650
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Spicy Chicken Wrap",
+   "cat": "main",
+   "p": 26.0,
+   "c": 52.0,
+   "f": 36.0,
+   "serve": "1 wrap",
+   "nut": {
+    "sat": 7.0,
+    "sugar": 2.0,
+    "fibre": null,
+    "sodium": 2230.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 640
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Ghost Pepper Chicken Sandwich",
+   "cat": "main",
+   "p": 32.9,
+   "c": 53.7,
+   "f": 41.0,
+   "serve": "1 sandwich",
+   "nut": {
+    "sat": 10.0,
+    "sugar": 9.9,
+    "fibre": null,
+    "sodium": 2235.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 708
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Honey Chicken Biscuit",
+   "cat": "main",
+   "p": 21.0,
+   "c": 59.0,
+   "f": 45.0,
+   "serve": "1 sandwich",
+   "nut": {
+    "sat": 4.0,
+    "sugar": 4.0,
+    "fibre": null,
+    "sodium": 1480.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 710
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "6Pc Pickle Glaze Bone-In Wings",
+   "cat": "main",
+   "p": 29.0,
+   "c": 30.0,
+   "f": 83.0,
+   "serve": "6 pieces",
+   "nut": {
+    "sat": 17.0,
+    "sugar": 13.0,
+    "fibre": null,
+    "sodium": 1240.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 990
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Fried Pickles",
+   "cat": "side",
+   "p": 4.0,
+   "c": 22.0,
+   "f": 15.0,
+   "serve": "1 order",
+   "nut": {
+    "sat": 7.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 720.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 250
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Large Coca-Cola",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 100.0,
+   "f": 0.0,
+   "serve": "large fountain",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 100.0,
+    "fibre": null,
+    "sodium": 90.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 370
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Large Coke Zero Sugar",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "large fountain",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 95.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 0
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Large Diet Coke",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 1.0,
+   "f": 0.0,
+   "serve": "large fountain",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 95.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 0
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Large Sprite",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 91.0,
+   "f": 0.0,
+   "serve": "large fountain",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 91.0,
+    "fibre": null,
+    "sodium": 90.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 350
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Large Canada Dry",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 90.0,
+   "f": 0.0,
+   "serve": "large fountain",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 89.0,
+    "fibre": null,
+    "sodium": 125.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 340
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Large Fanta",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 105.0,
+   "f": 0.0,
+   "serve": "large fountain",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 105.0,
+    "fibre": null,
+    "sodium": 90.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 390
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Large Barq's Root Beer",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 108.0,
+   "f": 0.0,
+   "serve": "large fountain",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 108.0,
+    "fibre": null,
+    "sodium": 90.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 400
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Large Fruitopia",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 113.0,
+   "f": 0.0,
+   "serve": "large fountain",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 111.0,
+    "fibre": null,
+    "sodium": 130.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 470
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Large Minute Maid Lemonade",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 101.0,
+   "f": 0.0,
+   "serve": "large fountain",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 101.0,
+    "fibre": null,
+    "sodium": 95.0
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data)",
+   "cal": 380
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Frozen Strawberry Lemon Zester",
+   "cat": "drink",
+   "p": 0,
+   "c": 118.1,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 118.1
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data) (calories only)",
+   "cal": 480
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Chilled Strawberry Lemon Zester",
+   "cat": "drink",
+   "p": 0,
+   "c": 88.6,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 88.6
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data) (calories only)",
+   "cal": 360
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Frozen Lemon Zester",
+   "cat": "drink",
+   "p": 0,
+   "c": 105.8,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 105.8
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data) (calories only)",
+   "cal": 430
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Chilled Lemon Zester",
+   "cat": "drink",
+   "p": 0,
+   "c": 73.8,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 73.8
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data) (calories only)",
+   "cal": 300
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Bottle Coca-Cola - 500 mL",
+   "cat": "drink",
+   "p": 0,
+   "c": 51.7,
+   "f": 0,
+   "serve": "500 mL · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 51.7
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data) (calories only)",
+   "cal": 210
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Bottle Sprite - 500 mL",
+   "cat": "drink",
+   "p": 0,
+   "c": 49.2,
+   "f": 0,
+   "serve": "500 mL · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 49.2
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data) (calories only)",
+   "cal": 200
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Bottle Minute Maid Orange Juice",
+   "cat": "drink",
+   "p": 0,
+   "c": 59.1,
+   "f": 0,
+   "serve": "1 bottle · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 59.1
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data) (calories only)",
+   "cal": 240
+  },
+  {
+   "chain": "ca-popeyes",
+   "name": "Monster Energy",
+   "cat": "drink",
+   "p": 0,
+   "c": 54.1,
+   "f": 0,
+   "serve": "1 can · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 54.1
+   },
+   "why": "https://www.popeyeschicken.ca/menu (menu pickers: combo slots and nutrition from the site's own menu data) (calories only)",
+   "cal": 220
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Pepsi Real Sugar (fountain)",
+   "cat": "drink",
+   "p": 0,
+   "c": 61.5,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 61.5
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 250
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Brisk Lemon Iced Tea (fountain)",
+   "cat": "drink",
+   "p": 0,
+   "c": 34.5,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 34.5
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 140
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Brisk Lemonade (fountain)",
+   "cat": "drink",
+   "p": 0,
+   "c": 61.5,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 61.5
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 250
+  },
+  {
+   "chain": "ca-sub",
+   "name": "7UP (fountain)",
+   "cat": "drink",
+   "p": 0,
+   "c": 64.0,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 64.0
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 260
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Diet Pepsi (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 0.0,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 0.0
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 0
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Pepsi Zero Sugar (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 0.0,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 0.0
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 0
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Pepsi (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 64.0,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 64.0
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 260
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Dr Pepper (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 59.1,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 59.1
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 240
+  },
+  {
+   "chain": "ca-sub",
+   "name": "MTN Dew (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 71.4,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 71.4
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 290
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Schweppes Ginger Ale (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 49.2,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 49.2
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 200
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Mug Root Beer (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 66.5,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 66.5
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 270
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Brisk Lemon Iced Tea (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 36.9,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 36.9
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 150
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Brisk Lemonade (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 44.3,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 44.3
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 180
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Pure Leaf Lemon Iced Tea (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 39.4,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 39.4
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 160
+  },
+  {
+   "chain": "ca-sub",
+   "name": "bubly pop berry (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 2.5,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 2.5
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 10
+  },
+  {
+   "chain": "ca-sub",
+   "name": "bubly pop lemon lime (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 3.7,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 3.7
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 15
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Dole Orange 100% Juice (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 29.5,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 29.5
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 120
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Dole Apple 100% Juice (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 29.5,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 29.5
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 120
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Celsius Peach Vibe (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 2.5,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 2.5
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 10
+  },
+  {
+   "chain": "ca-sub",
+   "name": "Rockstar Fruit Punched (bottled)",
+   "cat": "drink",
+   "p": 0,
+   "c": 64.0,
+   "f": 0,
+   "serve": "1 drink · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 64.0
+   },
+   "why": "Subway Canada online ordering, store 15244-0 (Toronto) customizer \"Make it a Combo?\" side and drink pickers, viewed 10 Dec 2026 (nothing added to bag); https://www.subway.com/en-ca/menunutrition/nutrition (CAN_Nutrition_ENG_9-16-26.pdf) (calories only; not in the nutrition PDF)",
+   "cal": 260
+  },
+  {
+   "chain": "ca-marybrowns",
+   "name": "4 Piece Chicken (Thigh, Drum, Wing and Side Breast)",
+   "cat": "main",
+   "p": 76.0,
+   "c": 11.0,
+   "f": 43.0,
+   "serve": "460 g (2 servings of 230 g)",
+   "nut": {
+    "sat": 9.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 1620.0
+   },
+   "why": "https://marybrowns.com/menu/ (meal contents); https://marybrowns.com/wp-content/uploads/Mary-Browns-Allergen-and-Nutritionals-July-2026.pdf (PDF gives per serving: 366 Cal, 21.5 g fat, 4.5 g sat, 810 mg sodium, 5.5 g carb, 38 g protein; doubled for the whole 4 pc)",
+   "cal": 732
+  }
+ ],
+ "NZ": [
+  {
+   "chain": "nz-mcd",
+   "name": "Fries (large)",
+   "cat": "side",
+   "p": 5.7,
+   "c": 41.0,
+   "f": 18.4,
+   "serve": "133 g",
+   "nut": {
+    "sat": 1.5,
+    "sugar": 0.5,
+    "fibre": null,
+    "sodium": 350.0
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 362,
+   "kj": 1520.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Coca-Cola (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 24.3,
+   "f": 0.0,
+   "serve": "229 g",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 24.3,
+    "fibre": null,
+    "sodium": 23.0
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 94,
+   "kj": 396.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Coca-Cola (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 53.1,
+   "f": 0.0,
+   "serve": "501 g",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 53.1,
+    "fibre": null,
+    "sodium": 50.0
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 205,
+   "kj": 867.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Sprite Zero Sugar (small)",
+   "cat": "drink",
+   "p": 0,
+   "c": 0.5,
+   "f": 0,
+   "serve": "regular · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 0.5
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 2,
+   "kj": 9.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Sprite Zero Sugar (large)",
+   "cat": "drink",
+   "p": 0,
+   "c": 1.2,
+   "f": 0,
+   "serve": "regular · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 1.2
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 5,
+   "kj": 20.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Coke Zero Sugar (small)",
+   "cat": "drink",
+   "p": 0,
+   "c": 0.1,
+   "f": 0,
+   "serve": "regular · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 0.1
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 1,
+   "kj": 2.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Coke Zero Sugar (large)",
+   "cat": "drink",
+   "p": 0,
+   "c": 0.3,
+   "f": 0,
+   "serve": "regular · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 0.3
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 2,
+   "kj": 5.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Fanta Raspberry (small)",
+   "cat": "drink",
+   "p": 0,
+   "c": 17.4,
+   "f": 0,
+   "serve": "regular · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 17.4
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 71,
+   "kj": 295.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Fanta Raspberry (large)",
+   "cat": "drink",
+   "p": 0,
+   "c": 38.0,
+   "f": 0,
+   "serve": "regular · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 38.0
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 155,
+   "kj": 646.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Garden Salad",
+   "cat": "side",
+   "p": 0.1,
+   "c": 1.8,
+   "f": 0.0,
+   "serve": "79 g",
+   "nut": {
+    "sat": null,
+    "sugar": 0.8,
+    "fibre": null,
+    "sodium": 9.0
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 13,
+   "kj": 54.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Apple Pie",
+   "cat": "sweet",
+   "p": 2.2,
+   "c": 27.6,
+   "f": 5.4,
+   "serve": "83 g",
+   "nut": {
+    "sat": 3.2,
+    "sugar": 11.6,
+    "fibre": null,
+    "sodium": 376.0
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 175,
+   "kj": 733.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Chocolate Shake (small)",
+   "cat": "drink",
+   "p": 7.5,
+   "c": 44.1,
+   "f": 7.3,
+   "serve": "215 g",
+   "nut": {
+    "sat": 5.1,
+    "sugar": 38.2,
+    "fibre": null,
+    "sodium": 154.0
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 275,
+   "kj": 1150.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Strawberry Shake (small)",
+   "cat": "drink",
+   "p": 7.2,
+   "c": 44.5,
+   "f": 7.1,
+   "serve": "215 g",
+   "nut": {
+    "sat": 5.0,
+    "sugar": 39.6,
+    "fibre": null,
+    "sodium": 107.0
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 273,
+   "kj": 1140.0
+  },
+  {
+   "chain": "nz-mcd",
+   "name": "Shake - Vanilla (small)",
+   "cat": "drink",
+   "p": 7.2,
+   "c": 44.0,
+   "f": 7.1,
+   "serve": "215 g",
+   "nut": {
+    "sat": 5.0,
+    "sugar": 40.3,
+    "fibre": null,
+    "sodium": 107.0
+   },
+   "why": "McDonald's NZ nutrition API www.mcdonalds.com/dnaapp/itemDetails?country=NZ (product pages www.mcdonalds.com/nz/en-nz/menu)",
+   "cal": 271,
+   "kj": 1130.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Hamburger",
+   "cat": "main",
+   "p": 16.7,
+   "c": 23.7,
+   "f": 13.9,
+   "serve": "115 g",
+   "nut": {
+    "sat": 5.9,
+    "sugar": 6.7,
+    "fibre": null,
+    "sodium": 471.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition (beef PDF; per-serve carbs printed as 2.6, 23.7 g is from the PDF's per-100 g 20.6 g)",
+   "kj": 1220.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Creamy Mayo Cheeseburger",
+   "cat": "main",
+   "p": 18.9,
+   "c": 24.0,
+   "f": 23.9,
+   "serve": "135.9 g",
+   "nut": {
+    "sat": 8.9,
+    "sugar": 6.8,
+    "fibre": null,
+    "sodium": 693.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition",
+   "kj": 1630.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Kings Collection New York Steakhouse",
+   "cat": "main",
+   "p": 57.5,
+   "c": 49.1,
+   "f": 69.3,
+   "serve": "400 g",
+   "nut": {
+    "sat": 30.5,
+    "sugar": 14.3,
+    "fibre": null,
+    "sodium": 1770.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition",
+   "kj": 3970.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Rodeo Mega Stacker Chicken (triple)",
+   "cat": "main",
+   "p": 55.6,
+   "c": 96.0,
+   "f": 69.3,
+   "serve": "446 g",
+   "nut": {
+    "sat": 20.5,
+    "sugar": 18.4,
+    "fibre": null,
+    "sodium": 2460.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition (chicken PDF prints 48490 kJ, read as 4849; per-100 g 1100 kJ)",
+   "kj": 4849.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Plant Based Whopper",
+   "cat": "main",
+   "p": 29.0,
+   "c": 46.2,
+   "f": 32.8,
+   "serve": "298 g",
+   "nut": {
+    "sat": 10.9,
+    "sugar": 13.1,
+    "fibre": null,
+    "sodium": 1180.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition (plant-based PDF)",
+   "kj": 2580.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Caramel Sundae",
+   "cat": "sweet",
+   "p": 5.1,
+   "c": 46.8,
+   "f": 6.2,
+   "serve": "159.7 g",
+   "nut": {
+    "sat": 4.1,
+    "sugar": 35.0,
+    "fibre": null,
+    "sodium": 562.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition",
+   "kj": 2300.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Chocolate Sundae",
+   "cat": "sweet",
+   "p": 5.4,
+   "c": 42.7,
+   "f": 8.3,
+   "serve": "160 g",
+   "nut": {
+    "sat": 6.0,
+    "sugar": 37.6,
+    "fibre": null,
+    "sodium": 479.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition",
+   "kj": 2340.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Strawberry Sundae",
+   "cat": "sweet",
+   "p": 4.8,
+   "c": 41.4,
+   "f": 5.7,
+   "serve": "160 g",
+   "nut": {
+    "sat": 3.7,
+    "sugar": 37.4,
+    "fibre": null,
+    "sodium": 100.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition",
+   "kj": 1820.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Chocolate Shake (small)",
+   "cat": "drink",
+   "p": 5.7,
+   "c": 40.0,
+   "f": 4.7,
+   "serve": "200 ml",
+   "nut": {
+    "sat": 3.2,
+    "sugar": 33.9,
+    "fibre": null,
+    "sodium": 136.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition",
+   "kj": 1540.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Chocolate Shake (medium)",
+   "cat": "drink",
+   "p": 8.6,
+   "c": 65.2,
+   "f": 7.1,
+   "serve": "310 ml",
+   "nut": {
+    "sat": 4.8,
+    "sugar": 55.4,
+    "fibre": null,
+    "sodium": 226.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition",
+   "kj": 2700.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Chocolate Shake (large)",
+   "cat": "drink",
+   "p": 11.6,
+   "c": 91.0,
+   "f": 9.6,
+   "serve": "425 ml",
+   "nut": {
+    "sat": 6.6,
+    "sugar": 77.5,
+    "fibre": null,
+    "sodium": 317.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition",
+   "kj": 3860.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Caramel Shake (small)",
+   "cat": "drink",
+   "p": 5.7,
+   "c": 40.0,
+   "f": 4.7,
+   "serve": "200 ml",
+   "nut": {
+    "sat": 3.2,
+    "sugar": 33.9,
+    "fibre": null,
+    "sodium": 136.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition (drinks PDF; same figures as Chocolate)",
+   "kj": 1540.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Caramel Shake (medium)",
+   "cat": "drink",
+   "p": 8.6,
+   "c": 65.2,
+   "f": 7.1,
+   "serve": "310 ml",
+   "nut": {
+    "sat": 4.8,
+    "sugar": 55.4,
+    "fibre": null,
+    "sodium": 226.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition (drinks PDF; same figures as Chocolate)",
+   "kj": 2700.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Caramel Shake (large)",
+   "cat": "drink",
+   "p": 11.6,
+   "c": 91.0,
+   "f": 9.6,
+   "serve": "425 ml",
+   "nut": {
+    "sat": 6.6,
+    "sugar": 77.5,
+    "fibre": null,
+    "sodium": 317.0
+   },
+   "why": "Burger King NZ nutrition PDFs, https://www.burgerking.co.nz/nutrition (drinks PDF; same figures as Chocolate)",
+   "kj": 3860.0
+  },
+  {
+   "chain": "nz-bk",
+   "name": "Kiwi Blue Water 600ml",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.0,
+   "f": 0.0,
+   "serve": "600 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 0.0,
+    "fibre": null,
+    "sodium": 6.0
+   },
+   "why": "Kiwi Blue figures as published by McDonald's NZ (dnaapp) for the same 600 mL bottle; BK NZ publishes none",
+   "cal": 0,
+   "kj": 0.0
+  }
+ ],
+ "IN": [
+  {
+   "chain": "in-mcd",
+   "name": "Fries (regular)",
+   "cat": "side",
+   "p": 3.38,
+   "c": 27.08,
+   "f": 10.39,
+   "serve": "77 g",
+   "nut": {
+    "sat": 4.97,
+    "sugar": 0.39,
+    "fibre": null,
+    "sodium": 153.15
+   },
+   "why": "mcdindia.com homepage nutrition (N&E) (reference; meals use the existing \"Fries\" row as regular)",
+   "cal": 224.59
+  },
+  {
+   "chain": "in-mcd",
+   "name": "Fries (medium)",
+   "cat": "side",
+   "p": 4.79,
+   "c": 38.34,
+   "f": 14.7,
+   "serve": "109 g",
+   "nut": {
+    "sat": 7.04,
+    "sugar": 0.55,
+    "fibre": null,
+    "sodium": 216.79
+   },
+   "why": "mcdindia.com homepage nutrition (N&E)",
+   "cal": 317.92
+  },
+  {
+   "chain": "in-mcd",
+   "name": "Fries (large)",
+   "cat": "side",
+   "p": 6.76,
+   "c": 54.16,
+   "f": 20.77,
+   "serve": "154 g",
+   "nut": {
+    "sat": 9.95,
+    "sugar": 0.77,
+    "fibre": null,
+    "sodium": 306.29
+   },
+   "why": "mcdindia.com homepage nutrition (N&E)",
+   "cal": 449.17
+  },
+  {
+   "chain": "in-mcd",
+   "name": "Chocolate MilkShake (Food Strong Juniors, 180 ml)",
+   "cat": "drink",
+   "p": 6.53,
+   "c": 16.5,
+   "f": 0.6,
+   "serve": "180 ml",
+   "nut": {
+    "sat": 0.3,
+    "sugar": 16.0,
+    "fibre": null,
+    "sodium": 100.0
+   },
+   "why": "McDonald's India (North & East) CPRL nutrition booklet 2022: mcdindia.com/wp-content/uploads/2022/11/product-nutritional-booklet_cprlwebsite_231122.pdf p51",
+   "cal": 96
+  },
+  {
+   "chain": "in-mcd",
+   "name": "Coca-Cola (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 27.39,
+   "f": 0.0,
+   "serve": "299 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 27.39,
+    "fibre": null,
+    "sodium": 21.17
+   },
+   "why": "McDonald's India (North & East) CPRL nutrition booklet 2022: mcdindia.com/wp-content/uploads/2022/11/product-nutritional-booklet_cprlwebsite_231122.pdf",
+   "cal": 109.56
+  },
+  {
+   "chain": "in-mcd",
+   "name": "Coca-Cola (medium)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 37.84,
+   "f": 0.0,
+   "serve": "394 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 37.84,
+    "fibre": null,
+    "sodium": 29.24
+   },
+   "why": "McDonald's India (North & East) CPRL nutrition booklet 2022: mcdindia.com/wp-content/uploads/2022/11/product-nutritional-booklet_cprlwebsite_231122.pdf",
+   "cal": 151.36
+  },
+  {
+   "chain": "in-mcd",
+   "name": "Coca-Cola (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 54.34,
+   "f": 0.0,
+   "serve": "544 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 54.34,
+    "fibre": null,
+    "sodium": 41.99
+   },
+   "why": "McDonald's India (North & East) CPRL nutrition booklet 2022: mcdindia.com/wp-content/uploads/2022/11/product-nutritional-booklet_cprlwebsite_231122.pdf",
+   "cal": 217.36
+  },
+  {
+   "chain": "in-mcd",
+   "name": "Fanta (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 32.37,
+   "f": 0.0,
+   "serve": "299 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 32.37,
+    "fibre": null,
+    "sodium": 55.53
+   },
+   "why": "McDonald's India (North & East) CPRL nutrition booklet 2022: mcdindia.com/wp-content/uploads/2022/11/product-nutritional-booklet_cprlwebsite_231122.pdf",
+   "cal": 129.48
+  },
+  {
+   "chain": "in-mcd",
+   "name": "Fanta (medium)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 44.72,
+   "f": 0.0,
+   "serve": "394 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 44.72,
+    "fibre": null,
+    "sodium": 76.71
+   },
+   "why": "McDonald's India (North & East) CPRL nutrition booklet 2022: mcdindia.com/wp-content/uploads/2022/11/product-nutritional-booklet_cprlwebsite_231122.pdf",
+   "cal": 178.88
+  },
+  {
+   "chain": "in-mcd",
+   "name": "Fanta (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 64.22,
+   "f": 0.0,
+   "serve": "544 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 64.22,
+    "fibre": null,
+    "sodium": 110.16
+   },
+   "why": "McDonald's India (North & East) CPRL nutrition booklet 2022: mcdindia.com/wp-content/uploads/2022/11/product-nutritional-booklet_cprlwebsite_231122.pdf",
+   "cal": 256.88
+  },
+  {
+   "chain": "in-mcd",
+   "name": "Sprite (small)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 29.88,
+   "f": 0.0,
+   "serve": "299 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 29.88,
+    "fibre": null,
+    "sodium": 2.02
+   },
+   "why": "McDonald's India (North & East) CPRL nutrition booklet 2022: mcdindia.com/wp-content/uploads/2022/11/product-nutritional-booklet_cprlwebsite_231122.pdf",
+   "cal": 119.52
+  },
+  {
+   "chain": "in-mcd",
+   "name": "Sprite (medium)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 41.28,
+   "f": 0.0,
+   "serve": "394 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 41.28,
+    "fibre": null,
+    "sodium": 2.79
+   },
+   "why": "McDonald's India (North & East) CPRL nutrition booklet 2022: mcdindia.com/wp-content/uploads/2022/11/product-nutritional-booklet_cprlwebsite_231122.pdf",
+   "cal": 165.12
+  },
+  {
+   "chain": "in-mcd",
+   "name": "Sprite (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 59.28,
+   "f": 0.0,
+   "serve": "544 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 59.28,
+    "fibre": null,
+    "sodium": 4.0
+   },
+   "why": "McDonald's India (North & East) CPRL nutrition booklet 2022: mcdindia.com/wp-content/uploads/2022/11/product-nutritional-booklet_cprlwebsite_231122.pdf",
+   "cal": 237.12
+  },
+  {
+   "chain": "in-kfc",
+   "name": "Mojito (reusable bottle)",
+   "cat": "drink",
+   "p": 0,
+   "c": 84.2,
+   "f": 0,
+   "serve": "145 g · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 84.2
+   },
+   "why": "online.kfc.co.in/menu \"Mojito Reusable Bottle\" (kcal and weight only; looks high, as published)",
+   "cal": 342
+  }
+ ],
+ "SG": [],
+ "GB": [
+  {
+   "chain": "uk-mcd",
+   "name": "McFish",
+   "cat": "main",
+   "p": 13.0,
+   "c": 37.0,
+   "f": 6.9,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 0.7,
+    "sugar": 6.9,
+    "fibre": null,
+    "sodium": 480
+   },
+   "why": "mcdonalds.com/gb item 200662 (https://www.mcdonalds.com/gb/en-gb/product/mcfish.html)",
+   "cal": 265,
+   "kj": 1117.0
+  },
+  {
+   "chain": "uk-mcd",
+   "name": "Chicken McNuggets (4 pieces)",
+   "cat": "main",
+   "p": 10.0,
+   "c": 14.0,
+   "f": 8.7,
+   "serve": "4 pieces",
+   "nut": {
+    "sat": 1.0,
+    "sugar": 0.4,
+    "fibre": null,
+    "sodium": 152
+   },
+   "why": "mcdonalds.com/gb item 200228 (Happy Meal 4 McNuggets page)",
+   "cal": 174,
+   "kj": 728.0
+  },
+  {
+   "chain": "uk-mcd",
+   "name": "Pizza McShaker Fries (large)",
+   "cat": "side",
+   "p": 4.7,
+   "c": 56.0,
+   "f": 22.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 2.1,
+    "sugar": 2.2,
+    "fibre": null,
+    "sodium": 520
+   },
+   "why": "mcdonalds.com/gb item 200859 (Home Alone large meal page)",
+   "cal": 453,
+   "kj": 1897.0
+  },
+  {
+   "chain": "uk-mcd",
+   "name": "Fanta No Added Sugar (large)",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 2.0,
+   "f": 0.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 2.0,
+    "fibre": null,
+    "sodium": 220
+   },
+   "why": "mcdonalds.com/gb item 200854 (salt 0.55 g as published; looks high)",
+   "cal": 15,
+   "kj": 55.0
+  },
+  {
+   "chain": "uk-kfc",
+   "name": "Small Popcorn Chicken",
+   "cat": "main",
+   "p": 8.3,
+   "c": 8.3,
+   "f": 8.3,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 0.8,
+    "sugar": 0.2,
+    "fibre": null,
+    "sodium": 256
+   },
+   "why": "KFC UK nutrition page https://www.kfc.co.uk/nutrition-allergens ('Small Popcorn Chicken'); protein, carbs and fat are all published as the same number (8.3 g) – likely a KFC data error",
+   "cal": 142,
+   "kj": 592.0
+  },
+  {
+   "chain": "uk-kfc",
+   "name": "Regular Popcorn Chicken",
+   "cat": "main",
+   "p": 18.0,
+   "c": 18.0,
+   "f": 18.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 1.8,
+    "sugar": 0.5,
+    "fibre": null,
+    "sodium": 520
+   },
+   "why": "KFC UK nutrition page https://www.kfc.co.uk/nutrition-allergens ('Regular Popcorn Chicken'); p/c/f all published as 18 g – likely a KFC data error",
+   "cal": 307,
+   "kj": 1283.0
+  },
+  {
+   "chain": "uk-kfc",
+   "name": "Large Popcorn Chicken",
+   "cat": "main",
+   "p": 28.0,
+   "c": 28.0,
+   "f": 28.0,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 2.8,
+    "sugar": 0.6,
+    "fibre": null,
+    "sodium": 880
+   },
+   "why": "KFC UK nutrition page https://www.kfc.co.uk/nutrition-allergens ('Large Popcorn Chicken'); p/c/f all published as 28 g – likely a KFC data error",
+   "cal": 478,
+   "kj": 1996.0
+  },
+  {
+   "chain": "uk-kfc",
+   "name": "Caramel Krunch Shake",
+   "cat": "drink",
+   "p": 6.9,
+   "c": 82.9,
+   "f": 14.3,
+   "serve": "1 serving",
+   "nut": {
+    "sat": 9.1,
+    "sugar": 69.0,
+    "fibre": null,
+    "sodium": 344
+   },
+   "why": "KFC UK nutrition page https://www.kfc.co.uk/nutrition-allergens ('Caramel Krunch Shake'); kJ published as 2965 but the ordering menu says 2065 kJ, which matches 490 kcal",
+   "cal": 490,
+   "kj": 2965.0
+  },
+  {
+   "chain": "uk-nandos",
+   "name": "Pip Organic Cloudy Apple Juice",
+   "cat": "drink",
+   "p": 0,
+   "c": 19.0,
+   "f": 0,
+   "serve": "180 ml · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 19.0
+   },
+   "why": "Nando's UK menu page https://www.nandos.co.uk/food/menu (kcal only; salt not shown on the current page)",
+   "cal": 77
+  },
+  {
+   "chain": "uk-nandos",
+   "name": "Bottomless Dr Pepper Zero",
+   "cat": "drink",
+   "p": 0,
+   "c": 0.5,
+   "f": 0,
+   "serve": "1 serving · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 0.5
+   },
+   "why": "Nando's UK menu page https://www.nandos.co.uk/food/menu (kcal only; salt not shown on the current page)",
+   "cal": 2
+  },
+  {
+   "chain": "uk-nandos",
+   "name": "Bottomless Fanta Zero",
+   "cat": "drink",
+   "p": 0,
+   "c": 2.2,
+   "f": 0,
+   "serve": "1 serving · carbs worked out from energy",
+   "nut": {
+    "sat": 0,
+    "sugar": 2.2
+   },
+   "why": "Nando's UK menu page https://www.nandos.co.uk/food/menu (kcal only; salt not shown on the current page)",
+   "cal": 9
+  },
+  {
+   "chain": "uk-greggs",
+   "name": "Greggs Iced Latte",
+   "cat": "drink",
+   "p": 8.4,
+   "c": 13.0,
+   "f": 3.7,
+   "serve": "460.9 ml",
+   "nut": {
+    "sat": 2.3,
+    "sugar": null,
+    "fibre": null,
+    "sodium": 128
+   },
+   "why": "Greggs article feed 1001787 https://production-digital.greggs.co.uk/api/v1.0/articles/masters",
+   "cal": 115
+  },
+  {
+   "chain": "uk-greggs",
+   "name": "Greggs Iced Americano",
+   "cat": "drink",
+   "p": 0.8,
+   "c": 1.9,
+   "f": 0.0,
+   "serve": "440.9 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": null,
+    "fibre": null,
+    "sodium": 16
+   },
+   "why": "Greggs article feed 1002768",
+   "cal": 13
+  },
+  {
+   "chain": "uk-greggs",
+   "name": "Greggs Iced Mocha",
+   "cat": "drink",
+   "p": 4.8,
+   "c": 27.0,
+   "f": 3.5,
+   "serve": "436.9 g",
+   "nut": {
+    "sat": 3.1,
+    "sugar": null,
+    "fibre": null,
+    "sodium": 140
+   },
+   "why": "Greggs article feed 1002508",
+   "cal": 162
+  },
+  {
+   "chain": "uk-greggs",
+   "name": "Greggs Iced Matcha Latte",
+   "cat": "drink",
+   "p": 7.6,
+   "c": 10.0,
+   "f": 3.3,
+   "serve": "478 g",
+   "nut": {
+    "sat": 1.9,
+    "sugar": null,
+    "fibre": null,
+    "sodium": 96
+   },
+   "why": "Greggs article feed 1003478",
+   "cal": 100
+  },
+  {
+   "chain": "uk-greggs",
+   "name": "Greggs Peach Iced Tea",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 0.9,
+   "f": 0.0,
+   "serve": "392 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": null,
+    "fibre": null,
+    "sodium": 16
+   },
+   "why": "Greggs article feed 1003147",
+   "cal": 4
+  },
+  {
+   "chain": "uk-greggs",
+   "name": "BBQ Crispy Chicken Pizza",
+   "cat": "main",
+   "p": 26.0,
+   "c": 80.0,
+   "f": 28.0,
+   "serve": "217 g (1 slice)",
+   "nut": {
+    "sat": 11.0,
+    "sugar": null,
+    "fibre": null,
+    "sodium": 600
+   },
+   "why": "Greggs article feed 1003574 (hidden from web menu)",
+   "cal": 688
+  },
+  {
+   "chain": "uk-greggs",
+   "name": "Coca-Cola Original Taste 500ml",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 53.0,
+   "f": 0.0,
+   "serve": "500 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 53.0,
+    "fibre": null,
+    "sodium": 0
+   },
+   "why": "Coca-Cola GB (maker) per 100 ml: 180 kJ/42 kcal, 10.6 g carbs/sugars, 0 salt, x5 https://www.coca-cola.com/gb/en/brands/coca-cola-original-taste",
+   "cal": 210,
+   "kj": 900.0
+  },
+  {
+   "chain": "uk-greggs",
+   "name": "Coca-Cola Original Taste 330ml",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 35.0,
+   "f": 0.0,
+   "serve": "330 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 35.0,
+    "fibre": null,
+    "sodium": 0
+   },
+   "why": "Coca-Cola GB (maker) per 100 ml x3.3 https://www.coca-cola.com/gb/en/brands/coca-cola-original-taste",
+   "cal": 139,
+   "kj": 594.0
+  },
+  {
+   "chain": "uk-costa",
+   "name": "Coca-Cola Original Taste 500ml",
+   "cat": "drink",
+   "p": 0.0,
+   "c": 53.0,
+   "f": 0.0,
+   "serve": "500 ml",
+   "nut": {
+    "sat": 0.0,
+    "sugar": 53.0,
+    "fibre": null,
+    "sodium": 0
+   },
+   "why": "Coca-Cola GB (maker) per 100 ml: 180 kJ/42 kcal, 10.6 g carbs/sugars, 0 salt, x5 https://www.coca-cola.com/gb/en/brands/coca-cola-original-taste",
+   "cal": 210,
+   "kj": 900.0
+  }
+ ],
+ "ZA": [
+  {
+   "chain": "za-mcd",
+   "name": "Jalapeño Chicken",
+   "cat": "main",
+   "p": 12.6,
+   "c": 27.1,
+   "f": 10.8,
+   "serve": "1 burger",
+   "nut": {
+    "sat": 3.7,
+    "sugar": 4.1,
+    "fibre": null,
+    "sodium": 203.0
+   },
+   "why": "McDonald's SA, https://www.mcdonalds.co.za/index.php?p=menu/jalapeno-chicken (page titled 'Jalapeño Chicken Meal' but figures are the burger; kcal only, no kJ)",
+   "cal": 284
+  },
+  {
+   "chain": "za-nandos",
+   "name": "Garlic Roll with Cheese",
+   "cat": "side",
+   "p": 19.6,
+   "c": 46.2,
+   "f": 28.0,
+   "serve": "70 g",
+   "nut": {
+    "sat": 21.7,
+    "sugar": 4.9,
+    "fibre": null,
+    "sodium": 890.0
+   },
+   "why": "Nando's SA menu feed per 100 g x serving weight (ios/Scripts/intl/nandos-za-source.json, from https://www.nandos.co.za/eat/order/menu)",
+   "kj": 2082.0
+  },
+  {
+   "chain": "za-nandos",
+   "name": "4 Nando's Rolls",
+   "cat": "side",
+   "p": 6.8,
+   "c": 35.3,
+   "f": 0.8,
+   "serve": "75 g",
+   "nut": {
+    "sat": 0.8,
+    "sugar": 3.8,
+    "fibre": null,
+    "sodium": 325.0
+   },
+   "why": "Nando's SA menu feed per 100 g x serving weight (ios/Scripts/intl/nandos-za-source.json, from https://www.nandos.co.za/eat/order/menu); 75 g for four rolls looks wrong (the app builder rejected it)",
+   "kj": 747.0
+  },
+  {
+   "chain": "za-nandos",
+   "name": "PERi-tato Salad (sharing)",
+   "cat": "side",
+   "p": 6.0,
+   "c": 36.0,
+   "f": 24.0,
+   "serve": "200 g",
+   "nut": {
+    "sat": 8.0,
+    "sugar": 6.0,
+    "fibre": null,
+    "sodium": 726.0
+   },
+   "why": "Nando's SA menu feed per 100 g x serving weight (ios/Scripts/intl/nandos-za-source.json, from https://www.nandos.co.za/eat/order/menu); same weight and figures as the single",
+   "kj": 1628.0
+  },
+  {
+   "chain": "za-nandos",
+   "name": "PERi-Spinach (sharing)",
+   "cat": "side",
+   "p": 2.2,
+   "c": 6.5,
+   "f": 12.9,
+   "serve": "215 g",
+   "nut": {
+    "sat": 2.2,
+    "sugar": 2.2,
+    "fibre": null,
+    "sodium": 239.0
+   },
+   "why": "Nando's SA menu feed per 100 g x serving weight (ios/Scripts/intl/nandos-za-source.json, from https://www.nandos.co.za/eat/order/menu); same weight and figures as the single",
+   "kj": 619.0
+  },
+  {
+   "chain": "za-nandos",
+   "name": "Casa Pap & Nando's Relish (sharing)",
+   "cat": "side",
+   "p": 12.8,
+   "c": 89.6,
+   "f": 12.8,
+   "serve": "320 g",
+   "nut": {
+    "sat": 3.2,
+    "sugar": 25.6,
+    "fibre": null,
+    "sodium": 2064.0
+   },
+   "why": "Nando's SA menu feed per 100 g x serving weight (ios/Scripts/intl/nandos-za-source.json, from https://www.nandos.co.za/eat/order/menu); same weight and figures as the single",
+   "kj": 2198.0
+  },
+  {
+   "chain": "za-wimpy",
+   "name": "Classic Shake (medium)",
+   "cat": "drink",
+   "p": 5.6,
+   "c": 43.5,
+   "f": 19.3,
+   "serve": "1 shake",
+   "nut": {
+    "sat": 11.2,
+    "sugar": 23.7,
+    "fibre": null,
+    "sodium": 173.0
+   },
+   "why": "Wimpy SA, https://wimpy.co.za/classic-menu/drinks/ \"Classic Shakes\" panel (identical to the Savour Shakes panel; size and flavour not stated; the macros add up to only ~1550 kJ)",
+   "kj": 2962.0
+  }
+ ]
+}
