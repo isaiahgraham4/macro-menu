@@ -597,12 +597,13 @@ def chain_meals(cid, specs, data, items, sections, rowof, add, allergens):
 
 
 def save_meals(cid, defs):
-    """meals.json keeps its hand-written chains; these chains' entries are this script's."""
+    """Replaces this chain's generated meals ("auto": true) in meals.json; hand-written ones are kept."""
     path = HERE.parent / 'meals.json'
     allm = json.loads(path.read_text())
     us = allm.setdefault('US', {})
-    if defs:
-        us[cid] = defs
+    meals = [m for m in us.get(cid, []) if not m.get('auto')] + [{**m, 'auto': True} for m in defs]
+    if meals:
+        us[cid] = meals
     else:
         us.pop(cid, None)
     path.write_text(json.dumps(allm, ensure_ascii=False, indent=1) + '\n')

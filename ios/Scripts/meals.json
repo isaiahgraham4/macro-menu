@@ -53161,7 +53161,8 @@
       ]
      }
     ],
-    "note": "drink not counted: Culver's guide builds the basket without one"
+    "note": "drink not counted: Culver's guide builds the basket without one",
+    "auto": true
    },
    {
     "name": "Butterfly Jumbo Shrimp Value Basket, 3 Piece",
@@ -53199,7 +53200,8 @@
       ]
      }
     ],
-    "note": "drink not counted: Culver's guide builds the basket without one"
+    "note": "drink not counted: Culver's guide builds the basket without one",
+    "auto": true
    },
    {
     "name": "Butterfly Jumbo Shrimp Value Basket, 6 Piece",
@@ -53237,7 +53239,8 @@
       ]
      }
     ],
-    "note": "drink not counted: Culver's guide builds the basket without one"
+    "note": "drink not counted: Culver's guide builds the basket without one",
+    "auto": true
    }
   ],
   "us-kfc": [
@@ -53275,7 +53278,8 @@
        "us-kfc:milk-1"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Original Recipe Tenders Kids Meal",
@@ -53311,7 +53315,8 @@
        "us-kfc:milk-1"
       ]
      }
-    ]
+    ],
+    "auto": true
    }
   ],
   "us-mcalisters": [
@@ -53350,7 +53355,8 @@
        "us-mcalisters:unsweet-tea"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Ham & Cheese Toastie Meal",
@@ -53387,7 +53393,8 @@
        "us-mcalisters:unsweet-tea"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Mac & Cheese Meal",
@@ -53423,7 +53430,8 @@
        "us-mcalisters:unsweet-tea"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Pizza Meal",
@@ -53460,7 +53468,8 @@
        "us-mcalisters:unsweet-tea"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Pretzel Dogs - 5 Piece Meal",
@@ -53497,7 +53506,8 @@
        "us-mcalisters:unsweet-tea"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Spud Meal",
@@ -53534,7 +53544,8 @@
        "us-mcalisters:unsweet-tea"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Toasted Cheese Sandwich Meal",
@@ -53571,7 +53582,8 @@
        "us-mcalisters:unsweet-tea"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Turkey & Cheese Toastie Meal",
@@ -53608,7 +53620,8 @@
        "us-mcalisters:unsweet-tea"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Uncrustable Sandwich Meal",
@@ -53645,7 +53658,8 @@
        "us-mcalisters:unsweet-tea"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Chicken Bacon Ranch BLT + Broccoli Cheddar (cup)",
@@ -53727,7 +53741,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Chicken Bacon Ranch Spud + Broccoli Cheddar (cup)",
@@ -53809,7 +53824,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Chicken Dip + Broccoli Cheddar (cup)",
@@ -53891,7 +53907,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Corned Beef Spud + Broccoli Cheddar (cup)",
@@ -53973,7 +53990,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Cuban Sandwich + Broccoli Cheddar (cup)",
@@ -54055,7 +54073,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Ham Dip + Broccoli Cheddar (cup)",
@@ -54137,7 +54156,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Turkey Dip + Broccoli Cheddar (cup)",
@@ -54219,7 +54239,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Nacho Basket + Broccoli Cheddar (cup)",
@@ -54301,7 +54322,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Ultimate Nachos + Broccoli Cheddar (cup)",
@@ -54383,7 +54405,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Caesar Salad + Broccoli Cheddar (cup)",
@@ -54465,7 +54488,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Garden Salad + Broccoli Cheddar (cup)",
@@ -54547,7 +54571,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Garden Salad with Harvest Chicken Salad + Broccoli Cheddar (cup)",
@@ -54629,7 +54654,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Grilled Chicken Caesar Salad + Broccoli Cheddar (cup)",
@@ -54711,7 +54737,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Grilled Chicken Salad + Broccoli Cheddar (cup)",
@@ -54793,7 +54820,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: McAlister's Chef Salad + Broccoli Cheddar (cup)",
@@ -54875,7 +54903,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Pecanberry Salad + Broccoli Cheddar (cup)",
@@ -54957,7 +54986,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Savannah Chopped Salad + Broccoli Cheddar (cup)",
@@ -55039,7 +55069,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Southwest Chicken & Avocado Salad + Broccoli Cheddar (cup)",
@@ -55121,7 +55152,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Corned Beef + Broccoli Cheddar (cup)",
@@ -55203,7 +55235,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Grilled Chicken + Broccoli Cheddar (cup)",
@@ -55285,7 +55318,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Ham + Broccoli Cheddar (cup)",
@@ -55367,7 +55401,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Pastrami + Broccoli Cheddar (cup)",
@@ -55449,7 +55484,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Roast Beef + Broccoli Cheddar (cup)",
@@ -55531,7 +55567,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Salami + Broccoli Cheddar (cup)",
@@ -55613,7 +55650,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Turkey + Broccoli Cheddar (cup)",
@@ -55695,7 +55733,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Black Angus Club + Broccoli Cheddar (cup)",
@@ -55777,7 +55816,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Black Angus King Club + Broccoli Cheddar (cup)",
@@ -55859,7 +55899,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Grilled Chicken Club + Broccoli Cheddar (cup)",
@@ -55941,7 +55982,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Grilled Chicken King Club + Broccoli Cheddar (cup)",
@@ -56023,7 +56065,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: King Club + Broccoli Cheddar (cup)",
@@ -56105,7 +56148,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: McAlister's Club + Broccoli Cheddar (cup)",
@@ -56187,7 +56231,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: McAlister's Club Wrap + Broccoli Cheddar (cup)",
@@ -56269,7 +56314,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Orange Cranberry Club + Broccoli Cheddar (cup)",
@@ -56351,7 +56397,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Four Cheese Melt + Broccoli Cheddar (cup)",
@@ -56433,7 +56480,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Grilled Chicken Sandwich + Broccoli Cheddar (cup)",
@@ -56515,7 +56563,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Ham & Cheese Melt + Broccoli Cheddar (cup)",
@@ -56597,7 +56646,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Harvest Chicken Salad + Broccoli Cheddar (cup)",
@@ -56679,7 +56729,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Horseradish Roast Beef + Broccoli Cheddar (cup)",
@@ -56761,7 +56812,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: French Dip + Broccoli Cheddar (cup)",
@@ -56843,7 +56895,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Memphian + Broccoli Cheddar (cup)",
@@ -56925,7 +56978,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Reuben + Broccoli Cheddar (cup)",
@@ -57007,7 +57061,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: The Italian + Broccoli Cheddar (cup)",
@@ -57089,7 +57144,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: The New Yorker + Broccoli Cheddar (cup)",
@@ -57171,7 +57227,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Jalapeno Turkey Crunch Sandwich + Broccoli Cheddar (cup)",
@@ -57253,7 +57310,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Smoky Pepper Jack Turkey + Broccoli Cheddar (cup)",
@@ -57335,7 +57393,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Spicy Southwest Chicken + Broccoli Cheddar (cup)",
@@ -57417,7 +57476,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Spicy Turkey Melt + Broccoli Cheddar (cup)",
@@ -57499,7 +57559,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Sweet and Smoky Chicken + Broccoli Cheddar (cup)",
@@ -57581,7 +57642,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: BLT&A Sandwich + Broccoli Cheddar (cup)",
@@ -57663,7 +57725,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Garden Fresh Turkey Sandwich + Broccoli Cheddar (cup)",
@@ -57745,7 +57808,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Grilled Chicken Caesar Wrap + Broccoli Cheddar (cup)",
@@ -57827,7 +57891,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: The Veggie + Broccoli Cheddar (cup)",
@@ -57909,7 +57974,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Black Angus Roast Beef Spud + Broccoli Cheddar (cup)",
@@ -57991,7 +58057,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Chipotle Chicken & Bacon Spud + Broccoli Cheddar (cup)",
@@ -58073,7 +58140,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Justaspud + Broccoli Cheddar (cup)",
@@ -58155,7 +58223,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Spud Max + Broccoli Cheddar (cup)",
@@ -58237,7 +58306,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Choose 2: Veggie Spud + Broccoli Cheddar (cup)",
@@ -58319,7 +58389,8 @@
        "us-mcalisters:veggie-spud-half-choose-2"
       ]
      }
-    ]
+    ],
+    "auto": true
    }
   ],
   "us-tacojohns": [
@@ -58366,7 +58437,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Boss Burrito Combo",
@@ -58411,7 +58483,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Burrito Combo",
@@ -58456,7 +58529,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Combination Burrito Combo",
@@ -58501,7 +58575,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Grilled Burrito Combo",
@@ -58546,7 +58621,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Meat & Potato Burrito Combo",
@@ -58591,7 +58667,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Super Burrito Combo",
@@ -58636,7 +58713,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Taco Bravo, Beef Combo",
@@ -58681,7 +58759,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Taco Bravo, Chicken Combo",
@@ -58726,7 +58805,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Jr. Breakfast Burrito Combo",
@@ -58767,7 +58847,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Meat & Potato Breakfast Burrito Combo",
@@ -58808,7 +58889,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Scrambler Breakfast Burrito Combo",
@@ -58849,7 +58931,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Spicy Chorizo Breakfast Burrito Combo",
@@ -58890,7 +58973,8 @@
        "us-tacojohns:wild-cherry-pepsi-small"
       ]
      }
-    ]
+    ],
+    "auto": true
    }
   ],
   "us-ihop": [
@@ -58926,7 +59010,8 @@
        "us-ihop:tomato-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Happy Face Pancake with Buttermilk Pancake Kids Meal",
@@ -58960,7 +59045,8 @@
        "us-ihop:tomato-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Happy Face Pancake with Chocolate Pancake Kids Meal",
@@ -58994,7 +59080,8 @@
        "us-ihop:tomato-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Jr. Cupcake Pancake Kids Meal",
@@ -59028,7 +59115,8 @@
        "us-ihop:tomato-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Jr. Protein Pancake Kids Meal",
@@ -59062,7 +59150,8 @@
        "us-ihop:tomato-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Jr. Waffle Kids Meal",
@@ -59083,7 +59172,8 @@
        "us-ihop:tomato-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Silver 5 Kids Meal",
@@ -59117,7 +59207,8 @@
        "us-ihop:tomato-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "All-Natural Black Angus Jr. Cheeseburger Kids Meal",
@@ -59138,7 +59229,8 @@
        "us-ihop:tomato-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Jr. Chicken Strips Kids Meal",
@@ -59172,7 +59264,8 @@
        "us-ihop:tomato-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Macaroni & Cheese Kids Meal",
@@ -59193,7 +59286,8 @@
        "us-ihop:tomato-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    }
   ],
   "us-applebees": [
@@ -59224,7 +59318,8 @@
        "us-applebees:100-apple-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Cheesy Pizza Meal",
@@ -59253,7 +59348,8 @@
        "us-applebees:100-apple-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Chicken Quesadilla Meal",
@@ -59282,7 +59378,8 @@
        "us-applebees:100-apple-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Chicken Taco Meal",
@@ -59311,7 +59408,8 @@
        "us-applebees:100-apple-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Chicken Tenders Meal",
@@ -59340,7 +59438,8 @@
        "us-applebees:100-apple-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Corn Dog Meal",
@@ -59369,7 +59468,8 @@
        "us-applebees:100-apple-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Grilled Chicken Alfredo Meal",
@@ -59398,7 +59498,8 @@
        "us-applebees:100-apple-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Kraft Macaroni & Cheese Meal",
@@ -59427,7 +59528,8 @@
        "us-applebees:100-apple-juice-kids-meal"
       ]
      }
-    ]
+    ],
+    "auto": true
    }
   ],
   "us-chilis": [
@@ -59456,7 +59558,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Bacon Cheeseburger with Fries",
@@ -59483,7 +59586,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Bacon Rancher Burger with Fries",
@@ -59510,7 +59614,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Burger Big Mouth Bites with Fries",
@@ -59537,7 +59642,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Mushroom Swiss Burger with Fries",
@@ -59564,7 +59670,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Oldtimer Burger with Cheese with Fries",
@@ -59591,7 +59698,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "The Big QP Burger with Fries",
@@ -59618,7 +59726,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "The Big Smasher Burger with Fries",
@@ -59645,7 +59754,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Veggie Santa Fe Burger with Fries",
@@ -59672,7 +59782,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "The Double Big Smasher Burger with Fries",
@@ -59699,7 +59810,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Classic Ribeye with Loaded Mashed Potatoes & Broccoli",
@@ -59744,7 +59856,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Classic Sirloin, 10 oz with Loaded Mashed Potatoes & Broccoli",
@@ -59789,7 +59902,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Classic Sirloin, 6 oz with Loaded Mashed Potatoes & Broccoli",
@@ -59834,7 +59948,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Surf & Turf Ribeye with Loaded Mashed Potatoes & Broccoli",
@@ -59879,7 +59994,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Surf & Turf Sirloin, 10 oz with Loaded Mashed Potatoes & Broccoli",
@@ -59924,7 +60040,8 @@
        "us-chilis:white-cheddar-mac-cheese"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Cheese Pizza Meal",
@@ -59962,7 +60079,8 @@
        "us-chilis:shirley-temple-kids"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Cheeseburger Bites Meal",
@@ -60000,7 +60118,8 @@
        "us-chilis:shirley-temple-kids"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Cheesy Chicken Pasta Meal",
@@ -60038,7 +60157,8 @@
        "us-chilis:shirley-temple-kids"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Crispy Crispers Meal",
@@ -60076,7 +60196,8 @@
        "us-chilis:shirley-temple-kids"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Grilled Chicken Bites Meal",
@@ -60114,7 +60235,8 @@
        "us-chilis:shirley-temple-kids"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Kraft Macaroni & Cheese Meal",
@@ -60152,7 +60274,8 @@
        "us-chilis:shirley-temple-kids"
       ]
      }
-    ]
+    ],
+    "auto": true
    },
    {
     "name": "Kids Cheese Quesadilla Meal",
@@ -60190,7 +60313,8 @@
        "us-chilis:shirley-temple-kids"
       ]
      }
-    ]
+    ],
+    "auto": true
    }
   ]
  },
