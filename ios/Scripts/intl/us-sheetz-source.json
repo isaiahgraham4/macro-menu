@@ -317,7 +317,7 @@
   {
    "name": "Chicken Shnuggetz - 4 Piece",
    "cat": "side",
-   "serve": "1 pieces (82 g)",
+   "serve": "1 serving (82 g)",
    "cal": 210,
    "kj": null,
    "p": 12,
@@ -359,7 +359,7 @@
   {
    "name": "Chicken Shnuggetz - 8 Piece",
    "cat": "side",
-   "serve": "1 pieces (166 g)",
+   "serve": "1 serving (166 g)",
    "cal": 420,
    "kj": null,
    "p": 25,
@@ -399,7 +399,7 @@
   {
    "name": "Crispy Chicken Stripz - 3 piece",
    "cat": "side",
-   "serve": "1 pieces (142 g)",
+   "serve": "1 serving (142 g)",
    "cal": 330,
    "kj": null,
    "p": 20,
@@ -420,7 +420,7 @@
   {
    "name": "Crispy Chicken Stripz - 5 piece",
    "cat": "side",
-   "serve": "1 pieces (238 g)",
+   "serve": "1 serving (238 g)",
    "cal": 550,
    "kj": null,
    "p": 33,
@@ -1034,7 +1034,7 @@
   {
    "name": "Cinnamon Sugar French Toast Sticks",
    "cat": "sweet",
-   "serve": "1 sticks (135 g)",
+   "serve": "1 serving (135 g)",
    "cal": 500,
    "kj": null,
    "p": 8,
@@ -1053,7 +1053,7 @@
   {
    "name": "Plain French Toast Sticks",
    "cat": "main",
-   "serve": "1 sticks (120 g)",
+   "serve": "1 serving (120 g)",
    "cal": 450,
    "kj": null,
    "p": 8,
@@ -1147,7 +1147,7 @@
   },
   {
    "name": "Boom Chicka Mac Platter",
-   "cat": "drink",
+   "cat": "main",
    "serve": "1 platter (346 g)",
    "cal": 650,
    "kj": null,
@@ -1168,7 +1168,7 @@
   },
   {
    "name": "Meatball Mac Platter",
-   "cat": "drink",
+   "cat": "main",
    "serve": "1 platter (370 g)",
    "cal": 750,
    "kj": null,
@@ -1189,7 +1189,7 @@
   },
   {
    "name": "Morning Mac Platter",
-   "cat": "drink",
+   "cat": "main",
    "serve": "1 platter (420 g)",
    "cal": 650,
    "kj": null,
@@ -1208,7 +1208,7 @@
   },
   {
    "name": "Szechuan Fire Mac Platter",
-   "cat": "drink",
+   "cat": "main",
    "serve": "1 platter (341 g)",
    "cal": 530,
    "kj": null,
@@ -1372,7 +1372,7 @@
   },
   {
    "name": "Breakfast Platters",
-   "cat": "drink",
+   "cat": "main",
    "serve": "1 platter (170 g)",
    "cal": 280,
    "kj": null,
@@ -1911,7 +1911,7 @@
   {
    "name": "Tacos - Grande",
    "cat": "main",
-   "serve": "1 tacos (176 g)",
+   "serve": "1 serving (176 g)",
    "cal": 520,
    "kj": null,
    "p": 15,
@@ -1930,7 +1930,7 @@
   {
    "name": "Tacos - Traditional",
    "cat": "main",
-   "serve": "1 tacos (137 g)",
+   "serve": "1 serving (137 g)",
    "cal": 490,
    "kj": null,
    "p": 15,
@@ -1985,7 +1985,7 @@
    "meat": null
   },
   {
-   "name": "Personal Pizzas (Personal 5-Meat Pizza)",
+   "name": "Personal 5-Meat Pizza",
    "cat": "main",
    "serve": "1 pizza (279 g)",
    "cal": 680,
@@ -2004,7 +2004,7 @@
    "meat": null
   },
   {
-   "name": "Personal Pizzas (Personal Breakfast Pizza)",
+   "name": "Personal Breakfast Pizza",
    "cat": "main",
    "serve": "1 pizza (254 g)",
    "cal": 610,
@@ -2023,7 +2023,7 @@
    "meat": null
   },
   {
-   "name": "Personal Pizzas (Personal Cheese Pizza)",
+   "name": "Personal Cheese Pizza",
    "cat": "main",
    "serve": "1 pizza (254 g)",
    "cal": 580,
@@ -2042,7 +2042,7 @@
    "meat": null
   },
   {
-   "name": "Personal Pizzas (Personal Double Pepperoni PIzza)",
+   "name": "Personal Double Pepperoni PIzza",
    "cat": "main",
    "serve": "1 pizza (257 g)",
    "cal": 660,
@@ -2184,7 +2184,7 @@
   },
   {
    "name": "Pizza Flatz - Chicken Bacon Ranch",
-   "cat": "extra",
+   "cat": "main",
    "serve": "1 serving (330 g)",
    "cal": 840,
    "kj": null,

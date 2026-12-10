@@ -77,10 +77,13 @@ import UniformTypeIdentifiers
         assert(chains.isSuperset(of: ["mine", "us-mcd", "us-cfa", "us-wendys", "us-tacobell", "us-panda", "us-bk", "us-popeyes", "us-arbys", "us-fiveguys",
                                       "us-deltaco", "us-epl", "us-jitb", "us-innout", "us-hardees", "us-carlsjr", "us-chipotle", "us-jimmyjohns", "us-firehouse",
                                       "us-krispykreme", "us-jacks", "us-culvers", "us-kfc", "us-pizzahut", "us-potbelly", "us-mcalisters", "us-marcos",
-                                      "us-papamurphys", "us-blaze", "us-tacojohns", "us-jets", "us-sheetz"]))
+                                      "us-papamurphys", "us-blaze", "us-tacojohns", "us-jets", "us-sheetz", "us-ihop", "us-applebees", "us-chilis"]))
         // Nutritionix guides (10 Dec 2026): a pick-one item is one row per option; build-your-own parts are left out.
         let wing = us.foods.first { $0.id == "us-kfc:original-recipe-chicken-whole-wing" }!
         assert(wing.cal == 130 && wing.chain == "us-kfc" && !us.foods.contains { $0.chain == "us-blaze" && $0.name.hasPrefix("Build Your Own") })
+        // Sit-down guides: an IHOP breakfast whose eggs the guide leaves as a choice counts scrambled eggs; placeholder rows are left out.
+        let sampler = us.foods.first { $0.id == "us-ihop:breakfast-sampler-scrambled-eggs" }!
+        assert(sampler.cal == 1170 && !us.foods.contains { $0.chain == "us-ihop" && $0.name.hasPrefix("Quick 2-Egg") })
         assert(us.foods.allSatisfy { $0.isValid && chains.contains($0.chain) } && Set(us.foods.map(\.id)).count == us.foods.count)
         let cfaMeal = us.foods.first { $0.id == "us-cfa:chick-fil-a-chicken-sandwich-meal" }!
         assert(cfaMeal.kj == 4225 && cfaMeal.modifiers!.filter { $0.group == "meal-drink" }.count > 5)

@@ -3998,7 +3998,7 @@
   },
   {
    "name": "P'Zone - Meaty with Marinara Sauce",
-   "cat": "extra",
+   "cat": "main",
    "serve": "1 p'zone and sauce (512 g)",
    "cal": 1150,
    "kj": null,
@@ -4021,7 +4021,7 @@
   },
   {
    "name": "P'Zone - Pepperoni with Marinara Sauce",
-   "cat": "extra",
+   "cat": "main",
    "serve": "1 p'zone and sauce (439 g)",
    "cal": 970,
    "kj": null,
@@ -4046,7 +4046,7 @@
   },
   {
    "name": "P'Zone - Supremo with Marinara Sauce",
-   "cat": "extra",
+   "cat": "main",
    "serve": "1 p'zone and sauce (453 g)",
    "cal": 980,
    "kj": null,
@@ -5208,7 +5208,7 @@
   {
    "name": "Chocolate Donut Bites",
    "cat": "sweet",
-   "serve": "1 bites (68 g)",
+   "serve": "1 serving (68 g)",
    "cal": 250,
    "kj": null,
    "p": 3,

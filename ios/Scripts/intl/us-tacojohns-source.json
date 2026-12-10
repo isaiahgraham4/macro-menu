@@ -93,7 +93,7 @@
   {
    "name": "FRITOS Chili & Cheese Olés (Limited Time)",
    "cat": "main",
-   "serve": "1 loaded olés (464 g)",
+   "serve": "1 serving (464 g)",
    "cal": 1190,
    "kj": null,
    "p": 26,
@@ -849,7 +849,7 @@
   {
    "name": "Crispy Chicken Tenders, 3-Piece",
    "cat": "main",
-   "serve": "1 tenders (163 g)",
+   "serve": "1 serving (163 g)",
    "cal": 490,
    "kj": null,
    "p": 25,
@@ -875,7 +875,7 @@
   {
    "name": "Crispy Chicken Tenders, 4-Piece",
    "cat": "main",
-   "serve": "1 tenders (203 g)",
+   "serve": "1 serving (203 g)",
    "cal": 590,
    "kj": null,
    "p": 33,
@@ -951,7 +951,7 @@
   {
    "name": "Mexi Rolls, 2 Count",
    "cat": "main",
-   "serve": "1 mexi rolls (88 g)",
+   "serve": "1 serving (88 g)",
    "cal": 250,
    "kj": null,
    "p": 12,
@@ -975,7 +975,7 @@
   {
    "name": "Mexi Rolls, 4 Count",
    "cat": "main",
-   "serve": "1 mexi rolls (176 g)",
+   "serve": "1 serving (176 g)",
    "cal": 500,
    "kj": null,
    "p": 24,
@@ -999,7 +999,7 @@
   {
    "name": "Mexi Rolls, 6 Count",
    "cat": "main",
-   "serve": "1 mexi rolls (264 g)",
+   "serve": "1 serving (264 g)",
    "cal": 740,
    "kj": null,
    "p": 37,
@@ -1023,7 +1023,7 @@
   {
    "name": "Super Nachos",
    "cat": "main",
-   "serve": "1 super nachos (338 g)",
+   "serve": "1 serving (338 g)",
    "cal": 800,
    "kj": null,
    "p": 22,
@@ -1047,7 +1047,7 @@
   {
    "name": "Super Potato Olés",
    "cat": "main",
-   "serve": "1 super potato oles (464 g)",
+   "serve": "1 serving (464 g)",
    "cal": 1050,
    "kj": null,
    "p": 23,
@@ -1294,7 +1294,7 @@
   {
    "name": "Black Beans",
    "cat": "side",
-   "serve": "1 black beans (170 g)",
+   "serve": "1 serving (170 g)",
    "cal": 210,
    "kj": null,
    "p": 13,
@@ -1313,7 +1313,7 @@
   {
    "name": "Chips",
    "cat": "side",
-   "serve": "1 chips (56 g)",
+   "serve": "1 serving (56 g)",
    "cal": 290,
    "kj": null,
    "p": 4,
@@ -1353,7 +1353,7 @@
   {
    "name": "Potato Olés, Junior",
    "cat": "side",
-   "serve": "1 kid's potato oles (99 g)",
+   "serve": "1 serving (99 g)",
    "cal": 330,
    "kj": null,
    "p": 3,
@@ -1372,7 +1372,7 @@
   {
    "name": "Potato Olés, Large",
    "cat": "side",
-   "serve": "1 large potato oles (255 g)",
+   "serve": "1 serving (255 g)",
    "cal": 840,
    "kj": null,
    "p": 8,
@@ -1391,7 +1391,7 @@
   {
    "name": "Potato Olés, Medium",
    "cat": "side",
-   "serve": "1 medium potato oles (198 g)",
+   "serve": "1 serving (198 g)",
    "cal": 650,
    "kj": null,
    "p": 7,
@@ -1410,7 +1410,7 @@
   {
    "name": "Potato Olés, Small",
    "cat": "side",
-   "serve": "1 small potato oles (142 g)",
+   "serve": "1 serving (142 g)",
    "cal": 460,
    "kj": null,
    "p": 5,
@@ -1429,7 +1429,7 @@
   {
    "name": "Refried Beans",
    "cat": "side",
-   "serve": "1 refried beans (237 g)",
+   "serve": "1 serving (237 g)",
    "cal": 320,
    "kj": null,
    "p": 19,
@@ -1450,7 +1450,7 @@
   {
    "name": "Rice & Beans",
    "cat": "side",
-   "serve": "1 rice & beans (170 g)",
+   "serve": "1 serving (170 g)",
    "cal": 220,
    "kj": null,
    "p": 9,
@@ -1510,7 +1510,7 @@
   {
    "name": "Donut Bites",
    "cat": "sweet",
-   "serve": "1 donut bites (89 g)",
+   "serve": "1 serving (89 g)",
    "cal": 290,
    "kj": null,
    "p": 6,

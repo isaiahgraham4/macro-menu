@@ -92,6 +92,9 @@ struct ChainPlace: Sendable {
         "us-tacojohns": ChainPlace(query: "Taco John's", match: ["taco john"], appName: "Taco John's", appStoreID: 1068819250, appLink: nil, store: "us"),
         "us-jets": ChainPlace(query: "Jet's Pizza", match: ["jet's pizza", "jets pizza", "jet’s pizza"], appName: "Jet's Pizza", appStoreID: 1207435757, appLink: nil, store: "us"),
         "us-sheetz": ChainPlace(query: "Sheetz", match: ["sheetz"], appName: "Sheetz", appStoreID: 623188302, appLink: nil, store: "us"),
+        "us-ihop": ChainPlace(query: "IHOP", match: ["ihop"], appName: "IHOP", appStoreID: 572284095, appLink: nil, store: "us"),
+        "us-applebees": ChainPlace(query: "Applebee's", match: ["applebee"], appName: "Applebee's", appStoreID: 1036172835, appLink: nil, store: "us"),
+        "us-chilis": ChainPlace(query: "Chili's", match: ["chili's", "chilis"], appName: "Chili's", appStoreID: 464383246, appLink: nil, store: "us"),
         // Canada, UK and New Zealand menus. App Store ids from each country's store (checked 14 Nov 2026); no universal links yet.
         "ca-mcd": ChainPlace(query: "McDonald's", match: ["mcdonald"], appName: "McDonald's", appStoreID: 375695000, appLink: nil, store: "ca"),
         "ca-bk": ChainPlace(query: "Burger King", match: ["burger king"], appName: "Burger King", appStoreID: 1422864779, appLink: nil, store: "ca"),

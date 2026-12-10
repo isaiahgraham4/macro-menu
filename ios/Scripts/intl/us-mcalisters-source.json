@@ -184,7 +184,7 @@
   },
   {
    "name": "Chicken Dip",
-   "cat": "extra",
+   "cat": "main",
    "serve": "1 sandwich",
    "cal": 540,
    "kj": null,
@@ -394,7 +394,7 @@
   },
   {
    "name": "Ham Dip",
-   "cat": "extra",
+   "cat": "main",
    "serve": "1 sandwich (168 g)",
    "cal": 510,
    "kj": null,
@@ -476,7 +476,7 @@
   {
    "name": "Kicking Crab Soup, Bowl",
    "cat": "main",
-   "serve": "1 cup (370 g)",
+   "serve": "1 serving",
    "cal": 380,
    "kj": null,
    "p": 19,
@@ -2955,7 +2955,7 @@
   },
   {
    "name": "French Dip",
-   "cat": "extra",
+   "cat": "main",
    "serve": "1 sandwich (171 g)",
    "cal": 650,
    "kj": null,
@@ -4321,7 +4321,7 @@
   {
    "name": "Kids Pretzel Dogs - 5 Piece",
    "cat": "main",
-   "serve": "1 pretzel dogs",
+   "serve": "1 serving",
    "cal": 340,
    "kj": null,
    "p": 11,
