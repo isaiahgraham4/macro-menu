@@ -1,0 +1,4896 @@
+{
+ "chain": "us-jets",
+ "name": "Jet's Pizza",
+ "how": "Official nutrition guide (Nutritionix data)",
+ "url": "https://www.nutritionix.com/jets-pizza/menu/premium/",
+ "src": "Jet's Pizza nutrition guide (US), the Nutritionix-hosted nutrition menu jetspizza.com links, menu last updated 2026-11-09. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items.",
+ "checked": "2026-12-10",
+ "energy": "cal",
+ "halal": false,
+ "covers": [
+  "egg",
+  "fish",
+  "gluten",
+  "milk",
+  "peanut",
+  "shellfish",
+  "soy",
+  "sulphites",
+  "treenut",
+  "wheat"
+ ],
+ "items": [
+  {
+   "name": "Build Your Own 1-2 Topping Small Hand Tossed Slice",
+   "cat": "main",
+   "serve": "1 slice (149 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 20,
+   "c": 45,
+   "f": 8,
+   "sat": 4,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 550,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping Small Hand Tossed Slice",
+   "cat": "main",
+   "serve": "1 slice (142 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 18,
+   "c": 44,
+   "f": 6,
+   "sat": 3,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 510,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "All Meaty Pizza (small Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (181 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 25,
+   "c": 45,
+   "f": 16,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 880,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Aloha BBQ Chicken Pizza (small Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (178 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 24,
+   "c": 54,
+   "f": 10,
+   "sat": 4.5,
+   "sugar": 13,
+   "fibre": 2,
+   "sodium": 830,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (small Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (174 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 25,
+   "c": 52,
+   "f": 10,
+   "sat": 4.5,
+   "sugar": 11,
+   "fibre": 1,
+   "sodium": 830,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BLT Pizza (small Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (171 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 21,
+   "c": 41,
+   "f": 17,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 640,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Buffalo Ranch Chicken Pizza (small Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (168 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 25,
+   "c": 42,
+   "f": 14,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 880,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Cheese Pizza (small Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (156 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 22,
+   "c": 45,
+   "f": 9,
+   "sat": 4.5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 590,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken Bacon Ranch Pizza (small Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 serving (157 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 26,
+   "c": 41,
+   "f": 17,
+   "sat": 7,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 770,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Eugene Supreme Pizza (small Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (190 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 20,
+   "c": 47,
+   "f": 10,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 680,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (small Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (173 g)",
+   "cal": 370,
+   "kj": null,
+   "p": 21,
+   "c": 47,
+   "f": 10,
+   "sat": 4.5,
+   "sugar": 3,
+   "fibre": 3,
+   "sodium": 730,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Jet 10 Pizza (small Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (188 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 22,
+   "c": 46,
+   "f": 13,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 820,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Super Special Pizza (small Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (182 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 20,
+   "c": 46,
+   "f": 9,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 690,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Pizza (small Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (185 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 18,
+   "c": 46,
+   "f": 7,
+   "sat": 3,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 610,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 1-2 Topping Small Thin Crust Slice",
+   "cat": "main",
+   "serve": "1 slice (99 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 13,
+   "c": 22,
+   "f": 10,
+   "sat": 4.5,
+   "sugar": 0,
+   "fibre": 2,
+   "sodium": 380,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping Small Thin Crust Slice",
+   "cat": "main",
+   "serve": "1 slice (92 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 11,
+   "c": 22,
+   "f": 9,
+   "sat": 3.5,
+   "sugar": 0,
+   "fibre": 2,
+   "sodium": 340,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "All Meaty Pizza (small Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (131 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 18,
+   "c": 22,
+   "f": 18,
+   "sat": 7,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 710,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Aloha BBQ Chicken Pizza (small Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (128 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 18,
+   "c": 31,
+   "f": 12,
+   "sat": 5,
+   "sugar": 12,
+   "fibre": 1,
+   "sodium": 660,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (small Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (124 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 18,
+   "c": 30,
+   "f": 12,
+   "sat": 5,
+   "sugar": 10,
+   "fibre": 1,
+   "sodium": 660,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BLT Pizza (small Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (108 g)",
+   "cal": 280,
+   "kj": null,
+   "p": 15,
+   "c": 18,
+   "f": 16,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 440,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Buffalo Ranch Chicken Pizza (small Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (118 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 18,
+   "c": 19,
+   "f": 16,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 710,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Cheese Pizza (small Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (99 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 13,
+   "c": 22,
+   "f": 10,
+   "sat": 4.5,
+   "sugar": 0,
+   "fibre": 2,
+   "sodium": 380,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken Bacon Ranch Pizza (small Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 serving (107 g)",
+   "cal": 320,
+   "kj": null,
+   "p": 20,
+   "c": 18,
+   "f": 19,
+   "sat": 7,
+   "sugar": 0,
+   "fibre": 1,
+   "sodium": 600,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Eugene Supreme Pizza (small Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (144 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 14,
+   "c": 24,
+   "f": 13,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 530,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (small Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (123 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 15,
+   "c": 24,
+   "f": 12,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 560,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Jet 10 Pizza (small Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (137 g)",
+   "cal": 290,
+   "kj": null,
+   "p": 15,
+   "c": 23,
+   "f": 15,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 650,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Super Special Pizza (small Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (132 g)",
+   "cal": 240,
+   "kj": null,
+   "p": 13,
+   "c": 23,
+   "f": 11,
+   "sat": 4.5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 520,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Pizza (small Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (135 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 11,
+   "c": 23,
+   "f": 10,
+   "sat": 3.5,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 440,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 1-2 Topping Medium Hand Tossed Slice",
+   "cat": "main",
+   "serve": "1 slice (99 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 13,
+   "c": 28,
+   "f": 5,
+   "sat": 2.5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 380,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping Medium Hand Tossed Slice",
+   "cat": "main",
+   "serve": "1 slice (96 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 12,
+   "c": 28,
+   "f": 4.5,
+   "sat": 2,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 360,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "All Meaty Pizza (medium Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (123 g)",
+   "cal": 290,
+   "kj": null,
+   "p": 17,
+   "c": 29,
+   "f": 11,
+   "sat": 4.5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 610,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Aloha BBQ Chicken Pizza (medium Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (122 g)",
+   "cal": 280,
+   "kj": null,
+   "p": 17,
+   "c": 35,
+   "f": 7,
+   "sat": 3.5,
+   "sugar": 9,
+   "fibre": 1,
+   "sodium": 590,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (medium Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (119 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 17,
+   "c": 34,
+   "f": 7,
+   "sat": 3.5,
+   "sugar": 8,
+   "fibre": 1,
+   "sodium": 590,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BLT Pizza (medium Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (126 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 15,
+   "c": 26,
+   "f": 15,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 470,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Buffalo Ranch Chicken Pizza (medium Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (114 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 17,
+   "c": 27,
+   "f": 10,
+   "sat": 4,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 630,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Cheese Pizza (medium Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (103 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 14,
+   "c": 29,
+   "f": 6,
+   "sat": 3,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 400,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Eugene Supreme Pizza (medium Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (128 g)",
+   "cal": 240,
+   "kj": null,
+   "p": 13,
+   "c": 30,
+   "f": 7,
+   "sat": 3,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 470,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (medium Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (117 g)",
+   "cal": 250,
+   "kj": null,
+   "p": 15,
+   "c": 30,
+   "f": 7,
+   "sat": 3.5,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 500,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Jet 10 Pizza (medium Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (133 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 15,
+   "c": 29,
+   "f": 9,
+   "sat": 3.5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 590,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Super Special Pizza (medium Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (124 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 14,
+   "c": 29,
+   "f": 6,
+   "sat": 3,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 470,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Pizza (medium Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (128 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 12,
+   "c": 30,
+   "f": 5,
+   "sat": 2.5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 430,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 1-2 Topping Large Detriot-Style Slice",
+   "cat": "main",
+   "serve": "1 slice (145 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 18,
+   "c": 40,
+   "f": 13,
+   "sat": 4.5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 560,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping Large Detriot-Style Slice",
+   "cat": "main",
+   "serve": "1 slice (138 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 16,
+   "c": 40,
+   "f": 12,
+   "sat": 4,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 510,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "All Meaty Pizza (large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (175 g)",
+   "cal": 450,
+   "kj": null,
+   "p": 23,
+   "c": 40,
+   "f": 20,
+   "sat": 7,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 860,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Aloha BBQ Chicken Pizza (large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (171 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 22,
+   "c": 49,
+   "f": 14,
+   "sat": 4.5,
+   "sugar": 13,
+   "fibre": 2,
+   "sodium": 820,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (167 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 22,
+   "c": 48,
+   "f": 14,
+   "sat": 4.5,
+   "sugar": 11,
+   "fibre": 1,
+   "sodium": 820,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BLT Pizza (large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (166 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 18,
+   "c": 37,
+   "f": 22,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 610,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Buffalo Ranch Chicken Pizza (large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (161 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 22,
+   "c": 37,
+   "f": 18,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 860,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Cheese Pizza (large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (149 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 19,
+   "c": 40,
+   "f": 13,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 580,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken Bacon Ranch Pizza (large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 serving (150 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 23,
+   "c": 36,
+   "f": 21,
+   "sat": 7,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 760,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Eugene Supreme Pizza (large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (191 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 19,
+   "c": 43,
+   "f": 16,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 710,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (169 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 20,
+   "c": 42,
+   "f": 15,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 3,
+   "sodium": 720,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Jet 10 Pizza (large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (188 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 19,
+   "c": 41,
+   "f": 18,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 830,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Super Special Pizza (large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (176 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 18,
+   "c": 41,
+   "f": 14,
+   "sat": 4.5,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 670,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Pizza (large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (179 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 16,
+   "c": 41,
+   "f": 12,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 620,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 1-2 Topping Large Hand Tossed Slice",
+   "cat": "main",
+   "serve": "1 slice (138 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 18,
+   "c": 40,
+   "f": 7,
+   "sat": 4,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 530,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping Large Hand Tossed Slice",
+   "cat": "main",
+   "serve": "1 slice (131 g)",
+   "cal": 280,
+   "kj": null,
+   "p": 16,
+   "c": 39,
+   "f": 6,
+   "sat": 3,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 480,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "All Meaty Pizza (large Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (168 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 23,
+   "c": 40,
+   "f": 15,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 830,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Aloha BBQ Chicken Pizza (large Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (171 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 22,
+   "c": 49,
+   "f": 14,
+   "sat": 4.5,
+   "sugar": 13,
+   "fibre": 2,
+   "sodium": 820,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (large Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (167 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 24,
+   "c": 48,
+   "f": 10,
+   "sat": 4.5,
+   "sugar": 11,
+   "fibre": 1,
+   "sodium": 830,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BLT Pizza (large Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (166 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 20,
+   "c": 37,
+   "f": 18,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 620,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Buffalo Ranch Chicken Pizza (large Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (161 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 25,
+   "c": 37,
+   "f": 14,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 880,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Cheese Pizza (large Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (149 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 21,
+   "c": 40,
+   "f": 9,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 590,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken Bacon Ranch Pizza (large Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 serving (143 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 24,
+   "c": 36,
+   "f": 15,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 670,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Eugene Supreme Pizza (large Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (180 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 19,
+   "c": 42,
+   "f": 10,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 650,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (large Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (162 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 20,
+   "c": 42,
+   "f": 9,
+   "sat": 4.5,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 690,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Jet 10 Pizza (large Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (185 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 21,
+   "c": 41,
+   "f": 13,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 820,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Super Special Pizza (large Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (169 g)",
+   "cal": 320,
+   "kj": null,
+   "p": 18,
+   "c": 41,
+   "f": 8,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 640,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Pizza (large Hand Tossed, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (175 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 17,
+   "c": 41,
+   "f": 7,
+   "sat": 3,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 590,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 1-2 Topping Large Thin Crust Slice",
+   "cat": "main",
+   "serve": "1 slice (104 g)",
+   "cal": 240,
+   "kj": null,
+   "p": 13,
+   "c": 24,
+   "f": 11,
+   "sat": 4.5,
+   "sugar": 0,
+   "fibre": 2,
+   "sodium": 390,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping Large Thin Crust Slice",
+   "cat": "main",
+   "serve": "1 slice (97 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 11,
+   "c": 24,
+   "f": 9,
+   "sat": 3.5,
+   "sugar": 0,
+   "fibre": 2,
+   "sodium": 350,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "All Meaty Pizza (large Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (132 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 18,
+   "c": 25,
+   "f": 18,
+   "sat": 7,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 660,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Aloha BBQ Chicken Pizza (large Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (137 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 19,
+   "c": 34,
+   "f": 13,
+   "sat": 5,
+   "sugar": 12,
+   "fibre": 1,
+   "sodium": 690,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (large Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (133 g)",
+   "cal": 320,
+   "kj": null,
+   "p": 19,
+   "c": 32,
+   "f": 13,
+   "sat": 5,
+   "sugar": 10,
+   "fibre": 1,
+   "sodium": 690,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BLT Pizza (large Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (113 g)",
+   "cal": 290,
+   "kj": null,
+   "p": 15,
+   "c": 21,
+   "f": 17,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 450,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Buffalo Ranch Chicken Pizza (large Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (127 g)",
+   "cal": 320,
+   "kj": null,
+   "p": 20,
+   "c": 22,
+   "f": 17,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 740,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Cheese Pizza (large Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (104 g)",
+   "cal": 240,
+   "kj": null,
+   "p": 13,
+   "c": 24,
+   "f": 11,
+   "sat": 4.5,
+   "sugar": 0,
+   "fibre": 2,
+   "sodium": 390,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken Bacon Ranch Pizza (large Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 serving (116 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 21,
+   "c": 21,
+   "f": 20,
+   "sat": 7,
+   "sugar": 0,
+   "fibre": 1,
+   "sodium": 630,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Eugene Supreme Pizza (large Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (150 g)",
+   "cal": 290,
+   "kj": null,
+   "p": 14,
+   "c": 27,
+   "f": 14,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 540,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (large Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (128 g)",
+   "cal": 280,
+   "kj": null,
+   "p": 15,
+   "c": 27,
+   "f": 13,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 550,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Jet 10 Pizza (large Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (151 g)",
+   "cal": 320,
+   "kj": null,
+   "p": 16,
+   "c": 26,
+   "f": 16,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 680,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Super Special Pizza (large Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (135 g)",
+   "cal": 260,
+   "kj": null,
+   "p": 13,
+   "c": 25,
+   "f": 12,
+   "sat": 4.5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 500,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Pizza (large Thin Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (141 g)",
+   "cal": 240,
+   "kj": null,
+   "p": 12,
+   "c": 26,
+   "f": 10,
+   "sat": 3.5,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 450,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 1-2 Topping Large NY Style Slice",
+   "cat": "main",
+   "serve": "1 slice (137 g)",
+   "cal": 290,
+   "kj": null,
+   "p": 19,
+   "c": 33,
+   "f": 8,
+   "sat": 4.5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 570,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping Large NY Style Slice",
+   "cat": "main",
+   "serve": "1 slice (133 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 17,
+   "c": 33,
+   "f": 8,
+   "sat": 4,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 540,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "All Meaty Pizza (large NY Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (182 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 27,
+   "c": 34,
+   "f": 20,
+   "sat": 8,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 1000,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Aloha BBQ Chicken Pizza (large NY Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (185 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 28,
+   "c": 46,
+   "f": 12,
+   "sat": 6,
+   "sugar": 17,
+   "fibre": 1,
+   "sodium": 1000,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (large NY Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (181 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 28,
+   "c": 44,
+   "f": 12,
+   "sat": 6,
+   "sugar": 14,
+   "fibre": 1,
+   "sodium": 1000,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BLT Pizza (large NY Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (190 g)",
+   "cal": 450,
+   "kj": null,
+   "p": 22,
+   "c": 30,
+   "f": 26,
+   "sat": 9,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 750,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Buffalo Ranch Chicken Pizza (large NY Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (172 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 28,
+   "c": 30,
+   "f": 17,
+   "sat": 7,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 1060,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Cheese Pizza (large NY Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (137 g)",
+   "cal": 290,
+   "kj": null,
+   "p": 19,
+   "c": 33,
+   "f": 8,
+   "sat": 4.5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 570,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Eugene Supreme Pizza (large NY Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (197 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 20,
+   "c": 37,
+   "f": 12,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 4,
+   "sodium": 760,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (large NY Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (173 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 22,
+   "c": 36,
+   "f": 12,
+   "sat": 6,
+   "sugar": 4,
+   "fibre": 3,
+   "sodium": 810,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Jet 10 Pizza (large NY Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (204 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 23,
+   "c": 35,
+   "f": 17,
+   "sat": 7,
+   "sugar": 2,
+   "fibre": 4,
+   "sodium": 990,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Super Special Pizza (large NY Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (183 g)",
+   "cal": 320,
+   "kj": null,
+   "p": 20,
+   "c": 35,
+   "f": 11,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 750,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Pizza (large NY Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (191 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 18,
+   "c": 35,
+   "f": 9,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 680,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 1-2 Topping X-Large Detroit-Style Slice",
+   "cat": "main",
+   "serve": "1 slice (142 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 17,
+   "c": 39,
+   "f": 12,
+   "sat": 4,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 540,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping X-Large Detroit-Style Slice",
+   "cat": "main",
+   "serve": "1 slice (140 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 16,
+   "c": 39,
+   "f": 12,
+   "sat": 4,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 520,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "All Meaty Pizza (x-Large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (175 g)",
+   "cal": 440,
+   "kj": null,
+   "p": 23,
+   "c": 40,
+   "f": 20,
+   "sat": 7,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 860,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Aloha BBQ Chicken Pizza (x-Large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (165 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 21,
+   "c": 48,
+   "f": 13,
+   "sat": 4.5,
+   "sugar": 12,
+   "fibre": 1,
+   "sodium": 780,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (x-Large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (161 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 21,
+   "c": 47,
+   "f": 13,
+   "sat": 4.5,
+   "sugar": 11,
+   "fibre": 1,
+   "sodium": 780,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BLT Pizza (x-Large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (162 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 17,
+   "c": 36,
+   "f": 22,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 610,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Buffalo Ranch Chicken Pizza (x-Large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (155 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 21,
+   "c": 37,
+   "f": 17,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 830,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Cheese Pizza (x-Large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (144 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 18,
+   "c": 39,
+   "f": 13,
+   "sat": 4.5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 550,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken Bacon Ranch Pizza (x-Large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 serving (150 g)",
+   "cal": 440,
+   "kj": null,
+   "p": 23,
+   "c": 36,
+   "f": 22,
+   "sat": 7,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 760,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Eugene Supreme Pizza (x-Large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (189 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 19,
+   "c": 42,
+   "f": 16,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 700,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (x-Large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (167 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 20,
+   "c": 42,
+   "f": 15,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 3,
+   "sodium": 710,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Jet 10 Pizza (x-Large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (191 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 21,
+   "c": 41,
+   "f": 19,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 850,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Super Special Pizza (x-Large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (177 g)",
+   "cal": 370,
+   "kj": null,
+   "p": 18,
+   "c": 41,
+   "f": 14,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 680,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Pizza (x-Large Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (180 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 17,
+   "c": 41,
+   "f": 13,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 630,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 1-2 Topping 4 Corner Pizza Detroit-Style Slice",
+   "cat": "main",
+   "serve": "1 slice (156 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 19,
+   "c": 45,
+   "f": 14,
+   "sat": 4.5,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 580,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping 4 Corner Pizza Detroit-Style Slice",
+   "cat": "main",
+   "serve": "1 slice (149 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 17,
+   "c": 45,
+   "f": 12,
+   "sat": 4,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 540,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "All Meaty Pizza (4 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (187 g)",
+   "cal": 480,
+   "kj": null,
+   "p": 24,
+   "c": 45,
+   "f": 21,
+   "sat": 7,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 900,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Aloha BBQ Chicken Pizza (4 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (178 g)",
+   "cal": 440,
+   "kj": null,
+   "p": 21,
+   "c": 54,
+   "f": 14,
+   "sat": 4.5,
+   "sugar": 13,
+   "fibre": 2,
+   "sodium": 810,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (4 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (174 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 22,
+   "c": 52,
+   "f": 14,
+   "sat": 4.5,
+   "sugar": 11,
+   "fibre": 2,
+   "sodium": 810,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BLT Pizza (4 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (185 g)",
+   "cal": 480,
+   "kj": null,
+   "p": 18,
+   "c": 42,
+   "f": 25,
+   "sat": 6,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 650,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Buffalo Ranch Chicken Pizza (4 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (168 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 22,
+   "c": 42,
+   "f": 18,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 860,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Cheese Pizza (4 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (163 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 21,
+   "c": 45,
+   "f": 15,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 620,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken Bacon Ranch Pizza (4 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 serving (134 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 17,
+   "c": 40,
+   "f": 16,
+   "sat": 4,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 580,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Eugene Supreme Pizza (4 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (201 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 19,
+   "c": 47,
+   "f": 17,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 4,
+   "sodium": 730,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (4 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (180 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 20,
+   "c": 47,
+   "f": 16,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 3,
+   "sodium": 750,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Jet 10 Pizza (4 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (191 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 19,
+   "c": 46,
+   "f": 18,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 820,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Super Special Pizza (4 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (188 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 19,
+   "c": 46,
+   "f": 15,
+   "sat": 4.5,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 710,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Pizza (4 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (192 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 17,
+   "c": 46,
+   "f": 13,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 640,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 1-2 Topping 8 Corner Pizza Detroit-Style Slice",
+   "cat": "main",
+   "serve": "1 slice (145 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 18,
+   "c": 40,
+   "f": 13,
+   "sat": 4.5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 560,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping 8 Corner Pizza Detroit-Style Slice",
+   "cat": "main",
+   "serve": "1 slice (138 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 16,
+   "c": 40,
+   "f": 12,
+   "sat": 4,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 510,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "All Meaty Pizza (8 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (177 g)",
+   "cal": 450,
+   "kj": null,
+   "p": 23,
+   "c": 40,
+   "f": 21,
+   "sat": 7,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 870,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Aloha BBQ Chicken Pizza (8 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (167 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 21,
+   "c": 49,
+   "f": 14,
+   "sat": 4.5,
+   "sugar": 13,
+   "fibre": 2,
+   "sodium": 790,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (8 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (164 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 21,
+   "c": 48,
+   "f": 14,
+   "sat": 4.5,
+   "sugar": 11,
+   "fibre": 1,
+   "sodium": 790,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BLT Pizza (8 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (174 g)",
+   "cal": 450,
+   "kj": null,
+   "p": 18,
+   "c": 37,
+   "f": 24,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 630,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Buffalo Ranch Chicken Pizza (8 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (157 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 21,
+   "c": 37,
+   "f": 17,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 840,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Cheese Pizza (8 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (152 g)",
+   "cal": 370,
+   "kj": null,
+   "p": 20,
+   "c": 40,
+   "f": 14,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 2,
+   "sodium": 600,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken Bacon Ranch Pizza (8 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 serving (146 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 22,
+   "c": 36,
+   "f": 20,
+   "sat": 7,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 730,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Eugene Supreme Pizza (8 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (187 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 18,
+   "c": 42,
+   "f": 15,
+   "sat": 4.5,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 680,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (8 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 20,
+   "c": 42,
+   "f": 15,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 3,
+   "sodium": 730,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Jet 10 Pizza (8 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (180 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 19,
+   "c": 41,
+   "f": 17,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 790,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Super Special Pizza (8 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (178 g)",
+   "cal": 370,
+   "kj": null,
+   "p": 18,
+   "c": 41,
+   "f": 14,
+   "sat": 4.5,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 690,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Pizza (8 Corner Pizza Detroit-Style, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (182 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 16,
+   "c": 41,
+   "f": 12,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 620,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 1-2 Topping Gluten-Free Slice",
+   "cat": "main",
+   "serve": "1 slice (91 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 8,
+   "c": 28,
+   "f": 6,
+   "sat": 2,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 520,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping Gluten-Free Slice",
+   "cat": "main",
+   "serve": "1 slice (88 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 7,
+   "c": 28,
+   "f": 5,
+   "sat": 2,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 490,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "All Meaty Pizza (gluten-Free, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (110 g)",
+   "cal": 260,
+   "kj": null,
+   "p": 12,
+   "c": 28,
+   "f": 11,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 710,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Aloha BBQ Chicken Pizza (gluten-Free, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (113 g)",
+   "cal": 260,
+   "kj": null,
+   "p": 12,
+   "c": 35,
+   "f": 7,
+   "sat": 3,
+   "sugar": 11,
+   "fibre": 1,
+   "sodium": 730,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (gluten-Free, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (110 g)",
+   "cal": 250,
+   "kj": null,
+   "p": 12,
+   "c": 34,
+   "f": 7,
+   "sat": 3,
+   "sugar": 10,
+   "fibre": 1,
+   "sodium": 730,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BLT Pizza (gluten-Free, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (96 g)",
+   "cal": 260,
+   "kj": null,
+   "p": 10,
+   "c": 25,
+   "f": 13,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 580,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Buffalo Ranch Chicken Pizza (gluten-Free, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (105 g)",
+   "cal": 250,
+   "kj": null,
+   "p": 13,
+   "c": 26,
+   "f": 10,
+   "sat": 3.5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 770,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Cheese Pizza (gluten-Free, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (91 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 8,
+   "c": 28,
+   "f": 6,
+   "sat": 2,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 520,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken Bacon Ranch Pizza (gluten-Free, 1 slice)",
+   "cat": "main",
+   "serve": "1 serving (103 g)",
+   "cal": 290,
+   "kj": null,
+   "p": 15,
+   "c": 25,
+   "f": 13,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 720,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Eugene Supreme Pizza (gluten-Free, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (123 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 9,
+   "c": 30,
+   "f": 8,
+   "sat": 3,
+   "sugar": 3,
+   "fibre": 3,
+   "sodium": 630,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (gluten-Free, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (99 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 9,
+   "c": 29,
+   "f": 6,
+   "sat": 2.5,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 580,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Jet 10 Pizza (gluten-Free, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (119 g)",
+   "cal": 240,
+   "kj": null,
+   "p": 10,
+   "c": 29,
+   "f": 9,
+   "sat": 3,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 710,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Super Special Pizza (gluten-Free, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (108 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 9,
+   "c": 28,
+   "f": 7,
+   "sat": 2.5,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 600,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Pizza (gluten-Free, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (108 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 7,
+   "c": 29,
+   "f": 5,
+   "sat": 2,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 540,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 1-2 Topping Cauliflower Crust Slice",
+   "cat": "main",
+   "serve": "1 slice (78 g)",
+   "cal": 170,
+   "kj": null,
+   "p": 10,
+   "c": 16,
+   "f": 7,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 420,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping Cauliflower Crust Slice",
+   "cat": "main",
+   "serve": "1 slice (75 g)",
+   "cal": 160,
+   "kj": null,
+   "p": 9,
+   "c": 16,
+   "f": 6,
+   "sat": 3.5,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 400,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "All Meaty Pizza (cauliflower Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (98 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 13,
+   "c": 16,
+   "f": 12,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 610,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Aloha BBQ Chicken Pizza (cauliflower Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (100 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 14,
+   "c": 23,
+   "f": 8,
+   "sat": 4.5,
+   "sugar": 11,
+   "fibre": 1,
+   "sodium": 630,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (cauliflower Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (98 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 14,
+   "c": 22,
+   "f": 8,
+   "sat": 4.5,
+   "sugar": 9,
+   "fibre": 1,
+   "sodium": 630,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BLT Pizza (cauliflower Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (83 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 12,
+   "c": 13,
+   "f": 14,
+   "sat": 6,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 480,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Buffalo Ranch Chicken Pizza (cauliflower Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (93 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 15,
+   "c": 14,
+   "f": 11,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 670,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Cheese Pizza (cauliflower Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (78 g)",
+   "cal": 170,
+   "kj": null,
+   "p": 10,
+   "c": 16,
+   "f": 7,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 420,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken Bacon Ranch Pizza (cauliflower Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 serving (90 g)",
+   "cal": 260,
+   "kj": null,
+   "p": 17,
+   "c": 13,
+   "f": 14,
+   "sat": 7,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 620,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Eugene Supreme Pizza (cauliflower Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (110 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 11,
+   "c": 18,
+   "f": 9,
+   "sat": 4.5,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 530,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (cauliflower Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (88 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 11,
+   "c": 16,
+   "f": 7,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 500,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Jet 10 Pizza (cauliflower Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (106 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 12,
+   "c": 17,
+   "f": 10,
+   "sat": 4.5,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 610,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Super Special Pizza (cauliflower Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (95 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 10,
+   "c": 16,
+   "f": 8,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 500,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Pizza (cauliflower Crust, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (95 g)",
+   "cal": 170,
+   "kj": null,
+   "p": 9,
+   "c": 16,
+   "f": 6,
+   "sat": 3.5,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 440,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cheese and Pepperoni Slice",
+   "cat": "main",
+   "serve": "1 slice (200 g)",
+   "cal": 490,
+   "kj": null,
+   "p": 23,
+   "c": 57,
+   "f": 19,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 800,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Cheese Only Slice",
+   "cat": "main",
+   "serve": "1 slice (192 g)",
+   "cal": 460,
+   "kj": null,
+   "p": 22,
+   "c": 57,
+   "f": 16,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 700,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Medium Antipasto Salad",
+   "cat": "main",
+   "serve": "1 serving (1/3 salad) (188 g)",
+   "cal": 170,
+   "kj": null,
+   "p": 12,
+   "c": 6,
+   "f": 10,
+   "sat": 4,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 670,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Medium Garden Salad",
+   "cat": "main",
+   "serve": "1 serving (1/3 salad) (178 g)",
+   "cal": 110,
+   "kj": null,
+   "p": 5,
+   "c": 7,
+   "f": 6,
+   "sat": 2.5,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 210,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Medium Greek Salad",
+   "cat": "main",
+   "serve": "1 serving (1/3 salad) (194 g)",
+   "cal": 100,
+   "kj": null,
+   "p": 4,
+   "c": 8,
+   "f": 5,
+   "sat": 1.5,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 730,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Party Size Antipasto Salad",
+   "cat": "main",
+   "serve": "1 serving (1/15 salad) (106 g)",
+   "cal": 120,
+   "kj": null,
+   "p": 8,
+   "c": 3,
+   "f": 8,
+   "sat": 2.5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 490,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Party Size Garden Salad",
+   "cat": "main",
+   "serve": "1 serving (1/15 salad) (96 g)",
+   "cal": 70,
+   "kj": null,
+   "p": 3,
+   "c": 4,
+   "f": 4,
+   "sat": 1.5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 140,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Party Size Greek Salad",
+   "cat": "main",
+   "serve": "1 serving (1/15 salad) (123 g)",
+   "cal": 80,
+   "kj": null,
+   "p": 4,
+   "c": 6,
+   "f": 4.5,
+   "sat": 1.5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 600,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Small Antipasto Salad",
+   "cat": "main",
+   "serve": "1 serving (1/2 salad) (183 g)",
+   "cal": 170,
+   "kj": null,
+   "p": 12,
+   "c": 6,
+   "f": 10,
+   "sat": 4.5,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 650,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Small Garden Salad",
+   "cat": "main",
+   "serve": "1 serving (1/2 salad) (165 g)",
+   "cal": 100,
+   "kj": null,
+   "p": 5,
+   "c": 7,
+   "f": 5,
+   "sat": 2.5,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 180,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Small Greek Salad",
+   "cat": "main",
+   "serve": "1 serving (1/2 salad) (186 g)",
+   "cal": 90,
+   "kj": null,
+   "p": 5,
+   "c": 8,
+   "f": 4.5,
+   "sat": 1.5,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 690,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Boneless Wings",
+   "cat": "main",
+   "serve": "1 wing (25 g)",
+   "cal": 50,
+   "kj": null,
+   "p": 5,
+   "c": 3,
+   "f": 2,
+   "sat": 0,
+   "sugar": 0,
+   "fibre": 0,
+   "sodium": 170,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Deep Dish Bread",
+   "cat": "main",
+   "serve": "1 piece (41 g)",
+   "cal": 130,
+   "kj": null,
+   "p": 5,
+   "c": 13,
+   "f": 6,
+   "sat": 1.5,
+   "sugar": 0,
+   "fibre": 0,
+   "sodium": 160,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Jet's Bread",
+   "cat": "main",
+   "serve": "1 piece (47 g)",
+   "cal": 130,
+   "kj": null,
+   "p": 7,
+   "c": 17,
+   "f": 4,
+   "sat": 1.5,
+   "sugar": 0,
+   "fibre": 1,
+   "sodium": 170,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Jet's Triple Cheese Turbo Stix",
+   "cat": "main",
+   "serve": "1 stick (44 g)",
+   "cal": 140,
+   "kj": null,
+   "p": 5,
+   "c": 13,
+   "f": 7,
+   "sat": 2.5,
+   "sugar": 0,
+   "fibre": 0,
+   "sodium": 180,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Traditional Wings",
+   "cat": "main",
+   "serve": "1 wing (30 g)",
+   "cal": 80,
+   "kj": null,
+   "p": 6,
+   "c": 1,
+   "f": 6,
+   "sat": 1.5,
+   "sugar": 0,
+   "fibre": 0,
+   "sodium": 125,
+   "salt": null,
+   "contains": [],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Butter Garlic Dipping Sauce",
+   "cat": "extra",
+   "serve": "3.53 fl oz",
+   "cal": 190,
+   "kj": null,
+   "p": 0,
+   "c": 0,
+   "f": 21,
+   "sat": 3.5,
+   "sugar": 0,
+   "fibre": 0,
+   "sodium": 320,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Pizza Sauce",
+   "cat": "extra",
+   "serve": "4 fl oz",
+   "cal": 80,
+   "kj": null,
+   "p": 2,
+   "c": 17,
+   "f": 0,
+   "sat": 0,
+   "sugar": 1,
+   "fibre": 4,
+   "sodium": 510,
+   "salt": null,
+   "contains": [],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Ranch Dressing",
+   "cat": "extra",
+   "serve": "3.66 fl oz",
+   "cal": 430,
+   "kj": null,
+   "p": 2,
+   "c": 2,
+   "f": 46,
+   "sat": 8,
+   "sugar": 0,
+   "fibre": 0,
+   "sodium": 430,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 1-2 Topping Jet's Boat",
+   "cat": "main",
+   "serve": "1 boat (296 g)",
+   "cal": 710,
+   "kj": null,
+   "p": 36,
+   "c": 88,
+   "f": 22,
+   "sat": 8,
+   "sugar": 2,
+   "fibre": 5,
+   "sodium": 1140,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Build Your Own 3+ Topping Jet's Boat",
+   "cat": "main",
+   "serve": "1 boat (296 g)",
+   "cal": 710,
+   "kj": null,
+   "p": 36,
+   "c": 88,
+   "f": 22,
+   "sat": 8,
+   "sugar": 2,
+   "fibre": 5,
+   "sodium": 1140,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cheese Only Jet's Boat",
+   "cat": "main",
+   "serve": "1 boat (296 g)",
+   "cal": 710,
+   "kj": null,
+   "p": 36,
+   "c": 88,
+   "f": 22,
+   "sat": 8,
+   "sugar": 2,
+   "fibre": 5,
+   "sodium": 1140,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Ham & Cheese Deli Boat",
+   "cat": "main",
+   "serve": "1 boat (392 g)",
+   "cal": 990,
+   "kj": null,
+   "p": 41,
+   "c": 83,
+   "f": 54,
+   "sat": 13,
+   "sugar": 3,
+   "fibre": 3,
+   "sodium": 1830,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Italian Deli Boat",
+   "cat": "main",
+   "serve": "1 boat (401 g)",
+   "cal": 1090,
+   "kj": null,
+   "p": 44,
+   "c": 84,
+   "f": 63,
+   "sat": 16,
+   "sugar": 4,
+   "fibre": 3,
+   "sodium": 2150,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Veggie Deli Boat",
+   "cat": "main",
+   "serve": "1 boat (455 g)",
+   "cal": 990,
+   "kj": null,
+   "p": 33,
+   "c": 88,
+   "f": 54,
+   "sat": 12,
+   "sugar": 5,
+   "fibre": 5,
+   "sodium": 1600,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chocolate Chip Brownie",
+   "cat": "sweet",
+   "serve": "1 slice (35 g)",
+   "cal": 150,
+   "kj": null,
+   "p": 1,
+   "c": 20,
+   "f": 7,
+   "sat": 1.5,
+   "sugar": 14,
+   "fibre": 1,
+   "sodium": 45,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chocolate Chip Cookie",
+   "cat": "sweet",
+   "serve": "1 slice (32 g)",
+   "cal": 150,
+   "kj": null,
+   "p": 1,
+   "c": 18,
+   "f": 8,
+   "sat": 3.5,
+   "sugar": 9,
+   "fibre": 1,
+   "sodium": 105,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cinnamon Stix",
+   "cat": "sweet",
+   "serve": "1 stick (39 g)",
+   "cal": 120,
+   "kj": null,
+   "p": 2,
+   "c": 22,
+   "f": 3,
+   "sat": 0,
+   "sugar": 8,
+   "fibre": 1,
+   "sodium": 75,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  }
+ ]
+}

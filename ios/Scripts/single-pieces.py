@@ -23,7 +23,7 @@ import sys
 
 SKIP_CATS = {'drink', 'swap', 'extra'}
 # Packs that come with something else, or aren't a pile of identical pieces.
-SKIP_WORDS = re.compile(r"(?i)\b(meal|combo|bucket|box|boxes|platter|feast|family|share|sharebox|bundle|deal|carry cup|"
+SKIP_WORDS = re.compile(r"(?i)\b(meal|combo|bucket|box|boxes|platter|feast|family|share|dinner|dinners|basket|baskets|sharebox|bundle|deal|carry cup|"
                         r"snack pack|value pack|chips|fries and|fries &|& fries|and fries|dip|dips|dip'd|dipping|"
                         r"with (?:\w+ )*(?:sauce|sauces|mayo|ketchup|ranch|aioli|gravy|salsa|dressing)|for \$|\$\d|#\d|"
                         r"half|1/2|1/4|serves|servings|slices? of pizza|whole pizza|sliders? &|& sliders?)\b"

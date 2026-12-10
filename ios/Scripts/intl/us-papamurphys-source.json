@@ -1,0 +1,5195 @@
+{
+ "chain": "us-papamurphys",
+ "name": "Papa Murphy's",
+ "how": "Official nutrition guide (Nutritionix data)",
+ "url": "https://www.nutritionix.com/papa-murphys/portal",
+ "src": "Papa Murphy's nutrition guide (US), Papa Murphy's Nutritionix-hosted nutrition guide (figures are for the pizza once baked), menu last updated 2026-11-02. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items.",
+ "checked": "2026-12-10",
+ "energy": "cal",
+ "halal": false,
+ "covers": [
+  "egg",
+  "fish",
+  "gluten",
+  "milk",
+  "peanut",
+  "sesame",
+  "shellfish",
+  "soy",
+  "treenut",
+  "wheat"
+ ],
+ "items": [
+  {
+   "name": "C.Y.O. Single Topping Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (111 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 9,
+   "c": 29,
+   "f": 11,
+   "sat": 6,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 640,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Single Topping Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (124 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 10,
+   "c": 33,
+   "f": 13,
+   "sat": 7,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 720,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Single Topping Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (92 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 7,
+   "c": 24,
+   "f": 10,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 530,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Single Topping Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (79 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 7,
+   "c": 17,
+   "f": 9,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 450,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Single Topping Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (74 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 7,
+   "c": 15,
+   "f": 9,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 430,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Single Topping Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (145 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 13,
+   "c": 34,
+   "f": 17,
+   "sat": 10,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 910,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Single Topping Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (154 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 13,
+   "c": 34,
+   "f": 23,
+   "sat": 11,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 980,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Multi Topping Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (111 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 9,
+   "c": 29,
+   "f": 11,
+   "sat": 6,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 640,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Multi Topping Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (124 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 10,
+   "c": 33,
+   "f": 13,
+   "sat": 7,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 720,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Multi Topping Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (92 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 7,
+   "c": 24,
+   "f": 10,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 530,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Multi Topping Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (79 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 7,
+   "c": 17,
+   "f": 9,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 450,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Multi Topping Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (74 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 7,
+   "c": 15,
+   "f": 9,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 430,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Multi Topping Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (145 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 13,
+   "c": 34,
+   "f": 17,
+   "sat": 10,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 910,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Multi Topping Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (154 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 13,
+   "c": 34,
+   "f": 23,
+   "sat": 11,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 980,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Stuffed Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (163 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 9,
+   "c": 49,
+   "f": 13,
+   "sat": 6,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 890,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Stuffed Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice (177 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 9,
+   "c": 55,
+   "f": 13,
+   "sat": 6,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 970,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cheese Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (139 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 12,
+   "c": 34,
+   "f": 16,
+   "sat": 9,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 870,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cheese Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (148 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 12,
+   "c": 34,
+   "f": 21,
+   "sat": 9,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 930,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Thai Chicken - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (311 g)",
+   "cal": 620,
+   "kj": null,
+   "p": 40,
+   "c": 42,
+   "f": 32,
+   "sat": 20,
+   "sugar": 33,
+   "fibre": 1,
+   "sodium": 1980,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Thai Chicken Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (154 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 13,
+   "c": 39,
+   "f": 12,
+   "sat": 6,
+   "sugar": 12,
+   "fibre": 1,
+   "sodium": 930,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Thai Chicken Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (171 g)",
+   "cal": 370,
+   "kj": null,
+   "p": 14,
+   "c": 43,
+   "f": 13,
+   "sat": 7,
+   "sugar": 12,
+   "fibre": 1,
+   "sodium": 1040,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Thai Chicken Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (124 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 10,
+   "c": 32,
+   "f": 10,
+   "sat": 5,
+   "sugar": 9,
+   "fibre": 1,
+   "sodium": 760,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Thai Chicken Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (102 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 9,
+   "c": 23,
+   "f": 8,
+   "sat": 4.5,
+   "sugar": 8,
+   "fibre": 1,
+   "sodium": 620,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Thai Chicken Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (106 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 10,
+   "c": 24,
+   "f": 9,
+   "sat": 5,
+   "sugar": 9,
+   "fibre": 1,
+   "sodium": 660,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Thai Chicken Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (192 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 18,
+   "c": 44,
+   "f": 17,
+   "sat": 10,
+   "sugar": 12,
+   "fibre": 1,
+   "sodium": 1230,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Thai Chicken Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (201 g)",
+   "cal": 480,
+   "kj": null,
+   "p": 18,
+   "c": 45,
+   "f": 23,
+   "sat": 11,
+   "sugar": 12,
+   "fibre": 1,
+   "sodium": 1300,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Bacon Artichoke - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (271 g)",
+   "cal": 620,
+   "kj": null,
+   "p": 46,
+   "c": 14,
+   "f": 44,
+   "sat": 20,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 1950,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Bacon Artichoke Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (139 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 15,
+   "c": 30,
+   "f": 15,
+   "sat": 6,
+   "sugar": 2,
+   "fibre": 2,
+   "sodium": 930,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Bacon Artichoke Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (159 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 17,
+   "c": 34,
+   "f": 17,
+   "sat": 7,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 1060,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Bacon Artichoke Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (114 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 12,
+   "c": 25,
+   "f": 13,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 760,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Bacon Artichoke Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (94 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 11,
+   "c": 17,
+   "f": 11,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 640,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Bacon Artichoke Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (96 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 12,
+   "c": 17,
+   "f": 12,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 650,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Bacon Artichoke Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (180 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 20,
+   "c": 35,
+   "f": 22,
+   "sat": 10,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 1250,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Bacon Artichoke Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (189 g)",
+   "cal": 490,
+   "kj": null,
+   "p": 20,
+   "c": 36,
+   "f": 27,
+   "sat": 11,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 1320,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Herb Chicken Mediterranean - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (226 g)",
+   "cal": 610,
+   "kj": null,
+   "p": 39,
+   "c": 23,
+   "f": 40,
+   "sat": 20,
+   "sugar": 10,
+   "fibre": 7,
+   "sodium": 1470,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Herb Chicken Mediterranean Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (128 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 12,
+   "c": 34,
+   "f": 14,
+   "sat": 6,
+   "sugar": 5,
+   "fibre": 3,
+   "sodium": 790,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Herb Chicken Mediterranean Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (144 g)",
+   "cal": 370,
+   "kj": null,
+   "p": 14,
+   "c": 38,
+   "f": 16,
+   "sat": 7,
+   "sugar": 5,
+   "fibre": 4,
+   "sodium": 880,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Herb Chicken Mediterranean Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (103 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 10,
+   "c": 27,
+   "f": 11,
+   "sat": 5,
+   "sugar": 4,
+   "fibre": 3,
+   "sodium": 630,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Herb Chicken Mediterranean Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (84 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 9,
+   "c": 20,
+   "f": 10,
+   "sat": 4.5,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 520,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Herb Chicken Mediterranean Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (85 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 10,
+   "c": 19,
+   "f": 11,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 530,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Herb Chicken Mediterranean Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (165 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 17,
+   "c": 39,
+   "f": 20,
+   "sat": 10,
+   "sugar": 5,
+   "fibre": 4,
+   "sodium": 1080,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Herb Chicken Mediterranean Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (174 g)",
+   "cal": 480,
+   "kj": null,
+   "p": 17,
+   "c": 39,
+   "f": 26,
+   "sat": 11,
+   "sugar": 6,
+   "fibre": 4,
+   "sodium": 1140,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Gourmet Vegetarian - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (275 g)",
+   "cal": 530,
+   "kj": null,
+   "p": 32,
+   "c": 13,
+   "f": 41,
+   "sat": 21,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 1240,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Gourmet Vegetarian Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (145 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 10,
+   "c": 30,
+   "f": 14,
+   "sat": 7,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 710,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Gourmet Vegetarian Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (162 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 11,
+   "c": 34,
+   "f": 16,
+   "sat": 8,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 800,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Gourmet Vegetarian Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (115 g)",
+   "cal": 250,
+   "kj": null,
+   "p": 8,
+   "c": 25,
+   "f": 12,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 580,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Gourmet Vegetarian Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (95 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 7,
+   "c": 17,
+   "f": 10,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 460,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Gourmet Vegetarian Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (97 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 8,
+   "c": 16,
+   "f": 11,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 470,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Gourmet Vegetarian Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (183 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 15,
+   "c": 35,
+   "f": 21,
+   "sat": 10,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 990,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Gourmet Vegetarian Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (192 g)",
+   "cal": 450,
+   "kj": null,
+   "p": 15,
+   "c": 35,
+   "f": 26,
+   "sat": 11,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 1060,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cowboy - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (297 g)",
+   "cal": 660,
+   "kj": null,
+   "p": 39,
+   "c": 15,
+   "f": 51,
+   "sat": 26,
+   "sugar": 8,
+   "fibre": 1,
+   "sodium": 1970,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Cowboy Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (148 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 12,
+   "c": 31,
+   "f": 18,
+   "sat": 8,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 940,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Cowboy Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (166 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 14,
+   "c": 34,
+   "f": 20,
+   "sat": 9,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 1050,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Cowboy Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (121 g)",
+   "cal": 280,
+   "kj": null,
+   "p": 10,
+   "c": 25,
+   "f": 14,
+   "sat": 7,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 760,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Cowboy Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (104 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 9,
+   "c": 18,
+   "f": 13,
+   "sat": 6,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 650,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Cowboy Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (103 g)",
+   "cal": 240,
+   "kj": null,
+   "p": 10,
+   "c": 17,
+   "f": 14,
+   "sat": 7,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 660,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Cowboy Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (197 g)",
+   "cal": 470,
+   "kj": null,
+   "p": 19,
+   "c": 36,
+   "f": 26,
+   "sat": 13,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 1330,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Cowboy Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (205 g)",
+   "cal": 520,
+   "kj": null,
+   "p": 19,
+   "c": 36,
+   "f": 32,
+   "sat": 13,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 1400,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Chicken Garlic - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (271 g)",
+   "cal": 550,
+   "kj": null,
+   "p": 41,
+   "c": 10,
+   "f": 40,
+   "sat": 21,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 1520,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Garlic Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (139 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 13,
+   "c": 29,
+   "f": 14,
+   "sat": 7,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 800,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Garlic Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (158 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 15,
+   "c": 33,
+   "f": 16,
+   "sat": 7,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 910,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Garlic Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (114 g)",
+   "cal": 260,
+   "kj": null,
+   "p": 11,
+   "c": 24,
+   "f": 11,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 650,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Garlic Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (93 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 10,
+   "c": 16,
+   "f": 10,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 530,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Garlic Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (96 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 10,
+   "c": 16,
+   "f": 11,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 540,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (179 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 18,
+   "c": 34,
+   "f": 20,
+   "sat": 10,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 1100,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Garlic Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (188 g)",
+   "cal": 460,
+   "kj": null,
+   "p": 18,
+   "c": 34,
+   "f": 26,
+   "sat": 11,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 1160,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Garden Veggie - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (317 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 25,
+   "c": 17,
+   "f": 29,
+   "sat": 16,
+   "sugar": 10,
+   "fibre": 2,
+   "sodium": 1200,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Garden Veggie Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (151 g)",
+   "cal": 260,
+   "kj": null,
+   "p": 7,
+   "c": 31,
+   "f": 10,
+   "sat": 5,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 670,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Garden Veggie Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (172 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 9,
+   "c": 35,
+   "f": 12,
+   "sat": 6,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 770,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Garden Veggie Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (126 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 6,
+   "c": 26,
+   "f": 9,
+   "sat": 4,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 570,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Garden Veggie Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (108 g)",
+   "cal": 170,
+   "kj": null,
+   "p": 6,
+   "c": 19,
+   "f": 8,
+   "sat": 4,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 460,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Garden Veggie Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (108 g)",
+   "cal": 170,
+   "kj": null,
+   "p": 6,
+   "c": 17,
+   "f": 8,
+   "sat": 4,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 460,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Garden Veggie Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (193 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 12,
+   "c": 36,
+   "f": 16,
+   "sat": 8,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 960,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Garden Veggie Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (202 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 12,
+   "c": 36,
+   "f": 22,
+   "sat": 9,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 1030,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Hawaiian - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (244 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 28,
+   "c": 19,
+   "f": 26,
+   "sat": 16,
+   "sugar": 15,
+   "fibre": 1,
+   "sodium": 1270,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (128 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 9,
+   "c": 32,
+   "f": 9,
+   "sat": 4.5,
+   "sugar": 6,
+   "fibre": 1,
+   "sodium": 710,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (146 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 10,
+   "c": 36,
+   "f": 11,
+   "sat": 6,
+   "sugar": 7,
+   "fibre": 1,
+   "sodium": 810,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (107 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 7,
+   "c": 26,
+   "f": 8,
+   "sat": 4,
+   "sugar": 5,
+   "fibre": 1,
+   "sodium": 590,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (91 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 7,
+   "c": 19,
+   "f": 7,
+   "sat": 3.5,
+   "sugar": 5,
+   "fibre": 1,
+   "sodium": 490,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (89 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 7,
+   "c": 18,
+   "f": 7,
+   "sat": 4,
+   "sugar": 5,
+   "fibre": 1,
+   "sodium": 480,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (167 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 13,
+   "c": 37,
+   "f": 15,
+   "sat": 8,
+   "sugar": 7,
+   "fibre": 1,
+   "sodium": 1000,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hawaiian Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (176 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 13,
+   "c": 37,
+   "f": 21,
+   "sat": 9,
+   "sugar": 7,
+   "fibre": 1,
+   "sodium": 1070,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "All Meat - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (245 g)",
+   "cal": 630,
+   "kj": null,
+   "p": 39,
+   "c": 12,
+   "f": 48,
+   "sat": 24,
+   "sugar": 7,
+   "fibre": 1,
+   "sodium": 1980,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "All Meat Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (134 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 12,
+   "c": 30,
+   "f": 17,
+   "sat": 8,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 980,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "All Meat Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (150 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 14,
+   "c": 33,
+   "f": 19,
+   "sat": 9,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 1090,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "All Meat Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (108 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 10,
+   "c": 24,
+   "f": 14,
+   "sat": 6,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 760,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "All Meat Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (94 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 9,
+   "c": 17,
+   "f": 13,
+   "sat": 6,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 670,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "All Meat Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (90 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 10,
+   "c": 16,
+   "f": 13,
+   "sat": 6,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 660,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "All Meat Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (180 g)",
+   "cal": 460,
+   "kj": null,
+   "p": 19,
+   "c": 35,
+   "f": 25,
+   "sat": 12,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 1360,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "All Meat Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (189 g)",
+   "cal": 520,
+   "kj": null,
+   "p": 19,
+   "c": 35,
+   "f": 31,
+   "sat": 13,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 1430,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Murphy's Combo - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (297 g)",
+   "cal": 620,
+   "kj": null,
+   "p": 35,
+   "c": 16,
+   "f": 48,
+   "sat": 23,
+   "sugar": 8,
+   "fibre": 2,
+   "sodium": 1940,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Murphy's Combo Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (147 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 11,
+   "c": 31,
+   "f": 17,
+   "sat": 7,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 920,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Murphy's Combo Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (166 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 13,
+   "c": 35,
+   "f": 19,
+   "sat": 8,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 1040,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Murphy's Combo Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (121 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 9,
+   "c": 25,
+   "f": 14,
+   "sat": 6,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 750,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Murphy's Combo Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (104 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 8,
+   "c": 18,
+   "f": 12,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 640,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Murphy's Combo Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (97 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 9,
+   "c": 17,
+   "f": 13,
+   "sat": 6,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 600,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Murphy's Combo Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (197 g)",
+   "cal": 460,
+   "kj": null,
+   "p": 18,
+   "c": 36,
+   "f": 25,
+   "sat": 12,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 1320,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Murphy's Combo Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (205 g)",
+   "cal": 510,
+   "kj": null,
+   "p": 18,
+   "c": 36,
+   "f": 31,
+   "sat": 12,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 1390,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Papa's Favorite - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (322 g)",
+   "cal": 610,
+   "kj": null,
+   "p": 34,
+   "c": 17,
+   "f": 47,
+   "sat": 23,
+   "sugar": 9,
+   "fibre": 2,
+   "sodium": 1910,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Papa's Favorite Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (158 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 11,
+   "c": 31,
+   "f": 17,
+   "sat": 7,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 930,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Papa's Favorite Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (177 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 12,
+   "c": 35,
+   "f": 19,
+   "sat": 8,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 1050,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Papa's Favorite Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (127 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 9,
+   "c": 25,
+   "f": 13,
+   "sat": 6,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 740,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Papa's Favorite Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (112 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 8,
+   "c": 19,
+   "f": 12,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 650,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Papa's Favorite Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (109 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 9,
+   "c": 17,
+   "f": 13,
+   "sat": 6,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 640,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Papa's Favorite Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (208 g)",
+   "cal": 460,
+   "kj": null,
+   "p": 17,
+   "c": 37,
+   "f": 25,
+   "sat": 11,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 1330,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Papa's Favorite Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (217 g)",
+   "cal": 510,
+   "kj": null,
+   "p": 17,
+   "c": 37,
+   "f": 30,
+   "sat": 12,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 1390,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Pepperoni - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (178 g)",
+   "cal": 450,
+   "kj": null,
+   "p": 27,
+   "c": 10,
+   "f": 35,
+   "sat": 19,
+   "sugar": 7,
+   "fibre": 1,
+   "sodium": 1230,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Pepperoni Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (112 g)",
+   "cal": 290,
+   "kj": null,
+   "p": 9,
+   "c": 29,
+   "f": 13,
+   "sat": 6,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 740,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Pepperoni Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (127 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 10,
+   "c": 33,
+   "f": 15,
+   "sat": 7,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 840,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Pepperoni Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (93 g)",
+   "cal": 240,
+   "kj": null,
+   "p": 7,
+   "c": 24,
+   "f": 11,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 600,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Pepperoni Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (82 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 8,
+   "c": 17,
+   "f": 12,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 570,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Pepperoni Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (75 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 7,
+   "c": 15,
+   "f": 10,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 500,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Pepperoni Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (148 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 13,
+   "c": 34,
+   "f": 20,
+   "sat": 10,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 1030,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Pepperoni Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (157 g)",
+   "cal": 440,
+   "kj": null,
+   "p": 13,
+   "c": 34,
+   "f": 26,
+   "sat": 11,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 1100,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Rancher - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (254 g)",
+   "cal": 550,
+   "kj": null,
+   "p": 35,
+   "c": 13,
+   "f": 40,
+   "sat": 21,
+   "sugar": 8,
+   "fibre": 1,
+   "sodium": 1800,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Rancher Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (134 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 11,
+   "c": 30,
+   "f": 14,
+   "sat": 7,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 880,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Rancher Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (151 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 12,
+   "c": 34,
+   "f": 16,
+   "sat": 8,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 990,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Rancher Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (110 g)",
+   "cal": 250,
+   "kj": null,
+   "p": 9,
+   "c": 25,
+   "f": 12,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 720,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Rancher Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (95 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 8,
+   "c": 18,
+   "f": 10,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 610,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Rancher Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (92 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 9,
+   "c": 16,
+   "f": 11,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 610,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Rancher Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (173 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 16,
+   "c": 35,
+   "f": 20,
+   "sat": 10,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 1190,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Rancher Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (181 g)",
+   "cal": 460,
+   "kj": null,
+   "p": 16,
+   "c": 35,
+   "f": 26,
+   "sat": 11,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 1250,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "5-Meat Stuffed Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 16 (172 g)",
+   "cal": 450,
+   "kj": null,
+   "p": 13,
+   "c": 49,
+   "f": 18,
+   "sat": 8,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 1180,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "5-Meat Stuffed Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (186 g)",
+   "cal": 490,
+   "kj": null,
+   "p": 13,
+   "c": 56,
+   "f": 19,
+   "sat": 8,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 1260,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Big Murphy's Stuffed Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 16 (179 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 11,
+   "c": 50,
+   "f": 17,
+   "sat": 8,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 1070,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Big Murphy's Stuffed Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (192 g)",
+   "cal": 460,
+   "kj": null,
+   "p": 11,
+   "c": 56,
+   "f": 18,
+   "sat": 8,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 1150,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Chicago-Style Stuffed Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 16 (178 g)",
+   "cal": 450,
+   "kj": null,
+   "p": 12,
+   "c": 50,
+   "f": 18,
+   "sat": 8,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 1120,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Chicago-Style Stuffed Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (191 g)",
+   "cal": 480,
+   "kj": null,
+   "p": 12,
+   "c": 56,
+   "f": 19,
+   "sat": 8,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 1200,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Chicken Bacon Stuffed Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 16 (176 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 13,
+   "c": 49,
+   "f": 16,
+   "sat": 7,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 1080,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Bacon Stuffed Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (190 g)",
+   "cal": 460,
+   "kj": null,
+   "p": 13,
+   "c": 55,
+   "f": 16,
+   "sat": 7,
+   "sugar": 4,
+   "fibre": 2,
+   "sodium": 1160,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Classic Italian - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (264 g)",
+   "cal": 660,
+   "kj": null,
+   "p": 36,
+   "c": 10,
+   "f": 53,
+   "sat": 25,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 1700,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Classic Italian Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (137 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 11,
+   "c": 29,
+   "f": 18,
+   "sat": 8,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 830,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Classic Italian Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (154 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 13,
+   "c": 33,
+   "f": 20,
+   "sat": 9,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 940,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Classic Italian Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (112 g)",
+   "cal": 280,
+   "kj": null,
+   "p": 9,
+   "c": 24,
+   "f": 15,
+   "sat": 7,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 690,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Classic Italian Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (91 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 8,
+   "c": 16,
+   "f": 13,
+   "sat": 6,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 550,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Classic Italian Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (94 g)",
+   "cal": 240,
+   "kj": null,
+   "p": 9,
+   "c": 16,
+   "f": 14,
+   "sat": 6,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 590,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Classic Italian Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (172 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 15,
+   "c": 34,
+   "f": 23,
+   "sat": 11,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 1090,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Classic Italian Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (180 g)",
+   "cal": 480,
+   "kj": null,
+   "p": 15,
+   "c": 34,
+   "f": 29,
+   "sat": 12,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 1150,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Bacon Cheeseburger (Limited Availability) - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (314 g)",
+   "cal": 710,
+   "kj": null,
+   "p": 43,
+   "c": 18,
+   "f": 51,
+   "sat": 27,
+   "sugar": 14,
+   "fibre": 1,
+   "sodium": 2910,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Bacon Cheeseburger (Limited Availability) Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (155 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 13,
+   "c": 32,
+   "f": 18,
+   "sat": 8,
+   "sugar": 6,
+   "fibre": 1,
+   "sodium": 1240,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Bacon Cheeseburger (Limited Availability) Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (171 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 15,
+   "c": 35,
+   "f": 20,
+   "sat": 10,
+   "sugar": 6,
+   "fibre": 1,
+   "sodium": 1370,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Bacon Cheeseburger (Limited Availability) Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (125 g)",
+   "cal": 290,
+   "kj": null,
+   "p": 11,
+   "c": 26,
+   "f": 14,
+   "sat": 7,
+   "sugar": 5,
+   "fibre": 1,
+   "sodium": 1000,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Bacon Cheeseburger (Limited Availability) Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (102 g)",
+   "cal": 240,
+   "kj": null,
+   "p": 10,
+   "c": 18,
+   "f": 13,
+   "sat": 6,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 850,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Bacon Cheeseburger (Limited Availability) Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (107 g)",
+   "cal": 250,
+   "kj": null,
+   "p": 11,
+   "c": 18,
+   "f": 14,
+   "sat": 7,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 890,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Bacon Cheeseburger Cheesy Stuffed Crust (Limited Availability) Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (193 g)",
+   "cal": 460,
+   "kj": null,
+   "p": 19,
+   "c": 36,
+   "f": 25,
+   "sat": 12,
+   "sugar": 6,
+   "fibre": 1,
+   "sodium": 1570,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Bacon Cheeseburger Garlic Cheesy Stuffed Crust (Limited Availability) Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (202 g)",
+   "cal": 520,
+   "kj": null,
+   "p": 19,
+   "c": 37,
+   "f": 30,
+   "sat": 13,
+   "sugar": 6,
+   "fibre": 1,
+   "sodium": 1630,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "beef"
+   ]
+  },
+  {
+   "name": "Giant Pepperoni & Sausage XLNY Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (75 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 11,
+   "c": 21,
+   "f": 11,
+   "sat": 4.5,
+   "sugar": 17,
+   "fibre": 2,
+   "sodium": 830,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Giant Pepperoni XLNY Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (68 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 10,
+   "c": 21,
+   "f": 10,
+   "sat": 4.5,
+   "sugar": 17,
+   "fibre": 2,
+   "sodium": 770,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Three Cheese XLNY Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (66 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 9,
+   "c": 21,
+   "f": 8,
+   "sat": 4,
+   "sugar": 17,
+   "fibre": 2,
+   "sodium": 680,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Taco Grande (Beef) - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (324 g)",
+   "cal": 640,
+   "kj": null,
+   "p": 38,
+   "c": 19,
+   "f": 46,
+   "sat": 25,
+   "sugar": 12,
+   "fibre": 3,
+   "sodium": 2170,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Taco Grande (Beef) Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (160 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 12,
+   "c": 32,
+   "f": 16,
+   "sat": 8,
+   "sugar": 5,
+   "fibre": 2,
+   "sodium": 1020,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Taco Grande (Beef) Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (181 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 14,
+   "c": 36,
+   "f": 18,
+   "sat": 9,
+   "sugar": 6,
+   "fibre": 2,
+   "sodium": 1150,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Taco Grande (Beef) Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (127 g)",
+   "cal": 280,
+   "kj": null,
+   "p": 10,
+   "c": 26,
+   "f": 13,
+   "sat": 6,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 810,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Taco Grande (Beef) Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (108 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 9,
+   "c": 19,
+   "f": 12,
+   "sat": 6,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 700,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Taco Grande (Beef) Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (109 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 10,
+   "c": 18,
+   "f": 12,
+   "sat": 6,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 710,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Taco Grande (Beef) Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (202 g)",
+   "cal": 440,
+   "kj": null,
+   "p": 17,
+   "c": 37,
+   "f": 22,
+   "sat": 12,
+   "sugar": 6,
+   "fibre": 2,
+   "sodium": 1340,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Taco Grande (Beef) Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (211 g)",
+   "cal": 490,
+   "kj": null,
+   "p": 17,
+   "c": 38,
+   "f": 28,
+   "sat": 12,
+   "sugar": 6,
+   "fibre": 2,
+   "sodium": 1410,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Double Bacon Cheddar (Limited Availability) - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (214 g)",
+   "cal": 560,
+   "kj": null,
+   "p": 40,
+   "c": 7,
+   "f": 40,
+   "sat": 23,
+   "sugar": 2,
+   "fibre": 0,
+   "sodium": 1760,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Double Bacon Cheddar Pizza (Limited Availability) Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (123 g)",
+   "cal": 320,
+   "kj": null,
+   "p": 13,
+   "c": 28,
+   "f": 14,
+   "sat": 7,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 870,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Double Bacon Cheddar Pizza (Limited Availability) Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (136 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 14,
+   "c": 32,
+   "f": 16,
+   "sat": 8,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 980,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Double Bacon Cheddar Pizza (Limited Availability) Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (100 g)",
+   "cal": 260,
+   "kj": null,
+   "p": 10,
+   "c": 23,
+   "f": 12,
+   "sat": 6,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 710,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Double Bacon Cheddar Pizza (Limited Availability) Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (79 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 9,
+   "c": 16,
+   "f": 10,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 580,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Double Bacon Cheddar Pizza (Limited Availability) Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (82 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 10,
+   "c": 15,
+   "f": 11,
+   "sat": 6,
+   "sugar": 1,
+   "fibre": 0,
+   "sodium": 600,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "C.Y.O. Multi Topping Calzone (Limited Availability)",
+   "cat": "main",
+   "serve": "1 calzone (305 g)",
+   "cal": 600,
+   "kj": null,
+   "p": 20,
+   "c": 67,
+   "f": 24,
+   "sat": 13,
+   "sugar": 11,
+   "fibre": 2,
+   "sodium": 1840,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "C.Y.O. Single Topping Calzone (Limited Availability)",
+   "cat": "main",
+   "serve": "1 calzone (305 g)",
+   "cal": 600,
+   "kj": null,
+   "p": 20,
+   "c": 67,
+   "f": 24,
+   "sat": 13,
+   "sugar": 11,
+   "fibre": 2,
+   "sodium": 1840,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Pepperoni & Mozzarella Calzone (Limited Availability)",
+   "cat": "main",
+   "serve": "1 calzone (343 g)",
+   "cal": 780,
+   "kj": null,
+   "p": 28,
+   "c": 67,
+   "f": 41,
+   "sat": 19,
+   "sugar": 11,
+   "fibre": 2,
+   "sodium": 2450,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Classic Cheesy Bread (2 slices of 16)",
+   "cat": "main",
+   "serve": "1 slices (75 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 7,
+   "c": 32,
+   "f": 7,
+   "sat": 2.5,
+   "sugar": 4,
+   "fibre": 0,
+   "sodium": 570,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Garlic Knots",
+   "cat": "main",
+   "serve": "1 serving (331 g)",
+   "cal": 910,
+   "kj": null,
+   "p": 20,
+   "c": 120,
+   "f": 43,
+   "sat": 12,
+   "sugar": 13,
+   "fibre": 7,
+   "sodium": 2130,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Marinara Cup (1 of 8 servings)",
+   "cat": "main",
+   "serve": "1 serving (86 g)",
+   "cal": 60,
+   "kj": null,
+   "p": 1,
+   "c": 11,
+   "f": 2.5,
+   "sat": 0,
+   "sugar": 7,
+   "fibre": 1,
+   "sodium": 380,
+   "salt": null,
+   "contains": [
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Marinara Sauce",
+   "cat": "extra",
+   "serve": "3 fl oz",
+   "cal": 60,
+   "kj": null,
+   "p": 1,
+   "c": 11,
+   "f": 2.5,
+   "sat": 0,
+   "sugar": 7,
+   "fibre": 1,
+   "sodium": 380,
+   "salt": null,
+   "contains": [
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Scratch-Made 5 Cheese Bread (1 slice of 8)",
+   "cat": "main",
+   "serve": "1 slice (68 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 8,
+   "c": 23,
+   "f": 9,
+   "sat": 4,
+   "sugar": 3,
+   "fibre": 0,
+   "sodium": 490,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "BBQ Chicken - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (288 g)",
+   "cal": 610,
+   "kj": null,
+   "p": 44,
+   "c": 29,
+   "f": 36,
+   "sat": 21,
+   "sugar": 15,
+   "fibre": 1,
+   "sodium": 1790,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (148 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 14,
+   "c": 36,
+   "f": 13,
+   "sat": 6,
+   "sugar": 7,
+   "fibre": 1,
+   "sodium": 890,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (165 g)",
+   "cal": 370,
+   "kj": null,
+   "p": 16,
+   "c": 40,
+   "f": 14,
+   "sat": 7,
+   "sugar": 7,
+   "fibre": 1,
+   "sodium": 1000,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (118 g)",
+   "cal": 270,
+   "kj": null,
+   "p": 11,
+   "c": 29,
+   "f": 11,
+   "sat": 5,
+   "sugar": 5,
+   "fibre": 1,
+   "sodium": 720,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (98 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 10,
+   "c": 21,
+   "f": 9,
+   "sat": 5,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 590,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (100 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 11,
+   "c": 20,
+   "f": 10,
+   "sat": 5,
+   "sugar": 5,
+   "fibre": 1,
+   "sodium": 610,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (187 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 19,
+   "c": 41,
+   "f": 19,
+   "sat": 10,
+   "sugar": 7,
+   "fibre": 1,
+   "sodium": 1190,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "BBQ Chicken Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (196 g)",
+   "cal": 480,
+   "kj": null,
+   "p": 19,
+   "c": 41,
+   "f": 24,
+   "sat": 11,
+   "sugar": 7,
+   "fibre": 1,
+   "sodium": 1250,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "C.Y.O. Salad",
+   "cat": "main",
+   "serve": "1 salad (70 g)",
+   "cal": 10,
+   "kj": null,
+   "p": 1,
+   "c": 2,
+   "f": 0,
+   "sat": 0,
+   "sugar": 1,
+   "fibre": 1,
+   "sodium": 5,
+   "salt": null,
+   "contains": [],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caesar Salad",
+   "cat": "main",
+   "serve": "1 salad (213 g)",
+   "cal": 90,
+   "kj": null,
+   "p": 7,
+   "c": 7,
+   "f": 4.5,
+   "sat": 3,
+   "sugar": 2,
+   "fibre": 4,
+   "sodium": 170,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken Bacon Artichoke Salad",
+   "cat": "main",
+   "serve": "1 salad (372 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 34,
+   "c": 11,
+   "f": 17,
+   "sat": 7,
+   "sugar": 4,
+   "fibre": 7,
+   "sodium": 1570,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork",
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Caesar Salad",
+   "cat": "main",
+   "serve": "1 salad (298 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 24,
+   "c": 7,
+   "f": 6,
+   "sat": 3,
+   "sugar": 3,
+   "fibre": 4,
+   "sodium": 810,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Club Salad",
+   "cat": "main",
+   "serve": "1 salad (344 g)",
+   "cal": 260,
+   "kj": null,
+   "p": 22,
+   "c": 11,
+   "f": 16,
+   "sat": 8,
+   "sugar": 3,
+   "fibre": 5,
+   "sodium": 1060,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Garden Salad",
+   "cat": "main",
+   "serve": "1 salad (369 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 10,
+   "c": 13,
+   "f": 13,
+   "sat": 6,
+   "sugar": 4,
+   "fibre": 7,
+   "sodium": 470,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Italian Salad",
+   "cat": "main",
+   "serve": "1 salad (337 g)",
+   "cal": 280,
+   "kj": null,
+   "p": 13,
+   "c": 11,
+   "f": 21,
+   "sat": 9,
+   "sugar": 2,
+   "fibre": 6,
+   "sodium": 770,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Mediterranean Salad",
+   "cat": "main",
+   "serve": "1 salad (327 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 19,
+   "c": 21,
+   "f": 17,
+   "sat": 7,
+   "sugar": 8,
+   "fibre": 10,
+   "sodium": 1110,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cinnamon Wheel (1 slice of 13)",
+   "cat": "sweet",
+   "serve": "1 slices (55 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 1,
+   "c": 27,
+   "f": 6,
+   "sat": 2.5,
+   "sugar": 9,
+   "fibre": 1,
+   "sodium": 270,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cream Cheese Frosting (1/8th of cup)",
+   "cat": "sweet",
+   "serve": "1 dipping cup (11 g)",
+   "cal": 45,
+   "kj": null,
+   "p": 0,
+   "c": 4,
+   "f": 3,
+   "sat": 1.5,
+   "sugar": 4,
+   "fibre": 0,
+   "sodium": 40,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Mini Murph - Cheese",
+   "cat": "main",
+   "serve": "1 pizza (213 g)",
+   "cal": 510,
+   "kj": null,
+   "p": 22,
+   "c": 63,
+   "f": 18,
+   "sat": 10,
+   "sugar": 8,
+   "fibre": 0,
+   "sodium": 1140,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Mini Murph - Pepperoni",
+   "cat": "main",
+   "serve": "1 pizza (228 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 26,
+   "c": 63,
+   "f": 26,
+   "sat": 13,
+   "sugar": 8,
+   "fibre": 0,
+   "sodium": 1390,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Taco Grande (Chicken) - Crustless Pizza",
+   "cat": "main",
+   "serve": "1 serving of 2 (328 g)",
+   "cal": 550,
+   "kj": null,
+   "p": 42,
+   "c": 20,
+   "f": 34,
+   "sat": 20,
+   "sugar": 13,
+   "fibre": 3,
+   "sodium": 1940,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Taco Grande (Chicken) Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (162 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 13,
+   "c": 33,
+   "f": 12,
+   "sat": 6,
+   "sugar": 6,
+   "fibre": 2,
+   "sodium": 940,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Taco Grande (Chicken) Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (182 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 15,
+   "c": 37,
+   "f": 14,
+   "sat": 7,
+   "sugar": 6,
+   "fibre": 2,
+   "sodium": 1060,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Taco Grande (Chicken) Pizza (medium, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (128 g)",
+   "cal": 250,
+   "kj": null,
+   "p": 11,
+   "c": 26,
+   "f": 10,
+   "sat": 5,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 750,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Taco Grande (Chicken) Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (109 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 10,
+   "c": 19,
+   "f": 9,
+   "sat": 4.5,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 640,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Taco Grande (Chicken) Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (110 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 11,
+   "c": 18,
+   "f": 10,
+   "sat": 5,
+   "sugar": 4,
+   "fibre": 1,
+   "sodium": 650,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Taco Grande (Chicken) Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (204 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 18,
+   "c": 38,
+   "f": 18,
+   "sat": 10,
+   "sugar": 6,
+   "fibre": 2,
+   "sodium": 1260,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Taco Grande (Chicken) Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (212 g)",
+   "cal": 460,
+   "kj": null,
+   "p": 18,
+   "c": 38,
+   "f": 24,
+   "sat": 11,
+   "sugar": 6,
+   "fibre": 2,
+   "sodium": 1320,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Pesto Papa's Pick Pizza (family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (115 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 11,
+   "c": 30,
+   "f": 13,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 770,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Pesto Papa's Pick Pizza (large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (128 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 12,
+   "c": 33,
+   "f": 14,
+   "sat": 6,
+   "sugar": 3,
+   "fibre": 2,
+   "sodium": 850,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Pesto Papa's Pick Pizza (thin Family, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 12 (73 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 8,
+   "c": 17,
+   "f": 9,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 500,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Pesto Papa's Pick Pizza (thin Large, 1 slice)",
+   "cat": "main",
+   "serve": "1 slice of 8 (75 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 8,
+   "c": 16,
+   "f": 10,
+   "sat": 4,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 510,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  }
+ ]
+}

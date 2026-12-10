@@ -80,6 +80,18 @@ struct ChainPlace: Sendable {
         "us-firehouse": ChainPlace(query: "Firehouse Subs", match: ["firehouse subs"], appName: "Firehouse Subs", appStoreID: 894658475, appLink: nil, store: "us"),
         "us-krispykreme": ChainPlace(query: "Krispy Kreme", match: ["krispy kreme"], appName: "Krispy Kreme", appStoreID: 482752836, appLink: nil, store: "us"),
         "us-jacks": ChainPlace(query: "Jack's Family Restaurants", match: ["jack's", "jacks", "jack’s"], appName: "Jack's", appStoreID: 1468067588, appLink: nil, store: "us"),
+        // Added 10 Dec 2026 (US store ids checked that day).
+        "us-culvers": ChainPlace(query: "Culver's", match: ["culver"], appName: "Culver's", appStoreID: 6450863099, appLink: nil, store: "us"),
+        "us-kfc": ChainPlace(query: "KFC", match: ["kfc", "kentucky fried"], appName: "KFC US", appStoreID: 1538999662, appLink: nil, store: "us"),
+        "us-pizzahut": ChainPlace(query: "Pizza Hut", match: ["pizza hut"], appName: "Pizza Hut", appStoreID: 321560858, appLink: nil, store: "us"),
+        "us-potbelly": ChainPlace(query: "Potbelly", match: ["potbelly"], appName: "Potbelly", appStoreID: 835528979, appLink: nil, store: "us"),
+        "us-mcalisters": ChainPlace(query: "McAlister's Deli", match: ["mcalister"], appName: "McAlister's Deli", appStoreID: 475738160, appLink: nil, store: "us"),
+        "us-marcos": ChainPlace(query: "Marco's Pizza", match: ["marco's pizza", "marcos pizza", "marco’s pizza"], appName: "Marco's Pizza", appStoreID: 1437373132, appLink: nil, store: "us"),
+        "us-papamurphys": ChainPlace(query: "Papa Murphy's", match: ["papa murphy"], appName: "Papa Murphy's", appStoreID: 1406873399, appLink: nil, store: "us"),
+        "us-blaze": ChainPlace(query: "Blaze Pizza", match: ["blaze pizza"], appName: "Blaze Pizza", appStoreID: 1012031459, appLink: nil, store: "us"),
+        "us-tacojohns": ChainPlace(query: "Taco John's", match: ["taco john"], appName: "Taco John's", appStoreID: 1068819250, appLink: nil, store: "us"),
+        "us-jets": ChainPlace(query: "Jet's Pizza", match: ["jet's pizza", "jets pizza", "jet’s pizza"], appName: "Jet's Pizza", appStoreID: 1207435757, appLink: nil, store: "us"),
+        "us-sheetz": ChainPlace(query: "Sheetz", match: ["sheetz"], appName: "Sheetz", appStoreID: 623188302, appLink: nil, store: "us"),
         // Canada, UK and New Zealand menus. App Store ids from each country's store (checked 14 Nov 2026); no universal links yet.
         "ca-mcd": ChainPlace(query: "McDonald's", match: ["mcdonald"], appName: "McDonald's", appStoreID: 375695000, appLink: nil, store: "ca"),
         "ca-bk": ChainPlace(query: "Burger King", match: ["burger king"], appName: "Burger King", appStoreID: 1422864779, appLink: nil, store: "ca"),
