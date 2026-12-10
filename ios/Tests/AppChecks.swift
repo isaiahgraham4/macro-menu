@@ -84,6 +84,10 @@ import UniformTypeIdentifiers
         // Sit-down guides: an IHOP breakfast whose eggs the guide leaves as a choice counts scrambled eggs; placeholder rows are left out.
         let sampler = us.foods.first { $0.id == "us-ihop:breakfast-sampler-scrambled-eggs" }!
         assert(sampler.cal == 1170 && !us.foods.contains { $0.chain == "us-ihop" && $0.name.hasPrefix("Quick 2-Egg") })
+        // Kids meals from the guide's own side and drink choices; a diet drink at 0 Cal stays on the menu.
+        let kfcKids = us.foods.first { $0.id == "us-kfc:kentucky-fried-chicken-nuggets-kids-meal" }!
+        assert(kfcKids.cal == 500 && kfcKids.modifiers!.contains { $0.group == "meal-drink" })
+        assert(us.foods.first { $0.id == "us-tacojohns:diet-pepsi-large" }?.cal == 0 && us.foods.first { $0.id == "us-tacojohns:mug-root-beer-small" }?.cal == 220)
         assert(us.foods.allSatisfy { $0.isValid && chains.contains($0.chain) } && Set(us.foods.map(\.id)).count == us.foods.count)
         let cfaMeal = us.foods.first { $0.id == "us-cfa:chick-fil-a-chicken-sandwich-meal" }!
         assert(cfaMeal.kj == 4225 && cfaMeal.modifiers!.filter { $0.group == "meal-drink" }.count > 5)

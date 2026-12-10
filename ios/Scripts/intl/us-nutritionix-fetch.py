@@ -105,20 +105,38 @@ def chilis_name(n, sect):
 # chain id: (Nutritionix brand, name, guide page, how the chain's site links it, options)
 CHAINS = {
     'us-culvers': ('culvers', "Culver's", 'https://www.culvers.com/nutrition-and-allergen-guide',
-                   "the Nutritionix-hosted interactive menu behind culvers.com's Nutrition & Allergen Guide (it links Culver's own guide PDF)", {}),
+                   "the Nutritionix-hosted interactive menu behind culvers.com's Nutrition & Allergen Guide (it links Culver's own guide PDF)",
+                   {'rename2': lambda n, s: re.sub(r'^(.*) Value Basket, (\d+) Piece$', r'\1, \2 Piece (Value Basket, no side)', n),
+                    'meals': [{'kind': 'guide', 'items': r'Value Basket', 'tag': 'value basket', 'note': "drink not counted: Culver's guide builds the basket without one",
+                               'name': lambda r: re.sub(r'^(.*), (\d+) Piece \(Value Basket, no side\)$', r'\1 Value Basket, \2 Piece', r),
+                               'slots': [{'slot': 'side', 'group': r'^Side Choice - Value Basket$', 'default': r'^Crinkle Cut Fries, Medium$'}]}]}),
     'us-kfc': ('kfc', 'KFC', 'https://www.nutritionix.com/kfc/portal',
-               "KFC US's Nutritionix-hosted nutrition calculator (which refers to kfc.com)", {'expand_all': ['Chicken On The Bone']}),
+               "KFC US's Nutritionix-hosted nutrition calculator (which refers to kfc.com)",
+               {'expand_all': ['Chicken On The Bone'], 'rename2': lambda n, s: re.sub(r'^(.*) Kids Meal$', r'Kids \1 (no side or drink)', n),
+                'meals': [{'kind': 'guide', 'items': r'Kids Meal', 'tag': 'kids meal', 'name': lambda r: re.sub(r'^Kids (.*) \(no side or drink\)$', r'\1 Kids Meal', r),
+                           'slots': [{'slot': 'side', 'group': r'^Kids Homestyle Sides$', 'default': r'^Secret Recipe Fries'},
+                                     {'slot': 'drink', 'group': r'^Kids Drinks$', 'default': r'^Capri Sun'}]}]}),
     'us-pizzahut': ('pizza-hut', 'Pizza Hut', 'https://www.nutritionix.com/pizza-hut/portal', "Pizza Hut US's Nutritionix-hosted nutrition guide",
                     {'rename': lambda n: pizza_hut_name(n)}),
     'us-potbelly': ('potbelly', 'Potbelly', 'https://www.nutritionix.com/potbelly/portal', "Potbelly's Nutritionix-hosted nutrition guide", {}),
     'us-mcalisters': ('mcalisters-deli', "McAlister's Deli", 'https://www.nutritionix.com/mcalisters-deli/menu/premium',
-                      "the Nutritionix-hosted nutrition menu mcalistersdeli.com links", {'rename': lambda n: n.replace('(Choose 2 Portion)', '(half, Choose 2)')}),
+                      "the Nutritionix-hosted nutrition menu mcalistersdeli.com links", {'rename': lambda n: n.replace('(Choose 2 Portion)', '(half, Choose 2)'),
+                      'meals': [{'kind': 'guide', 'items': '.', 'section': r'^Just For Kids$', 'tag': 'kids meal', 'name': lambda r: f'{r} Meal',
+                                 'slots': [{'slot': 'side', 'group': r'^Kids Sides', 'default': r'^Fruit'},
+                                           {'slot': 'drink', 'group': r'^Beverages - Kids$', 'default': r'^1% Milk'}]},
+                                # mcalistersdeli.com: "Choose two halves of any item" (any sandwich, soup, salad or spud)
+                                {'kind': 'rows', 'mains': ('.', r'\(half, Choose 2\)$'),
+                                 'name': lambda r: f"Choose 2: {r.replace(' (half, Choose 2)', '')} + Broccoli Cheddar (cup)",
+                                 'slots': [{'slot': 'second', 'default': 'Broccoli Cheddar, Cup', 'choices': ('.', r'\(half, Choose 2\)$|, Cup$')}]}]}),
     'us-marcos': ('marcos-pizza', "Marco's Pizza", 'https://www.nutritionix.com/marcos-pizza/portal', "the Nutritionix portal marcos.com links", {}),
     'us-papamurphys': ('papa-murphys', "Papa Murphy's", 'https://www.nutritionix.com/papa-murphys/portal',
                        "Papa Murphy's Nutritionix-hosted nutrition guide (figures are for the pizza once baked)", {'rename': lambda n: slice_name(n)}),
     'us-blaze': ('blaze-pizza', 'Blaze Pizza', 'https://www.nutritionix.com/blaze-pizza/portal', "Blaze Pizza's Nutritionix-hosted nutrition guide",
                  {'skip': r'build your own|^byo\b|1 top / 2 top'}),
-    'us-tacojohns': ('taco-johns', "Taco John's", 'https://tacojohns.com/nutrition', "the Nutritionix interactive menu on tacojohns.com/nutrition", {}),
+    'us-tacojohns': ('taco-johns', "Taco John's", 'https://tacojohns.com/nutrition', "the Nutritionix interactive menu on tacojohns.com/nutrition",
+                     {'meals': [{'kind': 'guide', 'items': r'Burrito$|^Taco Bravo, (Beef|Chicken)$', 'tag': 'combo', 'name': lambda r: f'{r} Combo',
+                                 'slots': [{'slot': 'side', 'group': r'^Combos - (Breakfast )?Sides$', 'default': r'Potato Olés, (Small|Junior)$'},
+                                           {'slot': 'drink', 'group': r'^Combos - Drink Choice$', 'default': r'^Pepsi, Small$'}]}]}),
     'us-jets': ('jets-pizza', "Jet's Pizza", 'https://www.nutritionix.com/jets-pizza/menu/premium/', "the Nutritionix-hosted nutrition menu jetspizza.com links",
                 {'rename': lambda n: slice_name(n)}),
     'us-sheetz': ('sheetz', 'Sheetz', 'https://www.nutritionix.com/sheetz/nutrition-calculator/premium', "the Nutritionix nutrition calculator sheetz.com links", {}),
@@ -126,6 +144,11 @@ CHAINS = {
                 "IHOP's Nutritionix-hosted nutrition guide (where a breakfast's eggs or meat are a choice the guide leaves out, the row adds scrambled eggs "
                 "or bacon and says so; sides, dressings and drinks you choose are not included)",
                 {'rename2': lambda n, s: ihop_name(n, s), 'kids': True,
+                 'meals': [{'kind': 'guide', 'items': items, 'section': r'^Kids$', 'tag': 'kids meal', 'name': lambda r: re.sub(r'^Kids ', '', r) + ' Kids Meal',
+                            'slots': [{'slot': 'side', 'group': r"^Kid's - Sides$", 'default': side, 'unless': r'includes (applesauce|side)'},
+                                      {'slot': 'drink', 'group': r'^Beverages - Kids$', 'default': r'^1% Milk'}]}
+                           for items, side in ((r'Pancake|Waffle|French Toast|Silver 5', r'^Fresh Strawberries'),
+                                               (r'^(?!.*(Pancake|Waffle|French Toast|Silver 5))', r'^Seasoned Fries'))],
                  'breakfast': r'pancake|crepe|waffle|french toast|omelette|benedict|biscuit|^combos|55\+ breakfast|anytime tacos',
                  'fill': [(r'^Choice of Eggs \(\d Eggs?\)$', 'Scrambled Egg', 'scrambled eggs'), (r'^Choice of Meat \(\d Pieces\)$', 'Bacon', 'bacon'),
                           (r'^Hash Browns$', 'Hash Browns', None)],
@@ -133,10 +156,23 @@ CHAINS = {
                  'skip': r"^Build Your Own|Pancake Flight|^Quick 2-Egg Breakfast|^55\+ Rise 'N Shine|^Breakfast Faves Combo|BreakFEAST"}),
     'us-applebees': ('applebees', "Applebee's", 'https://www.nutritionix.com/applebees/portal',
                      "Applebee's Nutritionix-hosted nutrition guide (the side salad dressing, wing sauces and sides you choose are not included)",
-                     {'rename2': lambda n, s: applebees_name(n)}),
+                     {'rename2': lambda n, s: applebees_name(n),
+                      'meals': [{'kind': 'guide', 'items': '.', 'section': r'^Kids Menu$', 'tag': 'kids meal', 'name': lambda r: f'{r} Meal',
+                                 'slots': [{'slot': 'side', 'group': r'^Kids Sides$', 'default': r'^Fries'},
+                                           {'slot': 'drink', 'group': r'^Kids Beverages$', 'default': r'^1% Milk'}]}]}),
     'us-chilis': ('chilis', "Chili's", 'https://www.nutritionix.com/chilis/portal',
                   "Chili's Nutritionix-hosted nutrition guide (burgers, sandwiches, steaks and combos exclude their sides; fajitas exclude tortillas, rice and beans)",
-                  {'skip': r'^TD\b|^Dip Trio\b|^Ribs House BBQ$', 'rename2': lambda n, s: chilis_name(n, s), 'kids': True}),
+                  {'skip': r'^TD\b|^Dip Trio\b|^Ribs House BBQ$', 'rename2': lambda n, s: chilis_name(n, s), 'kids': True,
+                   # Chili's guide notes: "Burgers exclude side fries", "Steaks exclude loaded mashed potatoes and broccoli",
+                   # "Kids Menu: choice of entree, side, and beverage all listed separately".
+                   'meals': [{'kind': 'rows', 'mains': (r'^Big Mouth Burgers$', '.'), 'name': lambda r: f'{r} with Fries',
+                              'slots': [{'slot': 'side', 'default': 'Homestyle Fries', 'choices': (r'^Sides$', '.')}]},
+                             {'kind': 'rows', 'mains': (r'^Steaks$', '.'), 'name': lambda r: f'{r} with Loaded Mashed Potatoes & Broccoli',
+                              'slots': [{'slot': 'side', 'default': 'Loaded Mashed Potatoes', 'choices': (r'^Sides$', '.')},
+                                        {'slot': 'side-2', 'default': 'Steamed Broccoli', 'choices': (r'^Sides$', '.')}]},
+                             {'kind': 'rows', 'mains': (r'^Kids Menu$', r'^Kids (?!Side )'), 'except': r'Ice Cream|Molten', 'name': lambda r: f'{r} Meal',
+                              'slots': [{'slot': 'side', 'default': 'Kids Side Homestyle Fries', 'choices': (r'^Kids Menu$', r'^Kids Side ')},
+                                        {'slot': 'drink', 'default': '1% Milk, Kids', 'choices': ('.', r', Kids$|Kid Cup$')}]}]}),
 }
 
 ALLERGENS = {'gluten': 'gluten', 'wheat': 'wheat', 'milk': 'milk', 'eggs': 'egg', 'soy': 'soy', 'sesame': 'sesame', 'peanuts': 'peanut',
@@ -149,7 +185,7 @@ MEATS = [('ham', 'pork'), ('capicola', 'pork'), ('capocollo', 'pork'), ('salami'
          ('cheeseburger', 'beef'), ('steakburger', 'beef'), ('sirloin', 'beef'), ('ribeye', 'beef'), ('prime rib', 'beef'), ('meatloaf', 'beef'),
          ('riblet', 'pork'), ('(?<!prime )rib', 'pork'), ('scrapple', 'pork'), ('salmon', 'fish'), ('tilapia', 'fish'), ('crisper', 'chicken')]
 SKIP_CATEGORY = re.compile(r'beer|wine|alcohol|catering|party tray|party platter|family feast|preview|\(inm only\)', re.I)
-SKIP_ITEM = re.compile(r'\b(beer|wine|seltzer \(alc)|catering|party tray', re.I)
+SKIP_ITEM = re.compile(r'\b((?<!root )beer|wine|seltzer \(alc)|catering|party tray', re.I)
 GENERIC = re.compile(r'^(shweetz.*|breakfast breads|pretzels|drinks?|beverages?|other (drinks|beverages)|bottled beverages|dipping sauces?|sauces?|sides?|chips|dessert|desserts.*|soup|'
                      r'sidekicks|cookies.*|.*fountain (drinks|beverages).*|lemonade|colonel.s teas|flavor of the day.*|mac & cheese|bowl|cup|'
                      r'side of soup|mini murph.s|p.zone|.*\(per serving\)|.*wings)$', re.I)
@@ -283,8 +319,10 @@ def chain_rows(cid):
         return sorted({ALLERGENS[k] for k in keys if al[k]['presence'] == 1})
 
     items, dropped, skipped, seen = [], [], [], set()
+    sections, rowof = {}, {}          # row name -> guide section; guide item id -> its row name
 
     def add(rname, sect, v, serve, al, text):
+        raw_cal = v.get('cal')
         rname = opt.get('rename2', lambda n, s: n)(opt.get('rename', lambda n: n)(tidy(rname)), sect)
         if opt.get('kids') and re.match(r'^kids', sect, re.I) and not re.search(r"\bkids?\b|\bkid's\b|\bjr\b", rname, re.I):
             rname = 'Kids ' + rname
@@ -292,13 +330,16 @@ def chain_rows(cid):
         if not rname or key in seen or SKIP_ITEM.search(rname) or opt.get('skip') and re.search(opt['skip'], rname, re.I):
             return
         v = {k: fda(k, x) for k, x in v.items()}
-        if not v['cal'] or v['p'] is None or v['c'] is None or v['f'] is None:
+        if v['cal'] is None or v['p'] is None or v['c'] is None or v['f'] is None:
             return
+        if not v['cal'] and (category(sect, rname, 0) != 'drink' or raw_cal is None):
+            return                      # no figures; a diet drink or water at 0 Cal stays
         est = 4 * v['p'] + 4 * v['c'] + 9 * v['f']
         if abs(est - v['cal']) > v['cal'] / 3 and abs(est - v['cal']) > 15 or v['sat'] is not None and v['sat'] > v['f']:
             dropped.append(rname)
             return
         seen.add(key)
+        sections[rname] = sect
         cat = category(sect, rname, v['cal'])
         if cat == 'main' and opt.get('breakfast') and re.search(opt['breakfast'], sect, re.I):
             cat = 'breakfast'
@@ -307,6 +348,7 @@ def chain_rows(cid):
         items.append({'name': rname, 'cat': cat, 'serve': serve, 'cal': v['cal'], 'kj': None,
                       'p': v['p'], 'c': v['c'], 'f': v['f'], 'sat': v['sat'], 'sugar': v['sugar'], 'fibre': v['fibre'],
                       'sodium': v['sodium'], 'salt': None, 'contains': allergens(al), 'may': None, 'vg': None, 'meat': meat(text)})
+        return rname
 
     def serving(obj, fallback='1 serving'):
         unit = tidy(obj.get('servingUnitName') or '').lower()
@@ -370,7 +412,14 @@ def chain_rows(cid):
                 al, label = it.get('allergens'), []
                 if opt.get('fill'):
                     v, al, label = fill(it, dict(v), al)
-                add(iname + (f" ({', '.join(label)})" if label else ''), sect, v, '1 serving' if label else serving(it), al, f'{iname} {parts}')
+                r = add(iname + (f" ({', '.join(label)})" if label else ''), sect, v, '1 serving' if label else serving(it), al, f'{iname} {parts}')
+                if r:
+                    rowof.setdefault(iid, r)    # an item listed in a second section keeps its first row
+                continue
+            if it.get('zeroNutrition') and not it.get('templateId') and category(sect, iname, 0) == 'drink':
+                r = add(iname, sect, {k: 0 for k in v}, serving(it), it.get('allergens'), iname)    # a diet drink or water on its own
+                if r:
+                    rowof.setdefault(iid, r)
                 continue
             t = templates.get(it.get('templateId'))
             if not t:
@@ -395,7 +444,9 @@ def chain_rows(cid):
             names = [tidy(mods[e['id']]['name']).lower() for g, _ in pick for e in g['modifiers'] if e['id'] in mods]
             want = None
             if not GENERIC.match(iname) and not GENERIC.match(base) and iname not in opt.get('expand_all', []) and len(names) > 3:
-                if any(n == base or base in n or n in base for n in names):
+                if base in names:            # "Diet Pepsi, Large": only Diet Pepsi, not Pepsi (whose name is inside it)
+                    want = lambda o, base=base: o.lower() == base
+                elif any(n == base or base in n or n in base for n in names):
                     want = lambda o, base=base: o.lower() == base or base in o.lower() or o.lower() in base
                 elif any('hidden' in g['name'].lower() for g, _ in pick):
                     skipped.append(iname)
@@ -403,10 +454,14 @@ def chain_rows(cid):
             for g, gm in pick:
                 for entry in g['modifiers']:
                     m = mods.get(entry['id'])
-                    if not m or not m.get('isActive', 1) or m.get('zeroNutrition'):
+                    if not m or not m.get('isActive', 1):
                         continue
                     mul = (entry.get('multiplier') or 1) * gm
                     mv = {k: (x * mul if x is not None else None) for k, x in raw(m.get('nutrition') or {}).items()}
+                    if m.get('zeroNutrition'):
+                        if category(sect, tidy(m['name']), 0) != 'drink' or re.search(r'\b(ice|lemon|lime|straw|cup|lid)\b', m['name'], re.I):
+                            continue
+                        mv = {k: 0 for k in mv}      # the guide marks a diet drink or water as all zeros
                     oname = re.sub(r'\s*\(Retail Pint Only\)|\s+Flavor of the Day', '', tidy(m['name']))
                     if want and not want(oname):
                         continue
@@ -414,6 +469,8 @@ def chain_rows(cid):
                     rname = oname if iname in opt.get('expand_all', []) else named(iname, oname)
                     add(rname, sect, mv, ('1 ' + size) if re.match(r'^(bowl|cup|half|whole)$', size) else size or serving(m),
                         m.get('allergens'), f'{iname} {oname}')
+
+    meal_defs = chain_meals(cid, opt.get('meals', []), data, items, sections, rowof, add, allergens)
 
     src = (f"{name} nutrition guide (US), {how}, menu last updated {edition}. Figures are the guide's own, with FDA label rounding; "
            f"where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains "
@@ -425,7 +482,130 @@ def chain_rows(cid):
     out = {'chain': cid, 'name': name, 'how': 'Official nutrition guide (Nutritionix data)', 'url': url, 'src': src + '.',
            'checked': date.today().isoformat(), 'energy': 'cal', 'halal': False, 'covers': covers, 'items': items}
     (HERE / f'{cid}-source.json').write_text(json.dumps(out, ensure_ascii=False, indent=1))
-    print(f'{name}: {len(items)} items, {len(dropped)} dropped, {len(set(skipped))} build-your-own skipped (edition {edition})')
+    save_meals(cid, meal_defs)
+    print(f'{name}: {len(items)} items, {len(meal_defs)} meals, {len(dropped)} dropped, {len(set(skipped))} build-your-own skipped (edition {edition})')
+
+
+def slug(name):
+    return re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', name.lower()))
+
+
+def words(name):
+    return sorted(re.findall(r'[a-z0-9]+', tidy(name).lower().replace('é', 'e')))
+
+
+def chain_meals(cid, specs, data, items, sections, rowof, add, allergens):
+    """Meals for meals.json (see meals.py), as the chain's guide puts them together.
+
+    A "guide" spec takes the guide's own combo or kids-meal choices: the item's side and drink groups become the meal's
+    slots, every option a swap. An option already on the menu (same words, or "Pepsi" = "Pepsi, Small" at the same
+    calories) is used as it is; any other is added as its own row, "(kids meal)" or "(combo)", from the guide's figures
+    for it in that group. A "rows" spec builds meals from rows already on the menu, where the guide only says in words
+    what comes with a dish (Chili's "Burgers exclude side fries")."""
+    byname = {i['name']: i for i in items}
+    mods = {m['id']: m for m in data['modifiers']}
+    groups = {g['id']: g for g in data['groups']}
+    templates = {t['id']: t for t in data['templates']}
+    guide = {i['id']: i for i in data['items']}
+    out = []
+    noted = set()
+
+    def rid(name):
+        return f'{cid}:{slug(name)}'
+
+    def option_row(m, mul, slot, tag):
+        oname = re.sub(r'\s*\(Kids\)$|\s+-\s+Kids$', '', tidy(m['name']))
+        v = {k: (x * mul if x is not None else None) for k, x in raw(m.get('nutrition') or {}).items()}
+        if m.get('zeroNutrition'):
+            v = {k: 0 for k in v}
+        cal = fda('cal', v['cal']) if v['cal'] is not None else None
+        if cal is None:
+            return None
+        near = lambda i: abs(i['cal'] - cal) <= max(10, cal * 0.06)
+        for i in items:
+            if words(i['name']) == words(oname) and near(i) and (i['cat'] == 'drink') == (slot == 'drink'):
+                return i['name']
+        for i in items:
+            if re.match(re.escape(oname) + r'(, | \()', i['name']) and near(i) and (i['cat'] == 'drink') == (slot == 'drink'):
+                return i['name']
+        name = f'{oname} ({tag})'
+        if name in byname:
+            return name
+        sect = 'Drinks' if slot == 'drink' else 'Sides'
+        got = add(name, sect, v, '1 serving', m.get('allergens'), oname)
+        if not got:
+            if oname not in noted:
+                noted.add(oname)
+                print(f'  {cid}: meal option {oname!r} left out (no usable row for it)')
+        else:
+            byname[got] = items[-1]
+            if slot == 'drink':
+                items[-1]['cat'] = 'drink'
+            elif items[-1]['cat'] == 'main':
+                items[-1]['cat'] = 'side'
+        return got
+
+    for spec in specs:
+        if spec['kind'] == 'guide':
+            for iid, row in rowof.items():
+                it = guide[iid]
+                if not row or not re.search(spec['items'], tidy(it['name'])) or not re.search(spec.get('section', ''), sections.get(row, '')):
+                    continue
+                t = templates.get(it.get('templateId'))
+                slots = []
+                for tg in (t['groups'] if t else []):
+                    g = groups.get(tg['id'])
+                    for sl in spec['slots']:
+                        if not g or not re.search(sl['group'], g['name']):
+                            continue
+                        if sl.get('unless') and re.search(sl['unless'], it.get('description') or '', re.I):
+                            continue
+                        choices = []
+                        for e in g['modifiers']:
+                            m = mods.get(e['id'])
+                            if m and m.get('isActive', 1):
+                                r = option_row(m, (e.get('multiplier') or 1) * (tg.get('multiplier') or 1), sl['slot'], spec['tag'])
+                                if r and r not in choices:
+                                    choices.append(r)
+                        default = next((c for c in choices if re.search(sl['default'], c)), None)
+                        if default:
+                            slots.append({'slot': sl['slot'], 'default': rid(default), 'choices': [rid(c) for c in choices]})
+                if len(slots) < len([sl for sl in spec['slots'] if not sl.get('unless')]):
+                    continue                      # a side or drink the guide doesn't give: not a whole meal
+                meal = {'name': spec['name'](row), 'mains': [rid(row)], 'parts': [], 'slots': slots}
+                if spec.get('note'):
+                    meal['note'] = spec['note']
+                out.append(meal)
+        else:
+            def pick(rx, sect_rx):
+                return [n for n in byname if re.search(rx, n) and re.search(sect_rx, sections.get(n, ''), re.I)]
+            for row in pick(spec['mains'][1], spec['mains'][0]):
+                if spec.get('except') and re.search(spec['except'], row):
+                    continue
+                slots = []
+                for sl in spec['slots']:
+                    choices = pick(sl['choices'][1], sl['choices'][0])
+                    if sl['default'] in byname:
+                        slots.append({'slot': sl['slot'], 'default': rid(sl['default']),
+                                      'choices': [rid(c) for c in dict.fromkeys([sl['default']] + choices)]})
+                if len(slots) == len(spec['slots']):
+                    meal = {'name': spec['name'](row), 'mains': [rid(row)], 'parts': [], 'slots': slots}
+                    if spec.get('note'):
+                        meal['note'] = spec['note']
+                    out.append(meal)
+    return out
+
+
+def save_meals(cid, defs):
+    """meals.json keeps its hand-written chains; these chains' entries are this script's."""
+    path = HERE.parent / 'meals.json'
+    allm = json.loads(path.read_text())
+    us = allm.setdefault('US', {})
+    if defs:
+        us[cid] = defs
+    else:
+        us.pop(cid, None)
+    path.write_text(json.dumps(allm, ensure_ascii=False, indent=1) + '\n')
 
 
 if __name__ == '__main__':
