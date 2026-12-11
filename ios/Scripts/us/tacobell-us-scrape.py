@@ -20,7 +20,7 @@ BASE = 'https://www.tacobell.com'
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 # Boxes, combos, party packs and member deals are bundles of items already listed.
 CATEGORIES = ['breakfast', 'cantina-menu', 'specialties', 'tacos', 'burritos', 'quesadillas', 'nachos', 'luxe-value-menu',
-              'snacks-sweets', 'drinks', 'bowls', 'vegetarian', 'featured', 'best-sellers', 'online-exclusives']
+              'snacks-sweets', 'drinks', 'bowls', 'vegetarian', 'featured', 'best-sellers', 'cravings-value-menu', 'sides-sweets']
 
 
 # Addresses come from the scraped pages, so only these two https sites are ever opened (no file:, ftp: or other hosts).
