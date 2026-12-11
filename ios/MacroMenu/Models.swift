@@ -137,6 +137,11 @@ extension Food {
             }
             if let price = result.price, let delta = mod.price { result.price = max(0, price + delta * q) } else { result.price = nil }
             names.append("\(q > 1 ? q.number + " × " : "")\(mod.name)")
+            // A meal swap also changes the parts line: "… + Coleslaw (regular) + …" instead of the chips.
+            if mod.kind == "s", mod.id.hasPrefix("meal-"),
+               let from = modifiers?.first(where: { $0.id == mod.id && $0.from != nil })?.from {
+                result.serve = Food.swappingPart(in: result.serve, from: from, to: mod.choiceName)
+            }
         }
         if let ownAdjustment = own {
             let sign = subtract ? -1.0 : 1.0
@@ -159,6 +164,20 @@ extension Food {
             result.modifiers = nil
         }
         return result
+    }
+}
+
+extension Food {
+    /// A meal's parts line ("Zinger Burger + Chips (regular) + Pepsi Max (regular) · 886 g") with one part swapped.
+    /// The weight is left as listed. Unchanged when the part isn't in the line.
+    static func swappingPart(in serve: String, from: String, to: String) -> String {
+        let split = serve.range(of: " · ", options: .backwards)
+        let partsText = split.map { String(serve[..<$0.lowerBound]) } ?? serve
+        let rest = split.map { String(serve[$0.lowerBound...]) } ?? ""
+        var parts = partsText.components(separatedBy: " + ")
+        guard let i = parts.firstIndex(of: from) ?? parts.firstIndex(where: { $0.hasSuffix(from) }) else { return serve }
+        parts[i] = parts[i] == from ? to : String(parts[i].dropLast(from.count)) + to
+        return parts.joined(separator: " + ") + rest
     }
 }
 

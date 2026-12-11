@@ -68,7 +68,7 @@ struct FoodDetailView: View {
             Section {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(food.name).font(.display(.title2)).balanced()
-                    Text(food.serve.isEmpty ? store.chainName(food.chain) : "\(store.chainName(food.chain)) · \(food.serve)").foregroundStyle(.secondary)
+                    Text(adjusted.serve.isEmpty ? store.chainName(food.chain) : "\(store.chainName(food.chain)) · \(adjusted.serve)").foregroundStyle(.secondary)
                 }.padding(.vertical, 4)
                 if let note = food.note { Text(note).font(.roboto(.caption)) }
                 if food.mismatch { Label("Published energy doesn’t match the listed macros.", systemImage: "exclamationmark.triangle").font(.roboto(.caption)).foregroundStyle(.orange) }
@@ -104,7 +104,7 @@ struct FoodDetailView: View {
                     if useWeight { NumberField(title: String(localized: "Amount (\(serving.1))"), value: $weight) }
                     else { NumberField(title: String(localized: "Servings"), value: $quantity, places: 2) }
                 } else { NumberField(title: String(localized: "Servings"), value: $quantity, places: 2) }
-                Text("\(amount.number) × \(food.serve)").font(.roboto(.caption)).foregroundStyle(.secondary)
+                Text("\(amount.number) × \(adjusted.serve)").font(.roboto(.caption)).foregroundStyle(.secondary)
             }
             if food.chain != "mine" && !food.isEveryday && !food.isCommunity {
                 let removals = (food.modifiers ?? []).filter { $0.kind == "r" }

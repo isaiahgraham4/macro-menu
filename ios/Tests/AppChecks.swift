@@ -470,6 +470,12 @@ import UniformTypeIdentifiers
         assert(boxSlots[3].choices.contains { $0.choiceName == "Pepsi Max (large)" } && boxSlots.allSatisfy { $0.choices.allSatisfy { $0.group == $0.id } })
         let mealsWithSwaps = catalog.foods.filter { $0.modifiers?.contains { $0.key.hasPrefix("s:meal-") } == true }
         assert(mealsWithSwaps.allSatisfy { !$0.comboSlots.isEmpty }, "every meal's swaps are shown as slots")
+        // A swap changes the parts line too, so the food screen and the log say coleslaw, not chips.
+        let slaw = boxSlots[1].choices.first { $0.choiceName == "Coleslaw (regular)" }!
+        let lemonade = boxSlots[3].choices.first { $0.choiceName == "Sparkling Raspberry Lemonade" }!
+        let swappedBox = zingerBox.customised([slaw.key: 1, lemonade.key: 1])
+        assert(swappedBox.serve == "Zinger Burger + 2 × 1 Piece Wicked Boneless + Coleslaw (regular) + Potato & Gravy (regular) + Sparkling Raspberry Lemonade · 886 g", swappedBox.serve)
+        assert(Food.swappingPart(in: "A + B", from: "C", to: "D") == "A + B" && Food.swappingPart(in: "A + 2 × B · 1 g", from: "B", to: "D") == "A + 2 × D · 1 g")
         let mealSwaps = catalog.foods.flatMap { $0.modifiers ?? [] }.filter { $0.key.hasPrefix("s:meal-") }
         assert(mealSwaps.count > 3000 && mealSwaps.allSatisfy { $0.kind == "s" && $0.group == $0.id && $0.id.hasPrefix("meal-") })
         assert(catalog.foods.first { $0.id == "rr:chips-small-" }!.kj == 1010)
