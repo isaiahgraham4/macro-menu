@@ -462,6 +462,14 @@ import UniformTypeIdentifiers
         let gravyForChips = zingerBox.modifiers!.first { $0.name == "Swap Potato & Gravy (regular) for Chips (regular)" }!
         assert(gravyForChips.group == "meal-side-2" && gravyForChips.kj == 919)
         assert(zingerBox.modifiers!.contains { $0.name == "Swap to Pepsi Max (large)" && $0.group == "meal-drink" })
+        // The food screen shows a meal as one row per slot (ComboSlot): what comes in it, then the swaps.
+        let boxSlots = zingerBox.comboSlots
+        assert(boxSlots.map(\.title) == ["Chicken", "Side 1", "Side 2", "Drink"], "\(boxSlots.map(\.title))")
+        assert(boxSlots.map(\.included) == ["2 × 1 Piece Wicked Boneless", "Chips (regular)", "Potato & Gravy (regular)", "Pepsi Max (regular)"])
+        assert(boxSlots[2].choices.contains { $0.choiceName == "Chips (regular)" && $0.kj == 919 })
+        assert(boxSlots[3].choices.contains { $0.choiceName == "Pepsi Max (large)" } && boxSlots.allSatisfy { $0.choices.allSatisfy { $0.group == $0.id } })
+        let mealsWithSwaps = catalog.foods.filter { $0.modifiers?.contains { $0.key.hasPrefix("s:meal-") } == true }
+        assert(mealsWithSwaps.allSatisfy { !$0.comboSlots.isEmpty }, "every meal's swaps are shown as slots")
         let mealSwaps = catalog.foods.flatMap { $0.modifiers ?? [] }.filter { $0.key.hasPrefix("s:meal-") }
         assert(mealSwaps.count > 3000 && mealSwaps.allSatisfy { $0.kind == "s" && $0.group == $0.id && $0.id.hasPrefix("meal-") })
         assert(catalog.foods.first { $0.id == "rr:chips-small-" }!.kj == 1010)

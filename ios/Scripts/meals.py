@@ -148,6 +148,37 @@ def short(food):
     return name
 
 
+# What the app calls a slot, from its name when that's a plain word, otherwise from what the included part is.
+SLOT_WORDS = {'drink': 'Drink', 'drinks': 'Drink', 'softdrink': 'Drink', 'bottle': 'Drink', 'coffee': 'Coffee', 'shake': 'Shake',
+              'side': 'Side', 'sides': 'Side', 'chips': 'Chips', 'mash': 'Mash', 'gravy': 'Gravy', 'soup': 'Soup',
+              'chicken': 'Chicken', 'burger': 'Burger', 'wrap': 'Wrap', 'taco': 'Taco', 'sandwich': 'Sandwich', 'slider': 'Slider',
+              'roll': 'Roll', 'bowl': 'Bowl', 'nuggets': 'Nuggets', 'wings': 'Wings', 'tender': 'Tender', 'tenders': 'Tenders',
+              'piece': 'Piece', 'sauce': 'Sauce', 'dip': 'Dip', 'cookie': 'Cookie', 'dessert': 'Dessert', 'biscuit': 'Biscuit',
+              'croissanwich': 'Croissanwich', 'mcmuffin': 'McMuffin', 'entree': 'Entrée', 'entre': 'Entrée', 'main': 'Main'}
+CAT_WORDS = {'drink': 'Drink', 'side': 'Side', 'sweet': 'Dessert', 'extra': 'Extra', 'main': 'Main', 'breakfast': 'Main'}
+
+
+def slot_titles(slots):
+    """ "Drink", "Side 1", "Side 2": numbered when a meal has two slots with the same title."""
+    titles = []
+    for slot, _, default, choices in slots:
+        word = SLOT_WORDS.get(slot.split('-')[0])
+        if word is None:
+            cat = next((c.get('cat') for c in [default] + choices if c.get('cat')), None)
+            word = CAT_WORDS.get(cat, 'Choice')
+        titles.append(word)
+    counts = {t: titles.count(t) for t in titles}
+    seen = {}
+    out = []
+    for t in titles:
+        if counts[t] > 1:
+            seen[t] = seen.get(t, 0) + 1
+            out.append(f'{t} {seen[t]}')
+        else:
+            out.append(t)
+    return out
+
+
 def add_meals(foods, defs, log=print):
     """Returns (foods with meals added, ids of chains that got any, the meals added)."""
     by_id = {f['id']: f for f in foods}
@@ -237,16 +268,26 @@ def add_meals(foods, defs, log=print):
                 mods = []
                 if main:
                     mods += [dict(m) for m in main.get('modifiers') or [] if not m.get('key', '').startswith('s:meal-')]
-                for slot, label, default, choices in slots:
+                titles = slot_titles(slots)
+                for (slot, label, default, choices), title in zip(slots, titles):
                     # "Swap to Sprite (regular)", unless another slot offers the same thing (a box's two sides): then say which part goes.
                     offered = {c['id'] for c in choices}
                     shared = any(offered & {c['id'] for c in other} for s2, _, _, other in slots if s2 != slot)
+                    first = True
                     for c in choices:
                         if c['id'] == default['id']:
                             continue
                         d = difference(c, default)
                         swap = f"Swap {label or short(default)} for {short(c)}" if shared else f"Swap to {short(c)}"
-                        mods.append({'key': f"s:meal-{slot}-{slug(c['name'])}", 'id': f'meal-{slot}', 'kind': 's', 'name': swap, **d})
+                        mod = {'key': f"s:meal-{slot}-{slug(c['name'])}", 'id': f'meal-{slot}', 'kind': 's', 'name': swap, **d}
+                        # The app shows each slot as one choice ("Drink: Pepsi Max (regular)"). Only the slot's first swap says
+                        # what the slot is and what comes in the meal, and "to" is only needed when the name isn't "Swap to …".
+                        if first:
+                            mod['slot'], mod['from'] = title, short(default)
+                            first = False
+                        if shared:
+                            mod['to'] = short(c)
+                        mods.append(mod)
                 food = {'id': fid, 'chain': chain, 'name': name,
                         'cat': meal.get('cat') or (main['cat'] if main and main['cat'] in ('main', 'breakfast') else 'main'),
                         'kj': figures['kj'], 'cal': round(figures['kj'] / 4.184), 'p': figures['p'],

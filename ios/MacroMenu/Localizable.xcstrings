@@ -15963,6 +15963,35 @@
         }
       }
     },
+    "Burger" : {
+      "comment" : "A meal's burger, which can be swapped",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hamburguesa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Burger"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बर्गर"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "汉堡"
+          }
+        }
+      }
+    },
     "Burger only · no sides or drink" : {
       "comment" : "Setup quiz: what the serve leaves out",
       "localizations" : {
@@ -17901,6 +17930,70 @@
         }
       }
     },
+    "Chicken" : {
+      "comment" : "A meal's chicken, which can be swapped",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pollo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poulet"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चिकन"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鸡肉"
+          }
+        }
+      }
+    },
+    "Chips" : {
+      "comment" : "A meal's chips or fries, which can be swapped",
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fries"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papas fritas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frites"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़्राइज़"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "薯条"
+          }
+        }
+      }
+    },
     "Cholesterol" : {
       "localizations" : {
         "es" : {
@@ -18155,6 +18248,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 Leanrrr 及其小组件中为宏量营养素选择不同颜色。"
+          }
+        }
+      }
+    },
+    "Choose what comes in the meal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige qué trae la comida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir ce qui vient avec le repas"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चुनें कि मील में क्या आए"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择套餐里的内容"
           }
         }
       }
@@ -18915,6 +19036,34 @@
         }
       }
     },
+    "Comes with the meal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viene con la comida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclus dans le repas"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मील के साथ आता है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "套餐自带"
+          }
+        }
+      }
+    },
     "Community" : {
       "localizations" : {
         "es" : {
@@ -19431,6 +19580,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按原方做。所有替换都打开后，有%lld款热量更低。"
+          }
+        }
+      }
+    },
+    "Cookie" : {
+      "comment" : "A meal's cookie, which can be swapped",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Galleta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biscuit"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुकी"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "曲奇"
           }
         }
       }
@@ -22378,6 +22556,35 @@
         }
       }
     },
+    "Dessert" : {
+      "comment" : "A meal's dessert, which can be swapped",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dessert"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डेज़र्ट"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "甜点"
+          }
+        }
+      }
+    },
     "Desserts" : {
       "localizations" : {
         "es" : {
@@ -22627,6 +22834,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "晚餐还没记录"
+          }
+        }
+      }
+    },
+    "Dip" : {
+      "comment" : "A meal's dip, which can be swapped",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dip"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trempette"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिप"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蘸酱"
           }
         }
       }
@@ -23078,6 +23314,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "拖动可重新排序。轻点眼睛图标可隐藏或恢复版块。"
+          }
+        }
+      }
+    },
+    "Drink" : {
+      "comment" : "A meal's drink, which can be swapped",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bebida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boisson"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ड्रिंक"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "饮料"
           }
         }
       }
@@ -36524,6 +36789,35 @@
         }
       }
     },
+    "Main" : {
+      "comment" : "A meal's main item, which can be swapped",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plato fuerte"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plat"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेन"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主食"
+          }
+        }
+      }
+    },
     "Mains" : {
       "localizations" : {
         "es" : {
@@ -48914,6 +49208,35 @@
         }
       }
     },
+    "Same calories" : {
+      "comment" : "A meal swap with the same calories as what comes in the meal",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mismas calorías"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mêmes calories"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैलोरी उतनी ही"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "热量相同"
+          }
+        }
+      }
+    },
     "Same protein" : {
       "localizations" : {
         "es" : {
@@ -49000,6 +49323,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "饱和脂肪"
+          }
+        }
+      }
+    },
+    "Sauce" : {
+      "comment" : "A meal's sauce, which can be swapped",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salsa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauce"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सॉस"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "酱料"
           }
         }
       }
@@ -50148,6 +50500,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "评分"
+          }
+        }
+      }
+    },
+    "Search" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोजें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索"
           }
         }
       }
@@ -52516,6 +52896,35 @@
         }
       }
     },
+    "Side" : {
+      "comment" : "A meal's side (chips, coleslaw…), which can be swapped",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompañamiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accompagnement"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साइड"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配菜"
+          }
+        }
+      }
+    },
     "Sides" : {
       "localizations" : {
         "es" : {
@@ -54819,6 +55228,34 @@
         }
       }
     },
+    "Swap for" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar por"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échanger pour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इससे बदलें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "替换为"
+          }
+        }
+      }
+    },
     "Swapped to %@" : {
       "localizations" : {
         "es" : {
@@ -55889,6 +56326,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "轻点食物可更改，轻扫可移除。"
+          }
+        }
+      }
+    },
+    "Tap a part to swap it. Each choice shows how much it changes the meal." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca una parte para cambiarla. Cada opción muestra cuánto cambia la comida."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez un élément pour l’échanger. Chaque choix indique ce qu’il change au repas."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी हिस्से को बदलने के लिए टैप करें। हर विकल्प दिखाता है कि मील कितना बदलेगा।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点一项即可替换。每个选项都会显示对这餐的影响。"
           }
         }
       }
@@ -63301,6 +63766,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "里面有什么？比如豆腐、米饭和沙拉"
+          }
+        }
+      }
+    },
+    "What's in your meal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué trae tu comida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans votre repas"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके मील में क्या है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "套餐内容"
           }
         }
       }

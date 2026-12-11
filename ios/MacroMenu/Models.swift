@@ -26,6 +26,11 @@ struct Modifier: Codable, Identifiable, Hashable, Sendable {
     var price: Double?
     /// True when protein, carbs and fat are estimated (McDonald's publishes only each ingredient's energy).
     var est: Bool?
+    /// Meal swaps (see `ComboSlot`): the first swap of each slot names it ("Side 1") and what comes in the meal ("Chips (regular)").
+    var slot: String?
+    var from: String?
+    /// What a meal swap changes to, when its name isn't "Swap to …".
+    var to: String?
     var group: String? {
         guard kind == "r" || kind == "s" else { return nil }
         // Grill'd: one bun and one patty at a time.

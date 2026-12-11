@@ -136,9 +136,19 @@ struct FoodDetailView: View {
                     }
                 }
                 let additions = (food.modifiers ?? []).filter { $0.kind == "f" || $0.kind == "a" }
+                let slots = food.comboSlots
+                let slotted = Set(slots.map(\.id))
+                if !slots.isEmpty {
+                    Section {
+                        ComboSlotRows(slots: slots, changes: $changes)
+                    } header: { Text("What's in your meal") } footer: {
+                        Text("Tap a part to swap it. Each choice shows how much it changes the meal.")
+                    }
+                }
                 Section {
                     ForEach([("f", String(localized: "Extra filling")), ("a", String(localized: "Extras")), ("s", String(localized: "Swaps"))], id: \.0) { kind, label in
-                        let mods = (food.modifiers ?? []).filter { $0.kind == kind }
+                        // A meal's drink and sides have their own rows above.
+                        let mods = (food.modifiers ?? []).filter { $0.kind == kind && !slotted.contains($0.id) }
                         if !mods.isEmpty {
                             DisclosureGroup(label) {
                                 ForEach(mods, id: \.key) { mod in
