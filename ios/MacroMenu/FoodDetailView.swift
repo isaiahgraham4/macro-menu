@@ -15,6 +15,7 @@ struct FoodDetailView: View {
     @State private var sharingImage = false
     @State private var reporting = false
     @State private var confirmingHide = false
+    @State private var logNote: LogNote?
 
     /// `editing` reopens a portion already in a meal or recipe, with its amount and options as they were.
     /// Pass the food from `AppStore.baseFood(for:)`, so a custom order shows its menu item's options.
@@ -221,6 +222,7 @@ struct FoodDetailView: View {
             Button("Hide", role: .destructive) { AppServices.community.block(food); store.notice = String(localized: "You won't see foods from this person."); dismiss() }
             Button("Cancel", role: .cancel) {}
         } message: { Text("You won't see anything they share. Bring them back in Settings → Shared foods.") }
+        .logNoteAlert($logNote, store: store)
         .navigationTitle("Food details").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if editable {
@@ -305,15 +307,28 @@ struct FoodDetailView: View {
     }
     private func addPortion() {
         let value = finished
-        if let pick { pick(value) } else { store.add([value]); dismiss() }
+        let go = { if let pick { pick(value) } else { store.add([value]); dismiss() } }
+        if let note = store.logNote(for: [value], then: go) { logNote = note } else { go() }
     }
     private func logPortion(_ mealTime: MealTime, yesterday: Bool) {
         let value = finished
-        if store.logNow([value], name: value.food.name, mealTime: mealTime, yesterday: yesterday) { dismiss() }
+        let go = { if store.logNow([value], name: value.food.name, mealTime: mealTime, yesterday: yesterday) { dismiss() } }
+        if let note = store.logNote(for: [value], then: go) { logNote = note } else { go() }
     }
     private func saveCustom() {
         var value = adjusted; value.id = UUID().uuidString; value.chain = "mine"
         if store.saveFood(value) { store.notice = String(localized: "Custom order saved") }
+    }
+}
+
+extension View {
+    /// Shows a waiting `LogNote` once: OK logs as asked, Cancel doesn't, and either way it won't be shown again.
+    func logNoteAlert(_ note: Binding<LogNote?>, store: AppStore) -> some View {
+        alert(note.wrappedValue?.title ?? "", isPresented: Binding(get: { note.wrappedValue != nil }, set: { if !$0 { note.wrappedValue = nil } }),
+              presenting: note.wrappedValue) { pending in
+            Button("OK") { store.markLogNoteSeen(pending.chain); pending.proceed() }
+            Button("Cancel", role: .cancel) { store.markLogNoteSeen(pending.chain) }
+        } message: { pending in Text(pending.message) }
     }
 }
 

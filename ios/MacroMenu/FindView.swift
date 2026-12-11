@@ -261,6 +261,7 @@ struct BrowseView: View {
     /// Where the "+" on a row logs to, when nothing else is choosing the food.
     @State private var yesterday = false
     @State private var meal = MealTime.suggested()
+    @State private var logNote: LogNote?
     @State private var rows: [Food] = []
     /// Matches left out by the dietary needs, when none are left.
     @State private var hidden = 0
@@ -295,7 +296,8 @@ struct BrowseView: View {
     /// One serving, without opening the food: handed to whoever is choosing, or logged to today.
     private func quickAdd(_ food: Food) {
         recent = RecentSearches.adding(shown?.search ?? search, to: recent)
-        if let pick { pick(Portion(food: food)) } else { store.logNow([Portion(food: food)], name: food.name, mealTime: meal, yesterday: yesterday) }
+        let go = { if let pick { pick(Portion(food: food)) } else { store.logNow([Portion(food: food)], name: food.name, mealTime: meal, yesterday: yesterday) } }
+        if let note = store.logNote(for: [Portion(food: food)], then: go) { logNote = note } else { go() }
     }
 
     var body: some View {
@@ -408,6 +410,7 @@ struct BrowseView: View {
                 recent = RecentSearches.adding(search, to: recent)
                 if shown == request { if rows.isEmpty { searchPackaged += 1 } } else { submitted = true }
             }
+            .logNoteAlert($logNote, store: store)
             .navigationTitle(pick == nil ? (startSearching ? "Search foods" : "Best choices") : "Choose a food")
             .toolbar { if pick == nil { NavigationLink { SourcesView() } label: { Image(systemName: "info.circle") }.accessibilityLabel("Menu sources") } }
     }

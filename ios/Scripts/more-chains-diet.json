@@ -13701,6 +13701,71 @@
 "chicken"
 ],
 "src": "description"
+},
+"jiro:lion-king-roll": {
+"al": [
+"egg",
+"fish",
+"gluten",
+"milk",
+"peanut",
+"sesame",
+"soy"
+],
+"meat": [
+"seafood"
+],
+"src": "labels"
+},
+"jiro:aburi-salmon-lover-roll": {
+"al": [
+"fish",
+"gluten",
+"sesame",
+"shellfish",
+"soy"
+],
+"meat": [
+"seafood"
+],
+"src": "labels"
+},
+"jiro:tuna-lover-roll": {
+"al": [
+"egg",
+"fish",
+"sesame",
+"shellfish",
+"soy"
+],
+"meat": [
+"seafood"
+],
+"src": "labels"
+},
+"jiro:spider-roll": {
+"al": [
+"sesame",
+"shellfish",
+"soy"
+],
+"meat": [
+"seafood"
+],
+"src": "labels"
+},
+"jiro:dragon-roll": {
+"al": [
+"egg",
+"gluten",
+"sesame",
+"shellfish",
+"soy"
+],
+"meat": [
+"seafood"
+],
+"src": "labels"
 }
 }
 }

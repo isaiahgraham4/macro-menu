@@ -119,6 +119,15 @@ import UniformTypeIdentifiers
         assert(store.useRegion(.australia, menuURL: catalogURL, supermarketURL: shopsURL))
         assert(store.catalog.foods.count == australia.foods.count && !store.supermarket.isEmpty)
         assert(!store.useRegion(.unitedStates, menuURL: root.appending(path: "missing.json")) && store.region == .australia)
+        // Sushi Jiro's note shows before the first of its rolls is logged, once; other chains have none.
+        let noteDefaults = UserDefaults(suiteName: "lognote.checks")!; noteDefaults.removePersistentDomain(forName: "lognote.checks")
+        let roll = Portion(food: store.catalog.foods.first { $0.id == "jiro:dragon-roll" }!), bigMac = Portion(food: store.catalog.foods.first { $0.chain == "mcd" }!)
+        assert(store.logNote(for: [bigMac], defaults: noteDefaults) {} == nil)
+        let note = store.logNote(for: [bigMac, roll], defaults: noteDefaults) {}
+        assert(note?.chain == "jiro" && note?.title == "Sushi Jiro" && note?.message.contains("middle of each range") == true)
+        store.markLogNoteSeen("jiro", defaults: noteDefaults)
+        assert(store.logNote(for: [roll], defaults: noteDefaults) {} == nil)
+        noteDefaults.removePersistentDomain(forName: "lognote.checks")
         UserDefaults.standard.removeObject(forKey: MenuRegion.key)
         try? FileManager.default.removeItem(at: root)
     }
@@ -307,7 +316,11 @@ import UniformTypeIdentifiers
         defer { try? FileManager.default.removeItem(at: root) }
         let catalogURL = URL(fileURLWithPath: CommandLine.arguments[1])
         let catalog = try JSONDecoder().decode(MenuCatalog.self,from: Data(contentsOf: catalogURL))
-        assert(catalog.foods.count == 4327)
+        assert(catalog.foods.count == 4332)
+        // Sushi Jiro publishes calories per 100 g and a range for each macro; the app uses the middle of each range.
+        let lionKing = catalog.foods.first { $0.id == "jiro:lion-king-roll" }!
+        assert(lionKing.cal == 180 && lionKing.p == 5 && lionKing.c == 22.5 && lionKing.f == 5 && lionKing.servingWeight?.0 == 100)
+        assert(catalog.foods.filter { $0.chain == "jiro" }.count == 5 && catalog.chains.first { $0.id == "jiro" }?.logNote != nil)
         // Single pieces (single-pieces.py): one wing is the 3-pack divided by 3; KFC's own single piece isn't doubled up.
         let oneWing = catalog.foods.first { $0.id == "kfc:1-wicked-wing" }!, threeWings = catalog.foods.first { $0.id == "kfc:3-wicked-wings" }!
         assert(oneWing.kj == (threeWings.kj / 3).rounded() && oneWing.p == 7.5 && oneWing.serve == "1 piece · 41 g · 3 Wicked Wings ÷ 3")

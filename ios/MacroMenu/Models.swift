@@ -8,6 +8,9 @@ struct Chain: Codable, Identifiable, Sendable {
     var psrc: String?
     /// How the nutrition figures were collected, e.g. "Official nutrition guide".
     var how: String?
+    /// Something to know about this chain's figures, shown once on this device before the first of its items is logged
+    /// (Sushi Jiro: its macros are the middle of the ranges it publishes). See `LogNote`.
+    var logNote: String?
 }
 
 struct Modifier: Codable, Identifiable, Hashable, Sendable {
@@ -459,4 +462,31 @@ enum DeviceName {
         }
         return model.hasPrefix("iPad") ? "iPad" : "iPhone"
     }()
+}
+
+/// A chain's `logNote`, waiting to be read before something from that chain is logged or added. OK carries on.
+struct LogNote: Identifiable {
+    let chain: String
+    let title: String
+    let message: String
+    let proceed: () -> Void
+    var id: String { chain }
+}
+
+extension AppStore {
+    static let logNotesSeenKey = "leanr.logNotes.seen"
+    /// The note to show first when these are about to be logged: one of their chains has a `logNote` this device hasn't shown yet.
+    /// Nil means go ahead. `proceed` is what OK does.
+    func logNote(for items: [Portion], defaults: UserDefaults = .standard, then proceed: @escaping () -> Void) -> LogNote? {
+        let seen = Set(defaults.stringArray(forKey: Self.logNotesSeenKey) ?? [])
+        for id in items.map(\.food.chain) where !seen.contains(id) {
+            guard let chain = chain(id), let note = chain.logNote, !note.isEmpty else { continue }
+            return LogNote(chain: id, title: chain.name, message: note, proceed: proceed)
+        }
+        return nil
+    }
+    func markLogNoteSeen(_ chain: String, defaults: UserDefaults = .standard) {
+        var seen = defaults.stringArray(forKey: Self.logNotesSeenKey) ?? []
+        if !seen.contains(chain) { seen.append(chain); defaults.set(seen, forKey: Self.logNotesSeenKey) }
+    }
 }

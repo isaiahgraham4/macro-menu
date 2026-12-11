@@ -28,6 +28,7 @@ const CHAINS = [
   {id:'rolld', how:"Official nutritional information", name:"Roll'd", url:'https://rolld.com.au/pages/nutritional-dietary-allergen-information', src:"Roll'd Nitty Gritty nutritional information (16 Sep 2026). Some bún, phở and cơm rows print more energy than their macros add up to; those figures are kept as published. Rows more than about a third out are left out"},
   {id:'thisbowl', how:"Official nutritional overview", name:"THISBOWL", url:'https://thisbowl.com/en-au/pages/nutritional-and-allergen-guides', src:"THISBOWL nutritional overview (as of 2 Dec 2026, read 4 Dec 2026), formerly Fishbowl. That overview prints no sugars, so sugars stay only on rows whose figures it left unchanged. Bowls are on brown rice and cabbage unless noted. Figures printed as less than 1 g are left blank, or counted as 0 for protein, carbs and fat"},
   {id:'greenstreat', how:"Official website menu nutrition", name:"Greenstreat", url:'https://www.greenstreat.com.au/menu', src:"greenstreat.com.au menu nutrition and allergens (checked 24 Nov 2026). Meals are without dressing; dressings are add-ons per 30 g standard serve, which Greenstreat halves for light and doubles for heavy. Each meal's panel is the sum of its parts, so taking a part off, swapping the protein or rice, a burrito with no tortilla, and the meal's own dressing light or heavy come from the parts' own panels; Muscle Plate's parts add up to more than its panel, so it has no options. Kids' meals, meal packs and platters have no figures and are left out, and so are two parts listed twice with different figures (corn; shallots, peanuts & sesame seeds)"},
+  {id:'jiro', how:"Official website nutrition article", name:"Sushi Jiro", url:'https://sushijiro.com.au/sushi-roll-nutrition/', src:"Sushi Jiro's Sushi Roll Nutrition article (22 Sep 2025, read 11 Dec 2026), the only figures on its website. It gives calories per 100 g of five rolls, and a range for carbs, protein and fat; Leanrrr uses the middle of each range. Those midpoints don't always add up to the published calories (the Tuna Lover Roll's come to about 216 Cal against 162). The article's text calls the Tuna Lover Roll a Tuna Delight Roll", logNote:"Sushi Jiro publishes exact calories, but only a range for protein, carbs and fat. Leanrrr uses the middle of each range, so treat the macros as close rather than exact. Figures are per 100 g of roll."},
 ];
 // [name, category, kJ, protein g, carbs g, fat g, serve, {sat, sugar, fibre, sodium}?, price AUD?, 1 = 'from' price?] — null/missing = not published
 const MENU = {
@@ -3538,6 +3539,13 @@ const MENU = {
     ["Caesars Ranch Dressing", "extra", 386, 1, 3, 8, "30 g, standard serve", {"sat": 1, "sugar": 3, "fibre": 0, "sodium": 156}],
     ["Burger Dressing", "extra", 619, 1, 7, 13, "30 g, standard serve", {"sat": 1, "sugar": 7, "fibre": 0, "sodium": 300}],
     ["Spicy Peanut Dressing", "extra", 318, 2, 4, 6, "30 g, standard serve", {"sat": 3, "sugar": 4, "fibre": 0, "sodium": 125}]
+  ],
+  jiro:[
+    ["Lion King Roll", "main", 753, 5, 22.5, 5, "100 g"],
+    ["Aburi Salmon Lover Roll", "main", 695, 7, 27.5, 4.5, "100 g"],
+    ["Tuna Lover Roll", "main", 678, 7.5, 27.5, 8.5, "100 g"],
+    ["Spider Roll", "main", 690, 9, 17.5, 6, "100 g"],
+    ["Dragon Roll", "main", 674, 6, 17.5, 8.5, "100 g"]
   ],
 };
 const BUILTIN = [];
