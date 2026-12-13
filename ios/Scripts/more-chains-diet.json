@@ -13766,6 +13766,535 @@
 "seafood"
 ],
 "src": "labels"
+},
+"yochi:almonds": {
+"al": [
+"treenut"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:beechworth-honey": {
+"al": [],
+"src": "labels"
+},
+"yochi:blueberry-compote": {
+"al": [],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:biscoff-spread": {
+"al": [
+"soy"
+],
+"unk": [
+"gluten"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:boysenberry-bc-apple-compote": {
+"al": [],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:butterscotch-sauce": {
+"al": [
+"milk"
+],
+"src": "labels"
+},
+"yochi:buenazzo-warm-": {
+"al": [
+"milk",
+"treenut"
+],
+"src": "labels"
+},
+"yochi:choc-chip-cookie-dough": {
+"al": [
+"soy",
+"wheat"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:choc-chip-yo-chi-bears": {
+"al": [
+"egg",
+"milk",
+"soy"
+],
+"src": "labels"
+},
+"yochi:choc-chunk-cookie-cake": {
+"al": [
+"egg",
+"milk",
+"soy",
+"wheat"
+],
+"src": "labels"
+},
+"yochi:choc-dipped-yo-chi-bears": {
+"al": [
+"egg",
+"milk",
+"soy"
+],
+"unk": [
+"gluten"
+],
+"src": "labels"
+},
+"yochi:chocolate-fudge-brownie": {
+"al": [
+"egg",
+"milk",
+"soy",
+"wheat"
+],
+"src": "labels"
+},
+"yochi:chocolate-soil": {
+"al": [
+"milk",
+"soy"
+],
+"unk": [
+"gluten"
+],
+"src": "labels"
+},
+"yochi:chocolate-wafer-roll": {
+"al": [
+"soy",
+"wheat"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:cornflake-crunch": {
+"al": [
+"egg",
+"milk",
+"treenut",
+"wheat"
+],
+"src": "labels"
+},
+"yochi:crispy-oat-granola": {
+"al": [
+"treenut"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:crumble": {
+"al": [
+"milk",
+"wheat"
+],
+"src": "labels"
+},
+"yochi:dark-choc-covered-pretzels": {
+"al": [
+"milk",
+"soy",
+"wheat"
+],
+"src": "labels"
+},
+"yochi:dark-choc-ready-set-yo": {
+"al": [
+"soy"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:edible-spoons": {
+"al": [
+"milk"
+],
+"unk": [
+"gluten"
+],
+"src": "labels"
+},
+"yochi:freckles": {
+"al": [
+"milk",
+"soy"
+],
+"src": "labels"
+},
+"yochi:halva": {
+"al": [
+"sesame"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:honey-roasted-cashews": {
+"al": [
+"treenut"
+],
+"src": "labels"
+},
+"yochi:house-made-granola": {
+"al": [
+"treenut"
+],
+"unk": [
+"gluten"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:kataifi-pastry": {
+"al": [
+"milk"
+],
+"unk": [
+"gluten"
+],
+"src": "labels"
+},
+"yochi:maltesers": {
+"al": [
+"milk",
+"soy",
+"wheat"
+],
+"src": "labels"
+},
+"yochi:milk-chocolate-sauce": {
+"al": [
+"milk"
+],
+"unk": [
+"gluten"
+],
+"src": "labels"
+},
+"yochi:milk-balls": {
+"al": [
+"egg",
+"milk",
+"soy",
+"wheat"
+],
+"src": "labels"
+},
+"yochi:milk-chocolate-drops": {
+"al": [
+"milk",
+"soy"
+],
+"src": "labels"
+},
+"yochi:mini-mochi": {
+"al": [],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:mini-m-m-s": {
+"al": [
+"milk",
+"soy",
+"wheat"
+],
+"src": "labels"
+},
+"yochi:nutella-warm-": {
+"al": [
+"milk",
+"soy",
+"treenut"
+],
+"src": "labels"
+},
+"yochi:oreos": {
+"al": [
+"soy",
+"wheat"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:oreo-crumb-with-creme": {
+"al": [
+"soy",
+"wheat"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:passionfruit-lemon-curd": {
+"al": [
+"egg",
+"milk"
+],
+"src": "labels"
+},
+"yochi:peanut-butter": {
+"al": [
+"peanut"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:pistachio-papi": {
+"al": [
+"milk",
+"soy",
+"treenut"
+],
+"src": "labels"
+},
+"yochi:popping-pearls": {
+"al": [],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:rainbow-sprinkles": {
+"al": [
+"soy",
+"wheat"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:raspberry-coulis": {
+"al": [],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:sour-straps": {
+"al": [
+"wheat"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:rainbow-granola-sprinkles": {
+"al": [],
+"unk": [
+"gluten"
+],
+"src": "labels"
+},
+"yochi:waffle-bites": {
+"al": [
+"egg",
+"soy",
+"wheat"
+],
+"src": "labels"
+},
+"yochi:white-choc-ready-set-yo": {
+"al": [
+"milk",
+"soy"
+],
+"unk": [
+"gluten"
+],
+"src": "labels"
+},
+"yochi:zebra-coconut": {
+"al": [
+"soy"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:edible-waffle-cones": {
+"al": [
+"soy",
+"wheat"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:acai-frozen-yogurt": {
+"al": [],
+"unk": [
+"sesame"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:banana-cinnamon-frozen-yogurt": {
+"al": [],
+"unk": [
+"sesame"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:choccy-frozen-yogurt": {
+"al": [],
+"unk": [
+"sesame"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:coconut-frozen-yogurt": {
+"al": [],
+"unk": [
+"sesame"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:coconut-raspberry-frozen-yogurt": {
+"al": [],
+"unk": [
+"sesame"
+],
+"meat": [],
+"vg": "vegan",
+"src": "labels"
+},
+"yochi:cookies-cream-frozen-yogurt": {
+"al": [
+"milk",
+"wheat"
+],
+"unk": [
+"sesame"
+],
+"src": "labels"
+},
+"yochi:mango-frozen-yogurt": {
+"al": [
+"milk"
+],
+"unk": [
+"sesame"
+],
+"src": "labels"
+},
+"yochi:matcha-frozen-yogurt": {
+"al": [
+"milk"
+],
+"unk": [
+"sesame"
+],
+"src": "labels"
+},
+"yochi:salted-butterscotch-frozen-yogurt": {
+"al": [
+"milk"
+],
+"unk": [
+"sesame"
+],
+"src": "labels"
+},
+"yochi:signature-tart-frozen-yogurt": {
+"al": [
+"milk"
+],
+"unk": [
+"sesame"
+],
+"src": "labels"
+},
+"yochi:strawberry-cream-frozen-yogurt": {
+"al": [
+"milk"
+],
+"unk": [
+"sesame"
+],
+"src": "labels"
+},
+"yochi:vanilla-frozen-yogurt": {
+"al": [
+"milk"
+],
+"unk": [
+"sesame"
+],
+"src": "labels"
+},
+"yochi:greek-style-chocolate-yogurt-take-home-tub-": {
+"al": [
+"milk"
+],
+"unk": [
+"gluten",
+"sesame"
+],
+"src": "labels"
+},
+"yochi:greek-style-mango-yogurt-take-home-tub-": {
+"al": [
+"milk"
+],
+"unk": [
+"gluten",
+"sesame"
+],
+"src": "labels"
+},
+"yochi:greek-style-mixed-berry-yogurt-take-home-tub-": {
+"al": [
+"milk"
+],
+"unk": [
+"gluten",
+"sesame"
+],
+"src": "labels"
+},
+"yochi:greek-style-natural-yogurt-take-home-tub-": {
+"al": [
+"milk"
+],
+"unk": [
+"gluten",
+"sesame"
+],
+"src": "labels"
+},
+"yochi:greek-style-salted-caramel-yogurt-take-home-tub-": {
+"al": [
+"milk"
+],
+"unk": [
+"gluten",
+"sesame"
+],
+"src": "labels"
 }
 }
 }

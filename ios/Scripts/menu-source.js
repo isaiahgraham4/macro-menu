@@ -29,6 +29,7 @@ const CHAINS = [
   {id:'thisbowl', how:"Official nutritional overview", name:"THISBOWL", url:'https://thisbowl.com/en-au/pages/nutritional-and-allergen-guides', src:"THISBOWL nutritional overview (as of 2 Dec 2026, read 4 Dec 2026), formerly Fishbowl. That overview prints no sugars, so sugars stay only on rows whose figures it left unchanged. Bowls are on brown rice and cabbage unless noted. Figures printed as less than 1 g are left blank, or counted as 0 for protein, carbs and fat"},
   {id:'greenstreat', how:"Official website menu nutrition", name:"Greenstreat", url:'https://www.greenstreat.com.au/menu', src:"greenstreat.com.au menu nutrition and allergens (checked 24 Nov 2026). Meals are without dressing; dressings are add-ons per 30 g standard serve, which Greenstreat halves for light and doubles for heavy. Each meal's panel is the sum of its parts, so taking a part off, swapping the protein or rice, a burrito with no tortilla, and the meal's own dressing light or heavy come from the parts' own panels; Muscle Plate's parts add up to more than its panel, so it has no options. Kids' meals, meal packs and platters have no figures and are left out, and so are two parts listed twice with different figures (corn; shallots, peanuts & sesame seeds)"},
   {id:'jiro', how:"Official website nutrition article", name:"Sushi Jiro", url:'https://sushijiro.com.au/sushi-roll-nutrition/', src:"Sushi Jiro's Sushi Roll Nutrition article (22 Sep 2025, read 11 Dec 2026), the only figures on its website. It gives calories per 100 g of five rolls, and a range for carbs, protein and fat; Leanrrr uses the middle of each range. Those midpoints don't always add up to the published calories (the Tuna Lover Roll's come to about 216 Cal against 162). The article's text calls the Tuna Lover Roll a Tuna Delight Roll", logNote:"Sushi Jiro publishes exact calories, but only a range for protein, carbs and fat. Leanrrr uses the middle of each range, so treat the macros as close rather than exact. Figures are per 100 g of roll."},
+  {id:'yochi', how:"Official nutritional information", name:"Yo-Chi", url:'https://yochi.com.au/nutritional-and-allergen-information/', src:"Yo-Chi's nutritional information and allergen guide (both Nov 2026, read 13 Dec 2026). Soft serve and take-home tubs are per 100 g, because Yo-Chi is self-serve and sold by weight; the tubs' size isn't given. Yo-Chi's sheet prints a 50 g serve, and its Strawberry Cream serve column doesn't match its own per-100 g figures, which are the ones used. Toppings are per Yo-Chi's own serve. Figures printed as less than 1 are worked out from the per-100 g column where it gives one, otherwise counted as 0 for protein, carbs and fat. Fresh Figs is left out: its energy doesn't fit its macros. Yo-Chi says any item may come into contact with wheat, gluten, eggs, soy, sesame, tree nuts, peanuts and milk", logNote:"Yo-Chi is self-serve and sold by weight. Its yogurts are per 100 g, so set the weight to what your yogurt weighed. Log each topping as its own item: they're per Yo-Chi's standard serve, so they don't change with the yogurt's weight."},
 ];
 // [name, category, kJ, protein g, carbs g, fat g, serve, {sat, sugar, fibre, sodium}?, price AUD?, 1 = 'from' price?] — null/missing = not published
 const MENU = {
@@ -3547,6 +3548,84 @@ const MENU = {
     ["Spider Roll", "main", 690, 9, 17.5, 6, "100 g"],
     ["Dragon Roll", "main", 674, 6, 17.5, 8.5, "100 g"]
   ],
+  yochi:[
+    ["Almonds", "extra", 954, 7.9, 2.2, 20.2, "40 g, Yo-Chi's serve", {"sat": 1.5, "sugar": 2.1, "sodium": 0}],
+    ["Bananas", "extra", 96, 0.3, 5.8, 0.1, "25 g, Yo-Chi's serve", {"sat": 0, "sugar": 3, "sodium": 0}],
+    ["Beechworth Honey", "extra", 700, 0, 41.1, 0, "50 g, Yo-Chi's serve", {"sugar": 41.1, "sodium": 7}],
+    ["Blueberry Compote", "extra", 299, 0, 16.2, 0, "85 g, Yo-Chi's serve", {"sugar": 16}],
+    ["Biscoff Spread", "extra", 1222, 1.5, 28.5, 19.1, "50 g, Yo-Chi's serve", {"sat": 3.8, "sugar": 18.4, "sodium": 105}],
+    ["Fresh Blackberries", "extra", 74, 0.5, 3.4, 0.2, "35 g, Yo-Chi's serve", {"sat": 0, "sugar": 1.7}],
+    ["Fresh Blueberries", "extra", 50, 0.2, 4.4, 0.1, "30 g, Yo-Chi's serve", {"sat": 0, "sugar": 3}],
+    ["Boysenberry, BC & Apple Compote", "extra", 164, 0.3, 9, 0.2, "50 g, Yo-Chi's serve", {"sat": 0, "sugar": 7.4, "sodium": 3}],
+    ["Butterscotch Sauce", "extra", 858, 0.8, 40.4, 4.2, "65 g, Yo-Chi's serve", {"sat": 2.9, "sugar": 38.4, "sodium": 289.3}],
+    ["Buenazzo (Warm)", "extra", 1185, 2.3, 29.6, 17.3, "50 g, Yo-Chi's serve", {"sat": 4.1, "sugar": 29.3, "sodium": 51}],
+    ["Choc Chip Cookie Dough", "extra", 1246, 3.3, 40.9, 13.4, "75 g, Yo-Chi's serve", {"sat": 7.5, "sugar": 25.3, "sodium": 191.3}],
+    ["Choc Chip Yo-Chi Bears", "extra", 303, 0.5, 11.2, 2.7, "15 g, Yo-Chi's serve", {"sat": 1.1, "sugar": 4.9, "sodium": 51}],
+    ["Choc Chunk Cookie Cake", "extra", 980, 2.7, 27.5, 12.5, "50 g, Yo-Chi's serve", {"sat": 7.9, "sugar": 16, "sodium": 116}],
+    ["Choc Dipped Yo-Chi Bears", "extra", 267, 0.7, 8.8, 2.6, "15 g, Yo-Chi's serve", {"sat": 0.9, "sugar": 3.3, "sodium": 46.8}],
+    ["Chocolate Fudge Brownie", "extra", 935, 2.4, 25.4, 12.4, "50 g, Yo-Chi's serve", {"sat": 7.8, "sugar": 19.1, "sodium": 71}],
+    ["Chocolate Soil", "extra", 995, 2.6, 31.6, 10.9, "50 g, Yo-Chi's serve", {"sat": 6.5, "sugar": 26.8, "sodium": 30}],
+    ["Chocolate Wafer Roll", "extra", 392, 1.1, 14.6, 3.3, "20 g, Yo-Chi's serve", {"sat": 3.1, "sugar": 9.5, "sodium": 13.8}],
+    ["Cornflake Crunch", "extra", 330, 1.7, 12.9, 2.1, "20 g, Yo-Chi's serve", {"sat": 0.1, "sugar": 6, "sodium": 58.4}],
+    ["Crispy Oat Granola", "extra", 600, 3.3, 4.5, 11.5, "25 g, Yo-Chi's serve", {"sat": 5.8, "sugar": 2.3, "sodium": 47.5}],
+    ["Crumble", "extra", 600, 1.7, 16.7, 7.6, "30 g, Yo-Chi's serve", {"sat": 4.7, "sugar": 7.3, "sodium": 1.5}],
+    ["Dark Choc Covered Pretzels", "extra", 651, 3, 24.9, 5.1, "35 g, Yo-Chi's serve", {"sat": 3.6, "sugar": 7.5, "sodium": 286}],
+    ["Dark Choc Ready Set Yo", "extra", 1827, 2, 24.4, 37.1, "65 g, Yo-Chi's serve", {"sat": 29.6, "sugar": 20.3, "sodium": 21.5}],
+    ["Dragonfruit", "extra", 83, 0.1, 5.3, 0, "35 g, Yo-Chi's serve", {"sat": 0, "sugar": 3.2, "sodium": 1.1}],
+    ["Edible Spoons", "extra", 139, 0.2, 7.4, 0, "8.5 g, Yo-Chi's serve", {"sugar": 2.8, "sodium": 11.9}],
+    ["Freckles", "extra", 1005, 2.4, 36.2, 9.4, "50 g, Yo-Chi's serve", {"sat": 8.1, "sugar": 33.9, "sodium": 52.5}],
+    ["Halva", "extra", 690, 4.4, 14.4, 10.6, "30 g, Yo-Chi's serve", {"sat": 2.5, "sugar": 9, "sodium": 1.9}],
+    ["Honey Roasted Cashews", "extra", 749, 4.6, 17.3, 11.1, "35 g, Yo-Chi's serve", {"sat": 2, "sugar": 10.9, "sodium": 3.5}],
+    ["House Made Granola", "extra", 465, 2.1, 11.1, 6, "25 g, Yo-Chi's serve", {"sat": 1.7, "sugar": 7.1, "sodium": 14.8}],
+    ["Kataifi Pastry", "extra", 232, 0, 12.4, 0, "15 g, Yo-Chi's serve", {"sugar": 0, "sodium": 0}],
+    ["Kiwi", "extra", 89, 0.4, 5.1, 0.2, "35 g, Yo-Chi's serve", {"sat": 0, "sugar": 3.1, "sodium": 1.1}],
+    ["Fresh Kiwi Berries", "extra", 81, 0.4, 4.2, 0.3, "35 g, Yo-Chi's serve", {"sugar": 3, "sodium": 1.1}],
+    ["Lychee", "extra", 101, 0.4, 5.8, 0, "30 g, Yo-Chi's serve", {"sat": 0, "sugar": 5.4, "sodium": 1.8}],
+    ["Maltesers", "extra", 612, 1.8, 20, 6.8, "30 g, Yo-Chi's serve", {"sat": 4.3, "sugar": 16.5, "sodium": 27.9}],
+    ["Fresh Mango", "extra", 88, 0.3, 5.3, 0.1, "35 g, Yo-Chi's serve", {"sat": 0, "sugar": 4.8}],
+    ["Milk Chocolate Sauce", "extra", 592, 1.1, 24.6, 4.9, "50 g, Yo-Chi's serve", {"sat": 4.3, "sugar": 22.1, "sodium": 69}],
+    ["Milk Balls", "extra", 477, 0.8, 26.2, 0.5, "30 g, Yo-Chi's serve", {"sat": 0.2, "sugar": 7.6, "sodium": 18}],
+    ["Milk Chocolate Drops", "extra", 1105, 1.4, 32.3, 14.2, "50 g, Yo-Chi's serve", {"sat": 8.7, "sugar": 31.7, "sodium": 42.5}],
+    ["Mini Mochi", "extra", 882, 2.3, 48.2, 0.5, "60 g, Yo-Chi's serve", {"sat": 0.1, "sugar": 16.7, "sodium": 381}],
+    ["Mini M&M's", "extra", 1305, 2.6, 46.8, 13, "65 g, Yo-Chi's serve", {"sat": 7.8, "sugar": 39, "sodium": 52}],
+    ["Nutella (Warm)", "extra", 1126, 3.2, 28.8, 15.5, "50 g, Yo-Chi's serve", {"sat": 5.3, "sugar": 28.2, "sodium": 53.5}],
+    ["Oreos", "extra", 615, 1.4, 21.1, 6.1, "30 g, Yo-Chi's serve", {"sat": 3, "sugar": 11.4, "sodium": 154.8}],
+    ["Oreo Crumb with Creme", "extra", 410, 0.9, 14, 4.1, "20 g, Yo-Chi's serve", {"sat": 2, "sugar": 7.6, "sodium": 103.2}],
+    ["Passionfruit & Lemon Curd", "extra", 515, 0.3, 24.3, 2.3, "50 g, Yo-Chi's serve", {"sat": 1.4, "sugar": 21.2, "sodium": 72}],
+    ["Peanut Butter", "extra", 411, 4, 2.3, 8.2, "15 g, Yo-Chi's serve", {"sat": 1.1, "sugar": 0.4, "sodium": 65}],
+    ["Pineapple", "extra", 84, 0.2, 5.2, 0, "40 g, Yo-Chi's serve", {"sat": 0, "sugar": 4, "sodium": 0.4}],
+    ["Pistachio Papi", "extra", 1075, 5.5, 28.2, 14.3, "50 g, Yo-Chi's serve", {"sat": 6, "sugar": 14.6, "sodium": 160}],
+    ["Popping Pearls", "extra", 266, 0, 14.7, 0, "70 g, Yo-Chi's serve", {"sat": 0, "sugar": 13.3, "sodium": 11.9}],
+    ["Rainbow Sprinkles", "extra", 920, 0, 43.6, 4.9, "50 g, Yo-Chi's serve", {"sat": 4.6, "sugar": 39.3, "sodium": 6}],
+    ["Fresh Raspberries", "extra", 74, 0.4, 4.2, 0.2, "35 g, Yo-Chi's serve", {"sat": 0, "sugar": 1.5}],
+    ["Raspberry Coulis", "extra", 307, 0.6, 14.5, 0.1, "70 g, Yo-Chi's serve", {"sat": 0.1, "sugar": 14.4, "sodium": 1.4}],
+    ["Rockmelon", "extra", 49, 0.3, 2.9, 0, "35 g, Yo-Chi's serve", {"sat": 0, "sugar": 2.8, "sodium": 5.6}],
+    ["Strawberries", "extra", 48, 0.2, 2.7, 0.1, "35 g, Yo-Chi's serve", {"sat": 0, "sugar": 1.7, "sodium": 0.4}],
+    ["Sour Straps", "extra", 529, 0.1, 30.7, 0.1, "35 g, Yo-Chi's serve", {"sat": 0.1, "sugar": 22.1, "sodium": 32.7}],
+    ["Rainbow Granola Sprinkles", "extra", 270, 1.8, 5.9, 3.7, "15 g, Yo-Chi's serve", {"sat": 0.6, "sugar": 1.4, "sodium": 14}],
+    ["Waffle Bites", "extra", 1480, 5, 42.8, 18.2, "80 g, Yo-Chi's serve", {"sat": 9.3, "sugar": 19.3, "sodium": 368.8}],
+    ["White Choc Ready Set Yo", "extra", 1853, 2.8, 21.3, 38.9, "65 g, Yo-Chi's serve", {"sat": 31, "sugar": 21.3, "sodium": 30.6}],
+    ["Watermelon & Fresh Mint", "extra", 45, 0, 2.6, 0, "35 g, Yo-Chi's serve", {"sat": 0, "sugar": 2.1, "sodium": 0.6}],
+    ["Zebra Coconut", "extra", 660, 1.8, 7.1, 13.6, "25 g, Yo-Chi's serve", {"sat": 11.9, "sugar": 5.8, "sodium": 7.5}],
+    ["Edible Waffle Cones", "extra", 344, 1.3, 16.6, 0.9, "20 g, Yo-Chi's serve", {"sat": 0.5, "sugar": 5.1, "sodium": 28.2}],
+    ["Acai Frozen Yogurt", "sweet", 547, 0.4, 25.9, 2.7, "100 g · self-serve, sold by weight", {"sat": 0.9, "sugar": 9.5, "sodium": 5}],
+    ["Banana + Cinnamon Frozen Yogurt", "sweet", 623, 0, 23.5, 5.4, "100 g · self-serve, sold by weight", {"sat": 5.1, "sugar": 22.5, "sodium": 12}],
+    ["Choccy Frozen Yogurt", "sweet", 676, 2, 25.2, 4.8, "100 g · self-serve, sold by weight", {"sat": 4.3, "sugar": 24.1, "sodium": 9}],
+    ["Coconut Frozen Yogurt", "sweet", 692, 0.7, 24.6, 6.4, "100 g · self-serve, sold by weight", {"sat": 6.2, "sugar": 23.7, "sodium": 13}],
+    ["Coconut Raspberry Frozen Yogurt", "sweet", 657, 0, 24.2, 6.3, "100 g · self-serve, sold by weight", {"sat": 6.8, "sugar": 22.5, "sodium": 14}],
+    ["Cookies & Cream Frozen Yogurt", "sweet", 548, 4, 23, 2.3, "100 g · self-serve, sold by weight", {"sat": 1.1, "sugar": 21.6, "sodium": 69}],
+    ["Mango Frozen Yogurt", "sweet", 535, 2.8, 24.5, 1.8, "100 g · self-serve, sold by weight", {"sat": 1.3, "sugar": 24.3, "sodium": 43}],
+    ["Matcha Frozen Yogurt", "sweet", 536, 4, 23.5, 2.1, "100 g · self-serve, sold by weight", {"sat": 1, "sugar": 22.5, "sodium": 56}],
+    ["Salted Butterscotch Frozen Yogurt", "sweet", 546, 3.7, 23.7, 2.1, "100 g · self-serve, sold by weight", {"sat": 1, "sugar": 21.9, "sodium": 361}],
+    ["Signature Tart Frozen Yogurt", "sweet", 520, 3.7, 21.9, 1.8, "100 g · self-serve, sold by weight", {"sat": 0.8, "sugar": 20.9, "sodium": 54}],
+    ["Strawberry Cream Frozen Yogurt", "sweet", 457, 3.1, 19.5, 1.9, "100 g · self-serve, sold by weight", {"sat": 1.4, "sugar": 19.3, "sodium": 42}],
+    ["Vanilla Frozen Yogurt", "sweet", 513, 3.9, 21.8, 2, "100 g · self-serve, sold by weight", {"sat": 0.9, "sugar": 21.4, "sodium": 57}],
+    ["Greek Style Chocolate Yogurt (take-home tub)", "sweet", 717, 5.4, 24.3, 5.6, "100 g · Yo-Chi doesn't give the tub size", {"sat": 3.7, "sugar": 18.4, "sodium": 49}],
+    ["Greek Style Mango Yogurt (take-home tub)", "sweet", 690, 4.3, 25.6, 4.8, "100 g · Yo-Chi doesn't give the tub size", {"sat": 3.1, "sugar": 21.9, "sodium": 115}],
+    ["Greek Style Mixed Berry Yogurt (take-home tub)", "sweet", 677, 4.8, 23.1, 5.4, "100 g · Yo-Chi doesn't give the tub size", {"sat": 3.6, "sugar": 18.7, "sodium": 51}],
+    ["Greek Style Natural Yogurt (take-home tub)", "sweet", 687, 4.8, 23.5, 5.5, "100 g · Yo-Chi doesn't give the tub size", {"sat": 3.6, "sugar": 18.5, "sodium": 51}],
+    ["Greek Style Salted Caramel Yogurt (take-home tub)", "sweet", 679, 4.8, 23, 5.5, "100 g · Yo-Chi doesn't give the tub size", {"sat": 3.6, "sugar": 18.4, "sodium": 361}]
+  ],
 };
 const BUILTIN = [];
 for (const [chain, list] of Object.entries(MENU)) for (const [name,cat,kj,p,c,f,serve,nut,price,pf] of list)
@@ -3601,6 +3680,8 @@ function extraFits(m, x){
   if (x.chain === 'rolld') return x.name.startsWith('Pho Sauce:') ? /Phở|BBH/.test(m.name) : m.cat === 'main' || m.cat === 'side';
   if (x.chain === 'soul') return /Salad/.test(m.name);
   if (x.chain === 'greenstreat') return m.cat === 'main';
+  // Yo-Chi's yogurts are by weight and the app scales an add-on with them, so toppings are logged as their own items.
+  if (x.chain === 'yochi') return false;
   if (['betty', 'fiveguys', 'crust', 'thisbowl'].includes(x.chain)) return m.cat === 'main' || m.cat === 'side';
   if (x.chain === 'grilld') return /Chips|Tenders|Bites|Onion Rings|Pocket Rocket/.test(m.name);
   if (x.chain === 'nandos') return /Chips|Tenders|Drums/.test(m.name);

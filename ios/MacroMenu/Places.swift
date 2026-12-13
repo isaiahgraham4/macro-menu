@@ -55,6 +55,7 @@ struct ChainPlace: Sendable {
         "thisbowl": ChainPlace(query: "THISBOWL", match: ["thisbowl", "this bowl", "fishbowl"], appName: "THISBOWL", appStoreID: 6465208456, appLink: nil),
         "greenstreat": ChainPlace(query: "Greenstreat", match: ["greenstreat", "green streat"], appName: "Greenstreat", appStoreID: 6739724043, appLink: URL(string: "https://www.greenstreat.com.au/menu")),
         "jiro": ChainPlace(query: "Sushi Jiro", match: ["sushi jiro"], appName: "Sushi Jiro", appStoreID: 1529408456, appLink: nil),
+        "yochi": ChainPlace(query: "Yo-Chi", match: ["yo-chi", "yochi", "yo chi"], appName: "Yo-Chi", appStoreID: 1539528624, appLink: nil),
         "coles": ChainPlace(query: "Coles Supermarket", match: ["coles"], appName: "Coles", appStoreID: 529118855, appLink: nil),
         "woolworths": ChainPlace(query: "Woolworths", match: ["woolworths"], appName: "Woolworths", appStoreID: 975089690, appLink: nil),
         // US menu (`MenuRegion.unitedStates`). App Store ids are from the US store (checked 13 Nov 2026). No universal links yet,

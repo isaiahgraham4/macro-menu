@@ -316,11 +316,18 @@ import UniformTypeIdentifiers
         defer { try? FileManager.default.removeItem(at: root) }
         let catalogURL = URL(fileURLWithPath: CommandLine.arguments[1])
         let catalog = try JSONDecoder().decode(MenuCatalog.self,from: Data(contentsOf: catalogURL))
-        assert(catalog.foods.count == 4332)
+        assert(catalog.foods.count == 4408)
         // Sushi Jiro publishes calories per 100 g and a range for each macro; the app uses the middle of each range.
         let lionKing = catalog.foods.first { $0.id == "jiro:lion-king-roll" }!
         assert(lionKing.cal == 180 && lionKing.p == 5 && lionKing.c == 22.5 && lionKing.f == 5 && lionKing.servingWeight?.0 == 100)
         assert(catalog.foods.filter { $0.chain == "jiro" }.count == 5 && catalog.chains.first { $0.id == "jiro" }?.logNote != nil)
+        // Yo-Chi is sold by weight: soft serve per 100 g, toppings per Yo-Chi's serve as their own items (never add-ons, which
+        // would scale with the yogurt's weight), and a note on how to log it.
+        let vanilla = catalog.foods.first { $0.id == "yochi:vanilla-frozen-yogurt" }!
+        assert(vanilla.kj == 513 && vanilla.p == 3.9 && vanilla.servingWeight?.0 == 100 && (vanilla.modifiers ?? []).isEmpty)
+        let almonds = catalog.foods.first { $0.id == "yochi:almonds" }!
+        assert(almonds.cat == "extra" && almonds.kj == 954 && almonds.servingWeight?.0 == 40 && almonds.diet?.al == ["treenut"])
+        assert(catalog.foods.filter { $0.chain == "yochi" }.count == 76 && catalog.chains.first { $0.id == "yochi" }?.logNote != nil)
         // Single pieces (single-pieces.py): one wing is the 3-pack divided by 3; KFC's own single piece isn't doubled up.
         let oneWing = catalog.foods.first { $0.id == "kfc:1-wicked-wing" }!, threeWings = catalog.foods.first { $0.id == "kfc:3-wicked-wings" }!
         assert(oneWing.kj == (threeWings.kj / 3).rounded() && oneWing.p == 7.5 && oneWing.serve == "1 piece · 41 g · 3 Wicked Wings ÷ 3")

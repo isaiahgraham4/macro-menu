@@ -10,7 +10,7 @@ kept last time (menu-watch/seen.json) and with the app's menu (MenuData.json).
   build their nutrition pages in the browser. These lists are read there and saved as menu-watch/browser.json
   ({"captured": "YYYY-MM-DD", "mcd": [{"name", "kj"}], "kfc": [...], "guides": {"sub": [urls], "rolld": [urls]}}), then
   read here. A list from another day counts as not read.
-- Guide PDFs: Subway, Guzman y Gomez, Zambrero, Boost Juice, Spud Bar, Betty's Burgers, Five Guys, Soul Origin and Roll'd
+- Guide PDFs: Subway, Guzman y Gomez, Zambrero, Boost Juice, Spud Bar, Betty's Burgers, Five Guys, Soul Origin, Roll'd and Yo-Chi
   publish their figures in PDFs. Each guide is read every week, because some keep the same address when they're replaced.
   A guide that has changed is flagged with its new text lines, since those are where new items show up. Chains checked
   only this way show a new item once a new guide is out. Subway's files refuse plain requests, so a new one is flagged by
@@ -167,7 +167,8 @@ GUIDES = {"gyg": lambda: [link("https://www.guzmanygomez.com.au/nutrition/", r"N
           "spud": lambda: [link("https://www.spudbar.com.au/menu", r"Product-Information-Guide")],
           "betty": lambda: [link("https://www.bettysburgers.com.au/nutritional-and-allergens", r"nutritional-info")],
           "fiveguys": lambda: [link("https://www.fiveguys.com.au/nutritional-allergy-information/", r"Australia-EN")],
-          "soul": lambda: [link("https://www.soulorigin.com.au/", r"Nutritionals")]}
+          "soul": lambda: [link("https://www.soulorigin.com.au/", r"Nutritionals")],
+          "yochi": lambda: [link("https://yochi.com.au/nutritional-and-allergen-information/", r"Nutritional-Info")]}
 # Read in a real browser and saved to browser.json.
 BROWSER_LISTS = ("mcd", "kfc", "sub", "crust", "donutking", "michels", "brumbys", "thisbowl")
 
