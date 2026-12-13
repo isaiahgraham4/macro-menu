@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-20",
+ "checked": "2026-12-13",
  "items": [
   {
    "name": "ALMOND PORRIDGE POT",
@@ -1906,6 +1906,67 @@
      "Sodium (mg)",
      "339",
      "1119"
+    ]
+   ]
+  },
+  {
+   "name": "THE CAEZR",
+   "url": "https://kauai.co.za/menu-item/the-caezr/",
+   "groups": [
+    "wraps"
+   ],
+   "tags": [],
+   "allergens": [
+    "Eggs",
+    "Milk",
+    "Wheat (Gluten)"
+   ],
+   "ingredients": "free range chicken, parmesan, sourdough croutons, greens, caesar dressing",
+   "rows": [
+    [
+     "",
+     "Per 100g",
+     "Per Serving"
+    ],
+    [
+     "Energy (kJ)",
+     "997",
+     "3,190"
+    ],
+    [
+     "Protein (g)",
+     "13",
+     "42"
+    ],
+    [
+     "Carbohydrates (g)",
+     "16",
+     "51"
+    ],
+    [
+     "Total sugar (g)",
+     "3",
+     "9"
+    ],
+    [
+     "Total fat (g)",
+     "13",
+     "43"
+    ],
+    [
+     "Saturated fat (g)",
+     "4",
+     "11"
+    ],
+    [
+     "Dietary fibre (g)",
+     "2",
+     "6"
+    ],
+    [
+     "Sodium (mg)",
+     "320",
+     "1,024"
     ]
    ]
   },

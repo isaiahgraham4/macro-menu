@@ -772,7 +772,10 @@ def kauai():
             name = f"{name} {'Smoothie' if 'Protein' in name else suffix}"
         name = re.sub(r' Flat$', ' Flat Wrap', name)
         table = {re.sub(r'\s*\(.*?\)', '', r[0]).strip().lower(): r[1:] for r in o['rows'][1:] if r[0]}
-        get = lambda key, i: next((fnum(v[i]) for k, v in table.items() if k.startswith(key) and i < len(v)), None)
+        # Newer panels (THE CAEZR, Dec 2026) write thousands with a comma ('3,190' kJ, '1,024' mg) and use shorter labels
+        # ('Saturated fat', 'Total sugar', 'Sodium'); older ones use a decimal comma ('10,3 g') and 'of which ...' labels.
+        val = lambda s: fnum(re.sub(r'^\s*([1-9]\d{0,2}),(\d{3})\b(?![.,]\d)', r'\1\2', str(s)))
+        get = lambda key, i: next((val(v[i]) for k, v in table.items() if any(k.startswith(x) for x in key.split('|')) and i < len(v)), None)
         listed = o['allergens']
         if listed == [] and not (o.get('ingredients') or '').strip() and not {'DF', 'GF'} & set(o['tags']):
             listed = None          # an empty paragraph on a page with no ingredients isn't "no allergens" (as debonairs())
@@ -790,7 +793,8 @@ def kauai():
             kj, p = get('energy', i), get('protein', i)
             if kj is None or p is None or size and size.group(2) == 'ml' and int(size.group(1)) < 50:
                 continue
-            nut = {'sat': get('of which saturated', i), 'sugar': get('of which total sugar', i), 'fibre': get('dietary fibre', i), 'sodium': get('total sodium', i)}
+            nut = {'sat': get('of which saturated|saturated', i), 'sugar': get('of which total sugar|total sugar', i), 'fibre': get('dietary fibre', i),
+                   'sodium': get('total sodium|sodium', i)}
             rows.append(row('za-kauai', f'{name} ({label})' if label else name, cat, p, get('carbohydrate', i) if get('carbohydrate', i) is not None else get('glycaemic', i),
                             get('total fat', i), serve, nut, al, kj=kj, vg=vg, src='allergen list'))
     return dedupe(rows)
