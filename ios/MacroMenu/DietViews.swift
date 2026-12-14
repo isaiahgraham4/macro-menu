@@ -308,8 +308,9 @@ enum AILabelDemo {
 
 /// Marks something Apple Intelligence read, so people know AI was involved (EU AI Act, Article 50).
 struct AIBadge: View {
+    var title: LocalizedStringKey = "Read by AI"
     var body: some View {
-        Label("Read by AI", systemImage: "sparkles")
+        Label(title, systemImage: "sparkles")
             .font(.roboto(.caption, weight: .semibold)).foregroundStyle(.secondary)
             .padding(.horizontal, 10).padding(.vertical, 5)
             .background(Color.secondary.opacity(0.14), in: Capsule())
@@ -319,9 +320,10 @@ struct AIBadge: View {
 /// The AI label with a line beside it, for a list section.
 struct AINote: View {
     let text: String
+    var badge: LocalizedStringKey = "Read by AI"
     var body: some View {
         HStack(spacing: 10) {
-            AIBadge()
+            AIBadge(title: badge)
             Text(text).font(.roboto(.caption)).foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)

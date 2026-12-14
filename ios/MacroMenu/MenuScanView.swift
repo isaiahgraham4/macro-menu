@@ -124,7 +124,11 @@ struct MenuScanView: View {
             if phase == .reading { ProgressView("Reading the menu…").frame(maxWidth: .infinity) }
             if case .failed(let message) = phase { Text(message).foregroundStyle(.secondary) }
         } footer: {
-            Text("Works with any restaurant, up to \(MenuReader.pageLimit) pages. Your iPhone reads the menu, and nothing is saved or sent anywhere.")
+            if MenuModel.isAvailable || AILabelDemo.on {
+                Text("Works with any restaurant, up to \(MenuReader.pageLimit) pages. Your iPhone reads the menu, and Apple Intelligence, its AI, suggests what's in dishes Leanrrr can't place. Nothing is saved or sent anywhere.")
+            } else {
+                Text("Works with any restaurant, up to \(MenuReader.pageLimit) pages. Your iPhone reads the menu, and nothing is saved or sent anywhere.")
+            }
         }
     }
 
@@ -211,7 +215,11 @@ struct MenuScanView: View {
                             .font(.roboto(.subheadline, weight: .semibold)).foregroundStyle(.primary)
                         Text("\(total.c.rounded().number) g carbs · \(total.f.rounded().number) g fat · \(estimate.label)")
                             .font(.roboto(.caption)).foregroundStyle(.secondary)
-                        ProteinScoreTag(protein: total.p, calories: total.cal)
+                        HStack(spacing: 6) {
+                            ProteinScoreTag(protein: total.p, calories: total.cal)
+                            // Apple Intelligence suggested what's in it: labelled as AI (EU AI Act, Article 50).
+                            if estimate.basis == .suggested || AILabelDemo.on { AIBadge(title: "Suggested by AI") }
+                        }
                         if let left = caloriesLeft, left > 0, total.cal <= left {
                             Text("Fits what's left today").font(.roboto(.caption, weight: .medium)).foregroundStyle(.tint)
                         }
@@ -293,6 +301,9 @@ private struct MenuDishDetail: View {
         LeanrList {
             if let total = row.total, let estimate = row.estimate {
                 Section {
+                    if estimate.basis == .suggested || AILabelDemo.on {
+                        AINote(text: String(localized: "Apple Intelligence suggested what's in this dish. The figures come from Leanrrr's foods."), badge: "Suggested by AI")
+                    }
                     NutritionView(total: total, details: false)
                 } footer: {
                     Text(rangeText(total, estimate))

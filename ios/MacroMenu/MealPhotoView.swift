@@ -43,6 +43,8 @@ struct MealPhotoView: View {
     @State private var scanningBarcode = false
     @State private var noteText = ""
     @State private var readingNote = false
+    /// Apple Intelligence read what you wrote, so the foods from it carry the AI label.
+    @State private var noteByAI = false
     @State private var translator = MealTranslator()
 
     private var portions: [Portion] { rows.compactMap { row in row.food.map { Portion(food: $0, quantity: row.quantity) } } }
@@ -68,8 +70,17 @@ struct MealPhotoView: View {
                                 .accessibilityLabel("Use what you wrote")
                         }
                     }
+                    if noteByAI && rows.contains(where: \.fromNote) {
+                        AINote(text: String(localized: "What you wrote was read by AI. Check each food before logging."))
+                    }
                 } footer: {
-                    Text(readingNote ? "Reading what you wrote…" : "Optional. Name the foods and Leanrrr ticks those instead of its guesses.")
+                    if readingNote {
+                        Text("Reading what you wrote…")
+                    } else if MealWords.isAvailable || AILabelDemo.on {
+                        Text("Optional. Name the foods and Leanrrr ticks those instead of its guesses. Apple Intelligence, the AI on your iPhone, reads what you write.")
+                    } else {
+                        Text("Optional. Name the foods and Leanrrr ticks those instead of its guesses.")
+                    }
                 }
             } else {
                 Section {
@@ -78,7 +89,11 @@ struct MealPhotoView: View {
                     }
                     PhotosPicker(selection: $pickerItem, matching: .images) { Label("Choose from Photos", systemImage: "photo.on.rectangle") }
                 } footer: {
-                    Text("Your iPhone names the foods in the photo. Nothing is saved or sent anywhere. The figures are Leanrrr's own, so check each match and how much you had.")
+                    if MealPhoto.isAvailable || AILabelDemo.on {
+                        Text("Apple Intelligence, the AI on your iPhone, names the foods in the photo. Nothing is saved or sent anywhere. The figures are Leanrrr's own, so check each match and how much you had.")
+                    } else {
+                        Text("Your iPhone names the foods in the photo. Nothing is saved or sent anywhere. The figures are Leanrrr's own, so check each match and how much you had.")
+                    }
                 }
             }
             if phase == .done {
@@ -86,12 +101,16 @@ struct MealPhotoView: View {
                     Section { Text("No food found in this photo. Try one taken from above, with the food filling the frame, or search for it instead.").foregroundStyle(.secondary) }
                 } else {
                     Section {
-                        Text(engine == .appleIntelligence
-                             ? String(localized: "Named by Apple Intelligence on your \(DeviceName.current). Check each match and how much you had.")
-                             : engine == .both
-                             ? String(localized: "Named by your \(DeviceName.current)'s built-in image recognition and Apple Intelligence. It can't count, so each food is one serving: check the amounts.")
-                             : String(localized: "Named by your \(DeviceName.current)'s built-in image recognition. It can't count, so each food is one serving: check the amounts."))
-                            .font(.roboto(.caption)).foregroundStyle(.secondary)
+                        // Apple Intelligence named the foods: labelled as AI (EU AI Act, Article 50). One row with the note.
+                        VStack(alignment: .leading, spacing: 8) {
+                            if engine != .imageRecognition || AILabelDemo.on { AIBadge() }
+                            Text(engine == .appleIntelligence
+                                 ? String(localized: "Named by Apple Intelligence on your \(DeviceName.current). Check each match and how much you had.")
+                                 : engine == .both
+                                 ? String(localized: "Named by your \(DeviceName.current)'s built-in image recognition and Apple Intelligence. It can't count, so each food is one serving: check the amounts.")
+                                 : String(localized: "Named by your \(DeviceName.current)'s built-in image recognition. It can't count, so each food is one serving: check the amounts."))
+                                .font(.roboto(.caption)).foregroundStyle(.secondary)
+                        }
                     }
                 }
                 ForEach($rows) { $row in
@@ -208,7 +227,7 @@ struct MealPhotoView: View {
 
     private struct SearchTarget: Identifiable { let id: Row.ID }
 
-    private func reset() { image = nil; pickerItem = nil; rows = []; noteText = ""; phase = .choosing }
+    private func reset() { image = nil; pickerItem = nil; rows = []; noteText = ""; noteByAI = false; phase = .choosing }
 
     /// Reads what you wrote the way "Describe your meal" does, and lists those foods first, ticked. Photo foods your words
     /// cover give way to them; the rest stay listed but unticked.
@@ -218,7 +237,8 @@ struct MealPhotoView: View {
         readingNote = true
         let foods = store.foods, names = store.chainNames, nearby = nearbyChain
         Task {
-            let phrases = await MealWords.phrases(in: words, foods: foods, translator: translator)
+            let (phrases, readByAI) = await MealWords.reading(words, foods: foods, translator: translator)
+            noteByAI = readByAI || AILabelDemo.on
             let found = await Task.detached(priority: .userInitiated) {
                 phrases.map { phrase in (phrase, MealPhoto.matches(for: phrase.seen, in: foods, chainNames: names, nearby: nearby)) }
             }.value

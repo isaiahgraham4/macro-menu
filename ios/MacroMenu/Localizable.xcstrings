@@ -13863,6 +13863,34 @@
         }
       }
     },
+    "Apple Intelligence suggested what's in this dish. The figures come from Leanrrr's foods." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence sugirió lo que lleva este plato. Las cifras salen de los alimentos de Leanrrr."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence a suggéré ce que contient ce plat. Les chiffres proviennent des aliments de Leanrrr."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिश में क्या है, यह Apple Intelligence ने सुझाया है। आँकड़े Leanrrr के खानों से आते हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这道菜的成分由 Apple Intelligence 推测。数值来自 Leanrrr 的食物数据。"
+          }
+        }
+      }
+    },
     "Apple Intelligence, the AI on this %@, reads your question. The orders come from Leanrrr's menus." : {
       "localizations" : {
         "es" : {
@@ -13887,6 +13915,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的问题由这台%@上的 AI（Apple Intelligence）识别。点单来自 Leanrrr 的菜单。"
+          }
+        }
+      }
+    },
+    "Apple Intelligence, the AI on your iPhone, names the foods in the photo. Nothing is saved or sent anywhere. The figures are Leanrrr's own, so check each match and how much you had." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence, la IA de tu iPhone, identifica los alimentos de la foto. No se guarda ni se envía nada. Las cifras son de Leanrrr, así que revisa cada coincidencia y cuánto comiste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence, l’IA de votre iPhone, nomme les aliments de la photo. Rien n’est enregistré ni envoyé nulle part. Les chiffres sont ceux de Leanrrr, alors vérifiez chaque correspondance et la quantité prise."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ोटो में खानों के नाम आपके iPhone का AI, Apple Intelligence, बताता है। कुछ भी सेव नहीं होता या कहीं नहीं भेजा जाता। आँकड़े Leanrrr के अपने हैं, इसलिए हर मिलान और मात्रा जाँच लें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照片中的食物由你 iPhone 上的 AI（Apple Intelligence）识别，不会保存或发送到任何地方。数值来自 Leanrrr 自己的数据，请核对每个匹配项和你吃的分量。"
           }
         }
       }
@@ -46762,6 +46818,40 @@
         }
       }
     },
+    "Optional. Name the foods and Leanrrr ticks those instead of its guesses. Apple Intelligence, the AI on your iPhone, reads what you write." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. Name the foods and Leanrrr checks those instead of its guesses. Apple Intelligence, the AI on your iPhone, reads what you write."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional. Nombra los alimentos y Leanrrr marcará esos en lugar de sus suposiciones. Apple Intelligence, la IA de tu iPhone, lee lo que escribes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facultatif. Nommez les aliments et Leanrrr coche ceux-là au lieu de ses suppositions. Apple Intelligence, l’IA de votre iPhone, lit ce que vous écrivez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ज़रूरी नहीं। खानों के नाम लिखें, तो Leanrrr अपने अंदाज़ों के बजाय उन्हें टिक करेगा। आपके iPhone का AI, Apple Intelligence, आपका लिखा पढ़ता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可选。写出食物名称，Leanrrr 会勾选这些，而不是它猜的。你写的内容由 iPhone 上的 AI（Apple Intelligence）识别。"
+          }
+        }
+      }
+    },
     "Or enter the barcode" : {
       "localizations" : {
         "es" : {
@@ -58342,6 +58432,34 @@
         }
       }
     },
+    "Suggested by AI" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugerido por IA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggéré par l’IA"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI द्वारा सुझाया गया"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由 AI 推测"
+          }
+        }
+      }
+    },
     "Suggested order" : {
       "localizations" : {
         "es" : {
@@ -67277,6 +67395,34 @@
         }
       }
     },
+    "What you wrote was read by AI. Check each food before logging." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que escribiste lo leyó la IA. Revisa cada alimento antes de registrarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que vous avez écrit a été lu par l’IA. Vérifiez chaque aliment avant de l’enregistrer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका लिखा AI ने पढ़ा है। लॉग करने से पहले हर खाना जाँच लें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你写的内容由 AI 识别。记录前请逐一核对每种食物。"
+          }
+        }
+      }
+    },
     "What your data says" : {
       "localizations" : {
         "es" : {
@@ -68444,6 +68590,106 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "根据单品名称推断，名称中写明了成分。"
+          }
+        }
+      }
+    },
+    "Works with any restaurant, up to %lld pages. Your iPhone reads the menu, and Apple Intelligence, its AI, suggests what's in dishes Leanrrr can't place. Nothing is saved or sent anywhere." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Works with any restaurant, up to %lld page. Your iPhone reads the menu, and Apple Intelligence, its AI, suggests what's in dishes Leanrrr can't place. Nothing is saved or sent anywhere."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Works with any restaurant, up to %lld pages. Your iPhone reads the menu, and Apple Intelligence, its AI, suggests what's in dishes Leanrrr can't place. Nothing is saved or sent anywhere."
+                }
+              }
+            }
+          }
+        },
+        "en-US" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Works with any restaurant, up to %lld page. Your iPhone reads the menu, and Apple Intelligence, its AI, suggests what's in dishes Leanrrr can't place. Nothing is saved or sent anywhere."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Works with any restaurant, up to %lld pages. Your iPhone reads the menu, and Apple Intelligence, its AI, suggests what's in dishes Leanrrr can't place. Nothing is saved or sent anywhere."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Funciona con cualquier restaurante, hasta %lld página. Tu iPhone lee el menú, y Apple Intelligence, su IA, sugiere lo que llevan los platos que Leanrrr no reconoce. No se guarda ni se envía nada."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Funciona con cualquier restaurante, hasta %lld páginas. Tu iPhone lee el menú, y Apple Intelligence, su IA, sugiere lo que llevan los platos que Leanrrr no reconoce. No se guarda ni se envía nada."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Fonctionne avec n’importe quel restaurant, jusqu’à %lld page. Votre iPhone lit le menu, et Apple Intelligence, son IA, suggère ce que contiennent les plats que Leanrrr ne reconnaît pas. Rien n’est enregistré ni envoyé nulle part."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Fonctionne avec n’importe quel restaurant, jusqu’à %lld pages. Votre iPhone lit le menu, et Apple Intelligence, son IA, suggère ce que contiennent les plats que Leanrrr ne reconnaît pas. Rien n’est enregistré ni envoyé nulle part."
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "किसी भी रेस्टोरेंट के साथ काम करता है, %lld पेज तक। आपका iPhone मेन्यू पढ़ता है, और जिन डिशों को Leanrrr नहीं पहचानता, उनमें क्या है यह उसका AI, Apple Intelligence, सुझाता है। कुछ भी सेव नहीं होता या कहीं नहीं भेजा जाता।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "किसी भी रेस्टोरेंट के साथ काम करता है, %lld पेज तक। आपका iPhone मेन्यू पढ़ता है, और जिन डिशों को Leanrrr नहीं पहचानता, उनमें क्या है यह उसका AI, Apple Intelligence, सुझाता है। कुछ भी सेव नहीं होता या कहीं नहीं भेजा जाता।"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适用于任何餐厅，最多 %lld 页。菜单由你的 iPhone 识别，Leanrrr 认不出的菜品由 iPhone 上的 AI（Apple Intelligence）推测成分。不会保存或发送到任何地方。"
           }
         }
       }
