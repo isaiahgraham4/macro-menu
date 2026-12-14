@@ -181,7 +181,7 @@ def main():
     # a few pages carry figures that are clearly typos (a milkshake at 31,043 kcal with matching macros, so the macro
     # check can't see it): drop rows more than 3x above or below the median of their menu group at the same size
     outliers, out_names = [], set()
-    for key in {it["_group"] for it in items}:
+    for key in sorted({it["_group"] for it in items}):   # sorted: a set's order changes from run to run
         group = sorted(it["cal"] for it in items if it["_group"] == key)
         if len(group) < 4 or "dips" in key[0]:   # dips range from 26 to 270 kcal for real
             continue
@@ -199,7 +199,7 @@ def main():
     if nofig:
         src += f" Left out {len(nofig)} with no figures: {', '.join(nofig)}."
     if outliers:
-        src += f" Left out {len(outliers)} whose kcal is far off the rest of their menu group (likely typos): {'; '.join(outliers)}."
+        src += f" Left out {len(outliers)} whose kcal is far off the rest of their menu group (likely typos): {'; '.join(sorted(outliers))}."
     if dropped:
         src += f" Left out {len(dropped)} whose kcal is over a third away from their macros: {'; '.join(dropped)}."
     out = {
