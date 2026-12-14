@@ -440,6 +440,11 @@ final class AppStore {
             if current, let index = state.fasts?.lastIndex(where: { $0.end == nil }) { state.fasts?[index].goalHours = hours }
         }
     }
+    /// Saves when the daily fast usually starts, in minutes after midnight, to the nearest 15 minutes.
+    @discardableResult func setFastStart(_ minute: Int) -> Bool {
+        let rounded = ((Int((Double(minute) / 15).rounded()) * 15) % Fasting.minutesInDay + Fasting.minutesInDay) % Fasting.minutesInDay
+        return change { $0.fastFrom = rounded }
+    }
     @discardableResult func setFasting(on: Bool) -> Bool {
         change { $0.fastingOn = on ? true : nil }
     }

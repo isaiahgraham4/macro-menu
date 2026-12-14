@@ -3669,6 +3669,7 @@
       }
     },
     "%@ plan · last fast %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3703,6 +3704,7 @@
       }
     },
     "%@ plan · not fasting" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -4626,6 +4628,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ · 已调整以保持清晰可读"
+          }
+        }
+      }
+    },
+    "%@ · fast %@ to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · fast %2$@ to %3$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · ayuno de %@ a %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · jeûne de %@ à %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · फ़ास्ट %@ से %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 断食 %@ 至 %@"
           }
         }
       }
@@ -9643,6 +9679,34 @@
         }
       }
     },
+    "16:8, the most studied plan" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16:8, el plan más estudiado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16:8, le plan le plus étudié"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16:8, सबसे ज़्यादा रिसर्च वाला प्लान"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16:8，研究最多的方案"
+          }
+        }
+      }
+    },
     "2 pieces · no sides or drink" : {
       "comment" : "Setup quiz: what the serve leaves out",
       "localizations" : {
@@ -10010,6 +10074,90 @@
         }
       }
     },
+    "A 10 hour eating window" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ventana de 10 horas para comer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une fenêtre alimentaire de 10 heures"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 घंटे की ईटिंग विंडो"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 小时进食窗口"
+          }
+        }
+      }
+    },
+    "A 4 hour window or longer" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ventana de 4 horas o menos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une fenêtre de 4 heures ou moins"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 घंटे या उससे छोटी विंडो"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 小时或更短的进食窗口"
+          }
+        }
+      }
+    },
+    "A 6 hour eating window" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ventana de 6 horas para comer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une fenêtre alimentaire de 6 heures"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 घंटे की ईटिंग विंडो"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 小时进食窗口"
+          }
+        }
+      }
+    },
     "A burger and a side" : {
       "localizations" : {
         "es" : {
@@ -10174,6 +10322,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "功能建议"
+          }
+        }
+      }
+    },
+    "A gentle start" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un comienzo suave"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un début en douceur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आसान शुरुआत"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻松起步"
           }
         }
       }
@@ -12385,6 +12561,34 @@
         }
       }
     },
+    "Adults with obesity who ate only from 1 pm to 7 pm ate about 550 Cal a day less, lost about 3% of their weight in 8 weeks and had less insulin resistance (Cell Metabolism 2020)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adultos con obesidad que solo comían de 1 p. m. a 7 p. m. comieron unas 550 Cal menos al día, perdieron cerca del 3 % de su peso en 8 semanas y tuvieron menos resistencia a la insulina (Cell Metabolism 2020)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des adultes avec obésité qui mangeaient seulement de 13 h à 19 h ont mangé environ 550 Cal de moins par jour, perdu environ 3 % de leur poids en 8 semaines et réduit leur résistance à l'insuline (Cell Metabolism 2020)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मोटापे वाले जिन वयस्कों ने सिर्फ़ दोपहर 1 बजे से शाम 7 बजे तक खाया, उन्होंने रोज़ लगभग 550 कैलोरी कम खाईं, 8 हफ़्तों में लगभग 3% वज़न घटाया और उनका इंसुलिन रेज़िस्टेंस कम हुआ (Cell Metabolism 2020)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只在下午1点到晚上7点进食的肥胖成年人每天少吃约 550 千卡，8 周内体重减轻约 3%，胰岛素抵抗也有所下降（Cell Metabolism 2020）。"
+          }
+        }
+      }
+    },
     "After" : {
       "localizations" : {
         "es" : {
@@ -13623,6 +13827,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此设备上无法使用“健康”。"
+          }
+        }
+      }
+    },
+    "Around 12 hours is when most people's liver glycogen runs low and the body starts using more fat for energy (Obesity 2018)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alrededor de las 12 horas, el glucógeno del hígado se agota en la mayoría de las personas y el cuerpo empieza a usar más grasa como energía (Obesity 2018)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vers 12 heures de jeûne, le glycogène du foie s'épuise chez la plupart des gens et le corps utilise davantage de gras comme énergie (Obesity 2018)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लगभग 12 घंटे पर ज़्यादातर लोगों के लिवर का ग्लाइकोजन कम होने लगता है और शरीर ऊर्जा के लिए ज़्यादा फ़ैट इस्तेमाल करने लगता है (Obesity 2018)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大约 12 小时后，多数人肝脏里的糖原快要用完，身体开始更多地用脂肪供能（Obesity 2018）。"
           }
         }
       }
@@ -15429,6 +15661,34 @@
         }
       }
     },
+    "Blood sugar, blood pressure and cholesterol, especially with metabolic syndrome." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azúcar en sangre, presión arterial y colesterol, sobre todo con síndrome metabólico."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La glycémie, la tension artérielle et le cholestérol, surtout en cas de syndrome métabolique."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लड शुगर, ब्लड प्रेशर और कोलेस्ट्रॉल, ख़ासकर मेटाबॉलिक सिंड्रोम में।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血糖、血压和胆固醇，尤其是有代谢综合征的人。"
+          }
+        }
+      }
+    },
     "Blue" : {
       "comment" : "Colour name",
       "localizations" : {
@@ -16123,6 +16383,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "搭配你的一餐"
+          }
+        }
+      }
+    },
+    "Building the habit and cutting out late-night snacks." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear el hábito y dejar los snacks de la noche."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendre l'habitude et arrêter les collations de fin de soirée."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आदत बनाना और देर रात के स्नैक्स छोड़ना।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "养成习惯，戒掉深夜零食。"
           }
         }
       }
@@ -18986,6 +19274,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已选择，%@"
+          }
+        }
+      }
+    },
+    "Cienfuegos et al., Cell Metabolism 2020: 4 and 6 hour eating windows" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cienfuegos et al., Cell Metabolism 2020: ventanas de 4 y 6 horas para comer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cienfuegos et coll., Cell Metabolism 2020 : fenêtres alimentaires de 4 et 6 heures"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cienfuegos और साथी, Cell Metabolism 2020: 4 और 6 घंटे की ईटिंग विंडो"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cienfuegos 等，Cell Metabolism 2020：4 小时和 6 小时进食窗口"
           }
         }
       }
@@ -23853,6 +24169,34 @@
         }
       }
     },
+    "Drag the moon to change when you stop eating, and the fork and knife to change when you start again. %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastra la luna para cambiar cuándo dejas de comer, y el tenedor y cuchillo para cambiar cuándo vuelves a comer. %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites glisser la lune pour changer l'heure où vous arrêtez de manger, et la fourchette et le couteau pour l'heure où vous recommencez. %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खाना बंद करने का समय बदलने के लिए चाँद खींचें, और फिर से खाना शुरू करने का समय बदलने के लिए काँटा-छुरी खींचें। %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖动月亮更改停止进食的时间，拖动刀叉更改重新开始进食的时间。%@"
+          }
+        }
+      }
+    },
     "Drag the photo to frame your food and pinch to zoom. Double-tap to reset." : {
       "localizations" : {
         "es" : {
@@ -24331,6 +24675,90 @@
         }
       }
     },
+    "Eating a bit less without counting, and blood pressure." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comer un poco menos sin contar, y la presión arterial."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manger un peu moins sans compter, et la tension artérielle."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बिना गिने थोड़ा कम खाना, और ब्लड प्रेशर।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不用计算也能少吃一点，还有血压。"
+          }
+        }
+      }
+    },
+    "Eating only from 10 am to 6 pm, 23 adults with obesity ate about 340 Cal a day less, lost about 2.6% of their weight in 12 weeks and lowered systolic blood pressure by 7 mmHg (Nutrition and Healthy Aging 2018)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comiendo solo de 10 a. m. a 6 p. m., 23 adultos con obesidad comieron unas 340 Cal menos al día, perdieron cerca del 2.6 % de su peso en 12 semanas y bajaron su presión sistólica 7 mmHg (Nutrition and Healthy Aging 2018)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En mangeant seulement de 10 h à 18 h, 23 adultes avec obésité ont mangé environ 340 Cal de moins par jour, perdu environ 2,6 % de leur poids en 12 semaines et abaissé leur tension systolique de 7 mmHg (Nutrition and Healthy Aging 2018)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिर्फ़ सुबह 10 बजे से शाम 6 बजे तक खाकर, मोटापे वाले 23 वयस्कों ने रोज़ लगभग 340 कैलोरी कम खाईं, 12 हफ़्तों में लगभग 2.6% वज़न घटाया और सिस्टोलिक ब्लड प्रेशर 7 mmHg कम किया (Nutrition and Healthy Aging 2018)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只在上午10点到下午6点进食，23 位肥胖成年人每天少吃约 340 千卡，12 周内体重减轻约 2.6%，收缩压下降 7 mmHg（Nutrition and Healthy Aging 2018）。"
+          }
+        }
+      }
+    },
+    "Eating only from 3 pm to 7 pm gave the same weight loss and insulin results as a 6 hour window over 8 weeks, with no extra benefit (Cell Metabolism 2020)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comer solo de 3 p. m. a 7 p. m. dio la misma pérdida de peso y los mismos resultados de insulina que una ventana de 6 horas en 8 semanas, sin beneficio extra (Cell Metabolism 2020)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manger seulement de 15 h à 19 h a donné la même perte de poids et les mêmes résultats sur l'insuline qu'une fenêtre de 6 heures en 8 semaines, sans bénéfice de plus (Cell Metabolism 2020)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिर्फ़ दोपहर 3 बजे से शाम 7 बजे तक खाने से 8 हफ़्तों में वज़न और इंसुलिन के वही नतीजे मिले जो 6 घंटे की विंडो से, कोई अतिरिक्त फ़ायदा नहीं (Cell Metabolism 2020)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只在下午3点到晚上7点进食，8 周内的减重和胰岛素结果与 6 小时窗口相同，没有额外好处（Cell Metabolism 2020）。"
+          }
+        }
+      }
+    },
     "Eating out" : {
       "localizations" : {
         "es" : {
@@ -24383,6 +24811,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "和朋友在外吃饭"
+          }
+        }
+      }
+    },
+    "Eating starts" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empiezas a comer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Début des repas"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खाना शुरू"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始进食"
+          }
+        }
+      }
+    },
+    "Eating windows of 6 to 10 hours improved blood sugar, insulin or blood pressure in small trials, mostly in people with prediabetes or metabolic syndrome." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventanas de 6 a 10 horas para comer mejoraron el azúcar en sangre, la insulina o la presión arterial en estudios pequeños, sobre todo en personas con prediabetes o síndrome metabólico."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des fenêtres alimentaires de 6 à 10 heures ont amélioré la glycémie, l'insuline ou la tension artérielle dans de petits essais, surtout chez des personnes en prédiabète ou avec un syndrome métabolique."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "छोटे ट्रायल्स में 6 से 10 घंटे की ईटिंग विंडो ने ब्लड शुगर, इंसुलिन या ब्लड प्रेशर सुधारा, ज़्यादातर प्रीडायबिटीज़ या मेटाबॉलिक सिंड्रोम वाले लोगों में।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在小型试验中，6 到 10 小时的进食窗口改善了血糖、胰岛素或血压，主要是在糖尿病前期或有代谢综合征的人身上。"
           }
         }
       }
@@ -26627,7 +27111,42 @@
         }
       }
     },
+    "Fast for %lld hours and eat within the other %lld. Changing the plan also changes the fast that's going." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Fast for %1$lld hours and eat within the other %2$lld. Changing the plan also changes the fast that's going."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuna %lld horas y come dentro de las otras %lld. Cambiar el plan también cambia el ayuno en curso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûnez %lld heures et mangez pendant les %lld autres. Changer le plan modifie aussi le jeûne en cours."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld घंटे फ़ास्ट करें और बाकी %lld घंटों में खाएँ। प्लान बदलने से चल रहा फ़ास्ट भी बदल जाता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食 %lld 小时，在其余 %lld 小时内进食。更改计划也会改变正在进行的断食。"
+          }
+        }
+      }
+    },
     "Fast for %lld hours and eat within the other %lld. Changing the plan also changes the fast that's going. 12:12 is the gentlest start." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -26657,6 +27176,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "断食 %lld 小时，在其余 %lld 小时内进食。更改计划也会改变正在进行的断食。12:12 最容易上手。"
+          }
+        }
+      }
+    },
+    "Fast starts" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empieza el ayuno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Début du jeûne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट शुरू"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始断食"
           }
         }
       }
@@ -26741,6 +27288,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "断食"
+          }
+        }
+      }
+    },
+    "Fasting a whole day is closer to alternate-day fasting, which did only slightly better than cutting calories every day in short trials (BMJ 2025)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayunar un día entero se parece más al ayuno en días alternos, que fue apenas un poco mejor que reducir calorías cada día en estudios cortos (BMJ 2025)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûner une journée entière ressemble plutôt au jeûne un jour sur deux, qui a fait à peine mieux que de réduire les calories chaque jour dans de courts essais (BMJ 2025)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूरे दिन का फ़ास्ट एक दिन छोड़कर फ़ास्टिंग जैसा है, जो छोटे ट्रायल्स में रोज़ कैलोरी घटाने से बस थोड़ा बेहतर रहा (BMJ 2025)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整天断食更接近隔日断食，在短期试验中只比每天少吃一点的效果略好（BMJ 2025）。"
+          }
+        }
+      }
+    },
+    "Fasting mostly works by making it easier to eat less. With the same calories, it does about as well as an ordinary diet (BMJ 2025, NEJM 2022)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El ayuno funciona sobre todo porque facilita comer menos. Con las mismas calorías, da más o menos los mismos resultados que una dieta normal (BMJ 2025, NEJM 2022)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le jeûne fonctionne surtout en aidant à manger moins. À calories égales, il donne à peu près les mêmes résultats qu'un régime ordinaire (BMJ 2025, NEJM 2022)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्टिंग ज़्यादातर इसलिए काम करती है क्योंकि इससे कम खाना आसान हो जाता है। उतनी ही कैलोरी में यह आम डाइट जितनी ही असरदार है (BMJ 2025, NEJM 2022)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食主要是让你更容易少吃。热量相同时，效果和普通节食差不多（BMJ 2025、NEJM 2022）。"
           }
         }
       }
@@ -26993,6 +27596,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "女"
+          }
+        }
+      }
+    },
+    "Few trials test a 12 hour fast on its own, so expect small changes. Many adults spread their eating over 15 hours or more a day, so even this can shorten it (Cell Metabolism 2015)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pocos estudios prueban un ayuno de 12 horas por sí solo, así que espera cambios pequeños. Muchos adultos comen a lo largo de 15 horas o más al día, así que incluso esto puede acortarlo (Cell Metabolism 2015)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peu d'essais testent un jeûne de 12 heures seul, attendez-vous donc à de petits changements. Beaucoup d'adultes mangent sur 15 heures ou plus par jour, alors même ce plan peut raccourcir cette période (Cell Metabolism 2015)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिर्फ़ 12 घंटे के फ़ास्ट पर कम ट्रायल हुए हैं, इसलिए छोटे बदलाव की उम्मीद रखें। कई वयस्क दिन में 15 घंटे या उससे ज़्यादा समय तक खाते रहते हैं, इसलिए इससे भी वह समय छोटा हो सकता है (Cell Metabolism 2015)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单独测试 12 小时断食的试验很少，所以变化可能不大。很多成年人一天的进食时间长达 15 小时以上，所以这也能缩短进食时间（Cell Metabolism 2015）。"
           }
         }
       }
@@ -29320,6 +29951,34 @@
         }
       }
     },
+    "Gabel et al., Nutrition and Healthy Aging 2018: an 8 hour eating window" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gabel et al., Nutrition and Healthy Aging 2018: una ventana de 8 horas para comer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gabel et coll., Nutrition and Healthy Aging 2018 : une fenêtre alimentaire de 8 heures"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gabel और साथी, Nutrition and Healthy Aging 2018: 8 घंटे की ईटिंग विंडो"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gabel 等，Nutrition and Healthy Aging 2018：8 小时进食窗口"
+          }
+        }
+      }
+    },
     "Gain %@ a week" : {
       "localizations" : {
         "es" : {
@@ -29680,6 +30339,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在获取完整营养成分表…"
+          }
+        }
+      }
+    },
+    "Gill and Panda, Cell Metabolism 2015: how long people really eat each day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gill y Panda, Cell Metabolism 2015: cuántas horas comemos realmente cada día"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gill et Panda, Cell Metabolism 2015 : combien de temps on mange vraiment chaque jour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gill और Panda, Cell Metabolism 2015: लोग असल में रोज़ कितने घंटे खाते हैं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gill 和 Panda，Cell Metabolism 2015：人们每天实际吃多长时间"
           }
         }
       }
@@ -30055,6 +30742,34 @@
         }
       }
     },
+    "Going below 6 hours added nothing in trials so far. Keep your protein up, since one 16:8 trial saw more lean mass lost." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajar de 6 horas no aportó nada más en los estudios hasta ahora. Mantén alta tu proteína: un estudio de 16:8 vio más pérdida de masa magra."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descendre sous 6 heures n'a rien apporté de plus dans les essais à ce jour. Gardez un bon apport en protéines : un essai 16:8 a observé plus de perte de masse maigre."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अब तक के ट्रायल्स में 6 घंटे से कम विंडो से कोई अतिरिक्त फ़ायदा नहीं मिला। प्रोटीन पूरा लें, क्योंकि एक 16:8 ट्रायल में लीन मास ज़्यादा घटा।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前的试验中，窗口短于 6 小时没有带来更多好处。注意吃够蛋白质，有一项 16:8 试验发现瘦体重流失更多。"
+          }
+        }
+      }
+    },
     "Good" : {
       "comment" : "Protein score of 4 to 6 out of 10",
       "localizations" : {
@@ -30080,6 +30795,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "良好"
+          }
+        }
+      }
+    },
+    "Good for: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bueno para: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bon pour : %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इसके लिए अच्छा: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适合：%@"
           }
         }
       }
@@ -32100,6 +32843,34 @@
         }
       }
     },
+    "In 19 adults with metabolic syndrome, 12 weeks of a 10 hour window lowered weight, belly fat, blood pressure and cholesterol. There was no comparison group (Cell Metabolism 2020)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En 19 adultos con síndrome metabólico, 12 semanas con una ventana de 10 horas bajaron el peso, la grasa abdominal, la presión arterial y el colesterol. No hubo grupo de comparación (Cell Metabolism 2020)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chez 19 adultes avec un syndrome métabolique, 12 semaines avec une fenêtre de 10 heures ont réduit le poids, le gras du ventre, la tension artérielle et le cholestérol. Il n'y avait pas de groupe de comparaison (Cell Metabolism 2020)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेटाबॉलिक सिंड्रोम वाले 19 वयस्कों में 12 हफ़्ते की 10 घंटे की विंडो से वज़न, पेट की चर्बी, ब्लड प्रेशर और कोलेस्ट्रॉल कम हुए। इसमें तुलना के लिए कोई ग्रुप नहीं था (Cell Metabolism 2020)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "19 位有代谢综合征的成年人坚持 10 小时窗口 12 周后，体重、腹部脂肪、血压和胆固醇都下降了。该研究没有对照组（Cell Metabolism 2020）。"
+          }
+        }
+      }
+    },
     "In My foods" : {
       "localizations" : {
         "es" : {
@@ -32208,6 +32979,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在一项为期 12 周、只做 16:8 不做其他改变的试验中（JAMA Internal Medicine 2020），减重效果并不比一日三餐更好，而且断食组流失的瘦体重略多。请在进食窗口内留意你的蛋白质目标。"
+          }
+        }
+      }
+    },
+    "In a randomised trial of 108 adults with metabolic syndrome, an 8 to 10 hour window on top of usual care gave a small drop in HbA1c (long-term blood sugar) and a little more weight loss over 3 months (Annals of Internal Medicine 2024)." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In a randomized trial of 108 adults with metabolic syndrome, an 8 to 10 hour window on top of usual care gave a small drop in HbA1c (long-term blood sugar) and a little more weight loss over 3 months (Annals of Internal Medicine 2024)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En un estudio aleatorizado con 108 adultos con síndrome metabólico, una ventana de 8 a 10 horas junto con la atención habitual bajó un poco la HbA1c (azúcar en sangre a largo plazo) y sumó un poco más de pérdida de peso en 3 meses (Annals of Internal Medicine 2024)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans un essai randomisé auprès de 108 adultes avec un syndrome métabolique, une fenêtre de 8 à 10 heures ajoutée aux soins habituels a légèrement réduit l'HbA1c (glycémie à long terme) et un peu augmenté la perte de poids en 3 mois (Annals of Internal Medicine 2024)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेटाबॉलिक सिंड्रोम वाले 108 वयस्कों के एक रैंडमाइज़्ड ट्रायल में, सामान्य इलाज के साथ 8 से 10 घंटे की विंडो से 3 महीनों में HbA1c (लंबे समय का ब्लड शुगर) थोड़ा घटा और वज़न थोड़ा ज़्यादा कम हुआ (Annals of Internal Medicine 2024)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在一项有 108 位代谢综合征成年人参加的随机试验中，在常规治疗之外采用 8 到 10 小时窗口，3 个月内 HbA1c（长期血糖）略有下降，体重也多减了一点（Annals of Internal Medicine 2024）。"
           }
         }
       }
@@ -32624,6 +33429,34 @@
         }
       }
     },
+    "Insulin sensitivity, and eating less." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sensibilidad a la insulina, y comer menos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sensibilité à l'insuline, et manger moins."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंसुलिन सेंसिटिविटी, और कम खाना।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "胰岛素敏感性，以及少吃。"
+          }
+        }
+      }
+    },
     "Intermittent fasting isn't recommended for children and teenagers, older adults, or anyone who is underweight, pregnant or breastfeeding, has or has had an eating disorder, or takes daily medicine that must be taken with food." : {
       "localizations" : {
         "es" : {
@@ -32760,6 +33593,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "只需几秒钟。点一下即可添加。"
+          }
+        }
+      }
+    },
+    "It's harder to reach your protein target in a short window. Talk to your doctor first if you take daily medicine." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es más difícil llegar a tu meta de proteína en una ventana corta. Habla primero con tu médico si tomas medicamentos a diario."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il est plus difficile d'atteindre votre objectif de protéines dans une courte fenêtre. Parlez-en d'abord à votre médecin si vous prenez un médicament chaque jour."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "छोटी विंडो में प्रोटीन लक्ष्य पूरा करना मुश्किल होता है। अगर आप रोज़ दवा लेते हैं, तो पहले अपने डॉक्टर से बात करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进食窗口短时更难吃够蛋白质目标。如果你每天服药，请先咨询医生。"
           }
         }
       }
@@ -32990,6 +33851,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "它已从最新菜单中下架。你已记录的内容保留原来的数据。"
+          }
+        }
+      }
+    },
+    "Jamshed et al., JAMA Internal Medicine 2022: eating from 7 am to 3 pm" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jamshed et al., JAMA Internal Medicine 2022: comer de 7 a. m. a 3 p. m."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jamshed et coll., JAMA Internal Medicine 2022 : manger de 7 h à 15 h"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jamshed और साथी, JAMA Internal Medicine 2022: सुबह 7 बजे से दोपहर 3 बजे तक खाना"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jamshed 等，JAMA Internal Medicine 2022：上午7点到下午3点进食"
           }
         }
       }
@@ -38882,6 +39771,34 @@
         }
       }
     },
+    "Manoogian et al., Annals of Internal Medicine 2024: an 8 to 10 hour window in metabolic syndrome" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manoogian et al., Annals of Internal Medicine 2024: una ventana de 8 a 10 horas con síndrome metabólico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manoogian et coll., Annals of Internal Medicine 2024 : une fenêtre de 8 à 10 heures en cas de syndrome métabolique"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manoogian और साथी, Annals of Internal Medicine 2024: मेटाबॉलिक सिंड्रोम में 8 से 10 घंटे की विंडो"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manoogian 等，Annals of Internal Medicine 2024：代谢综合征人群的 8 到 10 小时窗口"
+          }
+        }
+      }
+    },
     "Map" : {
       "localizations" : {
         "es" : {
@@ -39556,6 +40473,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "肉类"
+          }
+        }
+      }
+    },
+    "Men with prediabetes who ate within 6 hours and finished before 3 pm had better insulin sensitivity and blood pressure after 5 weeks, without losing weight (Cell Metabolism 2018)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hombres con prediabetes que comían dentro de 6 horas y terminaban antes de las 3 p. m. tuvieron mejor sensibilidad a la insulina y presión arterial tras 5 semanas, sin bajar de peso (Cell Metabolism 2018)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des hommes en prédiabète qui mangeaient sur 6 heures et finissaient avant 15 h avaient une meilleure sensibilité à l'insuline et une meilleure tension artérielle après 5 semaines, sans perdre de poids (Cell Metabolism 2018)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रीडायबिटीज़ वाले जिन पुरुषों ने 6 घंटे के अंदर खाया और दोपहर 3 बजे से पहले खाना ख़त्म किया, 5 हफ़्तों बाद उनकी इंसुलिन सेंसिटिविटी और ब्लड प्रेशर बेहतर हुए, वज़न घटे बिना (Cell Metabolism 2018)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "糖尿病前期的男性在 6 小时内进食并在下午3点前吃完，5 周后胰岛素敏感性和血压都有改善，体重没有减轻（Cell Metabolism 2018）。"
           }
         }
       }
@@ -40622,6 +41567,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "蛋白质最多"
+          }
+        }
+      }
+    },
+    "Most trials ended eating between 3 pm and 7 pm. Windows that end earlier did a little better for blood sugar (Cell Metabolism 2018, JAMA Internal Medicine 2022)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mayoría de los estudios terminaban de comer entre las 3 p. m. y las 7 p. m. Las ventanas que terminan antes fueron un poco mejores para el azúcar en sangre (Cell Metabolism 2018, JAMA Internal Medicine 2022)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La plupart des essais arrêtaient de manger entre 15 h et 19 h. Les fenêtres qui finissent plus tôt ont fait un peu mieux pour la glycémie (Cell Metabolism 2018, JAMA Internal Medicine 2022)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ज़्यादातर ट्रायल्स में खाना दोपहर 3 बजे से शाम 7 बजे के बीच बंद होता था। जल्दी ख़त्म होने वाली विंडो ब्लड शुगर के लिए थोड़ी बेहतर रहीं (Cell Metabolism 2018, JAMA Internal Medicine 2022)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "多数试验在下午3点到晚上7点之间结束进食。结束得更早的窗口对血糖稍好一些（Cell Metabolism 2018、JAMA Internal Medicine 2022）。"
+          }
+        }
+      }
+    },
+    "Most trials were small and lasted weeks or months, so the long-term effects aren't known yet." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mayoría de los estudios fueron pequeños y duraron semanas o meses, así que aún no se conocen los efectos a largo plazo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La plupart des essais étaient petits et duraient des semaines ou des mois, donc on ne connaît pas encore les effets à long terme."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ज़्यादातर ट्रायल छोटे थे और कुछ हफ़्ते या महीने चले, इसलिए लंबे समय के असर अभी पता नहीं हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "多数试验规模小，只持续几周或几个月，所以长期效果还不清楚。"
           }
         }
       }
@@ -42022,6 +43023,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "照片中没有找到菜品。请将菜单放平、在光线充足处拍摄并让它填满画面后重试。"
+          }
+        }
+      }
+    },
+    "No eating window" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin ventana para comer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune fenêtre pour manger"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खाने की कोई विंडो नहीं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有进食窗口"
           }
         }
       }
@@ -44607,6 +45636,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "官方数据"
+          }
+        }
+      }
+    },
+    "On its own, with no other changes, 16:8 did no better for weight than three meals a day, and a little more lean mass was lost (JAMA Internal Medicine 2020)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por sí solo, sin otros cambios, el 16:8 no fue mejor para el peso que tres comidas al día, y se perdió un poco más de masa magra (JAMA Internal Medicine 2020)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seul, sans autre changement, le 16:8 n'a pas fait mieux pour le poids que trois repas par jour, et un peu plus de masse maigre a été perdue (JAMA Internal Medicine 2020)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बिना किसी और बदलाव के, सिर्फ़ 16:8 वज़न के लिए दिन में तीन बार खाने से बेहतर नहीं रहा, और लीन मास थोड़ा ज़्यादा घटा (JAMA Internal Medicine 2020)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在不做其他改变的情况下，单靠 16:8 的减重效果并不比一日三餐好，而且瘦体重流失稍多（JAMA Internal Medicine 2020）。"
           }
         }
       }
@@ -56188,6 +57245,34 @@
         }
       }
     },
+    "Start from %@, your planned start" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar a las %@, tu hora planeada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer à %@, l'heure prévue"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ से शुरू करें, आपका तय समय"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从 %@ 开始（计划时间）"
+          }
+        }
+      }
+    },
     "Start from last food, %@" : {
       "localizations" : {
         "es" : {
@@ -60595,6 +61680,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "蛋白质评分以 10 分制衡量你摄入的热量能带来多少蛋白质。"
+          }
+        }
+      }
+    },
+    "The research in short" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La investigación en breve"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recherche en bref"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिसर्च का सार"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "研究要点"
+          }
+        }
+      }
+    },
+    "The same as a 6 hour window in trials so far, but harder to keep up." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo mismo que una ventana de 6 horas en los estudios hasta ahora, pero más difícil de mantener."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comme une fenêtre de 6 heures dans les essais à ce jour, mais plus difficile à tenir."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अब तक के ट्रायल्स में 6 घंटे की विंडो जितना ही, पर निभाना ज़्यादा मुश्किल।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前试验中效果与 6 小时窗口相同，但更难坚持。"
           }
         }
       }
@@ -66786,6 +67927,90 @@
         }
       }
     },
+    "Wilkinson et al., Cell Metabolism 2020: a 10 hour eating window in metabolic syndrome" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wilkinson et al., Cell Metabolism 2020: una ventana de 10 horas para comer con síndrome metabólico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wilkinson et coll., Cell Metabolism 2020 : une fenêtre alimentaire de 10 heures en cas de syndrome métabolique"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wilkinson और साथी, Cell Metabolism 2020: मेटाबॉलिक सिंड्रोम में 10 घंटे की ईटिंग विंडो"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wilkinson 等，Cell Metabolism 2020：代谢综合征人群的 10 小时进食窗口"
+          }
+        }
+      }
+    },
+    "Windows that end in the afternoon did better for blood sugar than ones that run late." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las ventanas que terminan en la tarde fueron mejores para el azúcar en sangre que las que terminan tarde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les fenêtres qui finissent l'après-midi ont fait mieux pour la glycémie que celles qui finissent tard."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दोपहर में ख़त्म होने वाली विंडो देर तक चलने वाली विंडो से ब्लड शुगर के लिए बेहतर रहीं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在下午结束的窗口对血糖比很晚结束的更好。"
+          }
+        }
+      }
+    },
+    "With calories cut too, eating from 7 am to 3 pm led to 2.3 kg more weight loss than a 12 hour window over 14 weeks, and lower diastolic blood pressure (JAMA Internal Medicine 2022)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con menos calorías también, comer de 7 a. m. a 3 p. m. dio 2.3 kg más de pérdida de peso que una ventana de 12 horas en 14 semanas, y una presión diastólica más baja (JAMA Internal Medicine 2022)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec moins de calories aussi, manger de 7 h à 15 h a fait perdre 2,3 kg de plus qu'une fenêtre de 12 heures en 14 semaines, avec une tension diastolique plus basse (JAMA Internal Medicine 2022)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैलोरी भी घटाने पर, सुबह 7 बजे से दोपहर 3 बजे तक खाने से 14 हफ़्तों में 12 घंटे की विंडो से 2.3 kg ज़्यादा वज़न घटा, और डायस्टोलिक ब्लड प्रेशर कम हुआ (JAMA Internal Medicine 2022)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同时减少热量时，上午7点到下午3点进食比 12 小时窗口在 14 周内多减 2.3 kg，舒张压也更低（JAMA Internal Medicine 2022）。"
+          }
+        }
+      }
+    },
     "Within 50. Nice." : {
       "localizations" : {
         "es" : {
@@ -68555,6 +69780,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的晚餐还没有记录到 Leanrrr。"
+          }
+        }
+      }
+    },
+    "Your eating window ends by 3 pm, like the early windows that did best for blood sugar and blood pressure in trials (Cell Metabolism 2018, JAMA Internal Medicine 2022)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu ventana para comer termina a más tardar a las 3 p. m., como las ventanas tempranas que mejor funcionaron para el azúcar en sangre y la presión arterial en los estudios (Cell Metabolism 2018, JAMA Internal Medicine 2022)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre fenêtre alimentaire finit au plus tard à 15 h, comme les fenêtres matinales qui ont donné les meilleurs résultats pour la glycémie et la tension artérielle dans les essais (Cell Metabolism 2018, JAMA Internal Medicine 2022)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी ईटिंग विंडो दोपहर 3 बजे तक ख़त्म हो जाती है, ट्रायल्स की उन जल्दी वाली विंडो की तरह जो ब्लड शुगर और ब्लड प्रेशर के लिए सबसे अच्छी रहीं (Cell Metabolism 2018, JAMA Internal Medicine 2022)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的进食窗口在下午3点前结束，和试验中对血糖和血压效果最好的早窗口一样（Cell Metabolism 2018、JAMA Internal Medicine 2022）。"
+          }
+        }
+      }
+    },
+    "Your eating window ends late. Most trials stopped eating by 7 pm, and one ended it at least 3 hours before bed (Annals of Internal Medicine 2024)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu ventana para comer termina tarde. La mayoría de los estudios dejaban de comer antes de las 7 p. m., y uno al menos 3 horas antes de dormir (Annals of Internal Medicine 2024)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre fenêtre alimentaire finit tard. La plupart des essais arrêtaient de manger avant 19 h, et l'un d'eux au moins 3 heures avant le coucher (Annals of Internal Medicine 2024)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी ईटिंग विंडो देर से ख़त्म होती है। ज़्यादातर ट्रायल्स में शाम 7 बजे तक खाना बंद हो जाता था, और एक में सोने से कम से कम 3 घंटे पहले (Annals of Internal Medicine 2024)।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的进食窗口结束得较晚。多数试验在晚上7点前停止进食，有一项要求至少在睡前 3 小时结束（Annals of Internal Medicine 2024）。"
+          }
+        }
+      }
+    },
+    "Your fasting window" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu ventana de ayuno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre période de jeûne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी फ़ास्टिंग विंडो"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的断食时段"
           }
         }
       }

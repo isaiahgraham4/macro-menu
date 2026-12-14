@@ -74,7 +74,9 @@ struct FastingRow: View {
                 header(idleDetail(now: now))
                 chips {
                     Button("Start now") { store.startFast() }
-                    if let food = Fasting.lastFood(store.data, now: now) {
+                    if let planned = Fasting.missedStart(store.data, now: now) {
+                        Button("From \(planned.formatted(date: .omitted, time: .shortened))") { store.startFast(at: planned) }
+                    } else if let food = Fasting.lastFood(store.data, now: now) {
                         Button("From last food, \(food.formatted(date: .omitted, time: .shortened))") { store.startFast(at: food) }
                     }
                 }
@@ -84,8 +86,9 @@ struct FastingRow: View {
 
     private func idleDetail(now: Date) -> String {
         let plan = Fasting.planName(Fasting.goal(store.data))
-        guard let last = Fasting.finished(store.data).first else { return String(localized: "\(plan) plan · not fasting") }
-        return String(localized: "\(plan) plan · last fast \(Fasting.text(last.length(at: now)))")
+        let start = Fasting.startMinute(store.data)
+        let end = Fasting.endMinute(start: start, hours: Fasting.goal(store.data))
+        return String(localized: "\(plan) · fast \(Fasting.clockText(start)) to \(Fasting.clockText(end))")
     }
 
     @ViewBuilder private var past: some View {
@@ -136,7 +139,7 @@ struct FastingView: View {
         let fast = Fasting.current(store.data)
         Section {
             TimelineView(.periodic(from: .now, by: 1)) { context in
-                FastDial(fast: fast, goal: Fasting.goal(store.data), now: context.date)
+                FastDial(fast: fast, goal: Fasting.goal(store.data), now: context.date, start: Fasting.startMinute(store.data))
                     .frame(maxWidth: .infinity).padding(.vertical, 8)
             }
             if let fast {
@@ -168,7 +171,10 @@ struct FastingView: View {
                 }
             } else {
                 Button { store.startFast() } label: { Text("Start fast").frame(maxWidth: .infinity) }
-                if let food = Fasting.lastFood(store.data, now: now) {
+                if let planned = Fasting.missedStart(store.data, now: now) {
+                    Button("Start from \(planned.formatted(date: .omitted, time: .shortened)), your planned start") { store.startFast(at: planned) }
+                        .font(.roboto(.subheadline))
+                } else if let food = Fasting.lastFood(store.data, now: now) {
                     Button("Start from last food, \(food.formatted(date: .omitted, time: .shortened))") { store.startFast(at: food) }
                         .font(.roboto(.subheadline))
                 }
@@ -255,6 +261,8 @@ struct FastDial: View {
     let fast: Fast?
     let goal: Double
     let now: Date
+    /// When the planned fast starts, in minutes after midnight, shown under the plan when no fast is going.
+    var start: Int? = nil
     @ScaledMetric(relativeTo: .title) private var size = 200.0
 
     var body: some View {
@@ -279,6 +287,10 @@ struct FastDial: View {
                     Text(Fasting.planName(goal)).font(.display(size: 44))
                     Text("Fast \(Int(goal)) hours, eat in \(24 - Int(goal))").font(.roboto(.caption)).foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
+                    if let start {
+                        Text("\(Fasting.clockText(start)) to \(Fasting.clockText(Fasting.endMinute(start: start, hours: goal)))")
+                            .font(.roboto(.caption)).foregroundStyle(.secondary).monospacedDigit()
+                    }
                 }
             }
             .lineLimit(1).padding(24)
@@ -309,12 +321,143 @@ struct FastHistoryRow: View {
     }
 }
 
-/// The fasting goal: the usual plans, and a stepper for anything from 10 to 24 hours.
+/// A 24 hour clock with the planned fast as an arc. Drag the moon to change when the fast starts, and the fork and knife
+/// to change when it ends, which changes the plan's hours.
+struct FastingClock: View {
+    @Environment(AppStore.self) private var store
+    @State private var draggingStart: Int?
+    @State private var draggingHours: Double?
+    @ScaledMetric(relativeTo: .body) private var size = 250.0
+    private let ring = 26.0
+
+    var body: some View {
+        let start = draggingStart ?? Fasting.startMinute(store.data)
+        let hours = draggingHours ?? Fasting.goal(store.data)
+        let end = Fasting.endMinute(start: start, hours: hours)
+        let side = min(size, 300)
+        let radius = side / 2 - ring / 2 - 18
+        ZStack {
+            Circle().stroke(Color.orange.opacity(0.18), lineWidth: ring).frame(width: radius * 2, height: radius * 2)
+            arc(from: Double(start) / 1440, length: hours / 24)
+                .stroke(fastTint, style: StrokeStyle(lineWidth: ring, lineCap: .butt))
+                .frame(width: radius * 2, height: radius * 2)
+            ForEach(0..<24, id: \.self) { hour in
+                Capsule().fill(.secondary.opacity(hour % 6 == 0 ? 0.6 : 0.25))
+                    .frame(width: hour % 6 == 0 ? 2 : 1, height: hour % 6 == 0 ? 8 : 5)
+                    .offset(y: -(radius - ring / 2 - 10))
+                    .rotationEffect(.degrees(Double(hour) * 15))
+            }
+            ForEach([0, 6, 12, 18], id: \.self) { hour in
+                Text(Fasting.clockText(hour * 60).replacingOccurrences(of: ":00", with: ""))
+                    .font(.roboto(.caption2)).foregroundStyle(.secondary).fixedSize()
+                    .offset(point(minute: hour * 60, radius: radius - ring / 2 - 28))
+            }
+            VStack(spacing: 3) {
+                Text("Fasting").font(.roboto(.caption, weight: .medium)).foregroundStyle(fastTint)
+                Text("\(Fasting.clockText(start)) to \(Fasting.clockText(end))").font(.roboto(.subheadline, weight: .semibold))
+                Text("Eating").font(.roboto(.caption, weight: .medium)).foregroundStyle(.orange).padding(.top, 6)
+                Text(hours >= 24 ? String(localized: "No eating window") : String(localized: "\(Fasting.clockText(end)) to \(Fasting.clockText(start))"))
+                    .font(.roboto(.subheadline))
+            }
+            .monospacedDigit().lineLimit(1).minimumScaleFactor(0.7).frame(width: radius * 1.25)
+            handle(icon: "moon.fill", minute: start, radius: radius, filled: true)
+                .gesture(drag { minute in
+                    draggingStart = ((Int((Double(minute) / 15).rounded()) * 15) % 1440)
+                } done: {
+                    if let draggingStart { store.setFastStart(draggingStart) }
+                    draggingStart = nil
+                })
+                .accessibilityLabel("Fast starts")
+                .accessibilityValue(Fasting.clockText(start))
+                .accessibilityAdjustableAction { direction in
+                    store.setFastStart(start + (direction == .increment ? 15 : -15))
+                }
+            handle(icon: "fork.knife", minute: end, radius: radius, filled: false)
+                .gesture(drag { minute in
+                    let span = Double((minute - start + 1440) % 1440) / 60
+                    let whole = span.rounded() == 0 ? 24 : span.rounded()
+                    draggingHours = min(max(whole, Fasting.goalRange.lowerBound), Fasting.goalRange.upperBound)
+                } done: {
+                    if let draggingHours { store.setFastGoal(draggingHours) }
+                    draggingHours = nil
+                })
+                .accessibilityLabel("Eating starts")
+                .accessibilityValue(Fasting.clockText(end))
+                .accessibilityAdjustableAction { direction in
+                    store.setFastGoal(hours + (direction == .increment ? 1 : -1))
+                }
+        }
+        .frame(width: side, height: side)
+        .coordinateSpace(.named("clock"))
+        .frame(maxWidth: .infinity)
+        .sensoryFeedback(.selection, trigger: draggingStart)
+        .sensoryFeedback(.selection, trigger: draggingHours)
+    }
+
+    /// An arc from a fraction of the day, wrapping past midnight. Midnight is at the top.
+    private func arc(from: Double, length: Double) -> some Shape {
+        ArcShape(start: from, length: min(length, 1))
+    }
+
+    private func point(minute: Int, radius: Double) -> CGSize {
+        let angle = Double(minute) / 1440 * 2 * .pi
+        return CGSize(width: sin(angle) * radius, height: -cos(angle) * radius)
+    }
+
+    private func handle(icon: String, minute: Int, radius: Double, filled: Bool) -> some View {
+        Image(systemName: icon)
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(filled ? .white : fastTint)
+            .frame(width: 34, height: 34)
+            .background(Circle().fill(filled ? fastTint : Color(.systemBackground)))
+            .overlay(Circle().stroke(fastTint, lineWidth: 2))
+            .shadow(color: .black.opacity(0.15), radius: 2, y: 1)
+            .contentShape(Circle().inset(by: -10))
+            .offset(point(minute: minute, radius: radius))
+            .accessibilityElement(children: .ignore)
+    }
+
+    /// Turns a drag on a handle into the minute of the day under the finger.
+    private func drag(_ changed: @escaping (Int) -> Void, done: @escaping () -> Void) -> some Gesture {
+        DragGesture(minimumDistance: 0, coordinateSpace: .named("clock"))
+            .onChanged { value in
+                let side = min(size, 300)
+                let x = value.location.x - side / 2, y = value.location.y - side / 2
+                var angle = atan2(x, -y)
+                if angle < 0 { angle += 2 * .pi }
+                changed(Int(angle / (2 * .pi) * 1440) % 1440)
+            }
+            .onEnded { _ in done() }
+    }
+}
+
+/// Part of a ring, starting at a fraction of a turn from the top and running clockwise.
+private struct ArcShape: Shape {
+    let start: Double
+    let length: Double
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        let begin = Angle.degrees(start * 360 - 90)
+        path.addArc(center: CGPoint(x: rect.midX, y: rect.midY), radius: min(rect.width, rect.height) / 2,
+                    startAngle: begin, endAngle: begin + .degrees(length * 360), clockwise: false)
+        return path
+    }
+}
+
+/// The fasting window on a clock, then the plan: the usual plans, a stepper for anything from 10 to 24 hours, and what
+/// the research found for fasts of that length.
 struct FastingPlanSection: View {
     @Environment(AppStore.self) private var store
 
     var body: some View {
         let goal = Fasting.goal(store.data)
+        let note = Fasting.note(hours: goal)
+        Section {
+            FastingClock().padding(.vertical, 6)
+        } header: { Text("Your fasting window") } footer: {
+            Text("Drag the moon to change when you stop eating, and the fork and knife to change when you start again. \(Fasting.timingNote(startMinute: Fasting.startMinute(store.data)))")
+        }
         Section {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
@@ -331,8 +474,18 @@ struct FastingPlanSection: View {
             Stepper(value: Binding(get: { goal }, set: { store.setFastGoal($0) }), in: Fasting.goalRange, step: 1) {
                 Text("Fast for \(Int(goal)) hours").monospacedDigit()
             }
+            VStack(alignment: .leading, spacing: 8) {
+                Text(note.title).font(.roboto(.headline))
+                Text("Good for: \(note.goodFor)").font(.roboto(.subheadline, weight: .medium)).foregroundStyle(fastTint)
+                ForEach(note.evidence, id: \.self) { line in
+                    Text(line).font(.roboto(.subheadline)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(.vertical, 4)
+            .animation(.smooth, value: note)
+            .accessibilityElement(children: .combine)
         } header: { Text("Plan") } footer: {
-            Text("Fast for \(Int(goal)) hours and eat within the other \(24 - Int(goal)). Changing the plan also changes the fast that's going. 12:12 is the gentlest start.")
+            Text("Fast for \(Int(goal)) hours and eat within the other \(24 - Int(goal)). Changing the plan also changes the fast that's going.")
         }
     }
 }
@@ -402,6 +555,12 @@ struct FastEditor: View {
 struct FastingFacts: View {
     var body: some View {
         Section {
+            ForEach(Fasting.summary, id: \.self) { line in
+                Label { Text(line) } icon: { Image(systemName: "circle.fill").font(.system(size: 6)).foregroundStyle(fastTint) }
+                    .labelStyle(SummaryLabelStyle())
+            }
+        } header: { Text("The research in short") }
+        Section {
             Text("In a review of 99 trials (BMJ 2025), every kind of intermittent fasting led to some weight loss compared with eating as usual, about the same as cutting calories every day. Alternate-day fasting did a little better in short trials, about 1.3 kg more, which the authors judged too small to matter.")
             Text("In a 12-month trial of 139 adults (NEJM 2022), people who cut calories and ate only between 8 am and 4 pm lost 8.0 kg, and people who only cut calories lost 6.3 kg. The gap wasn't statistically clear. An eating window mostly helps by making it easier to eat less.")
             Text("In a 12-week trial of 16:8 with no other changes (JAMA Internal Medicine 2020), weight loss was no better than eating three meals a day, and the fasting group lost a little more lean mass. Keep an eye on your protein target in your eating window.")
@@ -420,6 +579,16 @@ struct FastingFacts: View {
             ForEach(Fasting.sources, id: \.url) { source in
                 Link(destination: source.url) { Label(source.title, systemImage: "doc.text") }
             }
+        }
+    }
+}
+
+/// A small dot lined up with the first line of the text, for the research summary.
+private struct SummaryLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            configuration.icon.alignmentGuide(.firstTextBaseline) { $0[.bottom] + 1 }
+            configuration.title
         }
     }
 }

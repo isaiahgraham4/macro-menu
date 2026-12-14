@@ -363,6 +363,8 @@ struct AppData: Codable, Sendable {
     var fasts: [Fast]? = nil
     var fastGoal: Double? = nil
     var fastingOn: Bool? = nil
+    /// When the daily fast is planned to start, in minutes after midnight (see `Fasting.startMinute`).
+    var fastFrom: Int? = nil
     /// Weekly check-ins and the pace they aim for (see `CheckIn`). Optional so saved data and backups from before check-ins still load.
     var checkIns: [CheckInRecord]? = nil
     var checkInPace: Double? = nil

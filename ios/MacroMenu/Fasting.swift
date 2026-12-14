@@ -34,8 +34,41 @@ enum Fasting {
     /// An ended fast shorter than this was a mis-tap, so it's dropped rather than logged.
     static let shortest: TimeInterval = 60
 
+    /// The fast usually starts at 8 pm, which puts a 16 hour fast's end at midday.
+    static let defaultStart = 20 * 60
+    static let minutesInDay = 24 * 60
+
     static func isOn(_ data: AppData) -> Bool { data.fastingOn ?? false }
     static func goal(_ data: AppData) -> Double { data.fastGoal ?? defaultGoal }
+    /// When the daily fast is planned to start, in minutes after midnight.
+    static func startMinute(_ data: AppData) -> Int { data.fastFrom ?? defaultStart }
+    /// When the planned fast ends and eating starts, in minutes after midnight.
+    static func endMinute(start: Int, hours: Double) -> Int { (start + Int((hours * 60).rounded())) % minutesInDay }
+
+    /// "8:00 pm" for 1200, in the reader's own clock format.
+    static func clockText(_ minute: Int, calendar: Calendar = .current) -> String {
+        let midnight = calendar.startOfDay(for: Date())
+        return midnight.addingTimeInterval(TimeInterval(((minute % minutesInDay) + minutesInDay) % minutesInDay * 60))
+            .formatted(date: .omitted, time: .shortened)
+    }
+
+    /// The latest time the planned fast started, today or yesterday.
+    static func lastPlannedStart(_ data: AppData, now: Date = Date(), calendar: Calendar = .current) -> Date {
+        let minute = startMinute(data)
+        let today = calendar.startOfDay(for: now).addingTimeInterval(TimeInterval(minute * 60))
+        return today <= now ? today : (calendar.date(byAdding: .day, value: -1, to: today) ?? today)
+    }
+
+    /// The planned start, when it has passed without a fast being started and the planned fast isn't over yet,
+    /// so Today can offer to start the fast from then.
+    static func missedStart(_ data: AppData, now: Date = Date(), calendar: Calendar = .current) -> Date? {
+        guard current(data) == nil else { return nil }
+        let start = lastPlannedStart(data, now: now, calendar: calendar)
+        let since = now.timeIntervalSince(start)
+        let lastEnd = finished(data).compactMap(\.end).max() ?? .distantPast
+        guard since >= shortest, since < goal(data) * 3600, lastEnd <= start else { return nil }
+        return start
+    }
     static func current(_ data: AppData) -> Fast? { data.fasts?.last { $0.end == nil } }
     /// Ended fasts, newest first.
     static func finished(_ data: AppData) -> [Fast] {
@@ -47,6 +80,7 @@ enum Fasting {
         return fasts.allSatisfy(\.isValid) && fasts.filter { $0.end == nil }.count <= 1
             && Set(fasts.map(\.id)).count == fasts.count && fasts.count <= historyLimit
             && (data.fastGoal.map { $0.isFinite && goalRange.contains($0) } ?? true)
+            && (data.fastFrom.map { (0..<minutesInDay).contains($0) } ?? true)
     }
 
     /// "16:8" for a 16 hour fast, or "24 h" for a whole day.
@@ -197,6 +231,78 @@ enum Fasting {
 
     static func stage(hours: Double) -> Stage { stages.last { hours >= $0.from } ?? stages[0] }
 
+    // MARK: What each plan length is good for
+
+    /// What the trials found for fasts of about this length, shown under the plan when it's picked.
+    struct PlanNote: Equatable, Sendable {
+        let title: String
+        let goodFor: String
+        let evidence: [String]
+    }
+
+    static func note(hours: Double) -> PlanNote {
+        switch Int(hours.rounded()) {
+        case ..<13:
+            PlanNote(title: String(localized: "A gentle start"),
+                     goodFor: String(localized: "Building the habit and cutting out late-night snacks."),
+                     evidence: [
+                        String(localized: "Few trials test a 12 hour fast on its own, so expect small changes. Many adults spread their eating over 15 hours or more a day, so even this can shorten it (Cell Metabolism 2015)."),
+                        String(localized: "Around 12 hours is when most people's liver glycogen runs low and the body starts using more fat for energy (Obesity 2018)."),
+                     ])
+        case 13...15:
+            PlanNote(title: String(localized: "A 10 hour eating window"),
+                     goodFor: String(localized: "Blood sugar, blood pressure and cholesterol, especially with metabolic syndrome."),
+                     evidence: [
+                        String(localized: "In 19 adults with metabolic syndrome, 12 weeks of a 10 hour window lowered weight, belly fat, blood pressure and cholesterol. There was no comparison group (Cell Metabolism 2020)."),
+                        String(localized: "In a randomised trial of 108 adults with metabolic syndrome, an 8 to 10 hour window on top of usual care gave a small drop in HbA1c (long-term blood sugar) and a little more weight loss over 3 months (Annals of Internal Medicine 2024)."),
+                     ])
+        case 16...17:
+            PlanNote(title: String(localized: "16:8, the most studied plan"),
+                     goodFor: String(localized: "Eating a bit less without counting, and blood pressure."),
+                     evidence: [
+                        String(localized: "Eating only from 10 am to 6 pm, 23 adults with obesity ate about 340 Cal a day less, lost about 2.6% of their weight in 12 weeks and lowered systolic blood pressure by 7 mmHg (Nutrition and Healthy Aging 2018)."),
+                        String(localized: "With calories cut too, eating from 7 am to 3 pm led to 2.3 kg more weight loss than a 12 hour window over 14 weeks, and lower diastolic blood pressure (JAMA Internal Medicine 2022)."),
+                        String(localized: "On its own, with no other changes, 16:8 did no better for weight than three meals a day, and a little more lean mass was lost (JAMA Internal Medicine 2020)."),
+                     ])
+        case 18...19:
+            PlanNote(title: String(localized: "A 6 hour eating window"),
+                     goodFor: String(localized: "Insulin sensitivity, and eating less."),
+                     evidence: [
+                        String(localized: "Adults with obesity who ate only from 1 pm to 7 pm ate about 550 Cal a day less, lost about 3% of their weight in 8 weeks and had less insulin resistance (Cell Metabolism 2020)."),
+                        String(localized: "Men with prediabetes who ate within 6 hours and finished before 3 pm had better insulin sensitivity and blood pressure after 5 weeks, without losing weight (Cell Metabolism 2018)."),
+                     ])
+        default:
+            PlanNote(title: String(localized: "A 4 hour window or longer"),
+                     goodFor: String(localized: "The same as a 6 hour window in trials so far, but harder to keep up."),
+                     evidence: [
+                        String(localized: "Eating only from 3 pm to 7 pm gave the same weight loss and insulin results as a 6 hour window over 8 weeks, with no extra benefit (Cell Metabolism 2020)."),
+                        String(localized: "Fasting a whole day is closer to alternate-day fasting, which did only slightly better than cutting calories every day in short trials (BMJ 2025)."),
+                        String(localized: "It's harder to reach your protein target in a short window. Talk to your doctor first if you take daily medicine."),
+                     ])
+        }
+    }
+
+    /// A line on when the eating window ends, since earlier windows did better for blood sugar in trials.
+    static func timingNote(startMinute: Int) -> String {
+        if startMinute <= 15 * 60 && startMinute >= 11 * 60 {
+            return String(localized: "Your eating window ends by 3 pm, like the early windows that did best for blood sugar and blood pressure in trials (Cell Metabolism 2018, JAMA Internal Medicine 2022).")
+        } else if startMinute > 20 * 60 || startMinute < 5 * 60 {
+            return String(localized: "Your eating window ends late. Most trials stopped eating by 7 pm, and one ended it at least 3 hours before bed (Annals of Internal Medicine 2024).")
+        }
+        return String(localized: "Most trials ended eating between 3 pm and 7 pm. Windows that end earlier did a little better for blood sugar (Cell Metabolism 2018, JAMA Internal Medicine 2022).")
+    }
+
+    /// The research in a few lines, shown above the details.
+    static var summary: [String] {
+        [
+            String(localized: "Fasting mostly works by making it easier to eat less. With the same calories, it does about as well as an ordinary diet (BMJ 2025, NEJM 2022)."),
+            String(localized: "Eating windows of 6 to 10 hours improved blood sugar, insulin or blood pressure in small trials, mostly in people with prediabetes or metabolic syndrome."),
+            String(localized: "Windows that end in the afternoon did better for blood sugar than ones that run late."),
+            String(localized: "Going below 6 hours added nothing in trials so far. Keep your protein up, since one 16:8 trial saw more lean mass lost."),
+            String(localized: "Most trials were small and lasted weeks or months, so the long-term effects aren't known yet."),
+        ]
+    }
+
     // MARK: Sources
 
     static let sources: [(title: String, url: URL)] = [
@@ -205,6 +311,12 @@ enum Fasting {
         (String(localized: "Lowe et al., JAMA Internal Medicine 2020: 16:8 eating and weight loss"), URL(string: "https://pubmed.ncbi.nlm.nih.gov/32986097/")!),
         (String(localized: "Sutton et al., Cell Metabolism 2018: early time-restricted eating in prediabetes"), URL(string: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5990470/")!),
         (String(localized: "Anton et al., Obesity 2018: flipping the metabolic switch"), URL(string: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5783752/")!),
+        (String(localized: "Cienfuegos et al., Cell Metabolism 2020: 4 and 6 hour eating windows"), URL(string: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407646/")!),
+        (String(localized: "Wilkinson et al., Cell Metabolism 2020: a 10 hour eating window in metabolic syndrome"), URL(string: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6953486/")!),
+        (String(localized: "Manoogian et al., Annals of Internal Medicine 2024: an 8 to 10 hour window in metabolic syndrome"), URL(string: "https://pubmed.ncbi.nlm.nih.gov/39348690/")!),
+        (String(localized: "Gabel et al., Nutrition and Healthy Aging 2018: an 8 hour eating window"), URL(string: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6004924/")!),
+        (String(localized: "Jamshed et al., JAMA Internal Medicine 2022: eating from 7 am to 3 pm"), URL(string: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9361187/")!),
+        (String(localized: "Gill and Panda, Cell Metabolism 2015: how long people really eat each day"), URL(string: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4635036/")!),
         (String(localized: "Johns Hopkins Medicine: de Cabo and Mattson's NEJM 2019 fasting review"), URL(string: "https://www.hopkinsmedicine.org/news/newsroom/news-releases/2019/12/intermittent-fasting-live-fast-live-longer")!),
         (String(localized: "healthdirect (Australian Government): intermittent fasting"), URL(string: "https://www.healthdirect.gov.au/intermittent-fasting")!),
     ]

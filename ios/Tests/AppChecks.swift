@@ -338,6 +338,21 @@ import UniformTypeIdentifiers
         assert(Fasting.finished(data).count == 1)
         var odd = data; odd.fastGoal = 40
         assert(!Fasting.isValid(odd) && !odd.isValid)
+        odd = data; odd.fastFrom = 1440
+        assert(!Fasting.isValid(odd))
+        // The planned window wraps past midnight, and a missed planned start is offered until the planned fast is over.
+        assert(Fasting.startMinute(AppData()) == 20 * 60 && Fasting.endMinute(start: 20 * 60, hours: 16) == 12 * 60)
+        assert(Fasting.endMinute(start: 19 * 60, hours: 24) == 19 * 60 && Fasting.endMinute(start: 30, hours: 10) == 630)
+        var planned = AppData(); planned.fastFrom = 20 * 60
+        let eightPM = calendar.startOfDay(for: at(100)).addingTimeInterval(20 * 3600)
+        assert(Fasting.missedStart(planned, now: eightPM.addingTimeInterval(3600), calendar: calendar) == eightPM)
+        assert(Fasting.missedStart(planned, now: eightPM.addingTimeInterval(17 * 3600), calendar: calendar) == nil, "planned fast over")
+        assert(Fasting.lastPlannedStart(planned, now: eightPM.addingTimeInterval(-3600), calendar: calendar) == eightPM.addingTimeInterval(-24 * 3600))
+        Fasting.starting(at: eightPM, goal: 16, now: eightPM.addingTimeInterval(60), in: &planned)
+        assert(Fasting.missedStart(planned, now: eightPM.addingTimeInterval(3600), calendar: calendar) == nil, "already fasting")
+        // Every plan length has a note, and the stepper's ends fall in the first and last.
+        for hours in stride(from: 10.0, through: 24, by: 1) { assert(!Fasting.note(hours: hours).evidence.isEmpty) }
+        assert(Fasting.note(hours: 12) == Fasting.note(hours: 10) && Fasting.note(hours: 16) != Fasting.note(hours: 18) && Fasting.note(hours: 24) == Fasting.note(hours: 20))
         // Older data without fasting fields still decodes.
         let decoded = try! JSONDecoder().decode(AppData.self, from: JSONEncoder().encode(AppData()))
         assert(decoded.fasts == nil && decoded.isValid)
