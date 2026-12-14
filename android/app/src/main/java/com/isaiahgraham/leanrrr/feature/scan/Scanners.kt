@@ -7,7 +7,7 @@ import com.isaiahgraham.leanrrr.data.MealTime
 // Entry points (owner: Scan). Today, Meal and My foods open the scanners with these; the extra parameters all have defaults.
 
 /**
- * Barcode scanner (BarcodeScanView.swift): finds the product in your foods, Leanrrr's supermarket foods or on Open Food Facts
+ * Barcode scanner (BarcodeScanView.swift): finds the product in your foods, the country's supermarket list, or online in Open Food Facts and USDA FoodData Central
  * and hands back a Food for review. With `quick`, the product can be logged ([BarcodeQuick.Log]) or saved to My foods
  * ([BarcodeQuick.Save]) straight from the scan screen. `onManualEntry` gets a barcode that wasn't found (or null) so the
  * caller can open the editor with it filled in; without it, those buttons close the scanner.
@@ -19,7 +19,9 @@ fun BarcodeScanScreen(
     quick: BarcodeQuick? = null,
     actionTitle: String = "Log",
     onManualEntry: ((String?) -> Unit)? = null,
-) = BarcodeScan(onFound, onDismiss, quick = quick, actionTitle = actionTitle, onManualEntry = onManualEntry)
+    /** False when the buttons plan or add to a meal rather than log, so the notice doesn't say "Logged". */
+    logs: Boolean = true,
+) = BarcodeScan(onFound, onDismiss, quick = quick, actionTitle = actionTitle, onManualEntry = onManualEntry, logs = logs)
 
 /** Nutrition label reader (LabelParser.swift and the food editor's label scan): fills a new food from a photo of the panel. */
 @Composable

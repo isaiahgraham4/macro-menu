@@ -360,7 +360,7 @@ private fun TargetsCard(
     /** The link fills the space under the bars beside the ring, unless more rows follow below the ring. */
     val linkBesideRing = cal != null && otherKeys.isEmpty() && partialNames.isEmpty()
     val name = goals.name.trim()
-    val title = if (name.lowercase().endsWith("targets")) goals.name else "${goals.name} targets"
+    val title = if (name.lowercase().endsWith("targets")) goals.displayName else "${goals.displayName} targets"
 
     Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {

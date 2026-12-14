@@ -117,11 +117,11 @@ data class WidgetCalories(
                 trackedDays = data.logs.filter { (_, list) -> list.any { it.items.isNotEmpty() } }.keys,
                 premiumUnlocked = unlocked,
                 accentRaw = Prefs.string(AppAccent.STORAGE_KEY) ?: AppAccent.standard.raw,
-                macroChoices = if (unlocked) mapOf(
-                    "p" to (Prefs.string(MacroColours.PROTEIN_KEY) ?: "blue"),
-                    "c" to (Prefs.string(MacroColours.CARBS_KEY) ?: "orange"),
-                    "f" to (Prefs.string(MacroColours.FAT_KEY) ?: "red"),
-                ) else emptyMap(),
+                macroChoices = Premium.macroChoices(
+                    Prefs.string(MacroColours.PROTEIN_KEY) ?: "blue",
+                    Prefs.string(MacroColours.CARBS_KEY) ?: "orange",
+                    Prefs.string(MacroColours.FAT_KEY) ?: "red",
+                ),
                 steps = store.widgetSteps, stepGoal = data.stepGoal ?: AppStore.DEFAULT_STEP_GOAL, activeEnergy = store.widgetEnergy,
                 waterToday = Water.total(data, key), waterTarget = Water.target(data),
                 quickLogs = if (quickLogs) store.quickLogOptions(today) else emptyList(),

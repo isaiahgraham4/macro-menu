@@ -57,10 +57,15 @@ object AppInfo {
     val contactText: String get() = contactEmail ?: "the contact details on Leanrrr's Google Play page"
 }
 
-/** The privacy policy or terms, read from the Markdown files bundled as assets (the same text as the iOS app). */
+/**
+ * The privacy policy, terms or consumer health data policy, read from the Markdown files bundled as assets (the iOS app's
+ * text) and turned into what the Android app does by [LegalText].
+ */
 enum class LegalDocument(val file: String, val title: String) {
     PRIVACY("PrivacyPolicy.md", "Privacy policy"),
     TERMS("Terms.md", "Terms of use"),
+    /** Washington's My Health My Data Act and similar US state laws. */
+    HEALTH_DATA("ConsumerHealthData.md", "Consumer health data"),
 }
 
 private sealed interface Block {
@@ -104,7 +109,7 @@ internal fun LegalDocumentScreen(document: LegalDocument, onBack: () -> Unit) {
     val blocks = remember(document) {
         val text = runCatching { context.assets.open(document.file).bufferedReader().use { it.readText() } }.getOrNull()
         if (text == null) listOf(Block.Paragraph("This document couldn't be loaded."))
-        else parse(text.replace("{{CONTACT}}", AppInfo.contactText).replace("{{DEVICE}}", "phone"))
+        else parse(LegalText.android(text).replace("{{CONTACT}}", AppInfo.contactText).replace("{{DEVICE}}", "phone"))
     }
     SettingsPage(document.title, onBack) {
         item {
@@ -142,7 +147,10 @@ internal fun AcknowledgementsScreen(onBack: () -> Unit) {
         item {
             SettingsSection("Data") {
                 Credit("Restaurant nutrition", "Each chain's published nutrition information. See Settings → Menu sources.")
-                Credit("Product data", "Open Food Facts, available under the Open Database License (ODbL).") { openUrl(context, "https://world.openfoodfacts.org/terms-of-use") }
+                Credit("Product data", "Contains information from Open Food Facts (openfoodfacts.org), made available under the Open Database License (ODbL). Leanrrr's supermarket list is built from it and is available under the ODbL on GitHub.",
+                    links = listOf("Open Food Facts" to "https://world.openfoodfacts.org", "ODbL" to "https://opendatacommons.org/licenses/odbl/1-0/",
+                        "Supermarket list" to "https://github.com/isaiahgraham4/macro-menu/blob/fb8b02f5f39724fa7e339b75eeb5c0c9db3f9de6/DATA-LICENSE.md"))
+                Credit("US packaged foods", "FoodData Central: USDA Global Branded Food Products Database (April 2026 release). U.S. Department of Agriculture, Agricultural Research Service. Public domain (CC0). Used for barcode scans; figures are the manufacturers' own, not checked or endorsed by USDA.") { openUrl(context, "https://fdc.nal.usda.gov") }
                 Credit("Everyday foods", "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central (SR Legacy), public domain.") { openUrl(context, "https://fdc.nal.usda.gov") }
                 Credit("Maps and places", "© OpenStreetMap contributors, available under the Open Database License (ODbL).", divider = false) { openUrl(context, "https://www.openstreetmap.org/copyright") }
             }
@@ -163,13 +171,19 @@ internal fun AcknowledgementsScreen(onBack: () -> Unit) {
 }
 
 @Composable
-private fun Credit(title: String, detail: String, divider: Boolean = true, link: (() -> Unit)? = null) {
+private fun Credit(title: String, detail: String, divider: Boolean = true, links: List<Pair<String, String>> = emptyList(), link: (() -> Unit)? = null) {
     val c = Leanr.colours
+    val context = LocalContext.current
     Column {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 11.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title, style = LeanrType.subheadline.copy(fontWeight = FontWeight.SemiBold), color = c.text)
             Text(detail, style = LeanrType.subheadline, color = c.secondaryText)
             if (link != null) TextButton(onClick = link, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) { Text("Licence", style = LeanrType.subheadline, color = c.accent) }
+            if (links.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                links.forEach { (name, url) ->
+                    TextButton(onClick = { openUrl(context, url) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) { Text(name, style = LeanrType.subheadline, color = c.accent) }
+                }
+            }
         }
         if (divider) androidx.compose.material3.HorizontalDivider(Modifier.padding(start = 16.dp), color = c.separator, thickness = 0.5.dp)
     }

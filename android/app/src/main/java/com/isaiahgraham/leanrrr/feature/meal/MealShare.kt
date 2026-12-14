@@ -18,6 +18,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -37,6 +38,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -46,16 +48,20 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CropRotate
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Eco
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -85,6 +91,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -100,8 +107,10 @@ import com.isaiahgraham.leanrrr.data.LogEntry
 import com.isaiahgraham.leanrrr.data.MealTime
 import com.isaiahgraham.leanrrr.data.Nutrition
 import com.isaiahgraham.leanrrr.data.Portion
+import com.isaiahgraham.leanrrr.data.ProteinScore
 import com.isaiahgraham.leanrrr.data.mealLines
 import com.isaiahgraham.leanrrr.data.number
+import com.isaiahgraham.leanrrr.data.rememberBoolPref
 import com.isaiahgraham.leanrrr.data.rememberStringPref
 import com.isaiahgraham.leanrrr.ui.theme.AppAccent
 import com.isaiahgraham.leanrrr.ui.theme.Leanr
@@ -182,20 +191,23 @@ private const val CARD_SCALE = 3f
  * Draw it inside [StoryFrame] (or anywhere with room for 360 × 640 dp).
  */
 @Composable
-fun MealShareCard(name: String, items: List<Portion>, subtitle: String? = null, groups: List<MealShareGroup> = emptyList(), design: ShareDesign = ShareDesign.NIGHT) {
+fun MealShareCard(name: String, items: List<Portion>, subtitle: String? = null, groups: List<MealShareGroup> = emptyList(), design: ShareDesign = ShareDesign.NIGHT,
+                  proteinScore: Boolean = false) {
     val accentRaw by rememberStringPref(AppAccent.STORAGE_KEY, AppAccent.standard.raw)
     val proteinRaw by rememberStringPref(MacroColours.PROTEIN_KEY, "blue")
     val carbsRaw by rememberStringPref(MacroColours.CARBS_KEY, "orange")
     val fatRaw by rememberStringPref(MacroColours.FAT_KEY, "red")
     val palette = design.palette(accentRaw)
-    val choices = if (Premium.isUnlocked) mapOf("p" to proteinRaw, "c" to carbsRaw, "f" to fatRaw) else emptyMap()
+    val choices = Premium.macroChoices(proteinRaw, carbsRaw, fatRaw)
     val colour = { key: String -> MacroColours.colour(key, choices, palette.dark) }
+    // The protein score under the macros, with a short note that it isn't a health rating. Off by choice in the share screen.
+    val score = if (proteinScore) ProteinScore.score(Nutrition(items)) else null
     ShareSurface(palette) {
         // The card is a fixed 9:16, so it tries fewer ingredient rows until the name, macros and rows all fit above the footer.
         if (design == ShareDesign.DOCKET) {
-            FitRows(listOf(10, 8, 6, 5, 4, 3, 2, 1)) { rows, fill -> Docket(name, items, subtitle, groups, palette, rows, fill) }
+            FitRows(listOf(10, 8, 6, 5, 4, 3, 2, 1)) { rows, fill -> Docket(name, items, subtitle, groups, palette, rows, fill, score) }
         } else {
-            FitRows(listOf(9, 7, 6, 5, 4, 3, 2, 1)) { rows, fill -> CardBody(name, items, subtitle, groups, palette, colour, rows, fill) }
+            FitRows(listOf(9, 7, 6, 5, 4, 3, 2, 1)) { rows, fill -> CardBody(name, items, subtitle, groups, palette, colour, rows, fill, score) }
         }
     }
 }
@@ -235,7 +247,7 @@ private fun ColumnScope.Gap(fill: Boolean, min: Int) {
 /** The card's contents, listing up to `rows` ingredient lines (the last of them "and N more" when there are too many). */
 @Composable
 private fun CardBody(name: String, items: List<Portion>, subtitle: String?, groups: List<MealShareGroup>, palette: SharePalette,
-                     colour: (String) -> Color, rows: Int, fill: Boolean) {
+                     colour: (String) -> Color, rows: Int, fill: Boolean, score: Double? = null) {
     val total = Nutrition(items)
     val lines = mealLines(items)
     val isRecipe = items.any { it.ingredientPortions != null }
@@ -256,6 +268,7 @@ private fun CardBody(name: String, items: List<Portion>, subtitle: String?, grou
             CardMacro("Carbs", total.c, total.missingCarbs, if (palette.plainBars) palette.ink else colour("c"), palette, Modifier.weight(1f))
             CardMacro("Fat", total.f, total.missingFat, if (palette.plainBars) palette.ink else colour("f"), palette, Modifier.weight(1f))
         }
+        if (score != null) ScoreLine(score, if (palette.plainBars) palette.ink else colour("p"), palette, Modifier.padding(top = 14.dp))
         if (groups.isNotEmpty()) {
             Text("BY MEAL", style = palette.text(12f, FontWeight.Bold, palette.dim), modifier = Modifier.padding(top = 26.dp, bottom = 8.dp))
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -287,7 +300,27 @@ private fun CardBody(name: String, items: List<Portion>, subtitle: String?, grou
             }
         }
         Gap(fill, 12)
+        if (score != null) Text("Protein score: protein for the calories, not a health rating", style = palette.text(11f, colour = palette.faint),
+            maxLines = 2, modifier = Modifier.padding(bottom = 3.dp))
         Text("Tracked with Leanrrr · Nutrition may vary", style = palette.text(11f, colour = palette.faint))
+    }
+}
+
+/** "Protein score 8.4/10 Excellent" with a ten-segment meter in the protein colour. */
+@Composable
+private fun ScoreLine(score: Double, tint: Color, palette: SharePalette, modifier: Modifier) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("Protein score", style = palette.text(12f, colour = palette.dim), modifier = Modifier.weight(1f).padding(bottom = 3.dp))
+            Text("${ProteinScore.text(score)}/10", style = palette.text(20f, FontWeight.SemiBold))
+            Text(ProteinScore.label(score), style = palette.text(12f, FontWeight.SemiBold, palette.dim), modifier = Modifier.padding(bottom = 3.dp))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            val filled = score.rounded
+            repeat(10) { i ->
+                Box(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(tint.copy(alpha = if (i < filled) 1f else 0.22f)))
+            }
+        }
     }
 }
 
@@ -302,7 +335,8 @@ private fun CardMacro(label: String, value: Double, missing: Boolean, bar: Color
 
 /** The meal as a takeaway receipt: each line with its calories, then the total and macros. Up to `rows` lines. */
 @Composable
-private fun Docket(name: String, items: List<Portion>, subtitle: String?, groups: List<MealShareGroup>, palette: SharePalette, rows: Int, fill: Boolean) {
+private fun Docket(name: String, items: List<Portion>, subtitle: String?, groups: List<MealShareGroup>, palette: SharePalette, rows: Int, fill: Boolean,
+                   score: Double? = null) {
     val total = Nutrition(items)
     val lines = mealLines(items)
     Column(if (fill) Modifier.fillMaxSize() else Modifier.fillMaxWidth()) {
@@ -343,12 +377,16 @@ private fun Docket(name: String, items: List<Portion>, subtitle: String?, groups
             DocketLine("Protein", "${total.p.rounded.number} g", palette)
             DocketLine("Carbs", "${total.c.rounded.number}${if (total.missingCarbs) "+" else ""} g", palette)
             DocketLine("Fat", "${total.f.rounded.number}${if (total.missingFat) "+" else ""} g", palette)
+            if (score != null) Box(Modifier.padding(top = 4.dp)) {
+                DocketLine("Protein score", "${ProteinScore.text(score)}/10 ${ProteinScore.label(score).uppercase()}", palette, bold = true)
+            }
         }
         Gap(fill, 12)
         DashedRule(palette.faint, Modifier.padding(bottom = 10.dp))
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text("THANK YOU · TRACKED WITH LEANRRR", style = palette.mono(10f, FontWeight.SemiBold))
             Text("Nutrition may vary", style = palette.mono(10f, colour = palette.faint))
+            if (score != null) Text("Protein score is not a health rating", style = palette.mono(10f, colour = palette.faint))
         }
     }
 }
@@ -364,59 +402,65 @@ private fun DocketLine(label: String, value: String, palette: SharePalette, bold
 }
 
 /**
- * Your photo filling a story with the card on it: the Clear card's words straight across the photo, any other design as a
- * small card in the bottom corner so the food stays in view.
- */
-@Composable
-fun PhotoStory(photo: ImageBitmap, design: ShareDesign, card: @Composable () -> Unit) {
-    Box(Modifier.size(CARD_WIDTH.dp, CARD_HEIGHT.dp)) {
-        Image(photo, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-        if (design.isTransparent) {
-            // A flat dim, so white words read over a bright plate.
-            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.3f)))
-            card()
-        } else {
-            Box(Modifier.align(Alignment.BottomStart).padding(18.dp).size((CARD_WIDTH / 2).dp, (CARD_HEIGHT / 2).dp)
-                .shadow(10.dp, RoundedCornerShape(12.dp)).clip(RoundedCornerShape(12.dp))) {
-                Box(Modifier.layout { m, _ ->
-                    val p = m.measure(Constraints.fixed(CARD_WIDTH.dp.roundToPx(), CARD_HEIGHT.dp.roundToPx()))
-                    layout(p.width / 2, p.height / 2) { p.placeWithLayer(0, 0) { scaleX = 0.5f; scaleY = 0.5f; transformOrigin = TransformOrigin(0f, 0f) } }
-                }) { card() }
-            }
-        }
-    }
-}
-
-/**
  * Shows a story card before sharing it, so you see what you're posting, with ways to share, save or copy it, a choice of
  * designs when the card has them, and an optional photo of the food to put it on. `card` draws the card in a design.
  */
 @Composable
-fun StoryImagePreview(name: String, onDismiss: () -> Unit, designs: List<ShareDesign> = ShareDesign.entries, card: @Composable (ShareDesign) -> Unit) {
+fun StoryImagePreview(name: String, onDismiss: () -> Unit, designs: List<ShareDesign> = ShareDesign.entries, card: @Composable (ShareDesign) -> Unit) =
+    StoryImagePreview(name, onDismiss, designs, offersProteinScore = false) { design, _ -> card(design) }
+
+/**
+ * The same, for a card that can show the protein score: a switch puts it on the card or takes it off, remembered between
+ * shares like the design. `card` draws the card in a design, with the score on or off.
+ */
+@Composable
+fun StoryImagePreview(name: String, onDismiss: () -> Unit, designs: List<ShareDesign>, offersProteinScore: Boolean,
+                      card: @Composable (ShareDesign, Boolean) -> Unit) {
     val c = Leanr.colours
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var designRaw by rememberStringPref(ShareDesign.STORAGE_KEY, ShareDesign.NIGHT.raw)
+    var showsProteinScore by rememberBoolPref("share.proteinScore", true)
     var photo by remember { mutableStateOf<ImageBitmap?>(null) }
     var photoProblem by remember { mutableStateOf(false) }
+    /** Where the card and photo sit, once moved in the editor; null is the design's standard place. */
+    var layout by remember { mutableStateOf<PhotoLayout?>(null) }
+    /** The look and brightness picked for the photo in the editor. */
+    var finish by remember { mutableStateOf(PhotoFinish()) }
+    var editing by remember { mutableStateOf(false) }
     val design = designs.firstOrNull()?.let { first -> ShareDesign.fromRaw(designRaw)?.takeIf { it in designs } ?: first } ?: ShareDesign.NIGHT
     val transparent = design.isTransparent && photo == null
+    val scored = offersProteinScore && showsProteinScore
     val layer = rememberGraphicsLayer()
-    BackHandler(onBack = onDismiss)
+
+    /** A new photo, or none, starting with the card in its standard place. */
+    fun setPhoto(new: ImageBitmap?) { photo = new; layout = null; finish = PhotoFinish() }
 
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) scope.launch { photo = ShareImages.loadPhoto(context, uri)?.asImageBitmap(); if (photo == null) photoProblem = true }
+        if (uri != null) scope.launch { val loaded = ShareImages.loadPhoto(context, uri)?.asImageBitmap(); if (loaded == null) photoProblem = true else setPhoto(loaded) }
     }
     var cameraFile by remember { mutableStateOf<Pair<File, Uri>?>(null) }
     val take = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         val target = cameraFile
-        if (ok && target != null) scope.launch { photo = ShareImages.loadPhoto(context, target.second)?.asImageBitmap(); if (photo == null) photoProblem = true }
+        if (ok && target != null) scope.launch {
+            val loaded = ShareImages.loadPhoto(context, target.second)?.asImageBitmap(); if (loaded == null) photoProblem = true else setPhoto(loaded)
+        }
     }
     val launchCamera = {
         ShareImages.cameraTarget(context)?.let { cameraFile = it; take.launch(it.second) }
     }
     val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) launchCamera() }
     val canTakePhoto = remember { ShareImages.cameraTarget(context) != null && context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
+
+    val current = photo
+    if (editing && current != null) {
+        PhotoStoryEditor(current, design, layout ?: PhotoLayout.standard(design), finish, onCancel = { editing = false }, onDone = { edited, turned, look ->
+            if (turned !== current) photo = turned
+            layout = edited; finish = look; editing = false
+        }) { card(design, scored) }
+        return
+    }
+    BackHandler(onBack = onDismiss)
 
     Column(Modifier.fillMaxSize().background(c.paper).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -427,7 +471,8 @@ fun StoryImagePreview(name: String, onDismiss: () -> Unit, designs: List<ShareDe
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
             BoxWithConstraints(Modifier.widthIn(max = 280.dp).fillMaxWidth().aspectRatio(9f / 16f).clip(RoundedCornerShape(18.dp))
-                .semantics { contentDescription = "Share image: $name, ${design.title} design${if (photo == null) "" else ", on your photo"}" }) {
+                .then(if (current != null) Modifier.clickable(onClickLabel = "Open the editor to move the card, frame the photo or change its look") { editing = true } else Modifier)
+                .semantics { contentDescription = "Share image: $name, ${design.title} design${if (current == null) "" else ", on your photo"}" }) {
                 val scale = constraints.maxWidth / (CARD_WIDTH * CARD_SCALE)
                 if (transparent) Checkerboard()
                 Box(Modifier
@@ -437,25 +482,45 @@ fun StoryImagePreview(name: String, onDismiss: () -> Unit, designs: List<ShareDe
                     }
                     .drawWithContent { layer.record { this@drawWithContent.drawContent() }; drawLayer(layer) }) {
                     StoryFrame {
-                        val current = photo
-                        if (current != null) PhotoStory(current, design) { card(design) } else card(design)
+                        if (current != null) PhotoStory(current, design, layout, finish) { card(design, scored) } else card(design, scored)
                     }
                 }
             }
             if (designs.isNotEmpty()) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    if (canTakePhoto) SmallButton(if (photo == null) "Take photo" else "Retake", Icons.Filled.CameraAlt) {
+                // Take a photo of the food or pick one, to put the card on; once there's a photo, edit it, swap it or take it off.
+                // With a photo on, the swap buttons go to icons so Edit keeps its word and nothing wraps.
+                val iconOnly = current != null
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (canTakePhoto) SmallButton(if (current == null) "Take photo" else "Retake", Icons.Filled.CameraAlt, iconOnly) {
                         if (ShareImages.needsCameraPermission(context)) cameraPermission.launch(Manifest.permission.CAMERA) else launchCamera()
                     }
-                    SmallButton(if (photo == null) "Choose photo" else "Change", Icons.Filled.PhotoLibrary) {
+                    SmallButton(if (current == null) "Choose photo" else "Change photo", Icons.Filled.PhotoLibrary, iconOnly) {
                         pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                     }
-                    if (photo != null) SmallButton("No photo", Icons.Filled.Close) { photo = null }
+                    if (current != null) {
+                        SmallButton("Remove photo", Icons.Filled.Close, iconOnly = true) { setPhoto(null) }
+                        SmallButton("Edit", Icons.Filled.CropRotate) { editing = true }
+                    }
                 }
             }
-            if (designs.size > 1) ShareDesignPicker(designs, design, { designRaw = it.raw })
+            if (offersProteinScore) {
+                // Puts the protein score on the card or takes it off. Remembered for next time.
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.text.copy(alpha = 0.06f))
+                    .toggleable(showsProteinScore, role = Role.Switch) { showsProteinScore = it }.padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(Icons.Filled.Speed, null, tint = c.accent, modifier = Modifier.size(20.dp))
+                    Text("Protein score", style = LeanrType.subheadline, color = c.text, modifier = Modifier.weight(1f))
+                    Switch(checked = showsProteinScore, onCheckedChange = null,
+                        colors = SwitchDefaults.colors(checkedTrackColor = c.accent, checkedThumbColor = if (c.dark) Color.Black else Color.White))
+                }
+            }
+            if (designs.size > 1) ShareDesignPicker(designs, design, { picked ->
+                // Switching between the Clear card and a solid one starts the card in its standard place.
+                if (picked.isTransparent != design.isTransparent) layout = null
+                designRaw = picked.raw
+            })
             val hint = when {
-                photo != null -> "Your photo with the card on it. Share it to a story or save it."
+                current != null -> "Your photo with the card on it. Tap Edit to move the card, frame the photo or change its look."
                 else -> design.hint ?: ShareHints.STANDARD
             }
             ShareCardActions(layer = layer, hint = hint, transparent = transparent)
@@ -464,12 +529,16 @@ fun StoryImagePreview(name: String, onDismiss: () -> Unit, designs: List<ShareDe
     }
 }
 
+/** Words and icon, or the icon alone (TalkBack still reads the words). */
 @Composable
-private fun SmallButton(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
+private fun SmallButton(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, iconOnly: Boolean = false, onClick: () -> Unit) {
     val c = Leanr.colours
     OutlinedButton(onClick = onClick, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
-        Icon(icon, null, tint = c.accent, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
-        Text(title, style = LeanrType.subheadline, color = c.accent)
+        Icon(icon, if (iconOnly) title else null, tint = c.accent, modifier = Modifier.size(16.dp))
+        if (!iconOnly) {
+            Spacer(Modifier.width(6.dp))
+            Text(title, style = LeanrType.subheadline, color = c.accent, maxLines = 1)
+        }
     }
 }
 
@@ -528,7 +597,9 @@ object ShareHints {
 /** A meal's story card, previewed before sharing. */
 @Composable
 fun MealSharePreview(name: String, items: List<Portion>, onDismiss: () -> Unit, subtitle: String? = null, groups: List<MealShareGroup> = emptyList()) {
-    StoryImagePreview(name, onDismiss) { design -> MealShareCard(name, items, subtitle, groups, design) }
+    StoryImagePreview(name, onDismiss, ShareDesign.entries, offersProteinScore = true) { design, proteinScore ->
+        MealShareCard(name, items, subtitle, groups, design, proteinScore)
+    }
 }
 
 @Composable

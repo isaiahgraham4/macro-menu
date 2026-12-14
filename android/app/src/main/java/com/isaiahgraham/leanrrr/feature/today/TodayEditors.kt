@@ -306,7 +306,7 @@ fun TodayTargetsScreen(onBack: () -> Unit) {
             LeanrSection("Target sets") {
                 store.data.goalSets.forEach { goal ->
                     val active = goal.id == store.goals.id
-                    LeanrRow(goal.name, onClick = { store.useGoals(goal) },
+                    LeanrRow(goal.displayName, onClick = { store.useGoals(goal) },
                         leading = { Icon(if (active) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked, null, tint = c.accent) },
                         trailing = {
                             if (store.data.goalSets.size > 1) IconButton(onClick = { store.deleteGoals(goal) }) { Icon(Icons.Filled.Delete, "Delete ${goal.name}", tint = c.over) }

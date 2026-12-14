@@ -38,6 +38,7 @@ import com.isaiahgraham.leanrrr.ui.components.LeanrRow
 import com.isaiahgraham.leanrrr.ui.components.LeanrScreen
 import com.isaiahgraham.leanrrr.ui.components.LeanrSection
 import com.isaiahgraham.leanrrr.ui.components.NumberField
+import com.isaiahgraham.leanrrr.ui.components.NutritionView
 import com.isaiahgraham.leanrrr.ui.theme.Leanr
 import com.isaiahgraham.leanrrr.ui.theme.LeanrType
 import kotlinx.coroutines.Dispatchers
@@ -116,6 +117,9 @@ fun MealTextScreen(mealTime: MealTime, onBack: () -> Unit, verb: String = "Log",
             item { LeanrSection { SectionText("No foods found in that. Try naming each food, like \"chicken breast, rice and broccoli\".") } }
         }
         foodMatchSections(rows, onChange = { updated -> rows = rows.map { if (it.id == updated.id) updated else it } }, onSearch = { searching = it })
+        if (portions.isNotEmpty()) {
+            item(key = "meal-totals") { LeanrSection("Meal totals") { NutritionView(Nutrition(portions), details = false) } }
+        }
     }
     if (failed) MessageDialog("Couldn’t save that", "Your data was not changed. Check available storage and try again.") { failed = false }
 }

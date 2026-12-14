@@ -71,11 +71,13 @@ object LabelParser {
     }
 
     private val aliases: List<Pair<String, List<String>>> = listOf(
-        "sat" to listOf("saturated"), "trans" to listOf("trans fat"), "sugar" to listOf("sugars", "sugar"),
+        // US Nutrition Facts say "Total Sugars", and small packs shorten to "Sat. Fat" and "Total Carb.".
+        "sat" to listOf("saturated", "sat. fat", "sat fat"), "trans" to listOf("trans fat"),
+        "sugar" to listOf("total sugars", "total sugar", "sugars", "sugar"),
         "fibre" to listOf("dietary fibre", "dietary fiber", "fibre", "fiber"),
         "sodium" to listOf("sodium"), "potassium" to listOf("potassium"), "calcium" to listOf("calcium"), "iron" to listOf("iron"),
         "chol" to listOf("cholesterol"), "caffeine" to listOf("caffeine"), "p" to listOf("protein"),
-        "c" to listOf("total carbohydrate", "carbohydrate", "carbs"), "f" to listOf("total fat", "fat"),
+        "c" to listOf("total carbohydrate", "total carb", "carbohydrate", "carbs"), "f" to listOf("total fat", "fat"),
     )
 
     private val energyWords = listOf("energy", "calories", "kilojoules", "kj", "kcal")
@@ -94,6 +96,8 @@ object LabelParser {
             pendingEnergyLabel = null
             val isEnergyLabel = energyWords.any { lower.startsWith(it) }
             if (isEnergyLabel && lower.none { it.isDigit() }) { pendingEnergyLabel = lower; continue }
+            // Older US labels print "Calories from Fat 70" under the real calories; it isn't the food's energy.
+            if (lower.contains("from fat")) continue
             // Values preceded by less-than signs are bounds, not measured values.
             if (lower.contains("<") || lower.contains("less than")) continue
             val tokens = tokenRegex.findAll(lower).mapNotNull { match ->

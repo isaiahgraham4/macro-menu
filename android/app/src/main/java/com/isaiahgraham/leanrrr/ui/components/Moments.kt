@@ -73,6 +73,7 @@ import com.isaiahgraham.leanrrr.data.Moment
 import com.isaiahgraham.leanrrr.data.WeightGoal
 import com.isaiahgraham.leanrrr.data.number
 import com.isaiahgraham.leanrrr.feature.progress.MomentShareSheet
+import com.isaiahgraham.leanrrr.feature.progress.ReviewPrompt
 import com.isaiahgraham.leanrrr.feature.progress.WeeklyReviewScreen
 import com.isaiahgraham.leanrrr.feature.progress.YearReview
 import com.isaiahgraham.leanrrr.feature.progress.YearReviewScreen
@@ -90,6 +91,7 @@ import kotlin.random.Random
 
 // A port of the overlay in Celebration.swift: what's in `store.moments`, shown over the app one at a time.
 
+private const val REVIEW_WAIT_MS = 800L
 private const val WAIT_MS = 1100L
 private const val GAP_MS = 400L
 private const val CARD_MS = 3000L
@@ -114,12 +116,30 @@ fun MomentsOverlay() {
     var sharing by remember { mutableStateOf<Moment?>(null) }
     var yearReview by remember { mutableStateOf<YearReview?>(null) }
     var following by remember { mutableStateOf(false) }
+    // The first moment in this run that's worth asking for a rating after.
+    var proudest by remember { mutableStateOf<Moment?>(null) }
+    var askAfter by remember { mutableStateOf<Moment?>(null) }
+    val context = LocalContext.current
     val next = store.moments.firstOrNull()
 
     fun finish() {
+        showing?.let { proudest = proudest ?: it.takeIf(ReviewPrompt::isProud) }
         showing = null
         following = true
         if (store.moments.isNotEmpty()) store.moments.removeAt(0)
+        val proud = proudest
+        if (store.moments.isEmpty() && sharing == null && proud != null) {
+            proudest = null
+            askAfter = proud
+        }
+    }
+
+    // Once the last card of a run has gone, so the request never covers a moment.
+    LaunchedEffect(askAfter) {
+        val moment = askAfter ?: return@LaunchedEffect
+        delay(REVIEW_WAIT_MS)
+        askAfter = null
+        ReviewPrompt.askIfDue(context, moment, store.data)
     }
 
     LaunchedEffect(next, store.launchSettled) {

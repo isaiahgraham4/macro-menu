@@ -29,6 +29,9 @@ import androidx.compose.material.icons.filled.MonitorWeight
 import androidx.compose.material.icons.filled.PieChart
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Storefront
+import androidx.compose.material.icons.filled.RestaurantMenu
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.TakeoutDining
 import androidx.compose.material.icons.filled.TrackChanges
 import androidx.compose.material.icons.filled.Verified
@@ -78,6 +81,9 @@ fun symbolIcon(name: String): ImageVector = when (name) {
     "flame.fill", "flame" -> Icons.Filled.LocalFireDepartment
     "shield.fill" -> Icons.Filled.Shield
     "fork.knife" -> Icons.Filled.Restaurant
+    "storefront.fill" -> Icons.Filled.Storefront
+    "menucard.fill" -> Icons.AutoMirrored.Filled.MenuBook
+    "fork.knife.circle.fill" -> Icons.Filled.RestaurantMenu
     "figure.walk" -> Icons.AutoMirrored.Filled.DirectionsWalk
     "scalemass.fill", "scalemass" -> Icons.Filled.MonitorWeight
     "party.popper.fill" -> Icons.Filled.Celebration

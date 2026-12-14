@@ -58,6 +58,7 @@ import com.isaiahgraham.leanrrr.ui.components.LeanrScreen
 import com.isaiahgraham.leanrrr.ui.components.LeanrSection
 import com.isaiahgraham.leanrrr.ui.components.LogTargetPicker
 import com.isaiahgraham.leanrrr.ui.components.NutritionView
+import com.isaiahgraham.leanrrr.ui.components.ProteinScoreTag
 import com.isaiahgraham.leanrrr.ui.theme.Leanr
 import com.isaiahgraham.leanrrr.ui.theme.LeanrType
 import kotlinx.coroutines.Dispatchers
@@ -281,6 +282,7 @@ private fun MenuRowView(row: MenuRow, left: Double?, divider: Boolean, onToggle:
                     Text("${if (estimate.isExact) "" else "≈ "}${total.cal.roundedAway().number} Cal · ${total.p.roundedAway().number} g protein",
                         style = LeanrType.subheadline.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), color = c.text)
                     Text("${total.c.roundedAway().number} g carbs · ${total.f.roundedAway().number} g fat · ${estimate.label}", style = LeanrType.caption, color = c.secondaryText)
+                    ProteinScoreTag(total.p, total.cal)
                     if (left != null && left > 0 && total.cal <= left) Text("Fits what's left today", style = LeanrType.caption, color = c.accent)
                 } else {
                     Text("No estimate. Tap to fix the wording or search for it.", style = LeanrType.caption, color = c.secondaryText)

@@ -58,6 +58,8 @@ import com.isaiahgraham.leanrrr.ui.components.LeanrScreen
 import com.isaiahgraham.leanrrr.ui.components.LeanrSection
 import com.isaiahgraham.leanrrr.ui.components.LogTargetPicker
 import com.isaiahgraham.leanrrr.ui.components.NumberField
+import com.isaiahgraham.leanrrr.ui.components.NutritionView
+import com.isaiahgraham.leanrrr.ui.components.ProteinScoreTag
 import com.isaiahgraham.leanrrr.ui.theme.Leanr
 import com.isaiahgraham.leanrrr.ui.theme.LeanrType
 import kotlinx.coroutines.Dispatchers
@@ -303,6 +305,7 @@ fun MealPhoto(onDismiss: () -> Unit, mealTime: MealTime = MealTime.suggested()) 
                     PhotoRowSection(row, onChange = { rows[index] = it }, onSearch = { searching = row.id })
                 }
             }
+            if (portions.isNotEmpty()) item { LeanrSection("Meal totals") { NutritionView(Nutrition(portions), details = false) } }
         }
     }
     if (failed) AlertDialog(onDismissRequest = { failed = false }, confirmButton = { TextButton({ failed = false }) { Text("OK") } },
@@ -354,6 +357,7 @@ private fun PhotoRowSection(row: PhotoRow, onChange: (PhotoRow) -> Unit, onSearc
                     NumberField("Servings", row.quantity, { onChange(row.copy(quantity = it)) })
                 }
                 Caption(detail(food, row.quantity, store.chainName(food.chain)))
+                ProteinScoreTag(food.p, food.cal, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
             }
         }
         ActionRow("Search for it instead", icon = Icons.Filled.Search) { onSearch() }

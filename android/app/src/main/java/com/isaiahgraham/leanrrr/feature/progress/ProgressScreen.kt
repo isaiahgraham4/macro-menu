@@ -198,7 +198,7 @@ private fun InsightsSection(days: Int) {
 @Composable
 private fun AchievementsSection(open: () -> Unit, openYear: (YearReview) -> Unit) {
     val store = AppServices.store
-    val shelf = store.data.achievements()
+    val shelf = remember(store.data, store.catalog, store.supermarketChains) { store.data.achievements(chainNames = store.restaurantChainNames) }
     val earned = shelf.count { it.earned }
     val year = YearReview.showing(LocalDate.now())
     LeanrSection {

@@ -4,6 +4,7 @@ import android.content.ClipboardManager
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -73,12 +74,19 @@ fun RecipeEditorScreen(food: Food?, onClose: () -> Unit, imported: Boolean = fal
     var ingredients by remember { mutableStateOf(recipesBrokenUp(food?.ingredients ?: emptyList())) }
     var picking by remember { mutableStateOf(false) }
     var own by remember { mutableStateOf(false) }
+    var editingItem by remember { mutableStateOf<Portion?>(null) }
     val newRecipeID = remember { newId() }
     val recipe = Nutrition(ingredients).food(name, max(servings, 0.001), ingredients).copy(
         id = food?.id ?: newRecipeID, serve = "1 of ${servings.number} servings", note = food?.note,
     )
     if (picking) { FoodPickerScreen("Add to recipe", onPick = { ingredients = recipesBrokenUp(ingredients + it); picking = false }, onDone = { picking = false }); return }
     if (own) { FoodEditorScreen(null, onDone = { own = false }, save = { ingredients = ingredients + Portion(food = it); true }); return }
+    editingItem?.let { item ->
+        PortionEditScreen(item, "Update ingredient", onClose = { editingItem = null }) { changed ->
+            if (ingredients.any { it.id == item.id }) ingredients = recipesBrokenUp(ingredients.map { if (it.id == item.id) changed else it })
+        }
+        return
+    }
     BackHandler(onBack = onClose)
     val canSave = recipe.isValid && ingredients.isNotEmpty() && servings > 0 && name.isNotBlank()
     LeanrScreen(if (food == null || imported) "Build a recipe" else "Edit recipe", onBack = onClose, showSettings = false, actions = {
@@ -97,8 +105,9 @@ fun RecipeEditorScreen(food: Food?, onClose: () -> Unit, imported: Boolean = fal
         items(ingredients, key = { it.id }) { item ->
             SwipeToDelete(onDelete = { ingredients = ingredients.filter { it.id != item.id } }) {
                 Column(Modifier.padding(top = 10.dp)) {
-                    Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(item.food.name, style = LeanrType.headline, color = c.text, modifier = Modifier.weight(1f))
+                    Row(Modifier.padding(end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(item.food.name, style = LeanrType.headline, color = c.text, modifier = Modifier.weight(1f)
+                            .clickable(onClickLabel = "Change the amount or options") { editingItem = item }.padding(start = 16.dp, top = 4.dp, bottom = 4.dp))
                         IconButton(onClick = { ingredients = ingredients.filter { it.id != item.id } }, modifier = Modifier.size(32.dp)) {
                             Icon(Icons.Filled.Delete, "Remove ${item.food.name}", tint = c.tertiaryText, modifier = Modifier.size(18.dp))
                         }
@@ -108,7 +117,7 @@ fun RecipeEditorScreen(food: Food?, onClose: () -> Unit, imported: Boolean = fal
             }
         }
         item {
-            LeanrSection {
+            LeanrSection(footer = if (ingredients.isNotEmpty()) "Tap an ingredient to change it. Swipe to remove it." else null) {
                 ActionRow("Choose a food") { picking = true }
                 ActionRow("Enter ingredient nutrition", divider = false) { own = true }
             }

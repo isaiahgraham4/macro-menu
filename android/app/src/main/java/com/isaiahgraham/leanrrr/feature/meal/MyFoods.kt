@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.QrCode
@@ -76,6 +77,7 @@ import com.isaiahgraham.leanrrr.ui.components.NutritionView
 import com.isaiahgraham.leanrrr.ui.components.OptionalNumberField
 import com.isaiahgraham.leanrrr.ui.components.SearchField
 import com.isaiahgraham.leanrrr.ui.components.TileRow
+import com.isaiahgraham.leanrrr.feature.settings.PremiumSheet
 import com.isaiahgraham.leanrrr.ui.theme.Leanr
 import com.isaiahgraham.leanrrr.ui.theme.LeanrType
 import kotlinx.coroutines.launch
@@ -89,6 +91,7 @@ private sealed interface MyFoodsRoute {
     data class Detail(val food: Food) : MyFoodsRoute
     data object Import : MyFoodsRoute
     data object Barcode : MyFoodsRoute
+    data object Premium : MyFoodsRoute
 }
 
 /** My foods (MyFoodsView.swift): your own foods, recipes, saved meals and custom orders. */
@@ -104,6 +107,7 @@ fun MyFoodsScreen(onBack: () -> Unit) {
         is MyFoodsRoute.Recipe -> { RecipeEditorScreen(r.food, onClose = { route = null }); return }
         is MyFoodsRoute.Detail -> { BackHandler { route = null }; FoodDetailScreen(r.food, onBack = { route = null }); return }
         MyFoodsRoute.Import -> { RecipeImportScreen(onClose = { route = null }); return }
+        MyFoodsRoute.Premium -> { PremiumSheet(onDismiss = { route = null }); return }
         MyFoodsRoute.Barcode -> {
             BarcodeScanScreen(onFound = { route = MyFoodsRoute.Editor(it) }, onDismiss = { route = null }); return
         }
@@ -132,7 +136,12 @@ fun MyFoodsScreen(onBack: () -> Unit) {
         item {
             LeanrSection {
                 ActionRow("Scan product barcode", Icons.Filled.QrCodeScanner) { route = MyFoodsRoute.Barcode }
-                ActionRow("Import a recipe from a link", Icons.Filled.Link, divider = false) { route = MyFoodsRoute.Import }
+                // Part of Even Leanrrr: without it, the row opens the Even Leanrrr screen instead.
+                val unlocked = com.isaiahgraham.leanrrr.billing.Premium.isUnlocked
+                LeanrRow("Import a recipe from a link", titleColour = c.accent, divider = false,
+                    leading = { Icon(Icons.Filled.Link, null, tint = c.accent) },
+                    trailing = if (unlocked) null else { { Icon(Icons.Filled.Lock, "Even Leanrrr", tint = c.secondaryText, modifier = Modifier.size(14.dp)) } },
+                    onClick = { route = if (unlocked) MyFoodsRoute.Import else MyFoodsRoute.Premium })
             }
         }
         item { Text("SAVED FOODS & RECIPES", style = LeanrType.footnote, color = c.secondaryText, modifier = Modifier.padding(start = 16.dp, bottom = 6.dp)) }
@@ -373,8 +382,9 @@ fun FoodEditorScreen(
         }
         item {
             LeanrSection("Find a packaged food") {
-                ActionRow("Scan product barcode", Icons.Filled.QrCodeScanner, divider = draft.note?.startsWith("Source: Open Food Facts") == true) { scan = EditorScan.LOOKUP }
-                draft.note?.takeIf { it.startsWith("Source: Open Food Facts") }?.let { note ->
+                val lookedUp = draft.note?.takeIf { it.startsWith("Source: Open Food Facts") || it.startsWith("Source: USDA FoodData Central") }
+                ActionRow("Scan product barcode", Icons.Filled.QrCodeScanner, divider = lookedUp != null) { scan = EditorScan.LOOKUP }
+                lookedUp?.let { note ->
                     SectionNote(note)
                     SectionNote("Confirm the nutrition basis and serving amount below before saving.")
                 }

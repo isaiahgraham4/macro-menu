@@ -1,6 +1,7 @@
 package com.isaiahgraham.leanrrr.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import com.isaiahgraham.leanrrr.billing.PartnerPacks
 import com.isaiahgraham.leanrrr.billing.Premium
 import kotlin.math.pow
 
@@ -87,9 +88,28 @@ enum class AppAccent(val raw: String, private val light: Long, private val darkS
     RED("red", 0xB52525, 0xFF453A),
     ORANGE("orange", 0x9D4900, 0xFF9F0A),
     BROWN("brown", 0x7A5634, 0xAC8E68),
-    GRAPHITE("graphite", 0x5E5E63, 0x8E8E93);
+    GRAPHITE("graphite", 0x5E5E63, 0x8E8E93),
+    // Partner pack colours. Light mode uses the shade that reads at 4.5:1; dark mode lightens the brand colour only as far as needed.
+    // Sunshine: orange #FF8800 in dark mode; #B64A00 is the brightest orange that still reads in light mode.
+    SUNSHINE("sunshine", 0xB64A00, 0xFF8800),
+    // Revved: red #DD2B32; #CC282E is the closest red that reads in light mode.
+    REVVED("revved", 0xCC282E, 0xDD2B32),
+    // Anytime: purple #5E56A3 (reads as is in light mode).
+    ANYTIME("anytime", 0x5E56A3, 0x5E56A3),
+    // Sanctuary, from the Sanctuary Lakes logo: blue #005EAA, light blue #7AAED6 (#306DA3 in light mode), pink #E6007E (#D00072).
+    SANCTUARY("sanctuary", 0x005EAA, 0x005EAA),
+    LAKES("lakes", 0x306DA3, 0x7AAED6),
+    BLOOM("bloom", 0xD00072, 0xE6007E);
 
+    /** Gym pack colours keep their names. */
     val title: String get() = raw.replaceFirstChar { it.uppercase() }
+
+    /** Which partner pack this colour belongs to, so it stays locked (and hidden in pickers) without that pack. */
+    val partnerPack: String?
+        get() = when (this) {
+            LAKES, BLOOM -> "sanctuary"
+            else -> PartnerPacks.partner(raw)?.pack
+        }
 
     fun color(dark: Boolean): Color = when {
         this == GREEN -> if (dark) Color(0xFF2BC47A) else Color(0xFF01714C)
@@ -102,12 +122,13 @@ enum class AppAccent(val raw: String, private val light: Long, private val darkS
         val standard = GREEN
         fun fromRaw(raw: String?): AppAccent? = entries.firstOrNull { it.raw == raw }
 
-        /** The colour to use for a stored choice, honouring the Premium lock. */
-        fun resolved(raw: String): AppAccent = if (!Premium.isUnlocked) standard else fromRaw(raw) ?: standard
+        /** The colour to use for a stored choice, honouring the Premium lock (a partner colour needs only its pack). */
+        fun resolved(raw: String): AppAccent = if (!Premium.allowsColour(raw)) standard else fromRaw(raw) ?: standard
         /** The colour to draw with, including a custom "#RRGGBB" choice, honouring the Premium lock. */
         fun resolvedColor(raw: String, dark: Boolean): Color =
-            if (Premium.isUnlocked) ThemeColour.color(raw, standard, dark) else standard.color(dark)
-        fun resolvedRaw(raw: String): String = if (Premium.isUnlocked && ThemeColour.isValid(raw)) raw else standard.raw
+            if (Premium.allowsColour(raw)) ThemeColour.color(raw, standard, dark) else standard.color(dark)
+        /** The stored value to hand to widgets: the choice itself, or green when locked or unreadable. */
+        fun resolvedRaw(raw: String): String = if (Premium.allowsColour(raw) && ThemeColour.isValid(raw)) raw else standard.raw
     }
 }
 
@@ -121,16 +142,33 @@ enum class PaperTint(val raw: String, private val light: Long, private val dark:
     MIST("mist", 0xE9F1F3, 0x0D151A),
     SAGE("sage", 0xEEF1EA, 0x121612),
     OAT("oat", 0xF3ECE2, 0x17130F),
-    FOG("fog", 0xEDEFF1, 0x121418);
+    FOG("fog", 0xEDEFF1, 0x121418),
+    CHALK("chalk", 0xF5F5F3, 0x0D0D0D),
+    LINEN("linen", 0xFFFAF3, 0x1A171B),
+    FROST("frost", 0xF6F5FB, 0x14131B),
+    SHORE("shore", 0xFBF6EA, 0x0F1620);
 
     val title: String get() = raw.replaceFirstChar { it.uppercase() }
     fun color(dark: Boolean): Color = Rgb.hex(if (dark) this.dark else light).color()
 
+    /** Which partner pack this tint belongs to, so it stays locked (and hidden) without that pack. */
+    val partnerPack: String?
+        get() = when (this) {
+            CHALK -> "sunshine"
+            LINEN -> "revved"
+            FROST -> "anytime"
+            SHORE -> "sanctuary"
+            else -> null
+        }
+
     companion object {
         const val STORAGE_KEY = "paperTint"
         fun fromRaw(raw: String?): PaperTint? = entries.firstOrNull { it.raw == raw }
-        /** Cream when Premium is locked or the value is unknown. */
-        fun resolved(raw: String): PaperTint = if (Premium.isUnlocked) fromRaw(raw) ?: CREAM else CREAM
+        /** The tint to draw for a stored choice; cream when it's locked or the value is unknown. */
+        fun resolved(raw: String): PaperTint {
+            val tint = fromRaw(raw) ?: return CREAM
+            return if (Premium.allows(tint.partnerPack)) tint else CREAM
+        }
     }
 }
 
@@ -155,22 +193,34 @@ enum class AppAppearance(val raw: String) {
 
 /** Launcher icon themes (activity-alias names on Android). The raw value "black" is the default, as on iOS. */
 enum class AppIconTheme(val raw: String) {
-    STANDARD("black"), BERRY("berry"), CREAM("cream"), CRIMSON("crimson"), FOREST("forest"), LATTE("latte"), MIDNIGHT("midnight"),
-    OCEAN("ocean"), PLUM("plum"), SAGE("sage"), SLATE("slate"), TERRACOTTA("terracotta"), WARM("warm");
+    STANDARD("black"), ANYTIME("anytime"), BERRY("berry"), CREAM("cream"), CRIMSON("crimson"), FOREST("forest"), LATTE("latte"),
+    MIDNIGHT("midnight"), OCEAN("ocean"), PLUM("plum"), REVVED("revved"), SAGE("sage"), SANCTUARY("sanctuary"), SLATE("slate"),
+    SUNSHINE("sunshine"), TERRACOTTA("terracotta"), WARM("warm");
 
     val title: String get() = if (this == STANDARD) "Default" else raw.replaceFirstChar { it.uppercase() }
+    /** Which partner pack this icon belongs to, so it stays locked (and hidden) without that pack. */
+    val partnerPack: String? get() = PartnerPacks.partner(raw)?.pack
     companion object {
         const val STORAGE_KEY = "appIcon"
         fun fromRaw(raw: String?) = entries.firstOrNull { it.raw == raw } ?: STANDARD
     }
 }
 
-/** A matching set: icon, app colour, the three macro colours and a paper tint. Classic is free; the rest need Even Leanrrr. */
+/**
+ * A matching set: icon, app colour, the three macro colours and a paper tint. Classic is free; the partner packs (Sunshine,
+ * Revved, Anytime, Sanctuary) need their own pack; the rest need Even Leanrrr.
+ */
 data class ColourPack(
     val id: String, val name: String, val detail: String, val icon: AppIconTheme, val accent: AppAccent,
     val protein: AppAccent, val carbs: AppAccent, val fat: AppAccent, val paper: PaperTint,
 ) {
     val isFree: Boolean get() = id == "classic"
+    /** The partner behind a gym or residents' pack, or null for the everyday packs. */
+    val partner: PartnerPacks.Partner? get() = PartnerPacks.partner(id)
+    /** Locked packs open Even Leanrrr; a partner pack opens its own screen (its code or its own purchase unlocks it). */
+    val isLocked: Boolean get() = !isFree && !Premium.allows(partner?.pack)
+    /** Whether the pack is offered at all: partner packs stay out of Settings until owned. */
+    val isShown: Boolean get() = Premium.shows(partner?.pack)
 
     companion object {
         val all = listOf(
@@ -183,6 +233,10 @@ data class ColourPack(
             ColourPack("sage", "Sage", "Soft mint, clay and stone", AppIconTheme.SAGE, AppAccent.MINT, AppAccent.INDIGO, AppAccent.BROWN, AppAccent.GRAPHITE, PaperTint.SAGE),
             ColourPack("latte", "Latte", "Coffee, caramel and steel", AppIconTheme.LATTE, AppAccent.BROWN, AppAccent.BROWN, AppAccent.ORANGE, AppAccent.GRAPHITE, PaperTint.OAT),
             ColourPack("slate", "Slate", "Quiet grey with the classic macro colours", AppIconTheme.SLATE, AppAccent.GRAPHITE, AppAccent.BLUE, AppAccent.ORANGE, AppAccent.RED, PaperTint.FOG),
+            ColourPack("sunshine", "Sunshine", "Black, white and bright orange", AppIconTheme.SUNSHINE, AppAccent.SUNSHINE, AppAccent.SUNSHINE, AppAccent.GRAPHITE, AppAccent.BROWN, PaperTint.CHALK),
+            ColourPack("revved", "Revved", "Red, charcoal and cream", AppIconTheme.REVVED, AppAccent.REVVED, AppAccent.REVVED, AppAccent.GRAPHITE, AppAccent.ORANGE, PaperTint.LINEN),
+            ColourPack("anytime", "Anytime", "Purple, charcoal and white", AppIconTheme.ANYTIME, AppAccent.ANYTIME, AppAccent.ANYTIME, AppAccent.GRAPHITE, AppAccent.TEAL, PaperTint.FROST),
+            ColourPack("sanctuary", "Sanctuary", "Lake blues, pink and cream", AppIconTheme.SANCTUARY, AppAccent.SANCTUARY, AppAccent.LAKES, AppAccent.BLOOM, AppAccent.GREEN, PaperTint.SHORE),
         )
 
         fun matching(accent: String, protein: String, carbs: String, fat: String, icon: String, paper: String?): ColourPack? = all.firstOrNull {

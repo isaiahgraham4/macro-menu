@@ -1,6 +1,7 @@
 package com.isaiahgraham.leanrrr.feature.today
 
 import com.isaiahgraham.leanrrr.data.Food
+import com.isaiahgraham.leanrrr.feature.scan.MealPhoto
 import com.isaiahgraham.leanrrr.data.MenuRegion
 import com.isaiahgraham.leanrrr.data.Portion
 import com.isaiahgraham.leanrrr.data.newId
@@ -34,6 +35,10 @@ data class FoodPhrase(
      */
     fun servings(food: Food): Pair<Double, Boolean> {
         val amount = this.amount ?: 1.0
+        // "3 wicked wings" counts wings, not boxes: of "10 Wicked Wings" that's 0.3 of a serving.
+        val count = pieceCount
+        val pieces = pieces(food.name)
+        if (count != null && pieces != null) return Pair(rounded(count / pieces), count % pieces == 0.0)
         val unit = this.unit
         if (unit == null || amount <= 0) return Pair(max(amount, 0.25), this.amount != null || unit == null)
         val serve = food.serve.lowercase()
@@ -49,6 +54,29 @@ data class FoodPhrase(
                 Pair(rounded(grams / weight), unit == Unit.GRAM || unit == Unit.MILLILITRE)
             }
         }
+    }
+
+    /**
+     * A bare count of two or more ("3 wicked wings", "ten nuggets"), which may be pieces of an item sold by the piece.
+     * Null with a unit ("2 serves of …") or a number in the name, where the count isn't pieces.
+     */
+    val pieceCount: Double?
+        get() {
+            val amount = this.amount ?: return null
+            if (unit != null || amount < 2 || amount != Math.rint(amount) || name.any { it.isDigit() }) return null
+            return amount
+        }
+
+    /**
+     * For a count of pieces, the matching item from the same place sold as that many ("3 wicked wings": "3 Wicked Wings"),
+     * or else the biggest one that adds up to it ("12 wicked wings": two "6 Wicked Wings"). Null when the count isn't pieces.
+     */
+    fun pieceMatch(matches: List<Food>, chainNames: Map<String, String>): Food? {
+        val count = pieceCount ?: return null
+        val place = MealPhoto.chain(brand, chainNames) ?: matches.firstOrNull()?.chain
+        val sold = matches.filter { it.chain == place }.mapNotNull { food -> pieces(food.name)?.let { food to it } }
+        sold.firstOrNull { it.second == count }?.let { return it.first }
+        return sold.filter { it.second < count && count % it.second == 0.0 }.maxByOrNull { it.second }?.first
     }
 
     /** The phrase as something to look up, the way a photo's foods are: the name, then the name without size words. */
@@ -68,6 +96,29 @@ data class FoodPhrase(
         }
 
     companion object {
+        private val PIECES_WORD = Regex("""\b(\d{1,2})\s?(?:pc|pcs|piece|pieces|pack)\b""")
+        private val PIECES_LEAD = Regex("""^(\d{1,2})\s+([a-z']+)""")
+        /**
+         * Words after a leading number that say it isn't a piece count: a recipe ("3 Layer"), a size or weight ("12 oz. Ribeye",
+         * "6 inch"), a flavour ("3 Berry Smoothie"), a rating ("1 star") or what's on a plate ("2 eggs, potatoes").
+         */
+        private val NOT_PIECES = setOf(
+            "layer", "meat", "meats", "cheese", "bean", "way", "berry", "fruit", "star",
+            "egg", "eggs", "oz", "ounce", "lb", "inch", "in", "cm", "ml", "l", "g", "kg",
+        )
+
+        /**
+         * How many pieces one serving of a menu item is, when its name says: "10 Wicked Wings", "Chicken McNuggets (6 pc)",
+         * "3 Pieces of Chicken". Not "3 Layer Queso Nachos", "3 Meats (mini slice)", "12 oz. Ribeye" or "1889 Margherita".
+         */
+        fun pieces(name: String): Double? {
+            val lower = name.lowercase()
+            PIECES_WORD.find(lower)?.groupValues?.get(1)?.toDoubleOrNull()?.takeIf { it >= 1 }?.let { return it }
+            val lead = PIECES_LEAD.find(lower) ?: return null
+            val value = lead.groupValues[1].toDoubleOrNull()?.takeIf { it >= 1 } ?: return null
+            return if (lead.groupValues[2] in NOT_PIECES) null else value
+        }
+
         /** Servings to a sensible step: quarters, or tenths for small amounts. */
         fun rounded(value: Double): Double = if (value < 1) max(0.1, Math.round(value * 10) / 10.0) else Math.round(value * 4) / 4.0
 
@@ -511,7 +562,10 @@ data class FoodMatchRow(
     companion object {
         /** A row for typed words, with the likely match ticked and its amount worked out. */
         fun make(phrase: FoodPhrase, title: String, foods: List<FoodMatching.Indexed>, chainNames: Map<String, String>, preselect: Boolean = true): FoodMatchRow {
-            val matches = FoodMatching.matches(phrase.seen, foods, chainNames, 4)
+            // A wider look than the four shown, so "3 wicked wings" can find "3 Wicked Wings" behind the other sizes.
+            var matches = FoodMatching.matches(phrase.seen, foods, chainNames, 8)
+            phrase.pieceMatch(matches, chainNames)?.let { sized -> matches = listOf(sized) + matches.filter { it.id != sized.id } }
+            matches = matches.take(4)
             val chosen = if (preselect) FoodPhrase.preselected(matches, phrase, chainNames) else null
             return FoodMatchRow(
                 title = title.take(1).uppercase() + title.drop(1), matches = matches, chosen = chosen?.id, quantity = 1.0, phrase = phrase,

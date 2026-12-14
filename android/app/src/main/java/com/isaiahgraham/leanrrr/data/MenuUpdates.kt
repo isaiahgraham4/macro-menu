@@ -19,7 +19,8 @@ sealed class FoodDataset {
     data class Menu(val region: MenuRegion) : FoodDataset()
     data object Everyday : FoodDataset()
     data object Survey : FoodDataset()
-    data object Supermarket : FoodDataset()
+    /** A country's supermarket ready meals and snacks. */
+    data class Supermarket(val region: MenuRegion) : FoodDataset()
 
     /** The dataset's id on Supabase (`public.datasets`). */
     val id: String
@@ -27,7 +28,8 @@ sealed class FoodDataset {
             is Menu -> "menu-${region.raw}"
             Everyday -> "generic"
             Survey -> "survey"
-            Supermarket -> "supermarket"
+            // Australia keeps the id earlier versions read.
+            is Supermarket -> if (region == MenuRegion.AUSTRALIA) "supermarket" else "supermarket-${region.raw}"
         }
 
     fun cacheFile(context: Context): File = File(context.filesDir, "Updates/$id.json")

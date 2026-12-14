@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.ColorLens
 import androidx.compose.material.icons.outlined.EditCalendar
+import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Palette
@@ -63,6 +64,7 @@ import kotlinx.coroutines.launch
 internal fun featureIcon(key: String): ImageVector = when (key) {
     "menu" -> Icons.AutoMirrored.Outlined.MenuBook
     "plan" -> Icons.Outlined.EditCalendar
+    "recipes" -> Icons.Outlined.Link
     "colours" -> Icons.Outlined.Palette
     "packs" -> Icons.Outlined.ColorLens
     "icons" -> Icons.Outlined.Apps

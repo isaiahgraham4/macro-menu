@@ -5,6 +5,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -77,9 +79,12 @@ fun OptionalNumberField(title: String, value: Double?, onValueChange: (Double?) 
     })
 }
 
-/** Calories big, then protein, carbs and fat in their colours, an energy split bar, and other nutrients (NutritionView). */
+/**
+ * Calories big, then protein, carbs and fat in their colours, an energy split bar, the protein score (see `ProteinScore`)
+ * and other nutrients (NutritionView).
+ */
 @Composable
-fun NutritionView(total: Nutrition, details: Boolean = true, modifier: Modifier = Modifier) {
+fun NutritionView(total: Nutrition, details: Boolean = true, modifier: Modifier = Modifier, proteinScore: Boolean = true, proteinTarget: Double? = null) {
     val c = Leanr.colours
     Column(modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(verticalAlignment = Alignment.Bottom) {
@@ -100,6 +105,7 @@ fun NutritionView(total: Nutrition, details: Boolean = true, modifier: Modifier 
             if (fw > 0) Box(Modifier.weight(fw).height(6.dp).background(c.fat))
             if (pw + cw + fw == 0f) Box(Modifier.weight(1f).height(6.dp).background(c.text.copy(alpha = 0.08f)))
         }
+        if (proteinScore) ProteinScoreView(total, dayTarget = proteinTarget)
         if (total.missingCarbs || total.missingFat) Text("+ Partial total: some items don’t publish all macros.", style = LeanrType.caption, color = c.secondaryText)
         if (details) {
             Text("${total.kj.number} kJ", style = LeanrType.caption, color = c.secondaryText)
@@ -132,7 +138,8 @@ fun LabeledValue(label: String, value: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** A food in a list: name, restaurant and serve, calories and protein, with an optional "+" that logs one serving (FoodRow). */
+/** A food in a list: name, restaurant and serve, calories and protein with the protein score, and an optional "+" that logs one serving (FoodRow). */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FoodRow(food: Food, modifier: Modifier = Modifier, quickAddLabel: String = "Log", divider: Boolean = true, onQuickAdd: (() -> Unit)? = null, onClick: (() -> Unit)? = null) {
     val c = Leanr.colours
@@ -144,7 +151,12 @@ fun FoodRow(food: Food, modifier: Modifier = Modifier, quickAddLabel: String = "
                 Text(food.name, style = LeanrType.headline, color = c.text)
                 val chain = store.chainName(food.chain)
                 Text(if (food.serve.isEmpty()) chain else "$chain · ${food.serve}", style = LeanrType.caption, color = c.secondaryText)
-                Text("${food.cal.number} Cal · ${food.p.number} g protein", style = LeanrType.subheadline, color = c.secondaryText)
+                // The tag moves under the macros when the row is too narrow for both.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically) {
+                    Text("${food.cal.number} Cal · ${food.p.number} g protein", style = LeanrType.subheadline, color = c.secondaryText, maxLines = 1)
+                    ProteinScoreTag(food.p, food.cal)
+                }
             }
             if (onQuickAdd != null) IconButton(onClick = onQuickAdd) { Icon(Icons.Filled.AddCircle, "$quickAddLabel ${food.name}", tint = c.accent, modifier = Modifier.size(28.dp)) }
         }

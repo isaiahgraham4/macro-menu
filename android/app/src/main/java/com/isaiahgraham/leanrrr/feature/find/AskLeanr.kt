@@ -130,7 +130,11 @@ object AskLeanr {
         q.fat?.let { parts += "Fat up to ${it.number} g" }
         if (Field.ITEMS in request.said) parts += if (q.maxItems == 1) "One item" else "Up to ${q.maxItems} items"
         parts += q.chains.mapNotNull { chainNames[it] }.sorted()
-        if (q.supermarket && q.chains.isEmpty()) parts += "Coles and Woolworths"
+        if (q.supermarket && q.chains.isEmpty()) {
+            // "Coles and Woolworths"; a country with more shops just says supermarkets.
+            val shops = chainNames.filterKeys { it in Food.SUPERMARKETS }.values.sorted()
+            parts += when (shops.size) { 2 -> "${shops[0]} and ${shops[1]}"; 1 -> shops[0]; else -> "Supermarkets" }
+        }
         if (!q.diet.isEmpty) parts += q.diet.summary
         return parts
     }

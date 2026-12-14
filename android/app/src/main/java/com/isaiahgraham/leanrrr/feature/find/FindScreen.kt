@@ -1,7 +1,9 @@
 package com.isaiahgraham.leanrrr.feature.find
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,12 +11,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.ArrowCircleUp
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Casino
@@ -40,9 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.isaiahgraham.leanrrr.AppServices
 import com.isaiahgraham.leanrrr.data.Nutrition
@@ -88,7 +84,6 @@ fun FindScreen() {
     var fields by remember { mutableIntStateOf(0) }
     var matches by remember { mutableStateOf(emptyList<MealMatch>()) }
     var searching by remember { mutableStateOf(true) }
-    var question by remember { mutableStateOf("") }
     var moreOpen by remember { mutableStateOf(false) }
     var region by remember { mutableStateOf(store.region) }
     val dietRaw by rememberStringPref(DietFilter.STORAGE_KEY, "")
@@ -123,10 +118,6 @@ fun FindScreen() {
         null -> {}
     }
 
-    fun ask() {
-        val text = question.trim()
-        if (text.isNotEmpty()) route = FindRoute.Ask(text)
-    }
     fun useRemaining() {
         val total = Nutrition((store.data.logs[dayKey(Instant.now())] ?: emptyList()).flatMap { it.items })
         query = query.copy(calories = max(0.0, (store.goals.values["cal"] ?: 2200.0) - total.cal), protein = max(0.0, (store.goals.values["p"] ?: 150.0) - total.p))
@@ -147,25 +138,22 @@ fun FindScreen() {
         IconButton(onClick = { route = FindRoute.Sources }) { Icon(Icons.Outlined.Info, "Menu sources", tint = c.accent) }
     }) {
         item {
-            // Ask Leanrrr: a question in plain words, answered by the order finder.
+            // Search foods: looks like a search box and opens the food search with the keyboard up.
             LeanrSection {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.AutoAwesome, null, tint = c.accent)
+                Row(Modifier.fillMaxWidth().clickable(onClickLabel = "Search foods") { route = FindRoute.Browse(true) }
+                    .semantics(mergeDescendants = true) { contentDescription = "Search foods" }
+                    .padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.Search, null, tint = c.accent)
                     Spacer(Modifier.width(10.dp))
-                    Box(Modifier.weight(1f)) {
-                        if (question.isEmpty()) Text(store.region.askExample, style = LeanrType.body, color = c.tertiaryText)
-                        BasicTextField(question, { question = it }, textStyle = LeanrType.body.copy(color = c.text), maxLines = 3,
-                            cursorBrush = SolidColor(c.accent), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                            keyboardActions = KeyboardActions(onSearch = { ask() }), modifier = Modifier.fillMaxWidth())
-                    }
-                    if (question.isNotBlank()) IconButton(onClick = { ask() }) { Icon(Icons.Filled.ArrowCircleUp, "Ask", tint = c.accent, modifier = Modifier.size(30.dp)) }
+                    Text("Food, product or restaurant", style = LeanrType.body, color = c.tertiaryText, modifier = Modifier.weight(1f))
                 }
             }
         }
         item {
             // One scrolling line of shortcuts instead of tiles, so the order finder starts higher up the screen.
             ChipRow(Modifier.padding(bottom = 16.dp)) {
-                ActionPill("Search foods", Icons.Filled.Search) { route = FindRoute.Browse(true) }
+                // Ask Leanrrr: a question in plain words, answered by the order finder.
+                ActionPill("Ask Leanrrr", Icons.Filled.AutoAwesome) { route = FindRoute.Ask("") }
                 ActionPill("Best choices", Icons.Filled.BarChart) { route = FindRoute.Browse(false) }
                 ActionPill("Takeaway roulette", Icons.Filled.Casino) { route = FindRoute.Roulette }
                 if (store.region.hasCopycatKitchen) ActionPill("Copycat Kitchen", Icons.Filled.OutdoorGrill) { route = FindRoute.Copycat }

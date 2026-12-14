@@ -13,6 +13,9 @@ import androidx.compose.material.icons.automirrored.outlined.DirectionsWalk
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.MonitorHeart
+import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material.icons.outlined.TipsAndUpdates
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.NotificationsActive
@@ -40,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.draw.clip
 import com.isaiahgraham.leanrrr.AppServices
 import com.isaiahgraham.leanrrr.BuildConfig
+import com.isaiahgraham.leanrrr.billing.PartnerPacks
 import com.isaiahgraham.leanrrr.billing.Premium
 import com.isaiahgraham.leanrrr.billing.PremiumAccess
 import com.isaiahgraham.leanrrr.billing.Purchases
@@ -77,6 +81,7 @@ private sealed interface Route {
     data object Sources : Route
     data class Legal(val document: LegalDocument) : Route
     data object Acknowledgements : Route
+    data object Suggestions : Route
     data object Delete : Route
 }
 
@@ -105,6 +110,7 @@ fun SettingsSheet(onDismiss: () -> Unit) {
             Route.Sources -> SourcesScreen(::pop)
             is Route.Legal -> LegalDocumentScreen(route.document, ::pop)
             Route.Acknowledgements -> AcknowledgementsScreen(::pop)
+            Route.Suggestions -> SuggestionsScreen(::pop)
             Route.Delete -> DeleteDataScreen(::pop, onDeleted = { stack.clear(); onDismiss() })
         }
     }
@@ -137,6 +143,8 @@ private fun SettingsHome(onDismiss: () -> Unit, push: (Route) -> Unit, openPremi
     var featureTips by rememberBoolPref(FeatureTips.ENABLED_KEY, true)
     var countryFailed by remember { mutableStateOf(false) }
     var checking by remember { mutableStateOf(false) }
+    /** A partner pack opened from a locked swatch: its code or its own purchase unlocks it. */
+    var partnerSheet by remember { mutableStateOf<PartnerPacks.Partner?>(null) }
 
     val current = AppAccent.resolved(accentRaw)
     val isCustomAccent = unlocked && ThemeColour.isCustom(accentRaw)
@@ -148,6 +156,12 @@ private fun SettingsHome(onDismiss: () -> Unit, push: (Route) -> Unit, openPremi
         accentRaw = pack.accent.raw; proteinRaw = pack.protein.raw; carbsRaw = pack.carbs.raw; fatRaw = pack.fat.raw; paperRaw = pack.paper.raw
         if (currentIcon != pack.icon) AppIcons.select(context, pack.icon) else iconRaw = pack.icon.raw
         store.refreshWidgets()
+    }
+
+    /** A locked swatch or pack: a partner pack's own screen, Even Leanrrr for everything else. */
+    fun openLocked(partnerPack: String?) {
+        val partner = PartnerPacks.partner(partnerPack)
+        if (partner != null) partnerSheet = partner else openPremium()
     }
 
     LeanrScreen("Settings", showSettings = false, actions = { TextButton(onClick = onDismiss) { Text("Done", style = LeanrType.headline, color = c.accent) } }) {
@@ -170,10 +184,15 @@ private fun SettingsHome(onDismiss: () -> Unit, push: (Route) -> Unit, openPremi
                     style = LeanrType.footnote, color = c.secondaryText, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp))
                 else LockedFooter("Colour packs come with Even Leanrrr.")
             }) {
-                ColourPack.all.forEachIndexed { i, pack ->
-                    val locked = !unlocked && !pack.isFree
-                    ColourPackRow(pack, selected = pack == currentPack, locked = locked, divider = i < ColourPack.all.lastIndex) {
-                        if (locked) openPremium() else applyPack(pack)
+                // Partner packs stay out of sight until their code is redeemed (or the pack is bought): Redeem a code, at the bottom, is the way in.
+                val packs = ColourPack.all.filter { it.isShown }
+                packs.forEachIndexed { i, pack ->
+                    val locked = pack.isLocked
+                    // A pack still saved from before (a partner pack, or Even Leanrrr that has ended) isn't what's drawn, so no tick.
+                    val chosen = !locked && pack == currentPack
+                    ColourPackRow(pack, selected = chosen, locked = locked, divider = i < packs.lastIndex,
+                        note = if (locked) pack.partner?.let { "Free with ${it.aCode}" } else null, lockReason = lockReason(pack.partner?.pack)) {
+                        if (locked) openLocked(pack.partner?.pack) else applyPack(pack)
                     }
                 }
             }
@@ -184,13 +203,14 @@ private fun SettingsHome(onDismiss: () -> Unit, push: (Route) -> Unit, openPremi
                     style = LeanrType.footnote, color = c.secondaryText, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp))
                 else LockedFooter("More colours come with Even Leanrrr.")
             }) {
-                SwatchGrid(count = AppAccent.entries.size) { i ->
-                    val accent = AppAccent.entries[i]
-                    val locked = !unlocked && accent != AppAccent.standard
-                    // A locked colour opens Even Leanrrr instead of doing nothing.
+                val accents = AppAccent.entries.filter { Premium.shows(it.partnerPack) }
+                SwatchGrid(count = accents.size) { i ->
+                    val accent = accents[i]
+                    val locked = accent != AppAccent.standard && !Premium.allows(accent.partnerPack)
+                    // A locked colour opens Even Leanrrr (or its partner pack) instead of doing nothing.
                     AccentSwatch(accent.color(c.dark), chosen = !isCustomAccent && accent == current, locked = locked,
-                        label = if (locked) "${accent.title}, needs Even Leanrrr" else accent.title) {
-                        if (locked) openPremium() else { accentRaw = accent.raw; store.refreshWidgets() }
+                        label = if (locked) "${accent.title}, ${lockReason(accent.partnerPack)}" else accent.title) {
+                        if (locked) openLocked(accent.partnerPack) else { accentRaw = accent.raw; store.refreshWidgets() }
                     }
                 }
                 CustomColourRow("Custom colour", accentRaw, { accentRaw = it; store.refreshWidgets() }, AppAccent.standard, onLocked = openPremium)
@@ -202,30 +222,32 @@ private fun SettingsHome(onDismiss: () -> Unit, push: (Route) -> Unit, openPremi
                     color = c.secondaryText, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp))
                 else LockedFooter("Tinted backgrounds come with Even Leanrrr.")
             }) {
-                SwatchGrid(columns = 3, count = PaperTint.entries.size) { i ->
-                    val tint = PaperTint.entries[i]
-                    val locked = !unlocked && tint != PaperTint.CREAM
+                val tints = PaperTint.entries.filter { Premium.shows(it.partnerPack) }
+                SwatchGrid(columns = 3, count = tints.size) { i ->
+                    val tint = tints[i]
+                    val locked = tint != PaperTint.CREAM && !Premium.allows(tint.partnerPack)
                     ChoiceTile(tint.title, tint == currentPaper, locked, 80.dp, 58.dp, 10.dp,
-                        if (locked) "${tint.title} background, needs Even Leanrrr" else "${tint.title} background",
-                        onClick = { if (locked) openPremium() else paperRaw = tint.raw }) { m -> PaperSwatch(tint, m) }
+                        if (locked) "${tint.title} background, ${lockReason(tint.partnerPack)}" else "${tint.title} background",
+                        onClick = { if (locked) openLocked(tint.partnerPack) else paperRaw = tint.raw }) { m -> PaperSwatch(tint, m) }
                 }
             }
         }
         item {
             SettingsSection("App icon", footerText = if (unlocked) currentIcon.title else "${currentIcon.title} · More icon packs come with Even Leanrrr.") {
-                SwatchGrid(columns = 3, count = AppIconTheme.entries.size) { i ->
-                    val icon = AppIconTheme.entries[i]
-                    val locked = !unlocked && icon != AppIconTheme.STANDARD
+                val icons = AppIconTheme.entries.filter { Premium.shows(it.partnerPack) }
+                SwatchGrid(columns = 3, count = icons.size) { i ->
+                    val icon = icons[i]
+                    val locked = icon != AppIconTheme.STANDARD && !Premium.allows(icon.partnerPack)
                     ChoiceTile(icon.title, icon == currentIcon, locked, 72.dp, 72.dp, 15.dp,
-                        if (locked) "${icon.title} app icon, needs Even Leanrrr" else "${icon.title} app icon",
-                        onClick = { if (locked) openPremium() else AppIcons.select(context, icon) }) { m ->
+                        if (locked) "${icon.title} app icon, ${lockReason(icon.partnerPack)}" else "${icon.title} app icon",
+                        onClick = { if (locked) openLocked(icon.partnerPack) else AppIcons.select(context, icon) }) { m ->
                         Image(painterResource(AppIcons.preview(icon)), null, contentScale = ContentScale.Crop, modifier = m.clip(RoundedCornerShape(15.dp)))
                     }
                 }
             }
         }
         item {
-            SettingsSection("Restaurant menus", footerText = "Changes which restaurants Leanrrr shows. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and Copycat Kitchen are only in Australia.") {
+            SettingsSection("Restaurant menus", footerText = "Changes which restaurants Leanrrr shows. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia.") {
                 MenuPickerRow("Country", MenuRegion.entries, store.region, { it.title }, { region ->
                     if (region != store.region) scope.launch {
                         if (store.useRegion(region)) runCatching { store.checkForUpdates() } else countryFailed = true
@@ -262,6 +284,12 @@ private fun SettingsHome(onDismiss: () -> Unit, push: (Route) -> Unit, openPremi
         }
         item { BackupSection() }
         item {
+            SettingsSection("Suggestions", footerText = "A restaurant you'd like added, a feature idea or a food that looks wrong.") {
+                LinkRow("Suggest something", Icons.Outlined.TipsAndUpdates) { push(Route.Suggestions) }
+                LinkRow("Rate Leanrrr on Google Play", Icons.Outlined.StarOutline, divider = false, chevron = false) { com.isaiahgraham.leanrrr.feature.progress.ReviewPrompt.openStorePage(context) }
+            }
+        }
+        item {
             SettingsSection("About") {
                 ValueRow("App", "Leanrrr")
                 ValueRow("Developer", AppInfo.DEVELOPER)
@@ -290,25 +318,39 @@ private fun SettingsHome(onDismiss: () -> Unit, push: (Route) -> Unit, openPremi
         item {
             SettingsSection("Privacy and legal") {
                 LinkRow("Privacy policy", Icons.Outlined.PanTool) { push(Route.Legal(LegalDocument.PRIVACY)) }
+                // Washington's My Health My Data Act wants its own policy, linked from the app's settings and the store page.
+                LinkRow("Consumer health data", Icons.Outlined.MonitorHeart) { push(Route.Legal(LegalDocument.HEALTH_DATA)) }
                 LinkRow("Terms of use", Icons.Outlined.Description) { push(Route.Legal(LegalDocument.TERMS)) }
                 LinkRow("Acknowledgements", Icons.AutoMirrored.Outlined.MenuBook) { push(Route.Acknowledgements) }
                 LinkRow("Delete all my data", Icons.Outlined.Delete, titleColour = Color(0xFFD70015), divider = false) { push(Route.Delete) }
             }
         }
-        if (Premium.SUBSCRIPTIONS_ENABLED && !unlocked) item {
-            // Last in Settings. Google Play's own page for promo codes made in Play Console.
-            SettingsSection(footerText = "Got a code for Even Leanrrr? Enter it in Google Play to start it free.") {
+        if (Premium.SUBSCRIPTIONS_ENABLED) item {
+            // Last in Settings, shown with or without Even Leanrrr so a code can still be used.
+            // Google Play's own page for promo codes made in Play Console (Apple's offer code sheet on iOS).
+            SettingsSection(footerText = if (unlocked) "Got a code for Even Leanrrr or from your gym? You can still enter it in Google Play."
+                else "Got a code for Even Leanrrr or from your gym? Enter it in Google Play.") {
                 LinkRow("Redeem a code", Icons.Outlined.ConfirmationNumber, divider = false, chevron = false) { Purchases.redeemCode(context) }
             }
         }
         if (BuildConfig.DEBUG) item {
             SettingsSection("Debug", footerText = "Debug builds only. Unlocks every Even Leanrrr feature without buying, for testing.") {
-                SwitchRow("Force Even Leanrrr on", Premium.forcedState, { Purchases.force(it) }, divider = false)
+                SwitchRow("Force Even Leanrrr on", Premium.forcedState, { Purchases.force(it) })
+                SwitchRow("Unlock every partner pack", Premium.forcedPacksState, { Purchases.forcePacks(it) }, divider = false)
             }
         }
     }
     if (countryFailed) MessageAlert("Couldn’t load that menu", "Your restaurant menus haven’t changed.") { countryFailed = false }
+    partnerSheet?.let { partner ->
+        PartnerPackSheet(partner, onDismiss = { partnerSheet = null }, onUnlocked = {
+            ColourPack.all.firstOrNull { it.id == partner.pack }?.let { applyPack(it) }
+        })
+    }
 }
+
+/** Why a swatch is locked, for its spoken label: "needs a Sunshine Fitness code" or "needs Even Leanrrr". */
+internal fun lockReason(partnerPack: String?): String =
+    PartnerPacks.partner(partnerPack)?.let { "needs ${it.aCode}" } ?: "needs Even Leanrrr"
 
 /** Where each chain's figures come from (SourcesView in Components.swift). */
 @Composable

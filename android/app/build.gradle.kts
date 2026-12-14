@@ -20,8 +20,8 @@ android {
         applicationId = "com.isaiahgraham.leanrrr"
         minSdk = 28
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.7"
     }
 
     buildTypes {
@@ -107,6 +107,8 @@ dependencies {
 
     // Even Leanrrr through Google Play Billing (StoreKit on iOS).
     implementation("com.android.billingclient:billing-ktx:9.1.0")
+    // Asking for a rating after a proud moment (StoreKit's requestReview on iOS). About 300 KB with its one dependency.
+    implementation("com.google.android.play:review:2.0.2")
 
     // Map: OpenStreetMap tiles and the Overpass API, so no map API key is needed (MapKit on iOS).
     implementation("org.osmdroid:osmdroid-android:6.1.20")

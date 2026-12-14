@@ -206,6 +206,56 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- Partner pack icons (Sunshine, Revved, Anytime, Sanctuary): offered only once the pack is owned. -->
+        <activity-alias
+            android:name=".MainActivityAnytime"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_launcher_anytime"
+            android:roundIcon="@mipmap/ic_launcher_anytime"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".MainActivityRevved"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_launcher_revved"
+            android:roundIcon="@mipmap/ic_launcher_revved"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".MainActivitySanctuary"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_launcher_sanctuary"
+            android:roundIcon="@mipmap/ic_launcher_sanctuary"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".MainActivitySunshine"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_launcher_sunshine"
+            android:roundIcon="@mipmap/ic_launcher_sunshine"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <!-- Meal reminders: rebooked after a restart or update. -->
         <receiver android:name=".feature.settings.ReminderReceiver" android:exported="false">
             <intent-filter>

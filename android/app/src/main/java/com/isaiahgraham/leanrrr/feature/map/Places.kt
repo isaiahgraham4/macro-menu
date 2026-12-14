@@ -51,14 +51,25 @@ data class ChainPlace(
     /** A web page to order from or read about the chain when there's no verified app. Falls back to the menu's own link. */
     val web: String? = null,
 ) {
+    /** False for a chain with no verified app of its own (or none at all, such as In-N-Out): no "app" choice is offered. */
+    val hasApp: Boolean get() = playPackage != null
     val launchTitle: String get() = if (playPackage != null) "Open $appName" else "$appName website"
 
+    /**
+     * Whether a place's name or brand is this chain. Each match word has to start a word ("jacks" isn't "Flapjacks"); one
+     * written with a trailing space must also end one, for short names inside longer words ("pret " isn't "Pretzels",
+     * "leon " isn't "Leonardo's").
+     */
     fun matches(name: String?): Boolean {
-        val lower = (name ?: "").lowercase(Locale.ROOT)
-        return match.any { lower.contains(it) }
+        val padded = " " + words(name ?: "") + " "
+        return match.any { word -> padded.contains(" " + words(word) + if (word.endsWith(" ")) " " else "") }
     }
 
     companion object {
+        /** Lower case, with punctuation other than apostrophes and "&" turned into single spaces, so "Chick-fil-A" reads "chick fil a". */
+        fun words(text: String): String =
+            text.lowercase(Locale.ROOT).replace(Regex("[^\\p{L}\\p{N}'’&]+"), " ").trim()
+
         /** Keyed by chain id in the menu files. Packages from Google Play searches in each chain's country, title and developer checked. */
         val all: Map<String, ChainPlace> = mapOf(
             "mcd" to ChainPlace("McDonald's", listOf("mcdonald"), "MyMacca's", "com.mcdonalds.au.gma"),
@@ -85,6 +96,8 @@ data class ChainPlace(
             "soul" to ChainPlace("Soul Origin", listOf("soul origin"), "Soul Origin", "com.shift8.soulorigin"),
             "rolld" to ChainPlace("Roll'd", listOf("roll'd", "rolld", "roll’d"), "Roll'd", "rolld.abacus.co"),
             "thisbowl" to ChainPlace("THISBOWL", listOf("thisbowl", "this bowl", "fishbowl"), "THISBOWL", "com.bitebusiness.fishbowl"),
+            // TODO: Greenstreat's Google Play package not checked yet; its menu page stands in.
+            "greenstreat" to ChainPlace("Greenstreat", listOf("greenstreat", "green streat"), "Greenstreat", null, "https://www.greenstreat.com.au/menu"),
             "coles" to ChainPlace("Coles Supermarket", listOf("coles"), "Coles", "com.coles.android.shopmate"),
             "woolworths" to ChainPlace("Woolworths", listOf("woolworths"), "Woolworths", "com.woolworths"),
             // United States.
@@ -95,24 +108,61 @@ data class ChainPlace(
             "us-panda" to ChainPlace("Panda Express", listOf("panda express"), "Panda Express", "com.pandaexpress.app"),
             "us-bk" to ChainPlace("Burger King", listOf("burger king"), "Burger King", "com.emn8.mobilem8.nativeapp.bk"),
             "us-popeyes" to ChainPlace("Popeyes", listOf("popeyes"), "Popeyes", "com.emn8.mobilem8.nativeapp.popeyes"),
+            // Added on iOS 22 and 26 Nov 2026. TODO: Google Play packages not checked yet, so these open the chain's website
+            // (the menu's own link). In-N-Out has no app at all.
+            "us-arbys" to ChainPlace("Arby's", listOf("arby"), "Arby's", null),
+            "us-fiveguys" to ChainPlace("Five Guys", listOf("five guys"), "Five Guys", null),
+            "us-deltaco" to ChainPlace("Del Taco", listOf("del taco"), "Del Taco", null),
+            "us-epl" to ChainPlace("El Pollo Loco", listOf("el pollo loco"), "El Pollo Loco", null),
+            "us-jitb" to ChainPlace("Jack in the Box", listOf("jack in the box"), "Jack in the Box", null),
+            "us-innout" to ChainPlace("In-N-Out Burger", listOf("in-n-out", "in n out"), "In-N-Out", null),
+            "us-hardees" to ChainPlace("Hardee's", listOf("hardee"), "Hardee's", null),
+            "us-carlsjr" to ChainPlace("Carl's Jr.", listOf("carl's jr", "carls jr", "carl’s jr"), "Carl's Jr.", null),
+            "us-chipotle" to ChainPlace("Chipotle Mexican Grill", listOf("chipotle"), "Chipotle", null),
+            "us-jimmyjohns" to ChainPlace("Jimmy John's", listOf("jimmy john"), "Jimmy John's", null),
+            "us-firehouse" to ChainPlace("Firehouse Subs", listOf("firehouse subs"), "Firehouse Subs", null),
+            "us-krispykreme" to ChainPlace("Krispy Kreme", listOf("krispy kreme"), "Krispy Kreme", null),
+            "us-jacks" to ChainPlace("Jack's Family Restaurants", listOf("jack's ", "jacks ", "jack’s "), "Jack's", null),
             // Canada, the UK and New Zealand.
             "ca-mcd" to ChainPlace("McDonald's", listOf("mcdonald"), "McDonald's", "com.mcdonalds.superapp"),
             "ca-bk" to ChainPlace("Burger King", listOf("burger king"), "Burger King", "com.emn8.mobilem8.nativeapp.bkca"),
             "ca-tims" to ChainPlace("Tim Hortons", listOf("tim hortons", "tim horton"), "Tim Hortons", "digital.rbi.timhortons"),
+            // TODO (this block and the other null packages below): Google Play packages not checked yet.
+            "ca-aw" to ChainPlace("A&W", listOf("a&w", "a & w"), "A&W", null),
+            "ca-popeyes" to ChainPlace("Popeyes", listOf("popeyes"), "Popeyes Canada", null),
+            "ca-sub" to ChainPlace("Subway", listOf("subway"), "Subway", null),
+            "ca-marybrowns" to ChainPlace("Mary Brown's Chicken", listOf("mary brown"), "Mary Brown's", null),
             "uk-mcd" to ChainPlace("McDonald's", listOf("mcdonald"), "McDonald's", "com.mcdonalds.app.uk"),
             "uk-greggs" to ChainPlace("Greggs", listOf("greggs"), "Greggs", "com.mobile5.greggs"),
+            "uk-kfc" to ChainPlace("KFC", listOf("kfc"), "KFC", null),
+            "uk-nandos" to ChainPlace("Nando's", listOf("nando"), "Nando's", null),
+            "uk-pret" to ChainPlace("Pret A Manger", listOf("pret ", "pret a manger"), "Pret A Manger", null),
+            "uk-sub" to ChainPlace("Subway", listOf("subway"), "Subway", null),
+            "uk-fiveguys" to ChainPlace("Five Guys", listOf("five guys"), "Five Guys", "com.fiveguys.fiveguysuk"),
+            "uk-leon" to ChainPlace("LEON", listOf("leon "), "LEON Club", null),
+            "uk-costa" to ChainPlace("Costa Coffee", listOf("costa "), "Costa Coffee Club", null),
+            "uk-itsu" to ChainPlace("itsu", listOf("itsu "), "itsu rewards", null),
             "nz-mcd" to ChainPlace("McDonald's", listOf("mcdonald"), "McDonald's", "com.mcdonalds.mobileapp"),
             "nz-dominos" to ChainPlace("Domino's Pizza", listOf("domino"), "Domino's", "au.com.dominos.olo.android.app.nz"),
+            "nz-sub" to ChainPlace("Subway", listOf("subway"), "Subway", null),
+            "nz-bk" to ChainPlace("Burger King", listOf("burger king"), "Burger King NZ", null),
+            "nz-burgerfuel" to ChainPlace("BurgerFuel", listOf("burgerfuel", "burger fuel"), "BurgerFuel", null),
             // South Africa.
             "za-mcd" to ChainPlace("McDonald's", listOf("mcdonald"), "McDonald's", "com.mcdonalds.mobileapp"),
             "za-nandos" to ChainPlace("Nando's", listOf("nando"), "Nando's", "co.za.nandos.nandosapp"),
             "za-wimpy" to ChainPlace("Wimpy", listOf("wimpy"), "Wimpy Rewards", "za.co.wigroup.wimpy"),
+            "za-simplyasia" to ChainPlace("Simply Asia", listOf("simply asia"), "Simply Asia", null),
             "za-debonairs" to ChainPlace("Debonairs Pizza", listOf("debonairs"), "Debonairs Pizza", "mobi.debonairspizza.iosapp"),
             "za-kauai" to ChainPlace("Kauai", listOf("kauai"), "Kauai", "kauai.juice"),
             // India. TODO: iOS links the global McDonald's app; on Google Play India's is a different (McDelivery) app, not verified.
             "in-mcd" to ChainPlace("McDonald's", listOf("mcdonald"), "McDonald's", null),
             "in-kfc" to ChainPlace("KFC", listOf("kfc"), "KFC India", "com.yum.kfc"),
             "in-pizzahut" to ChainPlace("Pizza Hut", listOf("pizza hut"), "Pizza Hut India", "com.phdv.universal"),
+            "in-bbqnation" to ChainPlace("Barbeque Nation", listOf("barbeque nation", "barbecue nation"), "Barbeque Nation", null),
+            // Singapore.
+            "sg-mcd" to ChainPlace("McDonald's", listOf("mcdonald"), "McDonald's", null),
+            "sg-kfc" to ChainPlace("KFC", listOf("kfc"), "KFC Singapore", null),
+            "sg-bk" to ChainPlace("Burger King", listOf("burger king"), "Burger King SG", null),
         )
     }
 }
@@ -185,7 +235,8 @@ object Overpass {
     suspend fun find(chains: List<String>, latitude: Double, longitude: Double): Map<String, List<NearbyPlace>>? = withContext(Dispatchers.IO) {
         val places = chains.mapNotNull { id -> ChainPlace.all[id]?.let { id to it } }
         if (places.isEmpty()) return@withContext emptyMap()
-        val fragments = places.flatMap { it.second.match }.distinct().joinToString("|") { regexEscape(it) }
+        // A rough first pass on the server (the trailing space that asks for a whole word is dropped); [ChainPlace.matches] decides.
+        val fragments = places.flatMap { it.second.match }.map { it.trimEnd() }.distinct().joinToString("|") { regexEscape(it) }
         val around = "around:$RADIUS,$latitude,$longitude"
         // Restaurants, cafés and shops whose name or brand contains a chain's words. A place needs an amenity or shop tag,
         // so a "Subway" train station or a street called Crust Lane isn't a restaurant.

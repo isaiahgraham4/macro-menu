@@ -60,6 +60,8 @@ import com.isaiahgraham.leanrrr.data.isToday
 import com.isaiahgraham.leanrrr.data.mealText
 import com.isaiahgraham.leanrrr.data.newId
 import com.isaiahgraham.leanrrr.data.number
+import com.isaiahgraham.leanrrr.feature.find.FoodDetailScreen
+import com.isaiahgraham.leanrrr.feature.find.baseFood
 import com.isaiahgraham.leanrrr.feature.scan.BarcodeScanScreen
 import com.isaiahgraham.leanrrr.ui.components.ActionTile
 import com.isaiahgraham.leanrrr.ui.components.LeanrRow
@@ -82,6 +84,7 @@ private sealed interface MealRoute {
     data class ScannedEditor(val food: Food) : MealRoute
     data object MakingImage : MealRoute
     data class EditMeal(val meal: SavedMeal) : MealRoute
+    data class EditItem(val item: Portion) : MealRoute
 }
 
 @Composable
@@ -111,6 +114,15 @@ fun MealScreen() {
         }
         MealRoute.MakingImage -> { MealSharePreview(title, tray, onDismiss = { route = null }); return }
         is MealRoute.EditMeal -> { SavedMealEditor(r.meal, onClose = { route = null }); return }
+        is MealRoute.EditItem -> {
+            PortionEditScreen(r.item, "Update meal", onClose = { route = null }) { changed ->
+                store.change(undo = "Changed ${r.item.food.name}") { s ->
+                    if (s.tray.none { it.id == r.item.id }) s
+                    else s.copy(tray = combined(s.tray.map { if (it.id == r.item.id) changed else it }))
+                }
+            }
+            return
+        }
         null -> {}
     }
 
@@ -136,11 +148,8 @@ fun MealScreen() {
         items(tray, key = { it.id }) { item ->
             SwipeToDelete(onDelete = { store.removeFromTray(item.id) }) {
                 Column {
-                    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(item.food.name, style = LeanrType.headline, color = c.text)
-                            Text("${(item.food.cal * item.quantity).number} Cal · ${(item.food.p * item.quantity).number} g protein", style = LeanrType.caption, color = c.secondaryText)
-                        }
+                    Row(Modifier.fillMaxWidth().padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        TappableItem(item, Modifier.weight(1f)) { route = MealRoute.EditItem(item) }
                         QuantityStepper(item.quantity, { store.setTrayQuantity(item.id, it) }, item.food.name)
                     }
                     androidx.compose.material3.HorizontalDivider(Modifier.padding(start = 16.dp), color = c.separator, thickness = 0.5.dp)
@@ -148,12 +157,14 @@ fun MealScreen() {
             }
         }
         item {
-            Box(Modifier.padding(bottom = 20.dp).clip(RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)).background(c.card)) {
+            Box(Modifier.padding(bottom = if (tray.isEmpty()) 20.dp else 6.dp).clip(RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)).background(c.card)) {
                 Column {
                     ActionRow("Add food", Icons.Filled.AddCircle) { route = MealRoute.Picking }
                     ActionRow("Scan barcode", Icons.Filled.QrCodeScanner, divider = false) { route = MealRoute.Scanning }
                 }
             }
+            if (tray.isNotEmpty()) Text("Tap a food to change it. Swipe to remove it.", style = LeanrType.footnote, color = c.secondaryText,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 20.dp))
         }
         if (tray.isNotEmpty()) {
             item { LeanrSection("Meal totals") { NutritionView(Nutrition(tray)) } }
@@ -275,6 +286,7 @@ fun SavedMealEditor(meal: SavedMeal, onClose: () -> Unit) {
     var draft by remember(meal.id) { mutableStateOf(original) }
     var picking by remember { mutableStateOf(false) }
     var confirmingDelete by remember { mutableStateOf(false) }
+    var editingItem by remember { mutableStateOf<Portion?>(null) }
     val trimmedName = draft.name.trim()
     val changed = draft != original
 
@@ -286,6 +298,12 @@ fun SavedMealEditor(meal: SavedMeal, onClose: () -> Unit) {
             draft = draft.copy(items = combined(items))
             picking = false
         }, onDone = { picking = false })
+        return
+    }
+    editingItem?.let { item ->
+        PortionEditScreen(item, "Update item", onClose = { editingItem = null }) { changed ->
+            if (draft.items.any { it.id == item.id }) draft = draft.copy(items = combined(draft.items.map { if (it.id == item.id) changed else it }))
+        }
         return
     }
     BackHandler(onBack = onClose)
@@ -307,11 +325,8 @@ fun SavedMealEditor(meal: SavedMeal, onClose: () -> Unit) {
         items(draft.items, key = { it.id }) { item ->
             SwipeToDelete(onDelete = { draft = draft.copy(items = draft.items.filter { it.id != item.id }) }) {
                 Column {
-                    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(item.food.name, style = LeanrType.headline, color = c.text)
-                            Text("${(item.food.cal * item.quantity).number} Cal · ${(item.food.p * item.quantity).number} g protein", style = LeanrType.caption, color = c.secondaryText)
-                        }
+                    Row(Modifier.fillMaxWidth().padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        TappableItem(item, Modifier.weight(1f)) { editingItem = item }
                         QuantityStepper(item.quantity, { q -> draft = draft.copy(items = draft.items.map { if (it.id == item.id) it.copy(quantity = q) else it }) },
                             "${item.food.name} amount")
                     }
@@ -320,7 +335,7 @@ fun SavedMealEditor(meal: SavedMeal, onClose: () -> Unit) {
             }
         }
         item {
-            LeanrSection(footer = "Swipe an item to remove it.") { ActionRow("Add food", Icons.Filled.AddCircle, divider = false) { picking = true } }
+            LeanrSection(footer = "Tap an item to change it. Swipe to remove it.") { ActionRow("Add food", Icons.Filled.AddCircle, divider = false) { picking = true } }
         }
         if (draft.items.isNotEmpty()) item { LeanrSection("Totals") { NutritionView(Nutrition(draft.items)) } }
         item { LeanrSection { ActionRow("Delete saved meal", destructive = true, divider = false) { confirmingDelete = true } } }
@@ -328,4 +343,27 @@ fun SavedMealEditor(meal: SavedMeal, onClose: () -> Unit) {
     if (confirmingDelete) ConfirmDialog("Delete ${original.name}?", "Delete saved meal", onConfirm = {
         if (store.deleteMeal(original.id)) onClose()
     }, onDismiss = { confirmingDelete = false })
+}
+
+/** A food in a meal: its name, calories and protein. Tapping it opens it to change the amount or options. */
+@Composable
+private fun TappableItem(item: Portion, modifier: Modifier, onClick: () -> Unit) {
+    val c = Leanr.colours
+    Column(modifier.clickable(onClickLabel = "Change the amount or options", onClick = onClick).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(item.food.name, style = LeanrType.headline, color = c.text)
+        Text("${(item.food.cal * item.quantity).number} Cal · ${(item.food.p * item.quantity).number} g protein", style = LeanrType.caption, color = c.secondaryText)
+    }
+}
+
+/**
+ * Reopens a food already in a meal or recipe on its food screen, with its amount and options as they were (PortionEditSheet).
+ * `save` gets the changed portion under the same ID, so it takes the old one's place.
+ */
+@Composable
+fun PortionEditScreen(item: Portion, title: String, onClose: () -> Unit, save: (Portion) -> Unit) {
+    val store = AppServices.store
+    BackHandler(onBack = onClose)
+    FoodDetailScreen(store.baseFood(item), onBack = onClose, pick = { portion -> save(portion.copy(id = item.id)); onClose() },
+        pickTitle = title, editing = item)
 }

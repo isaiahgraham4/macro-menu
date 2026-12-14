@@ -11,6 +11,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
@@ -33,7 +35,7 @@ class AppStore(private val context: Context) {
     var everyday by mutableStateOf(emptyList<Food>()); private set
     /** USDA survey foods: searchable and matched from photos, but never suggested. */
     var survey by mutableStateOf(emptyList<Food>()); private set
-    /** Coles and Woolworths ready meals and snacks. Search and Find's supermarket mode see them; the Map and suggestions don't. */
+    /** The country's supermarket ready meals and snacks (e.g. Coles and Woolworths). Search and Find's supermarket mode see them; the Map and suggestions don't. */
     var supermarket by mutableStateOf(emptyList<Food>()); private set
     var supermarketChains by mutableStateOf(emptyList<Chain>()); private set
     var listVersions by mutableStateOf(emptyMap<String, FoodListVersion>()); private set
@@ -111,7 +113,8 @@ class AppStore(private val context: Context) {
         loaded.shops?.let { shops ->
             supermarket = shops.foods.filter { it.isValid && it.isSupermarket }
             supermarketChains = shops.chains
-            if (versions["supermarket"]?.published == null) versions["supermarket"] = (versions["supermarket"] ?: FoodListVersion()).copy(published = shops.published)
+            val id = FoodDataset.Supermarket(region).id
+            if (versions[id]?.published == null) versions[id] = (versions[id] ?: FoodListVersion()).copy(published = shops.published)
         }
         listVersions = versions
         foodsLoaded = true
@@ -144,8 +147,8 @@ class AppStore(private val context: Context) {
             is FoodDataset.Menu -> { if (dataset.region == region) catalog = list; return }
             FoodDataset.Everyday -> everyday = list.foods.filter { it.isValid && it.isEveryday }
             FoodDataset.Survey -> survey = list.foods.filter { it.isValid && it.isEveryday }
-            FoodDataset.Supermarket -> {
-                if (!region.hasSupermarkets) return
+            is FoodDataset.Supermarket -> {
+                if (dataset.region != region) return
                 supermarket = list.foods.filter { it.isValid && it.isSupermarket }
                 supermarketChains = list.chains
             }
@@ -160,14 +163,19 @@ class AppStore(private val context: Context) {
             is FoodDataset.Menu -> if (dataset.region == region) catalog else null
             FoodDataset.Everyday -> MenuCatalog(MenuUpdates.FORMAT, version?.revision, version?.published, emptyList(), everyday)
             FoodDataset.Survey -> MenuCatalog(MenuUpdates.FORMAT, version?.revision, version?.published, emptyList(), survey)
-            FoodDataset.Supermarket -> if (!region.hasSupermarkets || supermarketChains.isEmpty()) null
+            is FoodDataset.Supermarket -> if (dataset.region != region || supermarketChains.isEmpty()) null
                 else MenuCatalog(MenuUpdates.FORMAT, version?.revision, version?.published, supermarketChains, supermarket)
         }
     }
 
+    /** Every dataset the chosen country uses: its menu, everyday and survey foods, and its supermarket foods where it has them. */
+    val onlineDatasets: List<FoodDataset>
+        get() = listOf(FoodDataset.Menu(region), FoodDataset.Everyday, FoodDataset.Survey) +
+            (if (region.hasSupermarkets) listOf(FoodDataset.Supermarket(region)) else emptyList())
+
     /** Checks Supabase for newer copies of every dataset in use. */
     suspend fun checkForUpdates(force: Boolean = false) {
-        for (dataset in listOf(FoodDataset.Menu(region), FoodDataset.Everyday, FoodDataset.Survey, FoodDataset.Supermarket)) {
+        for (dataset in onlineDatasets) {
             val current = foodsInUse(dataset) ?: continue
             MenuUpdates.check(context, dataset, current, force)?.let { useFoods(it, dataset) }
         }
@@ -186,8 +194,9 @@ class AppStore(private val context: Context) {
         val shops = result.second
         supermarket = shops?.foods?.filter { it.isValid && it.isSupermarket } ?: emptyList()
         supermarketChains = shops?.chains ?: emptyList()
-        listVersions = if (shops != null) listVersions + ("supermarket" to FoodListVersion(bundledListVersions["supermarket"]?.revision,
-            bundledListVersions["supermarket"]?.published ?: shops.published)) else listVersions - "supermarket"
+        val id = FoodDataset.Supermarket(new).id
+        listVersions = if (shops != null) listVersions + (id to FoodListVersion(bundledListVersions[id]?.revision,
+            bundledListVersions[id]?.published ?: shops.published)) else listVersions - id
         return true
     }
 
@@ -247,6 +256,35 @@ class AppStore(private val context: Context) {
             return names
         }
 
+    /** Restaurant names from every country's menu this phone has used, saved so achievements keep them after a country switch. */
+    private var seenChainNames: Map<String, String>? = null
+    private val chainNameSerializer = MapSerializer(String.serializer(), String.serializer())
+
+    /**
+     * Chain names for restaurant achievements (`restaurantLog`): this country's, any seen in an earlier country, and for a chain
+     * logged in another country, the same chain's name here ("mcd" in Australia is "us-mcd" in the US). Naming them puts one
+     * brand's menus together and keeps its Regular badges whichever country is chosen.
+     */
+    val restaurantChainNames: Map<String, String>
+        get() {
+            val current = searchChainNames
+            val seen = seenChainNames ?: (Prefs.string(SEEN_CHAIN_NAMES_KEY)
+                ?.let { runCatching { LeanrJson.decodeFromString(chainNameSerializer, it) }.getOrNull() } ?: emptyMap())
+            val known = if (catalog.chains.all { seen[it.id] == it.name }) seen else {
+                (seen + catalog.chains.associate { it.id to it.name }).also { Prefs.set(SEEN_CHAIN_NAMES_KEY, LeanrJson.encodeToString(chainNameSerializer, it)) }
+            }
+            seenChainNames = known
+            val names = HashMap(known); names.putAll(current)
+            val prefixes = MenuRegion.entries.map { it.chainPrefix }.filter { it.isNotEmpty() }
+            for (id in data.logs.values.asSequence().flatten().flatMap { it.items }.map { it.food.chain }.toSet()) {
+                if (id in names) continue
+                // "mcd" ↔ "us-mcd" (and Hungry Jack's ↔ Burger King); Australia's ids have no prefix, so try the bare id too.
+                val bare = prefixes.firstOrNull { id.startsWith(it) }?.let { id.removePrefix(it) } ?: id
+                (MenuRegion.chain(id, current) ?: bare.takeIf { it in current })?.let { here -> current[here]?.let { names[id] = it } }
+            }
+            return names
+        }
+
     private fun write(updated: AppData) {
         check(loadError == null) { "Saved data couldn't be read, so nothing is written over it." }
         check(updated.isValid) { "That change didn't pass its checks." }
@@ -263,7 +301,7 @@ class AppStore(private val context: Context) {
     fun change(undo: String? = null, action: (AppData) -> AppData): Boolean {
         val old = data
         // Milestones and targets reached are marked in the same save, so nothing is earned twice (earnMoments in Moments.swift).
-        val (updated, earned) = action(old).earning(old)
+        val (updated, earned) = action(old).earning(old, chainNames = restaurantChainNames)
         try { write(updated) } catch (e: Exception) { errorMessage = "Couldn’t save: ${e.message}"; return false }
         data = updated
         this.undo = undo?.let { UndoStep(label = it, snapshot = old) }
@@ -440,6 +478,8 @@ class AppStore(private val context: Context) {
 
     companion object {
         const val PIN_LIMIT = 8
+        /** Preferences key for [restaurantChainNames]' saved names, as a JSON object of chain id to name. */
+        const val SEEN_CHAIN_NAMES_KEY = "leanr.seenChainNames"
         const val DEFAULT_STEP_GOAL = 8_000.0
 
         /** An imported file can't turn sharing on: that takes the switch in the food editor, after the sharing agreement. */

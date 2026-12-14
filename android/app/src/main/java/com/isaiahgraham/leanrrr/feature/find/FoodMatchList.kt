@@ -27,6 +27,7 @@ import com.isaiahgraham.leanrrr.data.newId
 import com.isaiahgraham.leanrrr.data.number
 import com.isaiahgraham.leanrrr.ui.components.LeanrSection
 import com.isaiahgraham.leanrrr.ui.components.NumberField
+import com.isaiahgraham.leanrrr.ui.components.ProteinScoreTag
 import com.isaiahgraham.leanrrr.ui.theme.Leanr
 import com.isaiahgraham.leanrrr.ui.theme.LeanrType
 
@@ -101,6 +102,7 @@ fun FoodMatchSection(row: FoodMatchRow, onChange: (FoodMatchRow) -> Unit, onSear
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Text("${store.chainName(food.chain)} · ${food.serve.ifEmpty { "1 serving" }} each · ${Nutrition(listOf(Portion(food = food, quantity = row.quantity))).cal.rounded().number} Cal",
                     style = LeanrType.caption, color = c.secondaryText)
+                ProteinScoreTag(food.p, food.cal, Modifier.padding(top = 4.dp))
                 if (!row.sure) Text("Check the amount: Leanrrr couldn't turn \"${row.original}\" into servings of this food.", style = LeanrType.caption, color = Leanr.orange)
             }
             RowDivider()

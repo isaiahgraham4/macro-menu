@@ -59,6 +59,8 @@ import com.isaiahgraham.leanrrr.data.MealTime
 import com.isaiahgraham.leanrrr.data.Modifier as FoodModifier
 import com.isaiahgraham.leanrrr.data.Nutrition
 import com.isaiahgraham.leanrrr.data.Portion
+import com.isaiahgraham.leanrrr.data.PortionSetup
+import com.isaiahgraham.leanrrr.data.AppStore
 import com.isaiahgraham.leanrrr.data.mealText
 import com.isaiahgraham.leanrrr.data.newId
 import com.isaiahgraham.leanrrr.data.number
@@ -86,7 +88,8 @@ import java.time.format.FormatStyle
  * logging, adding to the meal and planning ahead. Other features open foods with this.
  *
  * With `pick`, the button hands the portion back instead (titled `pickTitle`). `logYesterday` and `logMeal` set where the log
- * button goes by default.
+ * button goes by default. `editing` reopens a portion already in a meal or recipe, with its amount and options as they were;
+ * pass the food from `AppStore.baseFood(portion)`, so a custom order shows its menu item's options.
  */
 @Composable
 fun FoodDetailScreen(
@@ -96,6 +99,7 @@ fun FoodDetailScreen(
     pickTitle: String = "Use this portion",
     logYesterday: Boolean = false,
     logMeal: MealTime? = null,
+    editing: Portion? = null,
 ) {
     val store = AppServices.store
     val c = Leanr.colours
@@ -104,16 +108,21 @@ fun FoodDetailScreen(
     val current = if (food.chain == "mine") store.data.foods.firstOrNull { it.id == food.id } ?: food else food
     val editable = current.chain == "mine" && store.data.foods.any { it.id == current.id }
 
-    var quantity by remember { mutableDoubleStateOf(1.0) }
-    var useWeight by remember { mutableStateOf(false) }
-    var weight by remember { mutableDoubleStateOf(100.0) }
+    // A portion being changed starts as it was set up. Options only make sense on the menu item they came from;
+    // if it couldn't be found, the food already has them in.
+    val setup = editing?.setup
+    val reopened = setup != null && setup.baseID == food.id && food.id != editing.food.id
+    val reopenedWeight = if (editing != null && setup?.byWeight == true) food.servingWeight else null
+    var quantity by remember { mutableDoubleStateOf(editing?.quantity ?: 1.0) }
+    var useWeight by remember { mutableStateOf(reopenedWeight != null) }
+    var weight by remember { mutableDoubleStateOf(reopenedWeight?.let { (it.first * editing!!.quantity).tenth } ?: 100.0) }
     var portionFields by remember { mutableStateOf(0) }
-    var changes by remember { mutableStateOf(emptyMap<String, Double>()) }
-    var customName by remember { mutableStateOf("") }
-    var ownAdjustment by remember { mutableStateOf<Food?>(null) }
-    var subtract by remember { mutableStateOf(false) }
+    var changes by remember { mutableStateOf(if (reopened) setup!!.changes else emptyMap()) }
+    var customName by remember { mutableStateOf(if (reopened) setup!!.name else "") }
+    var ownAdjustment by remember { mutableStateOf(if (reopened) setup!!.own else null) }
+    var subtract by remember { mutableStateOf(if (reopened) setup!!.subtract else false) }
     var pinnedCustom by remember { mutableStateOf<Food?>(null) }
-    var editing by remember { mutableStateOf(false) }
+    var editingFood by remember { mutableStateOf(false) }
     var editingAdjustment by remember { mutableStateOf(false) }
     var copycat by remember { mutableStateOf<CopycatComparison?>(null) }
     var premium by remember { mutableStateOf(false) }
@@ -135,7 +144,15 @@ fun FoodDetailScreen(
         if (pinned != null && pinned.name == adjusted.name && pinned.kj == adjusted.kj) return pinned
         return adjusted.copy(id = newId())
     }
-    fun value(): Portion = if (customized) portion.copy(food = portion.food.copy(id = newId())) else portion
+    /** The portion as it goes into a meal or log, with how it was set up so it can be opened again. */
+    fun value(): Portion {
+        var v = if (customized) portion.copy(food = portion.food.copy(id = newId())) else portion
+        if (customized || useWeight) {
+            v = v.copy(setup = PortionSetup(baseID = current.id, changes = changes.filterValues { it > 0 }, own = ownAdjustment,
+                subtract = subtract, name = customName, byWeight = useWeight))
+        }
+        return v
+    }
     fun addPortion() {
         val v = value()
         if (pick != null) pick(v) else { store.add(listOf(v)); onBack() }
@@ -161,9 +178,9 @@ fun FoodDetailScreen(
         changes = next
     }
 
-    if (editing) {
-        if (current.ingredients != null) RecipeEditorScreen(current, onClose = { editing = false })
-        else FoodEditorScreen(current, onDone = { editing = false })
+    if (editingFood) {
+        if (current.ingredients != null) RecipeEditorScreen(current, onClose = { editingFood = false })
+        else FoodEditorScreen(current, onDone = { editingFood = false })
         return
     }
     if (editingAdjustment) {
@@ -174,7 +191,7 @@ fun FoodDetailScreen(
     BackHandler(onBack = onBack)
 
     LeanrScreen("Food details", onBack = onBack, actions = {
-        if (editable) TextButton(onClick = { editing = true }) { Text(if (current.ingredients != null) "Edit recipe" else "Edit", color = c.accent) }
+        if (editable) TextButton(onClick = { editingFood = true }) { Text(if (current.ingredients != null) "Edit recipe" else "Edit", color = c.accent) }
         // A custom order is pinned as it's set up now, as its own food.
         val target = if (customized) pinnable() else current
         val pinned = store.isPinned(target)
@@ -440,4 +457,11 @@ fun FoodSourceSection(chain: Chain) {
         }
         chain.url?.let { url -> ActionRow("View ${chain.name.possessive} nutrition information", divider = false) { runCatching { uri.openUri(url) } } }
     }
+}
+
+/** The food to open when changing a portion: the menu item a custom order was made from, if it's still on the menu. */
+fun AppStore.baseFood(portion: Portion): Food {
+    val setup = portion.setup ?: return portion.food
+    if (setup.baseID == portion.food.id || (setup.changes.isEmpty() && setup.own == null)) return portion.food
+    return foods.firstOrNull { it.id == setup.baseID } ?: portion.food
 }

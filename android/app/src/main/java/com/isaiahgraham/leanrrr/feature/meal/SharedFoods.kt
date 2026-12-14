@@ -13,6 +13,10 @@ import com.isaiahgraham.leanrrr.data.Prefs
 //   - the rules (SharingRules), the agreement, the "shared" flag on your foods, hiding and reporting are all here;
 //   - NETWORK SIDE IS A NO-OP: nothing is uploaded or fetched, and turning sharing on reports [UNAVAILABLE].
 // When a backend exists, implement [SharedFoodBackend] and swap it in for [NoSharedFoods].
+// The Online Safety Act safeguards that don't need a backend are here too: shared foods can't promote eating disorders,
+// self-harm or risky weight-loss products (ContentFilter.promotesHarm via SharingRules.problem), and the report reasons
+// include those and illegal content. The iOS moderator alert (a CloudKit subscription on the moderator's phone for every
+// new report) belongs to the backend and isn't ported.
 
 /** A food someone shared, as read back from the shared database. */
 data class SharedFood(
@@ -29,6 +33,8 @@ data class SharedFoodReport(val recordName: String, val reporter: String)
 enum class ShareReportReason(val title: String) {
     WRONG_NUMBERS("The numbers are wrong"),
     OFFENSIVE("Offensive or abusive"),
+    HARMFUL("Promotes eating disorders or self-harm"),
+    ILLEGAL("Illegal content"),
     SPAM("Spam or advertising"),
     OTHER("Something else"),
 }

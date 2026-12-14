@@ -55,6 +55,8 @@ object SettingsInstall {
             MealReminders.rebook()
         }
         FeatureTips.noteLaunch(Prefs.bool("leanr.onboarding.completed"))
+        // Progress asks for a rating after a proud moment; this is Google Play's sheet for it.
+        com.isaiahgraham.leanrrr.feature.progress.ReviewPrompt.request = PlayReview::request
         app.registerActivityLifecycleCallbacks(WeeklyReviewLinks)
     }
 

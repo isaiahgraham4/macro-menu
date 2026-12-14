@@ -69,6 +69,8 @@ object Purchases {
         entitlement = remembered
         Premium.unlockedState = PremiumAccess.isRemembered(remembered)
         Premium.forcedState = Prefs.bool(Premium.FORCE_KEY)
+        Premium.ownedPacks = PartnerPacks.load()
+        Premium.forcedPacksState = Prefs.bool(Premium.FORCE_PACKS_KEY)
         client = runCatching {
             BillingClient.newBuilder(appContext)
                 .setListener { result, purchases -> scope.launch { purchasesUpdated(result, purchases) } }
@@ -107,24 +109,30 @@ object Purchases {
         if (!Premium.SUBSCRIPTIONS_ENABLED || !ready()) return
         val client = client ?: return
         val active = mutableListOf<PremiumAccess.Entitlement>()
+        val owned = mutableSetOf<String>()
         var anyPending = false
         for (type in listOf(BillingClient.ProductType.SUBS, BillingClient.ProductType.INAPP)) {
             val result = runCatching { client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(type).build()) }.getOrNull() ?: return
             if (result.billingResult.responseCode != BillingClient.BillingResponseCode.OK) return
             for (purchase in result.purchasesList) {
-                val ours = purchase.products.firstOrNull { it in PremiumAccess.productIDs } ?: continue
                 when (purchase.purchaseState) {
                     Purchase.PurchaseState.PURCHASED -> {
+                        if (purchase.products.none { it in PremiumAccess.productIDs || it in PartnerPacks.productIDs }) continue
                         acknowledge(purchase)
+                        // A partner pack: bought on its own, or redeemed with the gym's Google Play promo code. Play doesn't tell the
+                        // app which offer a subscription was bought with, so (unlike iOS) only the pack's own product counts here.
+                        purchase.products.forEach { id -> PartnerPacks.pack(id, offer = null)?.let { owned += it } }
+                        val ours = purchase.products.firstOrNull { it in PremiumAccess.productIDs } ?: continue
                         active += PremiumAccess.Entitlement(productID = ours, renews = if (ours == PremiumAccess.LIFETIME) null else purchase.isAutoRenewing,
                             checked = Instant.now().epochSecond)
                     }
-                    Purchase.PurchaseState.PENDING -> anyPending = true
+                    // Only Even Leanrrr counts: [pending] is what the Even Leanrrr screen says is on its way, and a pack isn't it.
+                    Purchase.PurchaseState.PENDING -> if (purchase.products.any { it in PremiumAccess.productIDs }) anyPending = true
                 }
             }
         }
         pending = anyPending && active.isEmpty()
-        apply(PremiumAccess.best(active))
+        apply(PremiumAccess.best(active), owned)
     }
 
     private suspend fun acknowledge(purchase: Purchase) {
@@ -133,23 +141,26 @@ object Purchases {
         runCatching { client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(purchase.purchaseToken).build()) }
     }
 
-    private fun apply(best: PremiumAccess.Entitlement?) {
+    private fun apply(best: PremiumAccess.Entitlement?, packs: Set<String>) {
         checked = true
         val wasUnlocked = Premium.unlockedState
+        val hadPacks = Premium.ownedPacks
         entitlement = best
         Premium.unlockedState = best != null
+        Premium.ownedPacks = packs
         PremiumAccess.save(best)
-        if (wasUnlocked != Premium.unlockedState) onChange?.invoke()
+        PartnerPacks.save(packs)
+        if (wasUnlocked != Premium.unlockedState || hadPacks != packs) onChange?.invoke()
     }
 
-    /** The plans and the lifetime purchase with their prices, for the Even Leanrrr screen. */
+    /** The plans, the lifetime purchase and the partner packs with their prices, for the Even Leanrrr and partner pack screens. */
     suspend fun loadProducts() {
         if (!ready()) return
         val client = client ?: return
         loadingProducts = true
         try {
             val found = mutableMapOf<String, ProductDetails>()
-            for ((type, ids) in listOf(BillingClient.ProductType.SUBS to PremiumAccess.subscriptionIDs, BillingClient.ProductType.INAPP to listOf(PremiumAccess.LIFETIME))) {
+            for ((type, ids) in listOf(BillingClient.ProductType.SUBS to PremiumAccess.subscriptionIDs, BillingClient.ProductType.INAPP to listOf(PremiumAccess.LIFETIME) + PartnerPacks.productIDs)) {
                 val params = QueryProductDetailsParams.newBuilder().setProductList(ids.map {
                     QueryProductDetailsParams.Product.newBuilder().setProductId(it).setProductType(type).build()
                 }).build()
@@ -157,11 +168,11 @@ object Purchases {
                 if (result.billingResult.responseCode == BillingClient.BillingResponseCode.OK) result.productDetailsList?.forEach { found[it.productId] = it }
             }
             products = found
-            if (found.isEmpty()) problem = "Google Play didn’t return any Even Leanrrr plans. Check your connection and try again."
+            if (found.keys.none { it in PremiumAccess.productIDs }) problem = "Google Play didn’t return any Even Leanrrr plans. Check your connection and try again."
         } finally { loadingProducts = false }
     }
 
-    /** Opens Google Play's purchase sheet for a plan or the lifetime purchase. The answer arrives in [purchasesUpdated]. */
+    /** Opens Google Play's purchase sheet for a plan, the lifetime purchase or a partner pack. The answer arrives in [purchasesUpdated]. */
     fun buy(activity: Activity, productID: String) {
         val client = client
         val details = products[productID]
@@ -216,11 +227,18 @@ object Purchases {
         open(context, url)
     }
 
-    /** Google Play's page for entering a promo code (App Store offer codes on iOS). */
+    /** Google Play's page for entering a promo code (Apple's offer code sheet on iOS): Even Leanrrr codes and the gyms' pack codes. */
     fun redeemCode(context: Context) = open(context, "https://play.google.com/redeem")
 
     private fun open(context: Context, url: String) {
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    }
+
+    /** Debug builds only: unlocks every partner pack (`-LeanrForcePacks` on iOS). */
+    fun forcePacks(on: Boolean) {
+        Prefs.set(Premium.FORCE_PACKS_KEY, on)
+        Premium.forcedPacksState = on
+        onChange?.invoke()
     }
 
     /** Debug builds only. */

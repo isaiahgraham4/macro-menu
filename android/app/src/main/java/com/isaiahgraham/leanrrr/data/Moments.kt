@@ -26,6 +26,12 @@ sealed interface Moment {
     /** A missed day that didn't end the streak, now that logging has picked up again. */
     data class StreakSaved(val days: Int) : Moment
     data class Meals(val count: Int) : Moment
+    /** Different restaurants with something logged. */
+    data class Restaurants(val count: Int) : Moment
+    /** Different restaurant menu items logged. */
+    data class MenuItems(val count: Int) : Moment
+    /** Separate days with something from one restaurant logged. */
+    data class Regular(val name: String, val visits: Int) : Moment
     data class Steps(val steps: Double, val goal: Double) : Moment
     /** How far the trend has moved towards a goal weight since it was set. */
     data class WeighIn(val moved: Double, val losing: Boolean, val progress: Double, val remaining: Double, val goal: Double) : Moment
@@ -58,6 +64,12 @@ sealed interface Moment {
             is StreakSaved -> Copy("shield.fill", "Streak saved", detail = "One missed day didn't end your $days days.", shareable = false)
             is Meals -> Copy("fork.knife", if (count == 1) "First meal logged" else "${count.grouped()} meals logged",
                 detail = if (count == 1) "That's the hard part done." else "It all adds up.", shareable = count > 1)
+            is Restaurants -> Copy("storefront.fill", if (count == 1) "1 restaurant tried" else "$count restaurants tried", detail = "Every menu in one place, and you're working through them.",
+                shareable = true)
+            is MenuItems -> Copy("menucard.fill", "${count.grouped()} menu items tried", detail = "Different restaurant items logged. Plenty still to try.",
+                shareable = true)
+            is Regular -> Copy("fork.knife.circle.fill", "$visits visits to $name",
+                detail = if (visits >= 25) "They should know your order by now." else "Logged on $visits different days. A regular.", shareable = true)
             is Steps -> Copy("figure.walk", "Step goal hit", detail = "${steps.wholeText()} steps today, past your ${goal.wholeText()}.", shareable = true)
             is WeighIn -> Copy("scalemass.fill", if (losing) "You've lost" else "You've gained", Figure(moved, 0.1, "kg"),
                 "${remaining.number} kg to go until ${goal.number} kg", progress, shareable = true)
@@ -77,6 +89,12 @@ sealed interface Moment {
         val streaks = listOf(3, 7, 14, 30, 60, 100, 180, 365)
         /** Meals logged in all that are worth marking. */
         val mealCounts = listOf(1, 10, 25, 50, 100, 250, 500, 1000, 2500)
+        /** Different restaurants tried that are worth marking. */
+        val restaurantCounts = listOf(3, 5, 10, 15, 25, 40)
+        /** Different restaurant menu items tried that are worth marking. */
+        val menuItemCounts = listOf(10, 25, 50, 100, 250)
+        /** Days at one restaurant that are worth marking. */
+        val visitCounts = listOf(5, 10, 25, 50, 100)
         /** More new entries than this at once is a restored backup, not a meal. */
         const val MOST_NEW_ENTRIES = 12
         /** An at-most target counts as hit from this share of it, up to the target itself. */
@@ -99,13 +117,35 @@ private fun listText(items: List<String>): String = when (items.size) {
 
 val AppData.mealsLogged: Int get() = logs.values.sumOf { it.size }
 
+/** What's been logged from restaurants: the different ones tried, the different menu items, and the days at each. */
+data class RestaurantLog(val tried: Int = 0, val menuItems: Int = 0, val visits: Map<String, Int> = emptyMap())
+
+/**
+ * The restaurant log. `chainNames` puts one brand's menus together (McDonald's in Australia and the US), and names the
+ * regulars; a restaurant without a name still counts as tried.
+ */
+fun AppData.restaurantLog(chainNames: Map<String, String>): RestaurantLog {
+    val brands = mutableSetOf<String>(); val items = mutableSetOf<String>(); val days = mutableMapOf<String, MutableSet<String>>()
+    for ((day, entries) in logs) {
+        for (item in entries.flatMap { it.items }) {
+            if (!item.food.isRestaurant) continue
+            val name = chainNames[item.food.chain]
+            brands += name ?: item.food.chain
+            items += "${name ?: item.food.chain}|${item.food.name.lowercase()}"
+            if (name != null) days.getOrPut(name) { mutableSetOf() } += day
+        }
+    }
+    return RestaurantLog(brands.size, items.size, days.mapValues { it.value.size })
+}
+
 private val AppData.activeGoals: Goals get() = goalSets.firstOrNull { it.id == activeGoal } ?: goalSets[0]
 
 /**
  * What a change has just earned, biggest first, and the data with each one marked in `celebrated` so nothing is earned twice
  * (AppData.earnMoments in Moments.swift). The goal weight's `reached` date is set here too.
  */
-fun AppData.earning(old: AppData, now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): Pair<AppData, List<Moment>> {
+fun AppData.earning(old: AppData, now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault(),
+                    chainNames: Map<String, String> = emptyMap()): Pair<AppData, List<Moment>> {
     val earned = mutableListOf<Moment>()
     var state = this
     state.markingGoalReached(old, now)?.let { marked -> state = marked; marked.weightGoal?.let { earned += Moment.GoalReached(it) } }
@@ -129,6 +169,13 @@ fun AppData.earning(old: AppData, now: Instant = Instant.now(), zone: ZoneId = Z
         }
         Moment.streaks.lastOrNull { streakBefore < it && streak >= it }?.let { if (marked.add("streak:$it")) earned += Moment.Streak(it) }
         Moment.mealCounts.lastOrNull { before < it && after >= it }?.let { if (marked.add("meals:$it")) earned += Moment.Meals(it) }
+        val places = state.restaurantLog(chainNames); val placesBefore = old.restaurantLog(chainNames)
+        Moment.restaurantCounts.lastOrNull { placesBefore.tried < it && places.tried >= it }?.let { if (marked.add("restaurants:$it")) earned += Moment.Restaurants(it) }
+        Moment.menuItemCounts.lastOrNull { placesBefore.menuItems < it && places.menuItems >= it }?.let { if (marked.add("items:$it")) earned += Moment.MenuItems(it) }
+        for ((name, visits) in places.visits.entries.sortedBy { it.key }) {
+            val visitsBefore = placesBefore.visits[name] ?: 0
+            Moment.visitCounts.lastOrNull { visitsBefore < it && visits >= it }?.let { if (marked.add("regular:$name:$it")) earned += Moment.Regular(name, it) }
+        }
     }
     // Yesterday's targets no longer matter, so only milestones are kept for good.
     val kept = marked.filter { !it.startsWith("day:") || it.startsWith(todayMark) }.toSet()
@@ -137,7 +184,7 @@ fun AppData.earning(old: AppData, now: Instant = Instant.now(), zone: ZoneId = Z
 }
 
 /** Moments a change has earned, comparing the data before and after it. [AppStore.change] uses [earning] directly so the marks are saved with the change. */
-fun earnMoments(new: AppData, old: AppData): List<Moment> = new.earning(old).second
+fun earnMoments(new: AppData, old: AppData, chainNames: Map<String, String> = emptyMap()): List<Moment> = new.earning(old, chainNames = chainNames).second
 
 /** The step goal passed today, as new counts come in from Health Connect. A count already past the goal when it first arrived doesn't count. */
 fun stepsReachedMoment(before: Map<String, Double>, after: Map<String, Double>, goal: Double, day: String): Moment? {
@@ -214,22 +261,38 @@ data class Achievement(
     val left: String? = null,
     val progress: Double? = null,
 ) {
-    enum class Group(val title: String) { STREAKS("Streaks"), MEALS("Meals logged"), WEIGHT("Weight") }
+    enum class Group(val title: String) { STREAKS("Streaks"), MEALS("Meals logged"), RESTAURANTS("Restaurants"), REGULARS("Regulars"), WEIGHT("Weight") }
 }
 
 /** Everything earned so far and the next of each kind, worked out from what's logged. */
-fun AppData.achievements(now: LocalDate = LocalDate.now()): List<Achievement> {
+fun AppData.achievements(now: LocalDate = LocalDate.now(), chainNames: Map<String, String> = emptyMap()): List<Achievement> {
     val days = TrackingStreak.days(this)
     val best = TrackingStreak.best(days); val current = TrackingStreak.count(days, now); val meals = mealsLogged
-    fun ladder(group: Achievement.Group, steps: List<Int>, reached: Int, towards: Int, unit: String, moment: (Int) -> Moment): List<Achievement> {
+    /** `unit` is singular and plural, so one to go reads "1 day to go". */
+    fun ladder(group: Achievement.Group, steps: List<Int>, reached: Int, towards: Int, unit: Pair<String, String>, moment: (Int) -> Moment): List<Achievement> {
         val shelf = steps.filter { reached >= it }.map { Achievement(group, moment(it), true) }.toMutableList()
         steps.firstOrNull { reached < it && towards < it }?.let { next ->
-            shelf += Achievement(group, moment(next), false, "${(next - towards).grouped()} $unit to go", towards.toDouble() / next)
+            shelf += Achievement(group, moment(next), false, "${(next - towards).grouped()} ${if (next - towards == 1) unit.first else unit.second} to go", towards.toDouble() / next)
         }
         return shelf
     }
-    val all = (ladder(Achievement.Group.STREAKS, Moment.streaks, best, current, "days") { Moment.Streak(it) } +
-        ladder(Achievement.Group.MEALS, Moment.mealCounts, meals, meals, "meals") { Moment.Meals(it) }).toMutableList()
+    val all = (ladder(Achievement.Group.STREAKS, Moment.streaks, best, current, "day" to "days") { Moment.Streak(it) } +
+        ladder(Achievement.Group.MEALS, Moment.mealCounts, meals, meals, "meal" to "meals") { Moment.Meals(it) }).toMutableList()
+    val places = restaurantLog(chainNames)
+    if (places.tried > 0) {
+        all += ladder(Achievement.Group.RESTAURANTS, Moment.restaurantCounts, places.tried, places.tried, "restaurant" to "restaurants") { Moment.Restaurants(it) } +
+            ladder(Achievement.Group.RESTAURANTS, Moment.menuItemCounts, places.menuItems, places.menuItems, "item" to "items") { Moment.MenuItems(it) }
+    }
+    // The highest each restaurant has reached, most visited first, and the next one up at the favourite.
+    val regulars = places.visits.entries.sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
+    for ((name, visits) in regulars) {
+        Moment.visitCounts.lastOrNull { visits >= it }?.let { all += Achievement(Achievement.Group.REGULARS, Moment.Regular(name, it), true) }
+    }
+    regulars.firstOrNull()?.let { (name, visits) ->
+        Moment.visitCounts.firstOrNull { visits < it }?.let { next ->
+            all += Achievement(Achievement.Group.REGULARS, Moment.Regular(name, next), false, if (next - visits == 1) "1 more visit to go" else "${next - visits} more visits to go", visits.toDouble() / next)
+        }
+    }
     val goal = weightGoal
     val status = goal?.let { WeightTrend.goalStatus(it, WeightTrend.points(weightLog)) }
     if (goal != null && status != null) {

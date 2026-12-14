@@ -239,6 +239,12 @@ class FindChecksTest {
         assertEquals(listOf("retained", "low"), MealSwaps.options(Portion(food = original, quantity = 2.0), foods).map { it.id })
         assertTrue(MealSwaps.options(Portion(food = original, quantity = 0.0), foods).isEmpty())
         assertTrue(MealSwaps.options(Portion(food = original, quantity = 0.01), foods).isEmpty())
+        // A swap is a serving, not a seasoning sachet or one nugget from a box.
+        fun catalogFood(name: String) = catalog.foods.first { it.chain == "mcd" && it.name == name }
+        val friesSwaps = MealSwaps.options(Portion(food = catalogFood("Fries (medium)")), catalog.foods).map { it.name }
+        assertTrue("Nashville Shaker Seasoning" !in friesSwaps && "Fries (small)" in friesSwaps && "Apple Slices" in friesSwaps)
+        val bigMacSwaps = MealSwaps.options(Portion(food = catalogFood("Big Mac")), catalog.foods).map { it.name }
+        assertTrue("Double Cheeseburger" in bigMacSwaps && bigMacSwaps.none { it.contains("(1 pc)") })
     }
 
     @Test fun copycatKitchen() {

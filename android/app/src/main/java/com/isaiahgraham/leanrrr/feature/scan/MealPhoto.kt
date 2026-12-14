@@ -103,7 +103,7 @@ object MealPhoto {
         "crust" to "crust", "crust pizza" to "crust",
         "donutking" to "donutking", "donut king" to "donutking", "michels" to "michels", "michel's" to "michels", "michels patisserie" to "michels",
         "brumbys" to "brumbys", "brumby's" to "brumbys", "soulorigin" to "soul", "soul origin" to "soul", "rolld" to "rolld", "roll'd" to "rolld",
-        "thisbowl" to "thisbowl", "fishbowl" to "thisbowl",
+        "thisbowl" to "thisbowl", "fishbowl" to "thisbowl", "greenstreat" to "greenstreat", "green streat" to "greenstreat",
         "chickfila" to "us-cfa", "chick fil a" to "us-cfa", "wendys" to "us-wendys", "taco bell" to "us-tacobell", "tacobell" to "us-tacobell",
         "panda express" to "us-panda", "pandaexpress" to "us-panda", "popeyes" to "us-popeyes",
         "tim hortons" to "ca-tims", "timhortons" to "ca-tims", "tims" to "ca-tims", "greggs" to "uk-greggs",

@@ -12,7 +12,11 @@ import com.isaiahgraham.leanrrr.data.WeightGoal
 import com.isaiahgraham.leanrrr.data.achievements
 import com.isaiahgraham.leanrrr.data.dayKey
 import com.isaiahgraham.leanrrr.data.earning
+import com.isaiahgraham.leanrrr.data.Achievement
 import com.isaiahgraham.leanrrr.data.offerWeek
+import com.isaiahgraham.leanrrr.data.restaurantLog
+import com.isaiahgraham.leanrrr.feature.progress.ReviewPrompt
+import com.isaiahgraham.leanrrr.feature.progress.loggedDays
 import com.isaiahgraham.leanrrr.data.stepsReachedMoment
 import com.isaiahgraham.leanrrr.data.weighInMoment
 import com.isaiahgraham.leanrrr.feature.progress.ActiveEnergy
@@ -275,5 +279,55 @@ class ProgressMathTest {
         assertEquals(listOf("waist", "hips", "wrist"), BodyMeasurements.sites(entries))
         assertTrue(BodyMeasurements.title("arm") == "Upper arm" && BodyMeasurements.title("wrist") == "Wrist")
         assertTrue(BodyMeasurements.signed(-3.54) == "−3.5 cm" && BodyMeasurements.signed(1.0) == "+1 cm" && BodyMeasurements.signed(0.01) == "no change")
+    }
+
+    @Test fun restaurantMilestones() {
+        // Restaurants: different brands and items tried, and days at each, counted from the logs; one brand across countries is one.
+        val names = mapOf("kfc" to "KFC", "mcd" to "McDonald's", "us-mcd" to "McDonald's", "hj" to "Hungry Jack's")
+        val zinger = Food(chain = "kfc", name = "Zinger", kj = 0.0, cal = 500.0, p = 30.0)
+        val bigMac = Food(chain = "mcd", name = "Big Mac", kj = 0.0, cal = 550.0, p = 25.0)
+        val usBigMac = Food(chain = "us-mcd", name = "Big Mac", kj = 0.0, cal = 590.0, p = 25.0)
+        val whopper = Food(chain = "hj", name = "Whopper", kj = 0.0, cal = 650.0, p = 28.0)
+        fun adding(data: AppData, on: LocalDate, entry: LogEntry): AppData {
+            val key = dayKey(on)
+            return data.copy(logs = data.logs + (key to ((data.logs[key] ?: emptyList()) + entry)))
+        }
+        var eatingOut = AppData()
+        for (back in 0 until 5) eatingOut = adding(eatingOut, today.minusDays(back + 1L), LogEntry(name = "Z", items = listOf(Portion(food = zinger), Portion(food = food))))
+        eatingOut = adding(eatingOut, today.minusDays(1), LogEntry(name = "B", items = listOf(Portion(food = bigMac), Portion(food = usBigMac))))
+        val places = eatingOut.restaurantLog(names)
+        assertTrue(places.tried == 2 && places.menuItems == 2 && places.visits == mapOf("KFC" to 5, "McDonald's" to 1))
+        val eatingMore = adding(eatingOut, today, LogEntry(name = "W", items = listOf(Portion(food = whopper))))
+        val placesEarned = eatingMore.earning(eatingOut, todayStart, chainNames = names).second
+        assertTrue(Moment.Restaurants(3) in placesEarned && Moment.Regular("KFC", 5) !in placesEarned)
+        val (marked, _) = eatingMore.earning(eatingOut, todayStart, chainNames = names)
+        val kfcAgain = adding(marked, today, LogEntry(name = "Z", items = listOf(Portion(food = zinger))))
+        assertTrue(kfcAgain.earning(marked, todayStart, chainNames = names).second.isEmpty())
+        val placeShelf = eatingMore.achievements(today, names)
+        assertTrue(placeShelf.any { it.moment == Moment.Restaurants(3) && it.earned } && placeShelf.any { it.moment == Moment.Restaurants(5) && it.left == "2 restaurants to go" })
+        assertTrue(placeShelf.any { it.moment == Moment.Regular("KFC", 5) && it.earned } &&
+            placeShelf.any { it.moment == Moment.Regular("KFC", 10) && !it.earned && it.left == "5 more visits to go" })
+        assertTrue(placeShelf.any { it.moment == Moment.MenuItems(10) && it.left == "7 items to go" })
+        assertFalse(AppData().achievements(today, names).any { it.group == Achievement.Group.RESTAURANTS || it.group == Achievement.Group.REGULARS })
+    }
+
+    @Test fun reviewPrompt() {
+        // The rating request: only after a proud moment, with five logged days, once per version and 120 days apart.
+        val now = todayStart
+        assertTrue(ReviewPrompt.isProud(Moment.Streak(7)) && !ReviewPrompt.isProud(Moment.Streak(3)))
+        assertTrue(ReviewPrompt.isProud(Moment.Meals(25)) && !ReviewPrompt.isProud(Moment.Meals(1)))
+        assertTrue(ReviewPrompt.isProud(Moment.Week(5, 3, 2)) && !ReviewPrompt.isProud(Moment.Week(5, 2, 5)))
+        assertTrue(!ReviewPrompt.isProud(Moment.StreakSaved(12)) && !ReviewPrompt.isProud(Moment.Steps(9000.0, 8000.0)) && !ReviewPrompt.isProud(Moment.Year(2026)))
+        assertTrue(ReviewPrompt.shouldAsk(Moment.AllTargets(4), 5, null, null, "1.8", now))
+        assertFalse(ReviewPrompt.shouldAsk(Moment.AllTargets(4), 4, null, null, "1.8", now))
+        assertFalse(ReviewPrompt.shouldAsk(Moment.StreakSaved(9), 30, null, null, "1.8", now))
+        val asked = now.minus(119, ChronoUnit.DAYS)
+        assertFalse(ReviewPrompt.shouldAsk(Moment.Streak(14), 30, asked, "1.7", "1.8", now))
+        assertTrue(ReviewPrompt.shouldAsk(Moment.Streak(14), 30, asked.minus(1, ChronoUnit.DAYS), "1.7", "1.8", now))
+        assertFalse(ReviewPrompt.shouldAsk(Moment.Streak(14), 30, now.minus(400, ChronoUnit.DAYS), "1.8", "1.8", now))
+        var reviewDays = AppData()
+        for (back in 0 until 5) reviewDays = logging(reviewDays, today.minusDays(back.toLong()))
+        reviewDays = reviewDays.copy(logs = reviewDays.logs + ("2026-01-01" to emptyList()))
+        assertEquals(5, reviewDays.loggedDays)
     }
 }

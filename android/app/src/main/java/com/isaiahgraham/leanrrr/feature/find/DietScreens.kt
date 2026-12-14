@@ -1,5 +1,15 @@
 package com.isaiahgraham.leanrrr.feature.find
 
+import androidx.compose.material.icons.filled.ArrowCircleUp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.foundation.lazy.LazyListScope
+import com.isaiahgraham.leanrrr.data.Chain
+import com.isaiahgraham.leanrrr.ui.components.ProteinScoreSourcesSection
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -138,6 +148,11 @@ fun AskLeanrScreen(question: String, onBack: () -> Unit) {
     var matches by remember { mutableStateOf(emptyList<MealMatch>()) }
     var searching by remember { mutableStateOf(true) }
     var order by remember { mutableStateOf<MealMatch?>(null) }
+    val focus = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    fun ask() { asked = text; keyboard?.hide() }
+    // Opened from the Ask Leanrrr chip with nothing typed yet: keyboard up, no results until asked.
+    LaunchedEffect(Unit) { if (text.isEmpty()) runCatching { focus.requestFocus() } }
 
     LaunchedEffect(asked) {
         if (asked.isBlank()) return@LaunchedEffect
@@ -165,13 +180,14 @@ fun AskLeanrScreen(question: String, onBack: () -> Unit) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.AutoAwesome, null, tint = c.accent)
                     Spacer(Modifier.width(10.dp))
+                    // The example sits behind the field as ordinary text, so it wraps at larger text sizes instead of being cut off.
                     Box(Modifier.weight(1f)) {
-                        if (text.isEmpty()) Text("Ask Leanrrr", style = LeanrType.body, color = c.tertiaryText)
+                        if (text.isEmpty()) Text(store.region.askExample, style = LeanrType.body, color = c.tertiaryText, modifier = Modifier.clearAndSetSemantics {})
                         BasicTextField(text, { text = it }, textStyle = LeanrType.body.copy(color = c.text), maxLines = 3, cursorBrush = SolidColor(c.accent),
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { asked = text }),
-                            modifier = Modifier.fillMaxWidth())
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { ask() }),
+                            modifier = Modifier.fillMaxWidth().focusRequester(focus).semantics { contentDescription = "Ask Leanrrr" })
                     }
-                    if (text.isNotBlank() && text != asked) IconButton(onClick = { asked = text }) { Icon(Icons.Filled.Search, "Ask", tint = c.accent) }
+                    if (text.isNotBlank() && text != asked) IconButton(onClick = { ask() }) { Icon(Icons.Filled.ArrowCircleUp, "Ask", tint = c.accent, modifier = Modifier.size(30.dp)) }
                 }
                 request?.let { r ->
                     // What was understood, so a misreading is easy to spot and fix by rewording.
@@ -184,7 +200,9 @@ fun AskLeanrScreen(question: String, onBack: () -> Unit) {
                 }
             }
         }
-        if (searching) {
+        if (asked.isBlank()) {
+            // Nothing asked yet.
+        } else if (searching) {
             item { LeanrSection { Working("Finding orders") } }
         } else if (matches.isEmpty()) {
             item { LeanrSection { EmptyState("No orders fit", "Try more calories, less protein or another restaurant.", Icons.Filled.Search) } }
@@ -212,7 +230,7 @@ fun SourcesScreen(onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     LeanrScreen("Menu sources", onBack = onBack) {
         item { LeanrSection { SectionText("${store.region.menuNote} Missing nutrients stay unknown. Custom orders and recipes are estimates based on their ingredients.") } }
-        (store.catalog.chains.filter { it.id != "mine" } + store.supermarketChains).forEach { chain ->
+        fun LazyListScope.sources(chains: List<Chain>) = chains.forEach { chain ->
             item(key = "source:" + chain.id) {
                 LeanrSection(chain.name) {
                     SectionText(chain.src ?: "", style = LeanrType.subheadline, colour = c.text)
@@ -220,6 +238,9 @@ fun SourcesScreen(onBack: () -> Unit) {
                 }
             }
         }
+        sources(store.catalog.chains.filter { it.id != "mine" })
+        item(key = "source:protein-score") { ProteinScoreSourcesSection() }
+        sources(store.supermarketChains)
     }
 }
 

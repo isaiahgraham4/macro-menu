@@ -35,7 +35,8 @@ object MealSwaps {
         if (!portion.isValid || portion.food.chain == "mine" || portion.food.isEveryday) return emptyList()
         val original = portion.food
         return foods.filter {
-            it.isValid && it.id != original.id && it.chain == original.chain && it.cat == original.cat && (original.cal - it.cal) * portion.quantity >= 20
+            it.isValid && it.id != original.id && it.chain == original.chain && it.cat == original.cat && (original.cal - it.cal) * portion.quantity >= 20 &&
+                isServing(it, original)
         }.sortedWith { a, b ->
             // Prefer alternatives that retain protein, then compare calorie savings.
             val ra = a.p >= original.p * 0.8; val rb = b.p >= original.p * 0.8
@@ -45,6 +46,18 @@ object MealSwaps {
                 else -> a.id.compareTo(b.id)
             }
         }.take(12)
+    }
+
+    /**
+     * Whether `food` is a serving you'd eat instead, not a packet or one piece of a pack: at least a third of the
+     * original's weight. A menu's "side" can be a 5 g seasoning sachet, and its "main" a single nugget split from a box.
+     * Foods without comparable weights are kept.
+     */
+    fun isServing(food: Food, original: Food): Boolean {
+        val weight = food.servingWeight ?: return true
+        val originalWeight = original.servingWeight ?: return true
+        if (weight.second != originalWeight.second) return true
+        return weight.first >= originalWeight.first / 3
     }
 }
 

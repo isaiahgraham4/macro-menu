@@ -172,6 +172,7 @@ private fun defaultCentre(region: MenuRegion): Pair<GeoPoint, Double> = when (re
     MenuRegion.UNITED_KINGDOM -> GeoPoint(54.0, -2.0) to 5.0
     MenuRegion.SOUTH_AFRICA -> GeoPoint(-29.0, 24.0) to 5.0
     MenuRegion.INDIA -> GeoPoint(22.0, 79.0) to 4.0
+    MenuRegion.SINGAPORE -> GeoPoint(1.35, 103.82) to 11.0
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -518,7 +519,8 @@ private fun NearbyRow(place: NearbyPlace, fit: Fit, divider: Boolean, open: (Mea
                 OutlinedButton(onClick = { place.directions(context) }, shape = RoundedCornerShape(10.dp), contentPadding = PaddingValues(0.dp), modifier = Modifier.size(44.dp, 40.dp)) {
                     Icon(Icons.Filled.Directions, "Directions to $name", tint = c.accent)
                 }
-                ChainPlace.all[place.chain]?.let { app ->
+                // Only when there's somewhere to go: the chain's app, or its website for one without a checked app.
+                ChainPlace.all[place.chain]?.takeIf { it.hasApp || (it.web ?: AppServices.store.chain(place.chain)?.url) != null }?.let { app ->
                     OutlinedButton(onClick = { openChainApp(context, place.chain) }, shape = RoundedCornerShape(10.dp), contentPadding = PaddingValues(0.dp), modifier = Modifier.size(44.dp, 40.dp)) {
                         Icon(Icons.AutoMirrored.Filled.OpenInNew, app.launchTitle, tint = c.accent)
                     }
@@ -587,7 +589,7 @@ private fun DeliveryLine(place: NearbyPlace) {
             DropdownMenuItem(text = { Text("DoorDash") }, onClick = { open = false; openUrl(context, "https://www.doordash.com/search/store/$q/") })
             // Menulog asks for your address before it can search.
             DropdownMenuItem(text = { Text("Menulog") }, onClick = { open = false; openUrl(context, "https://www.menulog.com.au/") })
-            ChainPlace.all[place.chain]?.let { own ->
+            ChainPlace.all[place.chain]?.takeIf { it.hasApp }?.let { own ->
                 DropdownMenuItem(text = { Text("${own.appName} app") }, onClick = { open = false; openChainApp(context, place.chain) })
             }
         }

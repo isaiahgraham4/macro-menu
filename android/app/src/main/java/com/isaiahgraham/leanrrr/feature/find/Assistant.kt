@@ -227,7 +227,7 @@ object Assistant {
         "boost" to "boost", "boost juice" to "boost", "schnitz" to "schnitz", "grilld" to "grilld", "grill'd" to "grilld", "grill’d" to "grilld",
         "bettys" to "betty", "betty's" to "betty", "betty’s" to "betty", "five guys" to "fiveguys", "crust" to "crust", "donut king" to "donutking",
         "michels" to "michels", "michel's" to "michels", "michel’s" to "michels", "brumbys" to "brumbys", "brumby's" to "brumbys", "brumby’s" to "brumbys",
-        "soul origin" to "soul", "rolld" to "rolld", "roll'd" to "rolld", "roll’d" to "rolld", "fishbowl" to "thisbowl", "this bowl" to "thisbowl",
+        "soul origin" to "soul", "rolld" to "rolld", "roll'd" to "rolld", "roll’d" to "rolld", "fishbowl" to "thisbowl", "this bowl" to "thisbowl", "green streat" to "greenstreat", "green street" to "greenstreat", "greenstreet" to "greenstreat",
         "woolies" to "woolworths", "woolis" to "woolworths",
         // US menu: only used when that menu is loaded.
         "chickfila" to "us-cfa", "chick fil a" to "us-cfa", "chick-fil-a" to "us-cfa", "wendys" to "us-wendys", "wendy's" to "us-wendys", "wendy’s" to "us-wendys",

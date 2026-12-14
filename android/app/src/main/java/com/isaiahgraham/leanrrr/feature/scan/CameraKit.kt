@@ -93,10 +93,14 @@ fun openAppSettings(context: Context) {
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
 
-/** Product barcodes as on iOS: EAN-13 (with UPC-A), EAN-8 and ITF-14. */
+/** Product barcodes as on iOS: EAN-13 (with UPC-A), EAN-8, UPC-E and ITF-14. */
 internal fun productBarcodeScanner(): BarcodeScanner = BarcodeScanning.getClient(
-    BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_EAN_13, Barcode.FORMAT_UPC_A, Barcode.FORMAT_EAN_8, Barcode.FORMAT_ITF).build(),
+    BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_EAN_13, Barcode.FORMAT_UPC_A, Barcode.FORMAT_EAN_8, Barcode.FORMAT_UPC_E, Barcode.FORMAT_ITF).build(),
 )
+
+/** The barcode's checked digits, or null. UPC-E (small US packs) is expanded to the UPC-A it stands for. */
+internal fun Barcode.productCode(): String? =
+    rawValue?.let { runCatching { BarcodeLookup.validatedCode(it, upcE = format == Barcode.FORMAT_UPC_E) }.getOrNull() }
 
 /**
  * Watches camera frames for product barcodes. `found` gets the first checksum-valid code once, then it stops;
@@ -119,7 +123,7 @@ class BarcodeAnalyzer(
             .addOnSuccessListener { codes ->
                 if (stopped) return@addOnSuccessListener
                 seen?.let { report -> main.post { report(codes.isNotEmpty()) } }
-                val code = codes.mapNotNull { it.rawValue }.firstOrNull { !validOnly || BarcodeLookup.isValid(it) }
+                val code = codes.firstNotNullOfOrNull { if (validOnly) it.productCode() else it.rawValue }
                 if (code != null && found != null) { stopped = true; main.post { found.invoke(code) } }
             }
             .addOnCompleteListener { proxy.close() }
@@ -246,7 +250,7 @@ internal fun Bitmap.scaledDown(longest: Int): Bitmap {
 suspend fun barcodesIn(bitmap: Bitmap): List<String> = suspendCancellableCoroutine { continuation ->
     val scanner = productBarcodeScanner()
     scanner.process(InputImage.fromBitmap(bitmap, 0))
-        .addOnSuccessListener { codes -> continuation.resume(codes.mapNotNull { it.rawValue }.filter(BarcodeLookup::isValid)) }
+        .addOnSuccessListener { codes -> continuation.resume(codes.mapNotNull { it.productCode() }) }
         .addOnFailureListener { continuation.resume(emptyList()) }
         .addOnCompleteListener { scanner.close() }
 }

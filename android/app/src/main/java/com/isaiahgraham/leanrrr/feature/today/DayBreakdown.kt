@@ -148,7 +148,8 @@ fun DayBreakdownScreen(date: LocalDate, goals: Goals, onBack: () -> Unit) {
                 Column(Modifier.padding(top = 12.dp, start = 16.dp, end = 16.dp)) {
                     Text(longDate(date), style = LeanrType.subheadline, color = c.secondaryText)
                 }
-                NutritionView(day.total, details = false)
+                // The day's protein score is progress to the protein target; with no target there's nothing to score.
+                NutritionView(day.total, details = false, proteinScore = goals.values["p"] != null, proteinTarget = goals.values["p"])
                 Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     goals.values["cal"]?.let { cal ->
                         LabeledValue("Calorie target", "${cal.number} Cal")

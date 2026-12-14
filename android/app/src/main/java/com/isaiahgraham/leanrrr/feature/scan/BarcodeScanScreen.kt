@@ -68,10 +68,12 @@ sealed interface BarcodeQuick {
 const val KEEP_IN_MY_FOODS_KEY = "barcode.saveToMyFoods"
 
 /**
- * Scan a product barcode (BarcodeScanView.swift). The camera reads EAN-13, UPC-A, EAN-8 and ITF-14 on the phone; the code is
- * looked up in your own foods first, then Leanrrr's supermarket foods, then Open Food Facts (only the barcode is sent).
+ * Scan a product barcode (BarcodeScanView.swift). The camera reads EAN-13, UPC-A, EAN-8, UPC-E and ITF-14 on the phone; the
+ * code is looked up in your own foods first, then the country's supermarket list (offline), then online in Open Food Facts and
+ * USDA FoodData Central (only the barcode is sent).
  * Choosing a product hands its Food to `onFound` for review; with `quick` it can be logged or saved straight from here.
  * `onManualEntry` gets the barcode that wasn't found (or null), so a food can be entered by hand and keep it.
+ * `logs` is false when the buttons plan or add to a meal rather than log, so the notice doesn't say "Logged".
  */
 @Composable
 fun BarcodeScan(
@@ -82,6 +84,7 @@ fun BarcodeScan(
     dismissAfterUse: Boolean = true,
     onManualEntry: ((String?) -> Unit)? = null,
     initialCode: String? = null,
+    logs: Boolean = true,
 ) {
     val store = AppServices.store
     val context = LocalContext.current
@@ -103,13 +106,13 @@ fun BarcodeScan(
         try {
             val code = BarcodeLookup.validatedCode(input)
             digits = code; message = null; missing = null
-            // Barcodes you've added to your own foods win over the online database; Leanrrr's supermarket foods are next.
+            // Barcodes you've added to your own foods win over the online database. Products on the country's supermarket list
+            // come up straight away, even offline; anything else is looked up online.
             val mine = BarcodeLookup.match(code, store.data.foods)
-            val known = if (mine == null) BarcodeLookup.matchAny(code, store.searchFoods.filter { it.chain != "mine" }) else null
+            val shelf = if (mine == null) BarcodeLookup.shelf(code, store.supermarket) else null
             when {
                 mine != null -> saved = code to mine
-                known != null -> product = BarcodeProduct(known, per100 = false, unit = known.servingWeight?.second ?: "g",
-                    sourceURL = known.productSource ?: "leanr://barcode/$code")
+                shelf != null -> { product = shelf; recentData = RecentBarcodes.recording(shelf, recentData) }
                 else -> pending = code
             }
         } catch (e: BarcodeLookupException) { message = e.message }
@@ -120,12 +123,18 @@ fun BarcodeScan(
     LaunchedEffect(pending) {
         val code = pending ?: return@LaunchedEffect
         try {
-            val found = withContext(Dispatchers.IO) { BarcodeLookup.fetch(code, checked = true) }
+            val found = withContext(Dispatchers.IO) { BarcodeLookup.online(code) }
             if (pending != code) return@LaunchedEffect
             product = found; pending = null
             recentData = RecentBarcodes.recording(found, recentData)
         } catch (e: Exception) {
             if (pending != code) return@LaunchedEffect
+            // Not in Open Food Facts or USDA FoodData Central (or offline): someone may have shared this product.
+            BarcodeLookup.match(code, store.community)?.let { shared ->
+                product = BarcodeProduct(shared, per100 = false, unit = shared.servingWeight?.second ?: "g", sourceURL = "leanr://community/$code")
+                pending = null
+                return@LaunchedEffect
+            }
             val lookupError = e as? BarcodeLookupException
             message = lookupError?.message ?: "Couldn't connect to the food database. Check your internet connection and try again."
             if (lookupError?.reason == BarcodeLookupException.Reason.NOT_FOUND || lookupError?.reason == BarcodeLookupException.Reason.INCOMPLETE) missing = code
@@ -148,7 +157,7 @@ fun BarcodeScan(
                     Body(food.name, headline = true)
                     Body("Nutrition per ${food.serve}", secondary = true)
                     if (quick != null) {
-                        BarcodeQuickActions(food, per100 = food.serve.startsWith("100 "), inMyFoods = true, mode = quick, actionTitle = actionTitle,
+                        BarcodeQuickActions(food, per100 = food.serve.startsWith("100 "), inMyFoods = true, mode = quick, actionTitle = actionTitle, logs = logs,
                             nutrition = NutritionStyle.COMPACT) { onDismiss() }
                     } else NutritionView(Nutrition(listOf(Portion(food = food))), details = true)
                     if (quick == null || quick is BarcodeQuick.Log) {
@@ -166,7 +175,7 @@ fun BarcodeScan(
                     Body(if (found.per100) "Nutrition per 100 ${found.unit}" else "Nutrition per ${found.food.serve}", secondary = true)
                     if (quick != null) {
                         // Logging comes first, so it's reachable without scrolling; the full panel is a tap away.
-                        BarcodeQuickActions(found.food, found.per100, inMyFoods = false, mode = quick, actionTitle = actionTitle, nutrition = NutritionStyle.SUMMARY) { onDismiss() }
+                        BarcodeQuickActions(found.food, found.per100, inMyFoods = false, mode = quick, actionTitle = actionTitle, logs = logs, nutrition = NutritionStyle.SUMMARY) { onDismiss() }
                         BorderedButton("Edit details first") { onFound(found.food) }
                         Caption("Check this matches your package before logging.")
                     } else {
@@ -176,9 +185,7 @@ fun BarcodeScan(
                     }
                     when {
                         found.food.isCommunity -> Caption("Shared by a Leanrrr user. Leanrrr hasn't checked these figures.")
-                        found.sourceURL.startsWith("https://world.openfoodfacts.org") && !found.food.isSupermarket ->
-                            ActionRow("Source: Open Food Facts · ODbL") { uri.openUri(found.sourceURL) }
-                        found.food.isSupermarket -> Caption("From Leanrrr's ${store.chainName(found.food.chain)} foods.")
+                        found.sourceURL.startsWith("https://") -> ActionRow(found.sourceLabel) { uri.openUri(found.sourceURL) }
                     }
                     ActionRow("Scan another product") { reset() }
                 }
@@ -228,7 +235,7 @@ fun BarcodeScan(
                 }
             }
             item {
-                LeanrSection(footer = "Product data by Open Food Facts (ODbL). Internet required. Only the barcode is sent for lookup; camera images stay on your phone. Product coverage and nutrition completeness vary.") {
+                LeanrSection(footer = "Product data by Open Food Facts (ODbL) and, for US products, USDA FoodData Central. Internet required, except for products on Leanrrr's supermarket list. Only the barcode is sent for lookup; camera images stay on your phone. Product coverage and nutrition completeness vary.") {
                     ActionRow("Use nutrition label or manual entry") { if (onManualEntry != null) onManualEntry(null) else onDismiss() }
                 }
             }
@@ -279,6 +286,7 @@ fun BarcodeQuickActions(
     inMyFoods: Boolean,
     mode: BarcodeQuick,
     actionTitle: String = "Log",
+    logs: Boolean = true,
     nutrition: NutritionStyle? = null,
     done: () -> Unit,
 ) {
@@ -337,7 +345,7 @@ fun BarcodeQuickActions(
                     var item = food; var kept = false
                     if (keep && !inMyFoods) store.saveToMyFoods(food)?.let { item = it; kept = true }
                     if (!mode.log(Portion(food = item, quantity = quantity))) { failed = true; return@ProminentButton }
-                    if (kept) store.notice = if (actionTitle.startsWith("Log")) "Logged and saved to My foods" else "Saved to My foods"
+                    if (kept) store.notice = if (logs) "Logged and saved to My foods" else "Saved to My foods"
                     done()
                 }
             }

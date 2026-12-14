@@ -2,6 +2,9 @@ package com.isaiahgraham.leanrrr.feature.scan
 
 import com.isaiahgraham.leanrrr.data.Food
 import com.isaiahgraham.leanrrr.data.LeanrJson
+import com.isaiahgraham.leanrrr.data.MenuRegion
+import com.isaiahgraham.leanrrr.data.MenuUpdates
+import com.isaiahgraham.leanrrr.data.number
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonArray
@@ -27,7 +30,12 @@ data class BarcodeProduct(
     val per100: Boolean,
     val unit: String,
     val sourceURL: String,
-)
+) {
+    /** From USDA FoodData Central's Branded Foods: the manufacturer's own US Nutrition Facts label. */
+    val isUSDA: Boolean get() = runCatching { URL(sourceURL).host }.getOrNull() == "fdc.nal.usda.gov"
+    /** The credit shown under a scanned product. */
+    val sourceLabel: String get() = if (isUSDA) "Source: USDA FoodData Central · Branded Foods" else "Source: Open Food Facts · ODbL"
+}
 
 /** The last few products scanned, kept on this device only (preferences key [STORAGE_KEY]). */
 object RecentBarcodes {
@@ -52,26 +60,63 @@ class BarcodeLookupException(val reason: Reason) : Exception() {
     override val message: String
         get() = when (reason) {
             Reason.INVALID_CODE -> "Check the barcode digits and try again. Enter an 8, 12, 13 or 14 digit product barcode."
-            Reason.NOT_FOUND -> "This product isn't in Open Food Facts yet. Add its barcode to a food you enter yourself, and scanning it next time will find that food."
+            Reason.NOT_FOUND -> "This product isn't in Open Food Facts or USDA FoodData Central yet. Add its barcode to a food you enter yourself, and scanning it next time will find that food."
             Reason.INCOMPLETE -> "This product doesn't have complete energy and protein data. Add its barcode to a food you enter yourself, and scanning it next time will find that food."
             Reason.UNAVAILABLE -> "The food database is unavailable right now. Try again shortly, or scan the nutrition label."
         }
 }
 
 object BarcodeLookup {
-    private const val USER_AGENT = "Leanrrr/1.0 (Android; com.isaiahgraham.leanrrr)"
+    internal const val USER_AGENT = "Leanrrr/1.0 (Android; com.isaiahgraham.leanrrr; +https://github.com/isaiahgraham4/macro-menu)"
 
-    /** The digits of a checksum-valid GTIN-8/12/13/14, or throws. Spaces and dashes are ignored. */
-    fun validatedCode(input: String): String {
+    /**
+     * The digits of a checksum-valid GTIN-8/12/13/14, or throws. Spaces and dashes are ignored. `upcE` is true when the camera
+     * read the code as UPC-E, the short barcode on small US and Canadian packs (soda cans, gum, candy). Those come back as the
+     * full 12-digit UPC-A, which is how product databases store them. A typed 8-digit code is read as EAN-8 when its check
+     * digit fits, otherwise as UPC-E.
+     */
+    fun validatedCode(input: String, upcE: Boolean = false): String {
         val code = input.filter { !it.isWhitespace() && it != '-' }
+        if (upcE) expandedUPCE(code)?.let { return it }
         if (code.length !in setOf(8, 12, 13, 14) || !code.all { it in '0'..'9' }) throw BarcodeLookupException(BarcodeLookupException.Reason.INVALID_CODE)
         val digits = code.map { it - '0' }
-        val sum = digits.dropLast(1).reversed().withIndex().sumOf { (offset, digit) -> digit * (if (offset % 2 == 0) 3 else 1) }
-        if ((10 - sum % 10) % 10 != digits.last() || digits.all { it == 0 }) throw BarcodeLookupException(BarcodeLookupException.Reason.INVALID_CODE)
+        if (digits.all { it == 0 }) throw BarcodeLookupException(BarcodeLookupException.Reason.INVALID_CODE)
+        if (checkDigit(digits.dropLast(1)) != digits.last()) {
+            if (code.length == 8) expandedUPCE(code)?.let { return it }
+            throw BarcodeLookupException(BarcodeLookupException.Reason.INVALID_CODE)
+        }
         return code
     }
 
-    fun isValid(input: String): Boolean = runCatching { validatedCode(input) }.isSuccess
+    fun isValid(input: String, upcE: Boolean = false): Boolean = runCatching { validatedCode(input, upcE) }.isSuccess
+
+    /** The GS1 check digit for these digits (EAN-8, UPC-A, EAN-13 and ITF-14 all use it). */
+    fun checkDigit(digits: List<Int>): Int {
+        val sum = digits.reversed().withIndex().sumOf { (offset, digit) -> digit * (if (offset % 2 == 0) 3 else 1) }
+        return (10 - sum % 10) % 10
+    }
+
+    /**
+     * The 12-digit UPC-A a UPC-E code stands for, or null if it isn't a valid UPC-E. Takes the 8-digit form (number system,
+     * six digits, check digit) or the bare six digits some scanners report, which are number system 0.
+     */
+    fun expandedUPCE(input: String): String? {
+        if (input.isEmpty() || !input.all { it in '0'..'9' }) return null
+        val digits = input.map { it - '0' }.toMutableList()
+        if (digits.size == 6) digits.add(0, 0)
+        if ((digits.size != 7 && digits.size != 8) || digits[0] > 1) return null
+        val d = digits.subList(1, 7).toList()
+        val body = when (d[5]) {
+            0, 1, 2 -> listOf(d[0], d[1], d[5], 0, 0, 0, 0, d[2], d[3], d[4])
+            3 -> listOf(d[0], d[1], d[2], 0, 0, 0, 0, 0, d[3], d[4])
+            4 -> listOf(d[0], d[1], d[2], d[3], 0, 0, 0, 0, 0, d[4])
+            else -> listOf(d[0], d[1], d[2], d[3], d[4], 0, 0, 0, 0, d[5])
+        }
+        val upcA = listOf(digits[0]) + body
+        val check = checkDigit(upcA)
+        if ((digits.size == 8 && digits[7] != check) || upcA.all { it == 0 }) return null
+        return (upcA + check).joinToString("")
+    }
 
     /** The first saved food with this barcode. Leading zeros are ignored, so a 12-digit UPC matches its 13-digit EAN. */
     fun match(code: String, foods: List<Food>): Food? {
@@ -90,7 +135,38 @@ object BarcodeLookup {
         }
     }
 
+    /**
+     * The product on the country's supermarket list with this barcode, ready to log without going online. Those foods' ids end
+     * in the barcode; leading zeros are ignored, as in [match].
+     */
+    fun shelf(code: String, foods: List<Food>): BarcodeProduct? {
+        val key = code.trimStart('0')
+        val food = foods.firstOrNull { it.isSupermarket && it.id.substringAfterLast(':').trimStart('0') == key } ?: return null
+        val source = food.productSource ?: return null
+        return BarcodeProduct(food.copy(barcode = code), per100 = false, unit = food.servingWeight?.second ?: "g", sourceURL = source)
+    }
+
     fun fetch(input: String): BarcodeProduct = fetch(code = validatedCode(input), checked = true)
+
+    /**
+     * Looks a scanned code up online. In the United States the manufacturer's own label from USDA FoodData Central comes
+     * first and Open Food Facts fills the gaps; elsewhere Open Food Facts comes first, since US labels can differ from local
+     * ones. Blocking: call off the main thread.
+     */
+    fun online(code: String, region: MenuRegion = MenuRegion.saved): BarcodeProduct {
+        val usda: (String) -> BarcodeProduct = { USDABarcodes.fetch(it) }
+        val off: (String) -> BarcodeProduct = { fetch(it, checked = true) }
+        val sources = if (region == MenuRegion.UNITED_STATES) listOf(usda, off) else listOf(off, usda)
+        var failure: Exception = BarcodeLookupException(BarcodeLookupException.Reason.NOT_FOUND)
+        for (source in sources) {
+            try { return source(code) } catch (e: Exception) {
+                if (e is InterruptedException) throw e
+                // "Not found" from one source shouldn't hide that the other couldn't be reached, or had partial data.
+                if ((failure as? BarcodeLookupException)?.reason == BarcodeLookupException.Reason.NOT_FOUND) failure = e
+            }
+        }
+        throw failure
+    }
 
     /** Looks up a code on Open Food Facts. Only the barcode goes out; no cookies are kept or sent. Blocking: call off the main thread. */
     fun fetch(code: String, checked: Boolean): BarcodeProduct {
@@ -206,7 +282,7 @@ object ProductSearch {
         val connection = URL(url).openConnection() as HttpURLConnection
         try {
             connection.connectTimeout = 20_000; connection.readTimeout = 20_000; connection.useCaches = false
-            connection.setRequestProperty("User-Agent", "Leanrrr/1.0 (Android; com.isaiahgraham.leanrrr)")
+            connection.setRequestProperty("User-Agent", BarcodeLookup.USER_AGENT)
             if (connection.responseCode != 200) throw BarcodeLookupException(BarcodeLookupException.Reason.UNAVAILABLE)
             return parse(connection.inputStream.bufferedReader().use { it.readText() })
         } catch (e: IOException) {
@@ -239,5 +315,65 @@ object ProductSearch {
             if (results.size == LIMIT) break
         }
         return results
+    }
+}
+
+/**
+ * US packaged foods by barcode: USDA FoodData Central's Branded Foods, the Nutrition Facts that manufacturers send the USDA
+ * (public domain). About 400,000 products live in Leanrrr's Supabase project (`Scripts/usda-barcodes.py`), looked up one
+ * barcode at a time through `rpc/barcode`; only the barcode is sent.
+ */
+object USDABarcodes {
+    fun url(code: String): String = "${MenuUpdates.SERVER}rpc/barcode?code=" + URLEncoder.encode(code, "UTF-8")
+
+    /** Blocking: call off the main thread. */
+    fun fetch(code: String): BarcodeProduct {
+        val connection = try { URL(url(code)).openConnection() as HttpURLConnection } catch (e: IOException) {
+            throw BarcodeLookupException(BarcodeLookupException.Reason.UNAVAILABLE)
+        }
+        try {
+            connection.connectTimeout = 15_000; connection.readTimeout = 15_000; connection.useCaches = false
+            connection.setRequestProperty("apikey", MenuUpdates.PUBLISHABLE_KEY)
+            connection.setRequestProperty("Accept", "application/json")
+            if (connection.responseCode != 200) throw BarcodeLookupException(BarcodeLookupException.Reason.UNAVAILABLE)
+            return parse(connection.inputStream.bufferedReader().use { it.readText() }, code)
+        } catch (e: IOException) {
+            throw BarcodeLookupException(BarcodeLookupException.Reason.UNAVAILABLE)
+        } finally { connection.disconnect() }
+    }
+
+    /** The RPC answers with the row, or `null` when the barcode isn't there. */
+    fun parse(json: String, code: String): BarcodeProduct {
+        val row = runCatching { LeanrJson.parseToJsonElement(json) as? JsonObject }.getOrNull()
+            ?: throw BarcodeLookupException(BarcodeLookupException.Reason.NOT_FOUND)
+        fun number(key: String): Double? {
+            val primitive = row[key] as? JsonPrimitive ?: return null
+            if (primitive is JsonNull || primitive.isString || primitive.content == "true" || primitive.content == "false") return null
+            return primitive.doubleOrNull?.takeIf { it.isFinite() && it >= 0 }
+        }
+        fun text(key: String): String = ((row[key] as? JsonPrimitive)?.takeIf { it.isString }?.content ?: "").trim()
+        val incomplete = BarcodeLookupException(BarcodeLookupException.Reason.INCOMPLETE)
+        val name = text("name"); val brand = text("brand"); val serve = text("serve")
+        if (name.isEmpty() || serve.isEmpty()) throw incomplete
+        val cal = number("cal") ?: throw incomplete
+        val protein = number("p") ?: throw incomplete
+        val extras = LinkedHashMap<String, Double>()
+        for (key in listOf("sat", "sugar", "fibre", "sodium")) number(key)?.let { extras[key] = it }
+        val source = "https://fdc.nal.usda.gov/food-search?query=$code&type=Branded"
+        // Brand names often lead the description already ("Lay's Classic"); don't say it twice.
+        val showBrand = brand.isNotEmpty() && !name.contains(brand, ignoreCase = true)
+        val date = text("date").takeIf { it.isNotEmpty() }?.let { " · $it" } ?: ""
+        var food = Food(
+            name = if (showBrand) "$name · $brand" else name, kj = cal * 4.184, cal = cal, p = protein, c = number("c"), f = number("f"),
+            serve = serve, nut = extras.ifEmpty { null },
+            note = "Source: USDA FoodData Central, Branded Foods (the manufacturer's Nutrition Facts, public domain)$date. Check against the package label.",
+            barcode = code,
+        )
+        if (!food.isValid) throw incomplete
+        val unit = if (text("unit") == "mL") "mL" else "g"
+        // Keep the gram amount on the serving so portions can be weighed: "1 can (355 mL)", "15 chips (28 g)".
+        val amount = number("amount")
+        if (food.servingWeight == null && amount != null && amount > 0) food = food.copy(serve = "$serve (${amount.number} $unit)")
+        return BarcodeProduct(food, per100 = false, unit = unit, sourceURL = source)
     }
 }

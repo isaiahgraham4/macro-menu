@@ -6,6 +6,8 @@ import androidx.compose.runtime.setValue
 import com.isaiahgraham.leanrrr.BuildConfig
 import com.isaiahgraham.leanrrr.data.LeanrJson
 import com.isaiahgraham.leanrrr.data.Prefs
+import com.isaiahgraham.leanrrr.ui.theme.AppAccent
+import com.isaiahgraham.leanrrr.ui.theme.ColourPack
 import kotlinx.serialization.Serializable
 import java.time.Instant
 import java.time.ZoneId
@@ -27,6 +29,49 @@ object Premium {
     val isUnlocked: Boolean get() = !SUBSCRIPTIONS_ENABLED || unlockedState || (BuildConfig.DEBUG && forcedState)
 
     const val FORCE_KEY = "debug.forcePremium"
+
+    /** The partner packs this Google account owns (ids from [PartnerPacks.all]). Set by [Purchases] from Google Play, or the remembered set until Play answers. */
+    var ownedPacks by mutableStateOf<Set<String>>(emptySet())
+    /** Debug builds only: unlocks every partner pack for testing (`-LeanrForcePacks` on iOS). */
+    var forcedPacksState by mutableStateOf(false)
+    const val FORCE_PACKS_KEY = "debug.forcePacks"
+
+    /** Whether this account owns a partner colour pack (Sunshine, Revved, Anytime, Sanctuary). Owning it is enough: no Even Leanrrr needed. */
+    fun owns(pack: String): Boolean {
+        if (!SUBSCRIPTIONS_ENABLED) return true
+        if (BuildConfig.DEBUG && forcedPacksState) return true
+        return pack in ownedPacks
+    }
+
+    /**
+     * Whether a look that belongs to `pack` (null for the everyday ones) can be used: a gym's look needs only that gym's pack,
+     * everything else needs Even Leanrrr.
+     */
+    fun allows(pack: String?): Boolean = if (pack != null) owns(pack) else isUnlocked
+
+    /**
+     * Whether a gym look should be offered at all: the gym's pack, colours, icon and background stay out of Settings until
+     * the pack is owned. Redeeming the gym's code is the way in.
+     */
+    fun shows(pack: String?): Boolean = if (pack != null) owns(pack) else true
+
+    /** Whether a stored colour choice (preset or custom "#RRGGBB") can be drawn. */
+    fun allowsColour(raw: String?): Boolean {
+        if (raw == null) return false
+        return allows(AppAccent.fromRaw(raw)?.partnerPack)
+    }
+
+    /**
+     * The macro colours to draw with: the chosen ones this person can use, the defaults for the rest. An owned gym pack's
+     * own three macro colours count as usable together, even the everyday ones in it, so the pack works in full without Even Leanrrr.
+     */
+    fun macroChoices(protein: String?, carbs: String?, fat: String?): Map<String, String> {
+        val chosen = buildMap { protein?.let { put("p", it) }; carbs?.let { put("c", it) }; fat?.let { put("f", it) } }
+        val pack = ColourPack.all.firstOrNull { it.partner != null && it.protein.raw == protein && it.carbs.raw == carbs && it.fat.raw == fat }
+        val partner = pack?.partner
+        if (partner != null && owns(partner.pack)) return chosen
+        return chosen.filterValues { allowsColour(it) }
+    }
 }
 
 /**
@@ -103,6 +148,7 @@ object PremiumFeatures {
     val all = listOf(
         Feature("menu", "Scan a menu", "Photograph any menu and see estimated calories and macros for each dish, then log it."),
         Feature("plan", "Plan ahead", "Plan tomorrow's meals now and tick them off with one tap when you eat them."),
+        Feature("recipes", "Import recipes", "Paste a recipe's link and save it with the site's nutrition per serving, or build it from its ingredients."),
         Feature("colours", "App colours", "Pick a preset or any colour you like for buttons, tabs and progress bars."),
         Feature("packs", "Colour packs", "Matching sets of app icon, app colour, macro colours and background tint, from Warm to Ocean."),
         Feature("icons", "App icons", "More icon packs for your Home screen."),

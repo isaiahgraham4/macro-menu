@@ -239,7 +239,7 @@ fun YearReviewScreen(review: YearReview, onDismiss: () -> Unit) {
 fun AchievementsScreen(onBack: () -> Unit) {
     val store = AppServices.store
     val c = Leanr.colours
-    val shelf = store.data.achievements()
+    val shelf = remember(store.data, store.catalog, store.supermarketChains) { store.data.achievements(chainNames = store.restaurantChainNames) }
     var sharing by remember { mutableStateOf<Moment?>(null) }
     LeanrScreen("Achievements", onBack = onBack) {
         Achievement.Group.entries.forEach { group ->

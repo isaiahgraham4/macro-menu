@@ -104,13 +104,13 @@ fun LeanrTheme(content: @Composable () -> Unit) {
     val carbsRaw by rememberStringPref(MacroColours.CARBS_KEY, "orange")
     val fatRaw by rememberStringPref(MacroColours.FAT_KEY, "red")
     val paperRaw by rememberStringPref(PaperTint.STORAGE_KEY, PaperTint.CREAM.raw)
-    val unlocked = Premium.isUnlocked
     val dark = when (AppAppearance.fromRaw(appearance)) {
         AppAppearance.SYSTEM -> isSystemInDarkTheme()
         AppAppearance.LIGHT -> false
         AppAppearance.DARK -> true
     }
-    val choices = if (unlocked) mapOf("p" to proteinRaw, "c" to carbsRaw, "f" to fatRaw) else emptyMap()
+    // Premium state is Compose state, so the colours redraw when Even Leanrrr or a partner pack is bought or ends.
+    val choices = Premium.macroChoices(proteinRaw, carbsRaw, fatRaw)
     val colours = LeanrColours(
         dark = dark,
         accent = AppAccent.resolvedColor(accentRaw, dark),

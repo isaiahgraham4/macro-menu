@@ -89,6 +89,10 @@ object AppIcons {
         AppIconTheme.SLATE -> R.drawable.icon_preview_slate
         AppIconTheme.TERRACOTTA -> R.drawable.icon_preview_terracotta
         AppIconTheme.WARM -> R.drawable.icon_preview_warm
+        AppIconTheme.SUNSHINE -> R.drawable.icon_preview_sunshine
+        AppIconTheme.REVVED -> R.drawable.icon_preview_revved
+        AppIconTheme.ANYTIME -> R.drawable.icon_preview_anytime
+        AppIconTheme.SANCTUARY -> R.drawable.icon_preview_sanctuary
     }
 
     /** Switches the launcher icon. The new alias is enabled before the others are turned off, so the app never leaves the launcher. */
@@ -106,10 +110,11 @@ object AppIcons {
         }
     }
 
-    /** Puts the standard icon back when Even Leanrrr has ended (the colours fall back by themselves). */
+    /** Puts the standard icon back when Even Leanrrr (or the icon's partner pack) has ended; the colours fall back by themselves. */
     fun resetIfLocked(context: Context) {
         val current = AppIconTheme.fromRaw(Prefs.string(AppIconTheme.STORAGE_KEY))
-        if (!Premium.isUnlocked && current != AppIconTheme.STANDARD) select(context, AppIconTheme.STANDARD)
+        // A partner icon needs only its pack; the rest need Even Leanrrr.
+        if (current != AppIconTheme.STANDARD && !Premium.allows(current.partnerPack)) select(context, AppIconTheme.STANDARD)
     }
 }
 
@@ -195,10 +200,11 @@ internal fun ChoiceTile(name: String, chosen: Boolean, locked: Boolean, width: D
 
 /** One pack in Settings: its icon, name, a line about it, and swatches for the app colour, the three macros and the background. */
 @Composable
-internal fun ColourPackRow(pack: ColourPack, selected: Boolean, locked: Boolean, divider: Boolean, onClick: () -> Unit) {
+internal fun ColourPackRow(pack: ColourPack, selected: Boolean, locked: Boolean, divider: Boolean, note: String? = null,
+                           lockReason: String = "needs Even Leanrrr", onClick: () -> Unit) {
     val c = Leanr.colours
     Column {
-        Row(Modifier.fillMaxWidth().semantics { contentDescription = if (locked) "${pack.name} colour pack, needs Even Leanrrr" else "${pack.name} colour pack"; this.selected = selected }
+        Row(Modifier.fillMaxWidth().semantics { contentDescription = if (locked) "${pack.name} colour pack, $lockReason" else "${pack.name} colour pack"; this.selected = selected }
             .clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Image(painterResource(AppIcons.preview(pack.icon)), null, contentScale = ContentScale.Crop,
                 modifier = Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)).border(0.5.dp, c.separator, RoundedCornerShape(10.dp)))
@@ -206,6 +212,8 @@ internal fun ColourPackRow(pack: ColourPack, selected: Boolean, locked: Boolean,
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(pack.name, style = LeanrType.body.copy(fontWeight = FontWeight.Medium), color = c.text)
                 Text(pack.detail, style = LeanrType.caption, color = c.secondaryText, maxLines = 2)
+                // A line under the detail, such as how to get a partner pack.
+                if (note != null) Text(note, style = LeanrType.caption.copy(fontWeight = FontWeight.Medium), color = c.accent)
                 Row(Modifier.padding(top = 3.dp), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
                     // The app colour is a short bar, the macros are dots, so the two kinds read apart.
                     Box(Modifier.size(22.dp, 10.dp).clip(CircleShape).background(pack.accent.color(c.dark)))
@@ -321,8 +329,10 @@ private fun MacroSwatches(title: String, key: String, selection: String, onSelec
             Text(name, style = LeanrType.footnote, color = c.secondaryText)
         }
     }) {
-        SwatchGrid(count = AppAccent.entries.size) { i ->
-            val colour = AppAccent.entries[i]
+        // Partner pack colours only show once the pack is owned.
+        val colours = AppAccent.entries.filter { colour -> colour.partnerPack?.let { Premium.owns(it) } ?: true }
+        SwatchGrid(count = colours.size) { i ->
+            val colour = colours[i]
             AccentSwatch(colour.color(c.dark), chosen = colour.raw == selection, locked = false, label = "$title, ${colour.title}") { if (enabled) onSelect(colour.raw) }
         }
         CustomColourRow("Custom ${title.lowercase()} colour", selection, onSelect, fallback, onLocked = null)

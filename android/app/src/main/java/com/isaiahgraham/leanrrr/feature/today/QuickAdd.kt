@@ -1,15 +1,22 @@
 package com.isaiahgraham.leanrrr.feature.today
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.isaiahgraham.leanrrr.data.Food
 import com.isaiahgraham.leanrrr.data.MealTime
 import com.isaiahgraham.leanrrr.data.Portion
 import com.isaiahgraham.leanrrr.data.number
+import com.isaiahgraham.leanrrr.data.Nutrition
 import com.isaiahgraham.leanrrr.data.tenth
+import com.isaiahgraham.leanrrr.feature.meal.ContentFilter
+import com.isaiahgraham.leanrrr.feature.meal.OffensiveTextNote
+import com.isaiahgraham.leanrrr.ui.components.ProteinScoreView
 import com.isaiahgraham.leanrrr.ui.components.LeanrScreen
 import com.isaiahgraham.leanrrr.ui.components.LeanrSection
 
@@ -39,7 +46,7 @@ fun QuickAddScreen(mealTime: MealTime, onBack: () -> Unit, save: (Portion, MealT
 
     BackTo(onBack = onBack)
     LeanrScreen("Quick add", onBack = onBack, showSettings = false, actions = {
-        TopAction("Log", enabled = food != null) {
+        TopAction("Log", enabled = food != null && !ContentFilter.flags(note)) {
             val value = food ?: return@TopAction
             if (save(Portion(food = value), time)) onBack() else failed = true
         }
@@ -53,7 +60,15 @@ fun QuickAddScreen(mealTime: MealTime, onBack: () -> Unit, save: (Portion, MealT
                 BlankableNumberRow("Fat", "g", fat, divider = false) { fat = it }
             }
         }
-        item { LeanrSection { SectionTextField(note, { note = it }, "What was it? (optional)") } }
+        food?.takeIf { it.p > 0 }?.let { scored ->
+            item { LeanrSection { ProteinScoreView(Nutrition(listOf(Portion(food = scored))), Modifier.padding(16.dp)) } }
+        }
+        item {
+            LeanrSection {
+                SectionTextField(note, { note = it }, "What was it? (optional)")
+                OffensiveTextNote(note)
+            }
+        }
     }
     if (failed) MessageDialog("Couldn’t log this", "Your data was not changed. Check available storage and any data recovery message in the app.") { failed = false }
 }

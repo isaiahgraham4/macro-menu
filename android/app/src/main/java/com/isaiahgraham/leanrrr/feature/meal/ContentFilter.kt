@@ -59,6 +59,9 @@ object SharingRules {
         if (serve.isEmpty() || serve.length > 40) return "Add a serving size, like 150 g or 1 bar."
         if (!ContentFilter.isAcceptable("$name $serve")) return "Take out the strong language before sharing."
         if (ContentFilter.hasContactDetails("$name $serve")) return "Leave links and contact details out of the name and serving."
+        if (ContentFilter.promotesHarm("$name $serve")) {
+            return "Foods that mention eating disorders, self-harm or risky weight-loss products can't be shared. If food feels hard right now, a doctor or an eating disorder helpline can help."
+        }
         if (!food.isValid || food.cal <= 0) return "Add the energy first."
         val c = food.c; val f = food.f
         if (c == null || f == null) return "Add carbs and fat too, so others can see the numbers add up."
@@ -183,6 +186,38 @@ object ContentFilter {
     private fun matchesMasked(token: String): Boolean {
         if (!token.contains('*') || token.none { it.isLetter() }) return false
         return words.any { word -> word.length == token.length && word.indices.all { word[it] == token[it] || token[it] == '*' } }
+    }
+
+    /**
+     * Pro-eating-disorder, self-harm and dangerous weight-loss words. Only shared foods are checked, since other users see them
+     * (UK Online Safety Act: content promoting eating disorders or self-harm is harmful to children). Exact whole words, with no
+     * shortening of repeated letters. "Ana" and "mia" are [nicknames] instead, since they're everyday words in food names.
+     */
+    private val harmWords: Set<String> = setOf(
+        "proana", "promia", "proed", "thinspo", "thinspiration", "bonespo", "meanspo", "sweetspo", "edtwt",
+        "purge", "purges", "purged", "purging", "laxative", "laxatives", "dnp", "clen", "clenbuterol", "dietpills", "dietpill",
+        "starve", "starving", "starvation", "selfharm", "selfharming", "suicide", "suicidal", "killmyself", "kms",
+    )
+
+    /**
+     * The pro-anorexia and pro-bulimia nicknames. They're also names and ordinary words ("Pizza Mia", "Tacos de Ana"), so they
+     * only count when disguised ("an4") or next to a word that gives them away ("Ana safe snack", "mia tips").
+     */
+    private val nicknames: Set<String> = setOf("ana", "mia")
+    private val nicknameContext: Set<String> = setOf(
+        "pro", "safe", "tip", "tips", "buddy", "buddies", "coach", "approved", "friendly", "inspo", "rules", "thin", "thinspo", "ed",
+    )
+
+    /** Whether a shared food's text promotes eating disorders, self-harm or dangerous dieting. */
+    fun promotesHarm(text: String): Boolean {
+        val raw = pieces(text)
+        val tokens = raw.map(::unmasked)
+        val pairs = (0 until maxOf(tokens.size - 1, 0)).map { tokens[it] + tokens[it + 1] }
+        val triples = (0 until maxOf(tokens.size - 2, 0)).map { tokens[it] + tokens[it + 1] + tokens[it + 2] }
+        if ((tokens + pairs + triples).any { it in harmWords }) return true
+        return tokens.indices.any { i ->
+            tokens[i] in nicknames && (raw[i] != tokens[i] || tokens.getOrNull(i - 1) in nicknameContext || tokens.getOrNull(i + 1) in nicknameContext)
+        }
     }
 
     fun hasContactDetails(text: String): Boolean {

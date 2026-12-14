@@ -97,6 +97,8 @@ data class Food(
         get() = if (isEveryday && id.startsWith("usda-")) "https://fdc.nal.usda.gov/food-details/${id.drop(5)}/nutrients" else null
     val isSupermarket: Boolean get() = chain in SUPERMARKETS
     val isCommunity: Boolean get() = chain == COMMUNITY
+    /** From a restaurant menu: not your own, everyday, supermarket or community food. */
+    val isRestaurant: Boolean get() = chain != "mine" && !isEveryday && !isSupermarket && !isCommunity
     val productSource: String?
         get() = if (isSupermarket) id.split(":").lastOrNull()?.let { "https://world.openfoodfacts.org/product/$it" } else null
 
@@ -178,18 +180,36 @@ data class Food(
     companion object {
         /** Everyday foods such as bananas and chicken breast, from USDA FoodData Central. */
         const val EVERYDAY = "generic"
-        /** Ready meals and snacks from SupermarketFoods.json. */
-        val SUPERMARKETS = setOf("coles", "woolworths")
+        /**
+         * Ready meals and snacks from the supermarket files (`MenuRegion.supermarketIDs`). Searchable, part of Find's
+         * supermarket mode and found by barcode, but not a restaurant.
+         */
+        val SUPERMARKETS: Set<String> by lazy { MenuRegion.entries.flatMap { it.supermarketIDs }.toSet() }
         /** Foods other Leanrrr users shared. */
         const val COMMUNITY = "community"
     }
 }
+
+/** How a portion was set up on the food screen, so tapping it in a meal reopens it with the same choices. */
+@Serializable
+data class PortionSetup(
+    /** The menu item it was customised from. A custom order gets an ID of its own. */
+    val baseID: String,
+    val changes: Map<String, Double> = emptyMap(),
+    val own: Food? = null,
+    val subtract: Boolean = false,
+    val name: String = "",
+    /** Measured in grams or mL rather than servings. */
+    val byWeight: Boolean = false,
+)
 
 @Serializable
 data class Portion(
     val id: String = newId(),
     val food: Food,
     val quantity: Double = 1.0,
+    /** Null for a portion added straight from a list, or one saved before this was kept. */
+    val setup: PortionSetup? = null,
 ) {
     val isValid: Boolean get() = food.isValid && quantity.isFinite() && quantity > 0 && quantity <= 10000
 
@@ -319,6 +339,11 @@ data class Goals(
     val isValid: Boolean
         get() = name.isNotEmpty() && values.values.all { it.isFinite() && it > 0 } && mealCal.isFinite() && mealCal > 0 &&
             mealProtein.isFinite() && mealProtein >= 0
+    /**
+     * The name as shown. On iOS the two names Leanrrr gives a set itself ("Every day", "New targets") are translated here; the
+     * Android app is English only, so it's the stored name until its strings are localised.
+     */
+    val displayName: String get() = name
 }
 
 @Serializable
