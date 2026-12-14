@@ -273,6 +273,16 @@ import UniformTypeIdentifiers
         assert(reportRecordName(food: "food-abc", reporter: "_x") == "report-food-abc-_x" && reportRecordName(food: longFood, reporter: "_x").count <= 255)
         assert(isSharedRecordName(longFood) && isSharedRecordName("food-ABC-123") && !isSharedRecordName("food-") && !isSharedRecordName("other-1"))
         assert(!isSharedRecordName("food-" + String(repeating: "a", count: 201)) && !isSharedRecordName("food-a b"))
+        // Community foods is off in the EU: by App Store country first, the device's region only until that's known.
+        assert(SharingRules.euStorefronts.count == 27 && SharingRules.euRegions.count == 27)
+        assert(!SharingRules.communityAllowed(storefront: "DEU", region: "AU"))
+        assert(!SharingRules.communityAllowed(storefront: "fra", region: nil))
+        assert(SharingRules.communityAllowed(storefront: "AUS", region: "DE"))
+        assert(SharingRules.communityAllowed(storefront: "GBR", region: nil) && SharingRules.communityAllowed(storefront: "NOR", region: nil)
+               && SharingRules.communityAllowed(storefront: "CHE", region: nil))
+        assert(!SharingRules.communityAllowed(storefront: nil, region: "IE") && !SharingRules.communityAllowed(storefront: "", region: "NL"))
+        assert(SharingRules.communityAllowed(storefront: nil, region: "AU") && SharingRules.communityAllowed(storefront: nil, region: nil))
+
         // Search: a community food comes after a published food that matches as well, and says "Community".
         let official = Food(id: "a", chain: "kfc", name: "Chicken wrap", kj: 1500, cal: 360, p: 20, c: 30, f: 15)
         let shared = Food(id: "community:food-x", chain: Food.community, name: "Chicken wrap", kj: 1500, cal: 360, p: 40, c: 20, f: 10)

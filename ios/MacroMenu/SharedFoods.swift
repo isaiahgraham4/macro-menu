@@ -1,5 +1,6 @@
 import CloudKit
 import Foundation
+import StoreKit
 import UserNotifications
 #if canImport(UIKit)
 import UIKit
@@ -272,6 +273,8 @@ final class CommunityFoods {
     private static let reportedKey = "community.reported"
     private static let uploadKey = "community.pendingUpload"
     private static let deleteKey = "community.pendingDelete"
+    /// The last App Store country seen, so the right answer is ready at the next launch before StoreKit replies.
+    static let storefrontKey = "community.storefront"
     /// How often the list is fetched again while the app is used.
     static let refreshEvery: TimeInterval = 6 * 3600
 
@@ -279,6 +282,9 @@ final class CommunityFoods {
     var show: Bool {
         didSet { UserDefaults.standard.set(show, forKey: Self.showKey); publish() }
     }
+    /// False where the App Store country is in the EU (see `SharingRules.communityAllowed`): nothing is downloaded, shown or
+    /// shared there, and the sharing switches are hidden. Taking down foods shared before still works.
+    private(set) var available: Bool
     private(set) var lastRefreshed: Date?
     private(set) var problem: String?
     /// Moderator only: why report alerts couldn't be turned on. Kept apart from `problem`, since the shared list itself is fine.
@@ -317,6 +323,8 @@ final class CommunityFoods {
         let defaults = UserDefaults.standard
         defaults.register(defaults: [Self.showKey: true])
         show = defaults.bool(forKey: Self.showKey)
+        available = SharingRules.communityAllowed(storefront: Self.storefrontOverride ?? defaults.string(forKey: Self.storefrontKey),
+                                                  region: Locale.current.region?.identifier)
         blocked = Set(defaults.stringArray(forKey: Self.blockedKey) ?? [])
         reported = Set(defaults.stringArray(forKey: Self.reportedKey) ?? [])
         if !demo, let data = try? Data(contentsOf: self.cacheURL), let saved = try? JSONDecoder().decode(Cache.self, from: data) {
@@ -324,9 +332,34 @@ final class CommunityFoods {
         }
     }
 
+    /// Debug builds only: `-community.storefrontOverride DEU` in the scheme's arguments tries Leanrrr as an EU App Store account.
+    private static var storefrontOverride: String? {
+        #if DEBUG
+        UserDefaults.standard.string(forKey: "community.storefrontOverride")
+        #else
+        nil
+        #endif
+    }
+
+    /// Reads the App Store country and follows it while the app runs, since someone can switch Apple Account or country.
+    func watchStorefront() async {
+        guard Self.storefrontOverride == nil else { return }
+        if let current = await Storefront.current { useStorefront(current.countryCode) }
+        for await update in Storefront.updates { useStorefront(update.countryCode) }
+    }
+
+    private func useStorefront(_ code: String) {
+        UserDefaults.standard.set(code, forKey: Self.storefrontKey)
+        let allowed = SharingRules.communityAllowed(storefront: code, region: nil)
+        guard allowed != available else { return }
+        available = allowed
+        publish()
+        if allowed { Task { await refresh(force: true) } }
+    }
+
     /// Foods others shared that you can see: not removed, not reported by several people or by you, not from someone you've hidden, and not your own.
     var visible: [SharedFood] {
-        guard show else { return [] }
+        guard available, show else { return [] }
         let hidden = SharingRules.hiddenByReports(cache.reports.map { ($0.recordName, $0.reporter) })
         let mine = Set((store?.data.foods ?? []).map { sharedRecordName(for: $0.id) })
         return cache.foods.filter { item in
@@ -341,7 +374,7 @@ final class CommunityFoods {
     /// Fetches the shared list when it's older than `refreshEvery`, or now when forced; uploads anything waiting first.
     func refresh(force: Bool = false) async {
         await flush()
-        guard show || force, !refreshing else { return }
+        guard available, show || force, !refreshing else { return }
         if !force, let lastRefreshed, Date().timeIntervalSince(lastRefreshed) < Self.refreshEvery { return }
         refreshing = true; defer { refreshing = false }
         do {
@@ -378,7 +411,7 @@ final class CommunityFoods {
 
     /// A shared food with this barcode, from the saved list or, past its cap, from iCloud.
     func food(barcode: String) async -> Food? {
-        guard show else { return nil }
+        guard available, show else { return nil }
         if let hit = BarcodeLookup.match(barcode, in: visible.map(\.food)) { return hit }
         // The live lookup has to pass the same report check as the saved list. If the reports can't be read, show nothing.
         guard let found = try? await backend.foods(barcode: barcode), !found.isEmpty,
@@ -439,12 +472,13 @@ final class CommunityFoods {
     }
 
     /// Sends what's waiting. Anything that fails stays queued for the next launch or refresh.
+    /// Where Community foods is off, uploads wait and only take-downs go.
     func flush() async {
         guard !flushing, let store else { return }
         flushing = true; defer { flushing = false }
         var uploads = pending(Self.uploadKey), deletes = pending(Self.deleteKey)
         guard !uploads.isEmpty || !deletes.isEmpty else { return }
-        for id in uploads {
+        for id in available ? uploads : [] {
             guard let food = store.data.foods.first(where: { $0.id == id }), food.shared == true, SharingRules.problem(food) == nil else {
                 uploads.remove(id); deletes.insert(id); continue
             }

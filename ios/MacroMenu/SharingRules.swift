@@ -13,6 +13,21 @@ nonisolated enum SharingRules {
         return Set(reporters.filter { $0.value.count >= reportsToHide }.keys)
     }
 
+    /// The 27 EU member states, where Community foods is switched off: hosting foods that people there share would make Leanrrr
+    /// a hosting service under the EU Digital Services Act, which needs a legal representative in the EU.
+    /// App Store storefronts use three-letter codes, the device's region two.
+    static let euStorefronts: Set<String> = ["AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL",
+                                             "ITA", "LVA", "LTU", "LUX", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE"]
+    static let euRegions: Set<String> = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
+                                         "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]
+
+    /// Whether Community foods runs: decided by the App Store country, or by the device's region until that's known.
+    static func communityAllowed(storefront: String?, region: String?) -> Bool {
+        if let storefront, !storefront.isEmpty { return !euStorefronts.contains(storefront.uppercased()) }
+        if let region, !region.isEmpty { return !euRegions.contains(region.uppercased()) }
+        return true
+    }
+
     /// The most one serving could plausibly have of each extra nutrient: grams for the fats, sugars and fibre, milligrams for the rest.
     static let nutrientLimits: [String: Double] = ["sat": 300, "trans": 100, "sugar": 500, "fibre": 200, "sodium": 20_000, "potassium": 10_000,
                                                    "calcium": 5_000, "iron": 200, "chol": 5_000, "caffeine": 1_000]

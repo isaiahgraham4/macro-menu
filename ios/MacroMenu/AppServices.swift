@@ -38,6 +38,8 @@ import UserNotifications
         logQueued()
         // Foods other people shared, and any of yours still waiting to upload.
         Task { await community.refresh() }
+        // Community foods is off where the App Store country is in the EU; this keeps that answer current.
+        Task { await community.watchStorefront() }
         LeanrShortcuts.updateAppShortcutParameters()
         Task { await useSavedMenu() }
     }

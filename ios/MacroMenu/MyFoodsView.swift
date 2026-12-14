@@ -369,7 +369,7 @@ struct FoodEditor: View {
                 }
             }
             Section("Per-serving preview") { NutritionView(total: Nutrition([Portion(food: result)])) }
-            if savePortion == nil {
+            if savePortion == nil, AppServices.community.available {
                 Section {
                     Toggle(isOn: Binding(get: { draft.shared == true }, set: { on in
                         if on { Task { await turnOnSharing() } } else { draft.shared = nil; shareCheck = nil }

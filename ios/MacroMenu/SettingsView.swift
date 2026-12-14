@@ -680,10 +680,14 @@ struct ReminderSettings: View {
     }
 }
 
-/// Showing foods others shared, and bringing back people or foods you hid.
+/// Showing foods others shared, and bringing back people or foods you hid. Not shown where Community foods is off (the EU).
 struct SharedFoodsSection: View {
     private var community: CommunityFoods { AppServices.community }
     var body: some View {
+        if community.available { section }
+    }
+
+    private var section: some View {
         Section {
             Toggle(isOn: Binding(get: { community.show }, set: { on in
                 community.show = on

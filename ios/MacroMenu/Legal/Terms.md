@@ -1,6 +1,6 @@
 # Leanrrr terms of use
 
-Effective 26 November 2026
+Effective 14 December 2026
 
 These terms apply when you use Leanrrr, an app made by Isaiah Graham, an independent developer in Victoria, Australia. Apple's standard Licensed Application End User License Agreement also applies. Contact me at {{CONTACT}}.
 
@@ -46,7 +46,7 @@ What you enter in Leanrrr is yours. The privacy policy explains how it's handled
 
 ## Foods you share
 
-You can choose to share foods you've added with other Leanrrr users. When you share one:
+You can choose to share foods you've added with other Leanrrr users. Sharing, and seeing foods others shared, isn't available where your App Store country is in the European Union. When you share one:
 
 - Only share figures from the product's label, the restaurant or another source you trust, and only for a real food.
 - Don't put offensive, abusive, sexual or hateful words, advertising, links or contact details in a shared food.

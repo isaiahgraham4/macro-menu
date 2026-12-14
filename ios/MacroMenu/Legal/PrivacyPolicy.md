@@ -1,6 +1,6 @@
 # Leanrrr privacy policy
 
-Effective 10 December 2026
+Effective 14 December 2026
 
 Leanrrr is made by Isaiah Graham, an independent developer in Victoria, Australia ("I", "me"). This policy explains what happens to your information when you use Leanrrr. You can reach me at {{CONTACT}}.
 
@@ -69,6 +69,8 @@ Sharing is off for every food unless you turn it on for that food. When you do, 
 Turning sharing off for a food, or deleting the food, takes the shared copy down. Settings → Delete all my data takes down everything you shared. Foods that break the terms of use may be removed.
 
 If you report a shared food, the report records which food it was, the reason you chose and your anonymous ID, so each person's report counts once. Foods other people shared are downloaded to your {{DEVICE}} so search works offline. Turn them off in Settings → Shared foods.
+
+Shared foods aren't available where your App Store country is in the European Union. There, Leanrrr doesn't download foods others shared or let you share your own, and nothing about you is sent to the public database. Foods you shared before can still be taken down.
 
 ## Suggestions
 
