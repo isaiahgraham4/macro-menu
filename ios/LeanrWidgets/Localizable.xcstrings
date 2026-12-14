@@ -596,7 +596,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "encore %@"
+            "value" : "Encore %@"
           }
         },
         "hi" : {
@@ -608,7 +608,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "还差 %@"
+            "value" : "还剩 %@"
           }
         }
       }
@@ -2441,7 +2441,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "过去7天"
+            "value" : "最近 7 天"
           }
         }
       }
