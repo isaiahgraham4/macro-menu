@@ -4,15 +4,17 @@
 Each week this lists every chain's current menu from its own website or ordering site, and compares that with the list it
 kept last time (menu-watch/seen.json) and with the app's menu (MenuData.json).
 
-- Plain requests: Nando's, Grill'd, Hungry Jack's, Oporto, Red Rooster, Domino's, Spud Bar, Schnitz, Greenstreat. No keys are needed:
-  Oporto's and Red Rooster's menu files are linked from their public menu pages.
+- Plain requests: Nando's, Grill'd, Hungry Jack's, Oporto, Red Rooster, Domino's, Spud Bar, Schnitz, Greenstreat, Krispy Kreme
+  and Baskin-Robbins. No keys are needed: Oporto's and Red Rooster's menu files are linked from their public menu pages.
+  Krispy Kreme and Baskin-Robbins are read the way their intl/au-*-fetch.py scripts read them, one page each (Krispy
+  Kreme's /products list only, not its product pages, so its robots.txt 10 s gap doesn't slow this down).
 - A real browser: McDonald's, KFC and Subway refuse plain requests, and Crust, Donut King, Michel's, Brumby's and THISBOWL
   build their nutrition pages in the browser. These lists are read there and saved as menu-watch/browser.json
   ({"captured": "YYYY-MM-DD", "mcd": [{"name", "kj"}], "kfc": [...], "guides": {"sub": [urls], "rolld": [urls]}}), then
   read here. A list from another day counts as not read.
-- Guide PDFs: Subway, Guzman y Gomez, Zambrero, Boost Juice, Spud Bar, Betty's Burgers, Five Guys, Soul Origin, Roll'd and Yo-Chi
-  publish their figures in PDFs. Each guide is read every week, because some keep the same address when they're replaced.
-  A guide that has changed is flagged with its new text lines, since those are where new items show up. Chains checked
+- Guide PDFs: Subway, Guzman y Gomez, Zambrero, Boost Juice, Spud Bar, Betty's Burgers, Five Guys, Soul Origin, Roll'd, Yo-Chi,
+  Cold Rock and The Pancake Parlour publish their figures in PDFs. Each guide is read every week, because some keep the same
+  address when they're replaced. A guide that has changed is flagged with its new text lines, since those are where new items show up. Chains checked
   only this way show a new item once a new guide is out. Subway's files refuse plain requests, so a new one is flagged by
   its address alone.
 
@@ -158,9 +160,53 @@ def greenstreat():
             for i in module.read_items()]
 
 
+def fetch_module(name):
+    """One of the chain scripts beside this one or in intl/, loaded so the checker reads a menu the same way it does."""
+    import importlib.util
+    path = HERE / name if (HERE / name).exists() else HERE / "intl" / name
+    spec = importlib.util.spec_from_file_location(re.sub(r"\W", "_", name[:-3]), path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def krispykreme():
+    """The single items on krispykreme.com.au/products (packs, dozens, combos and other brands' drinks left out), named as the
+    tiles name them. Only the list page is read here; au-krispykreme-fetch.py reads the product pages for the figures."""
+    kk = fetch_module("au-krispykreme-fetch.py")
+    page = get(kk.SITE + "/products")
+    names = {}
+    for slug, inner in re.findall(r'<a class="product-item-link" href="https://www\.krispykreme\.com\.au/products/([a-z0-9-]+)">(.*?)</a>', page, re.S):
+        names.setdefault(slug, clean(inner))
+    items = []
+    for slug, cat in kk.section_slugs(page):
+        if kk.OTHER_BRANDS.search(slug):
+            continue
+        name = re.sub(r"[®™]", "", names.get(slug) or slug.replace("-", " ").title()).replace("’", "'")
+        name = re.sub(r"\s*\((VG|I)\)\s*$|\s*-\s*Limited Edition$", "", name).strip()
+        items.append({"name": name, "cat": cat})
+    return items
+
+
+def baskinrobbins():
+    """Every ice cream flavour on baskinrobbins.com.au/nutrition, with or without figures (au-baskinrobbins-fetch.py names the
+    ones without), and its 114 g scoop kJ where published."""
+    br = fetch_module("au-baskinrobbins-fetch.py")
+    page = get(br.URL)
+    data = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S).group(1))
+    items = []
+    for d in data["props"]["pageProps"]["data"]["dessertData"]:
+        if d.get("_type") != "dessertIceCream" or not (d.get("nutritionItems") or d.get("isScoop")):
+            continue
+        kj = next((n["nutritionAmount"] for n in d.get("nutritionItems") or []
+                   if n.get("nutritionServingSize") == "114g Scoop" and n.get("nutritionLabel") == "Energy(kj)"), None)
+        items.append({"name": br.tidy(d["title"]), "kj": round(float(kj)) if kj not in (None, "") else None})
+    return items
+
+
 LISTS = {"nandos": nandos, "grilld": grilld, "hj": hungry_jacks, "oporto": lambda: craveable("oporto", "melbourne-central"),
          "rr": lambda: craveable("redrooster", "carlton"), "dominos": dominos, "spud": spud, "schnitz": schnitz,
-         "greenstreat": greenstreat}
+         "greenstreat": greenstreat, "krispykreme": krispykreme, "baskinrobbins": baskinrobbins}
 GUIDES = {"gyg": lambda: [link("https://www.guzmanygomez.com.au/nutrition/", r"NUTRITION_ALLERGEN_GUIDE")],
           "zam": lambda: [link("https://www.zambrero.com.au/allergens", r"Zambrero-Nutritional-Information")],
           "boost": lambda: [link("https://www.boostjuice.com.au/", r"Nutritional")],
@@ -229,7 +275,10 @@ def catalog():
     data = json.loads(CATALOG.read_text())
     names = {}
     for food in data["foods"]:
-        names.setdefault(food["chain"], set()).add(norm(food["name"]))
+        # Each size is its own "Item (size)" row ("Vanilla (114 g scoop)", "Iced Coffee (small)"), so the bare name counts too.
+        known = names.setdefault(food["chain"], set())
+        known.add(norm(food["name"]))
+        known.add(norm(re.sub(r"\s*\([^()]*\)$", "", food["name"])))
     return names, {c["id"]: c["name"] for c in data["chains"]}
 
 
