@@ -1,0 +1,626 @@
+{
+ "chain": "au-pancakeparlour",
+ "name": "The Pancake Parlour",
+ "how": "Official healthy choices guide",
+ "url": "https://static1.squarespace.com/static/5934a8cb46c3c4bfed65ba53/t/6736d6672cde910d8a43968f/1731647105593/2024-lam-spring-healthy-choices-guide.pdf",
+ "src": "The Pancake Parlour's Healthy Choices Guide (Treat Sheet, Spring 2024), the only nutrition the chain publishes. It covers a short list of dishes, not the whole menu. Calories as published; kilojoules are worked out. Left out: the Powercakes and Berry Power Smoothie (Calories and protein only), Pure Organic Maple Syrup (its figures repeat another row's) and the Blueberries pancakes (no longer on the menu). The sweet pancakes come with cream or ice cream, and the guide doesn't say which its figures include. Allergens are from its allergen table (November 2026), where CCR (cross-contamination risk) is shown as may contain; it has one gluten column, so wheat isn't stated",
+ "checked": "2026-12-14",
+ "energy": "cal",
+ "halal": false,
+ "covers": [
+  "egg",
+  "fish",
+  "gluten",
+  "lupin",
+  "milk",
+  "peanut",
+  "sesame",
+  "shellfish",
+  "soy",
+  "sulphites",
+  "treenut",
+  "wheat"
+ ],
+ "appStoreID": 1352143185,
+ "appName": "The Pancake Parlour",
+ "items": [
+  {
+   "name": "Short Stack",
+   "cat": "breakfast",
+   "serve": "1 short stack",
+   "cal": 270.0,
+   "kj": null,
+   "p": 9.9,
+   "c": 41.9,
+   "f": 6.2,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "sulphites",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Brekkie Extra: Fried Eggs",
+   "cat": "extra",
+   "serve": "1 serve",
+   "cal": 161.0,
+   "kj": null,
+   "p": 14.8,
+   "c": 0.4,
+   "f": 11.2,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk"
+   ],
+   "may": [
+    "fish",
+    "gluten",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "sulphites",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Brekkie Extra: Poached Eggs",
+   "cat": "extra",
+   "serve": "1 serve",
+   "cal": 147.0,
+   "kj": null,
+   "p": 11.9,
+   "c": 1.3,
+   "f": 10.9,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "milk"
+   ],
+   "may": [
+    "fish",
+    "gluten",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "sulphites",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Brekkie Extra: Grilled Tomato",
+   "cat": "extra",
+   "serve": "1 serve",
+   "cal": 101.0,
+   "kj": null,
+   "p": 1.8,
+   "c": 4.0,
+   "f": 8.2,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "fish",
+    "gluten",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "sulphites",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Brekkie Extra: Garlic Mushrooms",
+   "cat": "extra",
+   "serve": "1 serve",
+   "cal": 176.0,
+   "kj": null,
+   "p": 5.2,
+   "c": 0.8,
+   "f": 16.7,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "fish",
+    "gluten",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "sulphites",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Traditional Bacon & Eggs",
+   "cat": "breakfast",
+   "serve": "1 serve: two pancakes, eggs your way, bacon, whipped butter & maple flavoured syrup",
+   "cal": 744.0,
+   "kj": null,
+   "p": 30.8,
+   "c": 54.7,
+   "f": 44.4,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "sulphites",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Mexican Chicken Crepes (entree)",
+   "cat": "main",
+   "serve": "1 entrée serve, with salad",
+   "cal": 312.0,
+   "kj": null,
+   "p": 17.2,
+   "c": 15.9,
+   "f": 19.3,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "sulphites",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Mexican Chicken Crepes (main)",
+   "cat": "main",
+   "serve": "1 main serve, with salad",
+   "cal": 625.0,
+   "kj": null,
+   "p": 34.4,
+   "c": 31.8,
+   "f": 38.7,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "sulphites",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Mexican Beef Crepes (entree)",
+   "cat": "main",
+   "serve": "1 entrée serve, with salad",
+   "cal": 334.0,
+   "kj": null,
+   "p": 22.1,
+   "c": 11.3,
+   "f": 21.7,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "treenut"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "peanut",
+    "sesame",
+    "shellfish",
+    "soy",
+    "sulphites"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Mexican Beef Crepes (main)",
+   "cat": "main",
+   "serve": "1 main serve, with salad",
+   "cal": 626.0,
+   "kj": null,
+   "p": 41.6,
+   "c": 22.6,
+   "f": 40.0,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "treenut"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "peanut",
+    "sesame",
+    "shellfish",
+    "soy",
+    "sulphites"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Spinach & Feta Crepes (entree)",
+   "cat": "main",
+   "serve": "1 entrée serve, with salad",
+   "cal": 367.0,
+   "kj": null,
+   "p": 9.9,
+   "c": 9.7,
+   "f": 31.5,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "sulphites",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Spinach & Feta Crepes (main)",
+   "cat": "main",
+   "serve": "1 main serve, with salad",
+   "cal": 666.0,
+   "kj": null,
+   "p": 19.6,
+   "c": 18.2,
+   "f": 56.1,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "sulphites",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Tabriz Crepes (entree)",
+   "cat": "main",
+   "serve": "1 entrée serve, with salad",
+   "cal": 254.0,
+   "kj": null,
+   "p": 14.4,
+   "c": 11.0,
+   "f": 16.1,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "sulphites"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": [
+    "beef",
+    "pork"
+   ]
+  },
+  {
+   "name": "Tabriz Crepes (main)",
+   "cat": "main",
+   "serve": "1 main serve, with salad",
+   "cal": 508.0,
+   "kj": null,
+   "p": 28.9,
+   "c": 22.1,
+   "f": 32.3,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "sulphites"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": [
+    "beef",
+    "pork"
+   ]
+  },
+  {
+   "name": "Barramundi",
+   "cat": "main",
+   "serve": "1 main, with potato, herb & onion pancake, cottage fries, tartare sauce & salad",
+   "cal": 500.0,
+   "kj": null,
+   "p": 22.2,
+   "c": 24.7,
+   "f": 40.2,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "fish",
+    "gluten",
+    "milk",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "lupin",
+    "peanut",
+    "sesame",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": [
+    "fish"
+   ]
+  },
+  {
+   "name": "Fresh Strawberry Pancakes",
+   "cat": "sweet",
+   "serve": "1 serve, with cream or ice cream (the guide doesn't say which)",
+   "cal": 477.0,
+   "kj": null,
+   "p": 12.9,
+   "c": 83.6,
+   "f": 8.6,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "sulphites",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Jamaican Banana Pancakes",
+   "cat": "sweet",
+   "serve": "1 serve, with cream or ice cream (the guide doesn't say which)",
+   "cal": 531.0,
+   "kj": null,
+   "p": 12.2,
+   "c": 83.7,
+   "f": 14.7,
+   "sat": null,
+   "sugar": null,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "peanut",
+    "sesame",
+    "soy",
+    "sulphites",
+    "treenut"
+   ],
+   "unk": [
+    "wheat"
+   ],
+   "vg": null,
+   "meat": null
+  }
+ ]
+}

@@ -522,7 +522,10 @@ CHAIN_EXTRA = {}
 # Chains saved in the shared format (intl/SOURCE-FORMAT.md) by their own intl/<id>-fetch.py, read by intl/build-intl-menu.py's generic().
 SHARED = ['us-arbys', 'us-fiveguys', 'us-deltaco', 'us-epl', 'us-jitb', 'us-innout', 'us-hardees', 'us-carlsjr', 'us-chipotle', 'us-jimmyjohns', 'us-firehouse', 'us-krispykreme', 'us-jacks',
           'us-culvers', 'us-kfc', 'us-pizzahut', 'us-potbelly', 'us-mcalisters', 'us-marcos', 'us-papamurphys', 'us-blaze', 'us-tacojohns', 'us-jets', 'us-sheetz',
-          'us-ihop', 'us-applebees', 'us-chilis']
+          'us-ihop', 'us-applebees', 'us-chilis',
+          # Dessert chains (14 Dec 2026)
+          'us-cinnabon', 'us-auntieannes', 'us-carvel', 'us-coldstone', 'us-marbleslab', 'us-gac', 'us-baskin', 'us-kolache', 'us-tcby',
+          'us-nothingbundt', 'us-andys', 'us-duckdonuts', 'us-wetzels', 'us-bahamabucks', 'us-shipley', 'us-huddlehouse']
 
 
 FG_TOPPINGS = {'Bacon (2 pieces)': 'Add Bacon', 'Cheese (1 slice)': 'Add Cheese', 'Hamburger Patty': 'Add Patty', 'Grilled Mushrooms': 'Grilled Mushrooms',

@@ -134,10 +134,10 @@ import UniformTypeIdentifiers
 
     /// Canada, the UK, New Zealand, South Africa, India and Singapore: each its own file and chain prefix, with nicknames, quiz meals and store links that resolve.
     @MainActor static func intlMenuChecks(_ catalogURL: URL, australia: MenuCatalog) throws {
-        let expected: [MenuRegion: Set<String>] = [.canada: ["mine", "ca-mcd", "ca-bk", "ca-tims", "ca-aw", "ca-popeyes", "ca-sub", "ca-marybrowns"], .unitedKingdom: ["mine", "uk-mcd", "uk-greggs", "uk-kfc", "uk-nandos", "uk-pret", "uk-sub", "uk-fiveguys", "uk-leon", "uk-costa", "uk-itsu"],
-                                                   .newZealand: ["mine", "nz-mcd", "nz-dominos", "nz-sub", "nz-bk", "nz-burgerfuel", "nz-stpierres"],
-                                                   .southAfrica: ["mine", "za-mcd", "za-nandos", "za-wimpy", "za-debonairs", "za-kauai", "za-simplyasia"],
-                                                   .india: ["mine", "in-mcd", "in-kfc", "in-pizzahut", "in-bbqnation"],
+        let expected: [MenuRegion: Set<String>] = [.canada: ["mine", "ca-mcd", "ca-bk", "ca-tims", "ca-aw", "ca-popeyes", "ca-sub", "ca-marybrowns", "ca-cora", "ca-boosterjuice", "ca-menchies", "ca-baskinrobbins"], .unitedKingdom: ["mine", "uk-mcd", "uk-greggs", "uk-kfc", "uk-nandos", "uk-pret", "uk-sub", "uk-fiveguys", "uk-leon", "uk-costa", "uk-itsu"],
+                                                   .newZealand: ["mine", "nz-mcd", "nz-dominos", "nz-sub", "nz-bk", "nz-burgerfuel", "nz-stpierres", "nz-muffinbreak", "nz-krispykreme"],
+                                                   .southAfrica: ["mine", "za-mcd", "za-nandos", "za-wimpy", "za-debonairs", "za-kauai", "za-simplyasia", "za-cinnabon", "za-milkylane"],
+                                                   .india: ["mine", "in-mcd", "in-kfc", "in-pizzahut", "in-bbqnation", "in-theobroma", "in-bwc", "in-naturals"],
                                                    .singapore: ["mine", "sg-mcd", "sg-kfc", "sg-bk", "sg-saladstop", "sg-dailycut"]]
         for (region, ids) in expected {
             let url = catalogURL.deletingLastPathComponent().appending(path: region.menuFile + ".json")
@@ -476,7 +476,7 @@ import UniformTypeIdentifiers
         defer { try? FileManager.default.removeItem(at: root) }
         let catalogURL = URL(fileURLWithPath: CommandLine.arguments[1])
         let catalog = try JSONDecoder().decode(MenuCatalog.self,from: Data(contentsOf: catalogURL))
-        assert(catalog.foods.count == 4412)
+        assert(catalog.foods.count == 4606)
         // Sushi Jiro publishes calories per 100 g and a range for each macro; the app uses the middle of each range.
         let lionKing = catalog.foods.first { $0.id == "jiro:lion-king-roll" }!
         assert(lionKing.cal == 180 && lionKing.p == 5 && lionKing.c == 22.5 && lionKing.f == 5 && lionKing.servingWeight?.0 == 100)

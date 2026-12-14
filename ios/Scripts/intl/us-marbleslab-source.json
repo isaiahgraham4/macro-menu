@@ -1,0 +1,9601 @@
+{
+ "chain": "us-marbleslab",
+ "name": "Marble Slab Creamery",
+ "how": "Official nutrition guide (PDF)",
+ "url": "https://www.marbleslab.com/nutritionals/",
+ "src": "Marble Slab Creamery Allergen, Ingredient & Nutrition guide (US), June 2026 edition (MSC_Allergen_Ingred_Nutri_6.15.26.pdf). Ice creams, sorbets and signature creations per cup size; shakes small and regular; cakes per slice. Left out: pint and quart (per-serving figures for packs), 'dipped & rolled' cones and bowls and two creations whose names the PDF cuts short. Allergens from the guide's grid where the name matches it (others not stated); every item may contain milk, peanuts and tree nuts (shared equipment); 3 row(s) with no calories or calories that don't match their macros (Almonds (mix-in), Maraschino Cherries (mix-in), Let's Get Cereal Ice Cream (small)).",
+ "checked": "2026-12-14",
+ "energy": "cal",
+ "halal": false,
+ "covers": [
+  "egg",
+  "fish",
+  "milk",
+  "peanut",
+  "sesame",
+  "shellfish",
+  "soy",
+  "treenut",
+  "wheat"
+ ],
+ "items": [
+  {
+   "name": "Bananas, Fresh (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 15,
+   "kj": null,
+   "p": 0,
+   "c": 4,
+   "f": 0,
+   "sat": 0,
+   "sugar": 2.1,
+   "fibre": 0.4,
+   "sodium": 0.2,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [],
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Blueberries  (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 10,
+   "kj": null,
+   "p": 0,
+   "c": 2,
+   "f": 0,
+   "sat": 0,
+   "sugar": 1.4,
+   "fibre": 0.3,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [],
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Brownie (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 105,
+   "kj": null,
+   "p": 2,
+   "c": 13,
+   "f": 5,
+   "sat": 0.8,
+   "sugar": 9,
+   "fibre": 0,
+   "sodium": 45,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Butterfinger (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 55,
+   "kj": null,
+   "p": 1,
+   "c": 8,
+   "f": 2,
+   "sat": 1,
+   "sugar": 4.9,
+   "fibre": 0.2,
+   "sodium": 24.4,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cake, Yellow (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 45,
+   "kj": null,
+   "p": 1,
+   "c": 6,
+   "f": 2,
+   "sat": 0.3,
+   "sugar": 3.6,
+   "fibre": 0.2,
+   "sodium": 59.5,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cake, Chocolate (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 45,
+   "kj": null,
+   "p": 1,
+   "c": 6,
+   "f": 2,
+   "sat": 0.3,
+   "sugar": 3.6,
+   "fibre": 0.2,
+   "sodium": 59.5,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cherries  (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 15,
+   "kj": null,
+   "p": 0,
+   "c": 3,
+   "f": 0,
+   "sat": 0,
+   "sugar": 2.5,
+   "fibre": 0.4,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [],
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Caramel Topping (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 60,
+   "kj": null,
+   "p": 1,
+   "c": 14,
+   "f": 0,
+   "sat": 0,
+   "sugar": 0,
+   "fibre": 0.2,
+   "sodium": 75.4,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Chips (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 20,
+   "kj": null,
+   "p": 0,
+   "c": 2,
+   "f": 1,
+   "sat": 0.5,
+   "sugar": 1.8,
+   "fibre": 0.2,
+   "sodium": 0.1,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy",
+    "treenut"
+   ],
+   "may": []
+  },
+  {
+   "name": "Coconut Flakes (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 45,
+   "kj": null,
+   "p": 1,
+   "c": 4,
+   "f": 3,
+   "sat": 2.5,
+   "sugar": 3,
+   "fibre": 0.5,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "treenut"
+   ],
+   "may": [
+    "milk",
+    "peanut"
+   ]
+  },
+  {
+   "name": "Cookie Dough (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 56,
+   "kj": null,
+   "p": 1,
+   "c": 8,
+   "f": 2,
+   "sat": 0.5,
+   "sugar": 4.9,
+   "fibre": 0.1,
+   "sodium": 19,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Fudge Topping (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 70,
+   "kj": null,
+   "p": 0,
+   "c": 11,
+   "f": 2.5,
+   "sat": 2,
+   "sugar": 8,
+   "fibre": 0,
+   "sodium": 27.5,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Graham Crackers (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 50,
+   "kj": null,
+   "p": 1,
+   "c": 9,
+   "f": 1,
+   "sat": 0,
+   "sugar": 3,
+   "fibre": 0,
+   "sodium": 65,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Gummy Bears (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 45,
+   "kj": null,
+   "p": 0,
+   "c": 11,
+   "f": 0,
+   "sat": 0,
+   "sugar": 6.7,
+   "fibre": 0,
+   "sodium": 5,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "treenut"
+   ],
+   "may": [
+    "milk",
+    "peanut"
+   ]
+  },
+  {
+   "name": "Heath Bar (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 65,
+   "kj": null,
+   "p": 1,
+   "c": 7,
+   "f": 3.5,
+   "sat": 1.7,
+   "sugar": 6.6,
+   "fibre": 0.2,
+   "sodium": 26.9,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy",
+    "treenut"
+   ],
+   "may": []
+  },
+  {
+   "name": "Kit Kat (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 65,
+   "kj": null,
+   "p": 1,
+   "c": 7,
+   "f": 3,
+   "sat": 2,
+   "sugar": 5.3,
+   "fibre": 0.1,
+   "sodium": 5.9,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy",
+    "treenut"
+   ],
+   "may": []
+  },
+  {
+   "name": "M&M's (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 60,
+   "kj": null,
+   "p": 1,
+   "c": 8,
+   "f": 2.5,
+   "sat": 1.6,
+   "sugar": 6.9,
+   "fibre": 0.3,
+   "sodium": 7.5,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "M&M's Peanut (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 56,
+   "kj": null,
+   "p": 1,
+   "c": 8,
+   "f": 2,
+   "sat": 0.5,
+   "sugar": 4.9,
+   "fibre": 0.1,
+   "sodium": 19,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "M&M's (Mini) (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 70,
+   "kj": null,
+   "p": 1,
+   "c": 9,
+   "f": 3,
+   "sat": 1.9,
+   "sugar": 8.4,
+   "fibre": 0.4,
+   "sodium": 9.2,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mallo Topping (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 70,
+   "kj": null,
+   "p": 0,
+   "c": 17,
+   "f": 0,
+   "sat": 0,
+   "sugar": 9.8,
+   "fibre": 0,
+   "sodium": 16.7,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Marshmallows (Mini) (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 5,
+   "kj": null,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "sat": 0,
+   "sugar": 0.7,
+   "fibre": 0,
+   "sodium": 1.5,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [],
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Oreos (Crushed) (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 35,
+   "kj": null,
+   "p": 0,
+   "c": 5,
+   "f": 1.5,
+   "sat": 0.3,
+   "sugar": 2.7,
+   "fibre": 0.2,
+   "sodium": 39.3,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peanut Butter Topping (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 95,
+   "kj": null,
+   "p": 2,
+   "c": 9,
+   "f": 5.5,
+   "sat": 1.8,
+   "sugar": 8,
+   "fibre": 0.7,
+   "sodium": 60.7,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peanuts (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 55,
+   "kj": null,
+   "p": 2,
+   "c": 2,
+   "f": 4.5,
+   "sat": 5.2,
+   "sugar": 0.4,
+   "fibre": 0.6,
+   "sodium": 0.5,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "peanut",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "milk"
+   ]
+  },
+  {
+   "name": "Pecans (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 65,
+   "kj": null,
+   "p": 1,
+   "c": 1,
+   "f": 6,
+   "sat": 0.5,
+   "sugar": 0.3,
+   "fibre": 0.9,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "peanut",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "milk"
+   ]
+  },
+  {
+   "name": "Raspberries  (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 20,
+   "kj": null,
+   "p": 0,
+   "c": 5,
+   "f": 0,
+   "sat": 0,
+   "sugar": 4.1,
+   "fibre": 0.7,
+   "sodium": 0.2,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [],
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Reese's Peanut Butter Cups (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 50,
+   "kj": null,
+   "p": 1,
+   "c": 5,
+   "f": 2.5,
+   "sat": 0.9,
+   "sugar": 4,
+   "fibre": 0.3,
+   "sodium": 30.4,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Reese's Pieces (Mini) (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 30,
+   "kj": null,
+   "p": 1,
+   "c": 3,
+   "f": 1,
+   "sat": 0.7,
+   "sugar": 2.4,
+   "fibre": 0.1,
+   "sodium": 8.2,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Snickers (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 105,
+   "kj": null,
+   "p": 2,
+   "c": 13,
+   "f": 5,
+   "sat": 1.9,
+   "sugar": 10.4,
+   "fibre": 0.5,
+   "sodium": 49.1,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Sprinkles, Chocolate (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 50,
+   "kj": null,
+   "p": 0,
+   "c": 9,
+   "f": 2,
+   "sat": 1,
+   "sugar": 4.8,
+   "fibre": 0,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Sprinkles, Rainbow (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 50,
+   "kj": null,
+   "p": 0,
+   "c": 9,
+   "f": 2,
+   "sat": 1,
+   "sugar": 4.8,
+   "fibre": 0,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberries  (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 5,
+   "kj": null,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "sat": 0,
+   "sugar": 0.7,
+   "fibre": 0.3,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [],
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Sundae / Mixed Nuts (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 50,
+   "kj": null,
+   "p": 2,
+   "c": 2,
+   "f": 4,
+   "sat": 0.5,
+   "sugar": 0.5,
+   "fibre": 0.5,
+   "sodium": 0.5,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Teddy Grahams (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 20,
+   "kj": null,
+   "p": 0,
+   "c": 2,
+   "f": 0.5,
+   "sat": 0.1,
+   "sugar": 0.6,
+   "fibre": 0.1,
+   "sodium": 12.2,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Twix (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 60,
+   "kj": null,
+   "p": 1,
+   "c": 7,
+   "f": 3,
+   "sat": 2.1,
+   "sugar": 5.3,
+   "fibre": 0.1,
+   "sodium": 21.8,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Walnuts (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 60,
+   "kj": null,
+   "p": 1,
+   "c": 1,
+   "f": 5,
+   "sat": 0.4,
+   "sugar": 0.2,
+   "fibre": 0.5,
+   "sodium": 0.1,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "peanut",
+    "treenut"
+   ],
+   "may": [
+    "milk"
+   ]
+  },
+  {
+   "name": "Whipped Cream (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 20,
+   "kj": null,
+   "p": 0,
+   "c": 1,
+   "f": 1.5,
+   "sat": 1,
+   "sugar": 0.6,
+   "fibre": 0,
+   "sodium": 0.6,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "White Chocolate Chips (mix-in)",
+   "cat": "extra",
+   "serve": "0.5 oz",
+   "cal": 60,
+   "kj": null,
+   "p": 1,
+   "c": 7,
+   "f": 4,
+   "sat": 2.4,
+   "sugar": 7.3,
+   "fibre": 0,
+   "sodium": 11.2,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Amaretto Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Amaretto Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 6,
+   "c": 40,
+   "f": 24,
+   "sat": 16,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Amaretto Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 610,
+   "kj": null,
+   "p": 9,
+   "c": 66,
+   "f": 34,
+   "sat": 23,
+   "sugar": 37,
+   "fibre": 0,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Amaretto Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 800,
+   "kj": null,
+   "p": 12,
+   "c": 80,
+   "f": 48,
+   "sat": 32,
+   "sugar": 52,
+   "fibre": 0,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Banana Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 10,
+   "sat": 7,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 60,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Banana Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 5,
+   "c": 38,
+   "f": 20,
+   "sat": 14,
+   "sugar": 32,
+   "fibre": 1,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Banana Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 540,
+   "kj": null,
+   "p": 7,
+   "c": 60,
+   "f": 30,
+   "sat": 20,
+   "sugar": 38,
+   "fibre": 1,
+   "sodium": 170,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Banana Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 700,
+   "kj": null,
+   "p": 9,
+   "c": 78,
+   "f": 39,
+   "sat": 26,
+   "sugar": 50,
+   "fibre": 2,
+   "sodium": 240,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Banana Pudding Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 3,
+   "c": 22,
+   "f": 10,
+   "sat": 6,
+   "sugar": 14,
+   "fibre": 1,
+   "sodium": 75,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Banana Pudding Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 5,
+   "c": 45,
+   "f": 20,
+   "sat": 12,
+   "sugar": 28,
+   "fibre": 1,
+   "sodium": 150,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Banana Pudding Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 570,
+   "kj": null,
+   "p": 8,
+   "c": 67,
+   "f": 30,
+   "sat": 18,
+   "sugar": 42,
+   "fibre": 2,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Banana Pudding Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 740,
+   "kj": null,
+   "p": 9,
+   "c": 89,
+   "f": 39,
+   "sat": 24,
+   "sugar": 56,
+   "fibre": 2,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Birthday Cake Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 3,
+   "c": 24,
+   "f": 11,
+   "sat": 7,
+   "sugar": 15,
+   "fibre": 0,
+   "sodium": 115,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Birthday Cake Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 5,
+   "c": 48,
+   "f": 23,
+   "sat": 15,
+   "sugar": 30,
+   "fibre": 0,
+   "sodium": 230,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Birthday Cake Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 630,
+   "kj": null,
+   "p": 8,
+   "c": 72,
+   "f": 34,
+   "sat": 22,
+   "sugar": 45,
+   "fibre": 0,
+   "sodium": 350,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Birthday Cake Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 840,
+   "kj": null,
+   "p": 11,
+   "c": 96,
+   "f": 45,
+   "sat": 29,
+   "sugar": 61,
+   "fibre": 0,
+   "sodium": 470,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Black Cherry Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Black Cherry Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 40,
+   "f": 23,
+   "sat": 15,
+   "sugar": 27,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Black Cherry Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 60,
+   "f": 35,
+   "sat": 23,
+   "sugar": 40,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Black Cherry Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 10,
+   "c": 80,
+   "f": 46,
+   "sat": 31,
+   "sugar": 54,
+   "fibre": 0,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Black Walnut Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Black Walnut Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 40,
+   "f": 23,
+   "sat": 15,
+   "sugar": 27,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Black Walnut Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 61,
+   "f": 35,
+   "sat": 23,
+   "sugar": 40,
+   "fibre": 0,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Black Walnut Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 780,
+   "kj": null,
+   "p": 10,
+   "c": 81,
+   "f": 46,
+   "sat": 31,
+   "sugar": 53,
+   "fibre": 0,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Blueberry Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 2,
+   "c": 21,
+   "f": 10,
+   "sat": 7,
+   "sugar": 15,
+   "fibre": 0,
+   "sodium": 65,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Blueberry Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 370,
+   "kj": null,
+   "p": 5,
+   "c": 41,
+   "f": 21,
+   "sat": 14,
+   "sugar": 29,
+   "fibre": 1,
+   "sodium": 130,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Blueberry Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 560,
+   "kj": null,
+   "p": 7,
+   "c": 62,
+   "f": 31,
+   "sat": 21,
+   "sugar": 44,
+   "fibre": 1,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Blueberry Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 750,
+   "kj": null,
+   "p": 10,
+   "c": 83,
+   "f": 42,
+   "sat": 28,
+   "sugar": 58,
+   "fibre": 1,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Blue Cotton Candy Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Blue Cotton Candy Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 6,
+   "c": 40,
+   "f": 24,
+   "sat": 16,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Blue Cotton Candy Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 600,
+   "kj": null,
+   "p": 9,
+   "c": 60,
+   "f": 36,
+   "sat": 24,
+   "sugar": 39,
+   "fibre": 0,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Blue Cotton Candy Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 12,
+   "c": 78,
+   "f": 48,
+   "sat": 32,
+   "sugar": 52,
+   "fibre": 0,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Bubble Gum, Pink Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Bubble Gum, Pink Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 40,
+   "f": 23,
+   "sat": 16,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Bubble Gum, Pink Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 59,
+   "f": 35,
+   "sat": 23,
+   "sugar": 39,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Bubble Gum, Pink Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 780,
+   "kj": null,
+   "p": 10,
+   "c": 79,
+   "f": 47,
+   "sat": 31,
+   "sugar": 52,
+   "fibre": 0,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Butter Pecan Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 2,
+   "c": 22,
+   "f": 11,
+   "sat": 7,
+   "sugar": 16,
+   "fibre": 0,
+   "sodium": 95,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Butter Pecan Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 44,
+   "f": 21,
+   "sat": 14,
+   "sugar": 32,
+   "fibre": 0,
+   "sodium": 190,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Butter Pecan Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 7,
+   "c": 67,
+   "f": 32,
+   "sat": 21,
+   "sugar": 48,
+   "fibre": 0,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Butter Pecan Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 780,
+   "kj": null,
+   "p": 10,
+   "c": 89,
+   "f": 43,
+   "sat": 29,
+   "sugar": 64,
+   "fibre": 0,
+   "sodium": 370,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cappuccino Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cappuccino Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 40,
+   "f": 23,
+   "sat": 15,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cappuccino Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 580,
+   "kj": null,
+   "p": 8,
+   "c": 59,
+   "f": 35,
+   "sat": 23,
+   "sugar": 39,
+   "fibre": 1,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cappuccino Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 780,
+   "kj": null,
+   "p": 11,
+   "c": 79,
+   "f": 46,
+   "sat": 31,
+   "sugar": 51,
+   "fibre": 1,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Caramel Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 21,
+   "f": 11,
+   "sat": 8,
+   "sugar": 14,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Caramel Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 41,
+   "f": 23,
+   "sat": 15,
+   "sugar": 28,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Caramel Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 62,
+   "f": 34,
+   "sat": 23,
+   "sugar": 43,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Caramel Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 780,
+   "kj": null,
+   "p": 10,
+   "c": 82,
+   "f": 45,
+   "sat": 30,
+   "sugar": 57,
+   "fibre": 0,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Carrot Cake Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 3,
+   "c": 25,
+   "f": 11,
+   "sat": 7,
+   "sugar": 15,
+   "fibre": 0,
+   "sodium": 110,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Carrot Cake Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 6,
+   "c": 50,
+   "f": 22,
+   "sat": 14,
+   "sugar": 31,
+   "fibre": 0,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Carrot Cake Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 630,
+   "kj": null,
+   "p": 9,
+   "c": 75,
+   "f": 33,
+   "sat": 22,
+   "sugar": 46,
+   "fibre": 0,
+   "sodium": 330,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Carrot Cake Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 850,
+   "kj": null,
+   "p": 12,
+   "c": 100,
+   "f": 44,
+   "sat": 29,
+   "sugar": 61,
+   "fibre": 0,
+   "sodium": 440,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cheesecake Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 22,
+   "f": 11,
+   "sat": 7,
+   "sugar": 14,
+   "fibre": 0,
+   "sodium": 65,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cheesecake Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 43,
+   "f": 22,
+   "sat": 14,
+   "sugar": 29,
+   "fibre": 0,
+   "sodium": 130,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cheesecake Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 65,
+   "f": 33,
+   "sat": 22,
+   "sugar": 43,
+   "fibre": 0,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cheesecake Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 780,
+   "kj": null,
+   "p": 10,
+   "c": 87,
+   "f": 43,
+   "sat": 29,
+   "sugar": 58,
+   "fibre": 0,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 22,
+   "f": 11,
+   "sat": 8,
+   "sugar": 15,
+   "fibre": 1,
+   "sodium": 120,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 6,
+   "c": 44,
+   "f": 23,
+   "sat": 15,
+   "sugar": 30,
+   "fibre": 2,
+   "sodium": 240,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 600,
+   "kj": null,
+   "p": 9,
+   "c": 67,
+   "f": 34,
+   "sat": 23,
+   "sugar": 45,
+   "fibre": 2,
+   "sodium": 360,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 800,
+   "kj": null,
+   "p": 12,
+   "c": 89,
+   "f": 45,
+   "sat": 30,
+   "sugar": 60,
+   "fibre": 3,
+   "sodium": 490,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Birthday Cake Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 3,
+   "c": 25,
+   "f": 11,
+   "sat": 7,
+   "sugar": 16,
+   "fibre": 1,
+   "sodium": 100,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Birthday Cake Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 7,
+   "c": 52,
+   "f": 22,
+   "sat": 14,
+   "sugar": 33,
+   "fibre": 1,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Birthday Cake Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 650,
+   "kj": null,
+   "p": 10,
+   "c": 78,
+   "f": 33,
+   "sat": 22,
+   "sugar": 49,
+   "fibre": 2,
+   "sodium": 300,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Birthday Cake Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 860,
+   "kj": null,
+   "p": 14,
+   "c": 104,
+   "f": 44,
+   "sat": 29,
+   "sugar": 65,
+   "fibre": 2,
+   "sodium": 400,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Hazelnut Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 230,
+   "kj": null,
+   "p": 3,
+   "c": 24,
+   "f": 10,
+   "sat": 7,
+   "sugar": 11,
+   "fibre": 1,
+   "sodium": 65,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Chocolate Hazelnut Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 470,
+   "kj": null,
+   "p": 7,
+   "c": 48,
+   "f": 21,
+   "sat": 14,
+   "sugar": 23,
+   "fibre": 2,
+   "sodium": 130,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Chocolate Hazelnut Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 700,
+   "kj": null,
+   "p": 10,
+   "c": 72,
+   "f": 31,
+   "sat": 21,
+   "sugar": 34,
+   "fibre": 2,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Chocolate Hazelnut Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 930,
+   "kj": null,
+   "p": 14,
+   "c": 95,
+   "f": 42,
+   "sat": 28,
+   "sugar": 45,
+   "fibre": 3,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Chocolate Peanut Butter Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 4,
+   "c": 22,
+   "f": 13,
+   "sat": 8,
+   "sugar": 15,
+   "fibre": 1,
+   "sodium": 130,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Peanut Butter Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 430,
+   "kj": null,
+   "p": 8,
+   "c": 44,
+   "f": 25,
+   "sat": 15,
+   "sugar": 29,
+   "fibre": 2,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Peanut Butter Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 640,
+   "kj": null,
+   "p": 11,
+   "c": 66,
+   "f": 38,
+   "sat": 23,
+   "sugar": 44,
+   "fibre": 3,
+   "sodium": 400,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Peanut Butter Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 850,
+   "kj": null,
+   "p": 15,
+   "c": 88,
+   "f": 50,
+   "sat": 30,
+   "sugar": 58,
+   "fibre": 4,
+   "sodium": 530,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Raspberry Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 3,
+   "c": 23,
+   "f": 10,
+   "sat": 7,
+   "sugar": 16,
+   "fibre": 1,
+   "sodium": 110,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Raspberry Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 46,
+   "f": 21,
+   "sat": 14,
+   "sugar": 32,
+   "fibre": 1,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Raspberry Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 580,
+   "kj": null,
+   "p": 8,
+   "c": 69,
+   "f": 31,
+   "sat": 21,
+   "sugar": 48,
+   "fibre": 2,
+   "sodium": 330,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Raspberry Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 780,
+   "kj": null,
+   "p": 11,
+   "c": 92,
+   "f": 41,
+   "sat": 27,
+   "sugar": 64,
+   "fibre": 3,
+   "sodium": 440,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cinnamon Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cinnamon Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 40,
+   "f": 23,
+   "sat": 16,
+   "sugar": 26,
+   "fibre": 1,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cinnamon Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 60,
+   "f": 35,
+   "sat": 23,
+   "sugar": 39,
+   "fibre": 1,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cinnamon Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 10,
+   "c": 80,
+   "f": 47,
+   "sat": 31,
+   "sugar": 52,
+   "fibre": 1,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cinnamon Vanilla Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cinnamon Vanilla Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 40,
+   "f": 23,
+   "sat": 16,
+   "sugar": 26,
+   "fibre": 1,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cinnamon Vanilla Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 60,
+   "f": 35,
+   "sat": 23,
+   "sugar": 39,
+   "fibre": 1,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cinnamon Vanilla Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 10,
+   "c": 80,
+   "f": 47,
+   "sat": 31,
+   "sugar": 52,
+   "fibre": 1,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cinamoo Bun Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 22,
+   "f": 11,
+   "sat": 7,
+   "sugar": 14,
+   "fibre": 0,
+   "sodium": 65,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cinamoo Bun Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 5,
+   "c": 45,
+   "f": 22,
+   "sat": 15,
+   "sugar": 29,
+   "fibre": 0,
+   "sodium": 130,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cinamoo Bun Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 610,
+   "kj": null,
+   "p": 8,
+   "c": 67,
+   "f": 33,
+   "sat": 22,
+   "sugar": 43,
+   "fibre": 0,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cinamoo Bun Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 810,
+   "kj": null,
+   "p": 11,
+   "c": 87,
+   "f": 44,
+   "sat": 29,
+   "sugar": 57,
+   "fibre": 1,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Coconut Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 19,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Coconut Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 38,
+   "f": 23,
+   "sat": 15,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Coconut Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 57,
+   "f": 35,
+   "sat": 23,
+   "sugar": 39,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Coconut Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 10,
+   "c": 78,
+   "f": 46,
+   "sat": 31,
+   "sugar": 52,
+   "fibre": 0,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Coffee Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Coffee Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 39,
+   "f": 23,
+   "sat": 15,
+   "sugar": 36,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Coffee Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 580,
+   "kj": null,
+   "p": 8,
+   "c": 59,
+   "f": 35,
+   "sat": 25,
+   "sugar": 38,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Coffee Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 780,
+   "kj": null,
+   "p": 11,
+   "c": 78,
+   "f": 46,
+   "sat": 31,
+   "sugar": 52,
+   "fibre": 0,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cool Mint Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cool Mint Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 39,
+   "f": 23,
+   "sat": 16,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cool Mint Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 59,
+   "f": 35,
+   "sat": 23,
+   "sugar": 39,
+   "fibre": 0,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cool Mint Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 10,
+   "c": 78,
+   "f": 47,
+   "sat": 31,
+   "sugar": 52,
+   "fibre": 0,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cotton Candy, Blue Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cotton Candy, Blue Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 6,
+   "c": 40,
+   "f": 24,
+   "sat": 16,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cotton Candy, Blue Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 600,
+   "kj": null,
+   "p": 9,
+   "c": 60,
+   "f": 36,
+   "sat": 24,
+   "sugar": 39,
+   "fibre": 0,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cotton Candy, Blue Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 12,
+   "c": 78,
+   "f": 48,
+   "sat": 32,
+   "sugar": 52,
+   "fibre": 0,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Dark Chocolate Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 21,
+   "f": 11,
+   "sat": 8,
+   "sugar": 14,
+   "fibre": 1,
+   "sodium": 105,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Dark Chocolate Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 6,
+   "c": 43,
+   "f": 23,
+   "sat": 15,
+   "sugar": 28,
+   "fibre": 2,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Dark Chocolate Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 600,
+   "kj": null,
+   "p": 9,
+   "c": 64,
+   "f": 34,
+   "sat": 23,
+   "sugar": 42,
+   "fibre": 3,
+   "sodium": 320,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Dark Chocolate Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 810,
+   "kj": null,
+   "p": 13,
+   "c": 86,
+   "f": 46,
+   "sat": 30,
+   "sugar": 56,
+   "fibre": 4,
+   "sodium": 430,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Egg Nog Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 2,
+   "c": 24,
+   "f": 10,
+   "sat": 7,
+   "sugar": 16,
+   "fibre": 0,
+   "sodium": 65,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Egg Nog Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 5,
+   "c": 49,
+   "f": 21,
+   "sat": 14,
+   "sugar": 32,
+   "fibre": 0,
+   "sodium": 130,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Egg Nog Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 610,
+   "kj": null,
+   "p": 7,
+   "c": 73,
+   "f": 31,
+   "sat": 21,
+   "sugar": 49,
+   "fibre": 0,
+   "sodium": 190,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Egg Nog Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 810,
+   "kj": null,
+   "p": 9,
+   "c": 97,
+   "f": 42,
+   "sat": 28,
+   "sugar": 65,
+   "fibre": 0,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Fudge Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 3,
+   "c": 26,
+   "f": 11,
+   "sat": 7,
+   "sugar": 18,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Fudge Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 5,
+   "c": 52,
+   "f": 22,
+   "sat": 14,
+   "sugar": 37,
+   "fibre": 1,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Fudge Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 630,
+   "kj": null,
+   "p": 8,
+   "c": 78,
+   "f": 33,
+   "sat": 21,
+   "sugar": 55,
+   "fibre": 1,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Fudge Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 840,
+   "kj": null,
+   "p": 11,
+   "c": 104,
+   "f": 43,
+   "sat": 28,
+   "sugar": 73,
+   "fibre": 2,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Key Lime Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 2,
+   "c": 27,
+   "f": 9,
+   "sat": 6,
+   "sugar": 21,
+   "fibre": 0,
+   "sodium": 55,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Key Lime Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 4,
+   "c": 54,
+   "f": 18,
+   "sat": 12,
+   "sugar": 41,
+   "fibre": 0,
+   "sodium": 110,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Key Lime Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 580,
+   "kj": null,
+   "p": 6,
+   "c": 81,
+   "f": 27,
+   "sat": 18,
+   "sugar": 62,
+   "fibre": 0,
+   "sodium": 170,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Key Lime Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 770,
+   "kj": null,
+   "p": 8,
+   "c": 108,
+   "f": 36,
+   "sat": 24,
+   "sugar": 83,
+   "fibre": 0,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Lemon Custard Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 5,
+   "c": 20,
+   "f": 10,
+   "sat": 10,
+   "sugar": 20,
+   "fibre": 0,
+   "sodium": 40,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Lemon Custard Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 5,
+   "c": 50,
+   "f": 20,
+   "sat": 20,
+   "sugar": 40,
+   "fibre": 0,
+   "sodium": 80,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Lemon Custard Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 600,
+   "kj": null,
+   "p": 10,
+   "c": 70,
+   "f": 30,
+   "sat": 20,
+   "sugar": 60,
+   "fibre": 0,
+   "sodium": 120,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Lemon Custard Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 800,
+   "kj": null,
+   "p": 10,
+   "c": 90,
+   "f": 50,
+   "sat": 50,
+   "sugar": 80,
+   "fibre": 0,
+   "sodium": 160,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Let's Get Cereal Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 3,
+   "c": 25,
+   "f": 11,
+   "sat": 7,
+   "sugar": 17,
+   "fibre": 0,
+   "sodium": 60,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Let's Get Cereal Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 620,
+   "kj": null,
+   "p": 8,
+   "c": 75,
+   "f": 32,
+   "sat": 21,
+   "sugar": 50,
+   "fibre": 0,
+   "sodium": 180,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Let's Get Cereal Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 820,
+   "kj": null,
+   "p": 11,
+   "c": 99,
+   "f": 43,
+   "sat": 28,
+   "sugar": 66,
+   "fibre": 0,
+   "sodium": 240,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mango Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mango Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 39,
+   "f": 23,
+   "sat": 15,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mango Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 59,
+   "f": 35,
+   "sat": 23,
+   "sugar": 38,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mango Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 780,
+   "kj": null,
+   "p": 10,
+   "c": 79,
+   "f": 46,
+   "sat": 31,
+   "sugar": 52,
+   "fibre": 0,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mocha Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 22,
+   "f": 11,
+   "sat": 8,
+   "sugar": 14,
+   "fibre": 1,
+   "sodium": 110,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mocha Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 6,
+   "c": 43,
+   "f": 23,
+   "sat": 15,
+   "sugar": 29,
+   "fibre": 1,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mocha Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 600,
+   "kj": null,
+   "p": 9,
+   "c": 65,
+   "f": 34,
+   "sat": 23,
+   "sugar": 43,
+   "fibre": 2,
+   "sodium": 330,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mocha Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 800,
+   "kj": null,
+   "p": 12,
+   "c": 87,
+   "f": 45,
+   "sat": 30,
+   "sugar": 58,
+   "fibre": 3,
+   "sodium": 450,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peach Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 2,
+   "c": 22,
+   "f": 11,
+   "sat": 7,
+   "sugar": 16,
+   "fibre": 0,
+   "sodium": 65,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peach Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 44,
+   "f": 21,
+   "sat": 14,
+   "sugar": 32,
+   "fibre": 0,
+   "sodium": 130,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peach Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 580,
+   "kj": null,
+   "p": 7,
+   "c": 66,
+   "f": 32,
+   "sat": 21,
+   "sugar": 47,
+   "fibre": 0,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peach Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 780,
+   "kj": null,
+   "p": 9,
+   "c": 88,
+   "f": 43,
+   "sat": 28,
+   "sugar": 65,
+   "fibre": 0,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peanut Butter Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 220,
+   "kj": null,
+   "p": 4,
+   "c": 20,
+   "f": 14,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 100,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peanut Butter Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 440,
+   "kj": null,
+   "p": 8,
+   "c": 39,
+   "f": 29,
+   "sat": 16,
+   "sugar": 25,
+   "fibre": 1,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peanut Butter Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 660,
+   "kj": null,
+   "p": 12,
+   "c": 59,
+   "f": 43,
+   "sat": 24,
+   "sugar": 38,
+   "fibre": 1,
+   "sodium": 300,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peanut Butter Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 890,
+   "kj": null,
+   "p": 17,
+   "c": 78,
+   "f": 57,
+   "sat": 31,
+   "sugar": 51,
+   "fibre": 2,
+   "sodium": 390,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peppermint Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 2,
+   "c": 22,
+   "f": 12,
+   "sat": 8,
+   "sugar": 15,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peppermint Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 5,
+   "c": 44,
+   "f": 23,
+   "sat": 16,
+   "sugar": 35,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peppermint Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 610,
+   "kj": null,
+   "p": 7,
+   "c": 66,
+   "f": 35,
+   "sat": 23,
+   "sugar": 45,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peppermint Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 820,
+   "kj": null,
+   "p": 10,
+   "c": 87,
+   "f": 46,
+   "sat": 31,
+   "sugar": 59,
+   "fibre": 0,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pina Colada Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 2,
+   "c": 19,
+   "f": 11,
+   "sat": 7,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 65,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Pina Colada Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 370,
+   "kj": null,
+   "p": 5,
+   "c": 38,
+   "f": 21,
+   "sat": 14,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 130,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Pina Colada Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 550,
+   "kj": null,
+   "p": 7,
+   "c": 57,
+   "f": 32,
+   "sat": 21,
+   "sugar": 39,
+   "fibre": 0,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Pina Colada Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 740,
+   "kj": null,
+   "p": 10,
+   "c": 76,
+   "f": 43,
+   "sat": 29,
+   "sugar": 51,
+   "fibre": 0,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Pistachio Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Pistachio Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 40,
+   "f": 23,
+   "sat": 16,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Pistachio Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 59,
+   "f": 35,
+   "sat": 23,
+   "sugar": 39,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Pistachio Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 10,
+   "c": 79,
+   "f": 47,
+   "sat": 31,
+   "sugar": 59,
+   "fibre": 0,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Praline Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 3,
+   "c": 27,
+   "f": 10,
+   "sat": 7,
+   "sugar": 17,
+   "fibre": 0,
+   "sodium": 100,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Praline Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 5,
+   "c": 53,
+   "f": 21,
+   "sat": 14,
+   "sugar": 34,
+   "fibre": 0,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Praline Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 630,
+   "kj": null,
+   "p": 8,
+   "c": 80,
+   "f": 31,
+   "sat": 21,
+   "sugar": 51,
+   "fibre": 0,
+   "sodium": 320,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Praline Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 840,
+   "kj": null,
+   "p": 10,
+   "c": 106,
+   "f": 41,
+   "sat": 27,
+   "sugar": 69,
+   "fibre": 0,
+   "sodium": 400,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 170,
+   "kj": null,
+   "p": 2,
+   "c": 20,
+   "f": 10,
+   "sat": 6,
+   "sugar": 14,
+   "fibre": 1,
+   "sodium": 80,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 5,
+   "c": 39,
+   "f": 19,
+   "sat": 13,
+   "sugar": 28,
+   "fibre": 1,
+   "sodium": 160,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 520,
+   "kj": null,
+   "p": 7,
+   "c": 59,
+   "f": 29,
+   "sat": 19,
+   "sugar": 41,
+   "fibre": 2,
+   "sodium": 240,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 700,
+   "kj": null,
+   "p": 9,
+   "c": 78,
+   "f": 38,
+   "sat": 25,
+   "sugar": 55,
+   "fibre": 2,
+   "sodium": 320,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Cheesecake Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 2,
+   "c": 21,
+   "f": 9,
+   "sat": 6,
+   "sugar": 14,
+   "fibre": 1,
+   "sodium": 80,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Cheesecake Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 5,
+   "c": 41,
+   "f": 18,
+   "sat": 12,
+   "sugar": 29,
+   "fibre": 1,
+   "sodium": 160,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Cheesecake Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 530,
+   "kj": null,
+   "p": 7,
+   "c": 62,
+   "f": 27,
+   "sat": 20,
+   "sugar": 47,
+   "fibre": 2,
+   "sodium": 230,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Cheesecake Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 700,
+   "kj": null,
+   "p": 9,
+   "c": 83,
+   "f": 36,
+   "sat": 24,
+   "sugar": 58,
+   "fibre": 2,
+   "sodium": 310,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Spice Latte Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 170,
+   "kj": null,
+   "p": 3,
+   "c": 18,
+   "f": 10,
+   "sat": 7,
+   "sugar": 11,
+   "fibre": 1,
+   "sodium": 60,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Spice Latte Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 350,
+   "kj": null,
+   "p": 5,
+   "c": 37,
+   "f": 20,
+   "sat": 13,
+   "sugar": 23,
+   "fibre": 1,
+   "sodium": 120,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Spice Latte Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 520,
+   "kj": null,
+   "p": 8,
+   "c": 55,
+   "f": 30,
+   "sat": 20,
+   "sugar": 34,
+   "fibre": 1,
+   "sodium": 180,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Spice Latte Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 700,
+   "kj": null,
+   "p": 11,
+   "c": 73,
+   "f": 40,
+   "sat": 27,
+   "sugar": 45,
+   "fibre": 2,
+   "sodium": 240,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Raspberry Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 2,
+   "c": 21,
+   "f": 10,
+   "sat": 7,
+   "sugar": 15,
+   "fibre": 0,
+   "sodium": 75,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Raspberry Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 5,
+   "c": 43,
+   "f": 21,
+   "sat": 14,
+   "sugar": 35,
+   "fibre": 0,
+   "sodium": 150,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Raspberry Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 570,
+   "kj": null,
+   "p": 7,
+   "c": 64,
+   "f": 31,
+   "sat": 21,
+   "sugar": 46,
+   "fibre": 0,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Raspberry Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 760,
+   "kj": null,
+   "p": 9,
+   "c": 85,
+   "f": 42,
+   "sat": 28,
+   "sugar": 61,
+   "fibre": 1,
+   "sodium": 300,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Red Velvet Cake Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 3,
+   "c": 26,
+   "f": 11,
+   "sat": 7,
+   "sugar": 17,
+   "fibre": 1,
+   "sodium": 150,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Red Velvet Cake Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 6,
+   "c": 52,
+   "f": 21,
+   "sat": 14,
+   "sugar": 33,
+   "fibre": 1,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Red Velvet Cake Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 630,
+   "kj": null,
+   "p": 9,
+   "c": 78,
+   "f": 32,
+   "sat": 21,
+   "sugar": 50,
+   "fibre": 2,
+   "sodium": 440,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Red Velvet Cake Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 840,
+   "kj": null,
+   "p": 12,
+   "c": 104,
+   "f": 43,
+   "sat": 27,
+   "sugar": 66,
+   "fibre": 2,
+   "sodium": 580,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Red Velvet S'Mores Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 260,
+   "kj": null,
+   "p": 4,
+   "c": 29,
+   "f": 14,
+   "sat": 9,
+   "sugar": 19,
+   "fibre": 0,
+   "sodium": 105,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Red Velvet S'Mores Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 6,
+   "c": 47,
+   "f": 22,
+   "sat": 15,
+   "sugar": 30,
+   "fibre": 1,
+   "sodium": 170,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Red Velvet S'Mores Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 620,
+   "kj": null,
+   "p": 9,
+   "c": 70,
+   "f": 34,
+   "sat": 22,
+   "sugar": 45,
+   "fibre": 1,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Red Velvet S'Mores Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 820,
+   "kj": null,
+   "p": 12,
+   "c": 94,
+   "f": 45,
+   "sat": 29,
+   "sugar": 61,
+   "fibre": 1,
+   "sodium": 340,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Rum Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 11,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 85,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Rum Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 6,
+   "c": 40,
+   "f": 23,
+   "sat": 15,
+   "sugar": 27,
+   "fibre": 0,
+   "sodium": 170,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Rum Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 60,
+   "f": 34,
+   "sat": 23,
+   "sugar": 40,
+   "fibre": 0,
+   "sodium": 250,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Rum Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 10,
+   "c": 79,
+   "f": 46,
+   "sat": 30,
+   "sugar": 54,
+   "fibre": 0,
+   "sodium": 330,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Salted Caramel Cake Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 3,
+   "c": 27,
+   "f": 10,
+   "sat": 7,
+   "sugar": 18,
+   "fibre": 0,
+   "sodium": 130,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Salted Caramel Cake Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 5,
+   "c": 54,
+   "f": 20,
+   "sat": 13,
+   "sugar": 36,
+   "fibre": 1,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Salted Caramel Cake Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 630,
+   "kj": null,
+   "p": 8,
+   "c": 81,
+   "f": 31,
+   "sat": 20,
+   "sugar": 54,
+   "fibre": 1,
+   "sodium": 390,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Salted Caramel Cake Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 840,
+   "kj": null,
+   "p": 11,
+   "c": 108,
+   "f": 41,
+   "sat": 27,
+   "sugar": 72,
+   "fibre": 1,
+   "sodium": 530,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 2,
+   "c": 19,
+   "f": 10,
+   "sat": 7,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 65,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 5,
+   "c": 38,
+   "f": 21,
+   "sat": 14,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 130,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 540,
+   "kj": null,
+   "p": 7,
+   "c": 57,
+   "f": 31,
+   "sat": 21,
+   "sugar": 39,
+   "fibre": 1,
+   "sodium": 190,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 720,
+   "kj": null,
+   "p": 9,
+   "c": 76,
+   "f": 42,
+   "sat": 28,
+   "sugar": 52,
+   "fibre": 1,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Sweet Cream Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 20,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Sweet Cream Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 39,
+   "f": 24,
+   "sat": 16,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Sweet Cream Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 59,
+   "f": 35,
+   "sat": 24,
+   "sugar": 39,
+   "fibre": 0,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Sweet Cream Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 10,
+   "c": 79,
+   "f": 47,
+   "sat": 31,
+   "sugar": 52,
+   "fibre": 0,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Vanilla Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 19,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Vanilla Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 5,
+   "c": 39,
+   "f": 23,
+   "sat": 15,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Vanilla Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 58,
+   "f": 35,
+   "sat": 23,
+   "sugar": 39,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Vanilla Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 10,
+   "c": 77,
+   "f": 46,
+   "sat": 31,
+   "sugar": 52,
+   "fibre": 0,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Vanilla Bean Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 19,
+   "f": 12,
+   "sat": 8,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Vanilla Bean Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 5,
+   "c": 39,
+   "f": 23,
+   "sat": 15,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Vanilla Bean Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 58,
+   "f": 35,
+   "sat": 23,
+   "sugar": 39,
+   "fibre": 1,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Vanilla Bean Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 10,
+   "c": 78,
+   "f": 46,
+   "sat": 31,
+   "sugar": 51,
+   "fibre": 1,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Very Yellow Marshmallow Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 180,
+   "kj": null,
+   "p": 2,
+   "c": 20,
+   "f": 10,
+   "sat": 7,
+   "sugar": 13,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Very Yellow Marshmallow Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 4,
+   "c": 39,
+   "f": 20,
+   "sat": 13,
+   "sugar": 37,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Very Yellow Marshmallow Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 540,
+   "kj": null,
+   "p": 7,
+   "c": 59,
+   "f": 30,
+   "sat": 20,
+   "sugar": 47,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Very Yellow Marshmallow Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 720,
+   "kj": null,
+   "p": 9,
+   "c": 79,
+   "f": 40,
+   "sat": 27,
+   "sugar": 54,
+   "fibre": 0,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "White Chocolate Ice Cream (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 3,
+   "c": 22,
+   "f": 11,
+   "sat": 8,
+   "sugar": 16,
+   "fibre": 0,
+   "sodium": 100,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "White Chocolate Ice Cream (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 5,
+   "c": 44,
+   "f": 23,
+   "sat": 15,
+   "sugar": 32,
+   "fibre": 0,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "White Chocolate Ice Cream (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 610,
+   "kj": null,
+   "p": 8,
+   "c": 66,
+   "f": 34,
+   "sat": 23,
+   "sugar": 48,
+   "fibre": 0,
+   "sodium": 300,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "White Chocolate Ice Cream (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 810,
+   "kj": null,
+   "p": 11,
+   "c": 88,
+   "f": 46,
+   "sat": 30,
+   "sugar": 70,
+   "fibre": 0,
+   "sodium": 400,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Limoncello Sorbet (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 100,
+   "kj": null,
+   "p": 0,
+   "c": 25,
+   "f": 0,
+   "sat": 0,
+   "sugar": 18,
+   "fibre": 0,
+   "sodium": 10,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Limoncello Sorbet (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 0,
+   "c": 48,
+   "f": 0,
+   "sat": 0,
+   "sugar": 35,
+   "fibre": 0,
+   "sodium": 15,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Limoncello Sorbet (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 0,
+   "c": 74,
+   "f": 0,
+   "sat": 0,
+   "sugar": 53,
+   "fibre": 0,
+   "sodium": 25,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Limoncello Sorbet (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 400,
+   "kj": null,
+   "p": 0,
+   "c": 98,
+   "f": 0,
+   "sat": 0,
+   "sugar": 70,
+   "fibre": 0,
+   "sodium": 30,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mango Sorbet (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 100,
+   "kj": null,
+   "p": 0,
+   "c": 21,
+   "f": 0,
+   "sat": 0,
+   "sugar": 17,
+   "fibre": 0,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mango Sorbet (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 0,
+   "c": 51,
+   "f": 0,
+   "sat": 0,
+   "sugar": 31,
+   "fibre": 0,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mango Sorbet (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 0,
+   "c": 74,
+   "f": 0,
+   "sat": 0,
+   "sugar": 52,
+   "fibre": 1,
+   "sodium": 3,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mango Sorbet (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 0,
+   "c": 101,
+   "f": 1,
+   "sat": 1,
+   "sugar": 68,
+   "fibre": 1,
+   "sodium": 5,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Raspberry Sorbet (child)",
+   "cat": "sweet",
+   "serve": "child (3 oz, 85 g)",
+   "cal": 110,
+   "kj": null,
+   "p": 0,
+   "c": 25,
+   "f": 0,
+   "sat": 0,
+   "sugar": 20,
+   "fibre": 1,
+   "sodium": 9,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Raspberry Sorbet (small)",
+   "cat": "sweet",
+   "serve": "small (6 oz, 170 g)",
+   "cal": 210,
+   "kj": null,
+   "p": 0,
+   "c": 50,
+   "f": 0,
+   "sat": 0,
+   "sugar": 41,
+   "fibre": 1,
+   "sodium": 17,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Raspberry Sorbet (regular)",
+   "cat": "sweet",
+   "serve": "regular (9 oz, 255 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 0,
+   "c": 75,
+   "f": 0,
+   "sat": 0,
+   "sugar": 61,
+   "fibre": 1,
+   "sodium": 25,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Raspberry Sorbet (best value)",
+   "cat": "sweet",
+   "serve": "best value (12 oz, 340 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 0,
+   "c": 101,
+   "f": 1,
+   "sat": 1,
+   "sugar": 81,
+   "fibre": 2,
+   "sodium": 34,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Child's Cone",
+   "cat": "extra",
+   "serve": "1 cone (14 g)",
+   "cal": 40,
+   "kj": null,
+   "p": 0,
+   "c": 7,
+   "f": 1,
+   "sat": 0,
+   "sugar": 3,
+   "fibre": 0,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Child's Cone Dipped",
+   "cat": "extra",
+   "serve": "1 cone (28 g)",
+   "cal": 115,
+   "kj": null,
+   "p": 1,
+   "c": 15,
+   "f": 6,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 0,
+   "sodium": 10,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Child's Cone Dipped Dark",
+   "cat": "extra",
+   "serve": "1 cone (28 g)",
+   "cal": 110,
+   "kj": null,
+   "p": 1,
+   "c": 14,
+   "f": 6,
+   "sat": 5,
+   "sugar": 3,
+   "fibre": 1,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Regular Cone",
+   "cat": "extra",
+   "serve": "1 cone (28 g)",
+   "cal": 75,
+   "kj": null,
+   "p": 1,
+   "c": 14,
+   "f": 2,
+   "sat": 0,
+   "sugar": 6,
+   "fibre": 0,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cone Dipped White",
+   "cat": "extra",
+   "serve": "1 cone (43 g)",
+   "cal": 150,
+   "kj": null,
+   "p": 1,
+   "c": 22,
+   "f": 7,
+   "sat": 5,
+   "sugar": 6,
+   "fibre": 0,
+   "sodium": 10,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cone Dipped Dark",
+   "cat": "extra",
+   "serve": "1 cone (43 g)",
+   "cal": 150,
+   "kj": null,
+   "p": 1,
+   "c": 21,
+   "f": 7,
+   "sat": 5,
+   "sugar": 6,
+   "fibre": 1,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Child's Bowl",
+   "cat": "extra",
+   "serve": "1 bowl (28 g)",
+   "cal": 80,
+   "kj": null,
+   "p": 1,
+   "c": 14,
+   "f": 2,
+   "sat": 0,
+   "sugar": 6,
+   "fibre": 0,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Child's Bowl Dipped",
+   "cat": "extra",
+   "serve": "1 bowl (43 g)",
+   "cal": 150,
+   "kj": null,
+   "p": 1,
+   "c": 22,
+   "f": 7,
+   "sat": 5,
+   "sugar": 6,
+   "fibre": 0,
+   "sodium": 10,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Child's Bowl Dipped Dark",
+   "cat": "extra",
+   "serve": "1 bowl (43 g)",
+   "cal": 150,
+   "kj": null,
+   "p": 1,
+   "c": 21,
+   "f": 7,
+   "sat": 5,
+   "sugar": 6,
+   "fibre": 1,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Regular Bowl",
+   "cat": "extra",
+   "serve": "1 bowl (43 g)",
+   "cal": 110,
+   "kj": null,
+   "p": 1,
+   "c": 20,
+   "f": 3,
+   "sat": 1,
+   "sugar": 9,
+   "fibre": 0,
+   "sodium": 0,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Bowl Dipped White",
+   "cat": "extra",
+   "serve": "1 bowl (57 g)",
+   "cal": 200,
+   "kj": null,
+   "p": 2,
+   "c": 29,
+   "f": 8,
+   "sat": 5,
+   "sugar": 9,
+   "fibre": 0,
+   "sodium": 10,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Bowl Dipped Dark",
+   "cat": "extra",
+   "serve": "1 bowl (57 g)",
+   "cal": 190,
+   "kj": null,
+   "p": 2,
+   "c": 28,
+   "f": 8,
+   "sat": 5,
+   "sugar": 9,
+   "fibre": 1,
+   "sodium": 5,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Shake (small)",
+   "cat": "drink",
+   "serve": "small (12 fl oz)",
+   "cal": 690,
+   "kj": null,
+   "p": 14,
+   "c": 75,
+   "f": 42,
+   "sat": 30,
+   "sugar": 56,
+   "fibre": 9,
+   "sodium": 150,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Shake (regular)",
+   "cat": "drink",
+   "serve": "regular (20 fl oz)",
+   "cal": 870,
+   "kj": null,
+   "p": 18,
+   "c": 94,
+   "f": 53,
+   "sat": 40,
+   "sugar": 70,
+   "fibre": 11,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookie's 'n' Cream Shake (small)",
+   "cat": "drink",
+   "serve": "small (12 fl oz)",
+   "cal": 940,
+   "kj": null,
+   "p": 12,
+   "c": 106,
+   "f": 53,
+   "sat": 31,
+   "sugar": 67,
+   "fibre": 2,
+   "sodium": 490,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookie's 'n' Cream Shake (regular)",
+   "cat": "drink",
+   "serve": "regular (20 fl oz)",
+   "cal": 1260,
+   "kj": null,
+   "p": 16,
+   "c": 141,
+   "f": 71,
+   "sat": 42,
+   "sugar": 89,
+   "fibre": 2,
+   "sodium": 650,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cotton Candy Shake (small)",
+   "cat": "drink",
+   "serve": "small (12 fl oz)",
+   "cal": 720,
+   "kj": null,
+   "p": 9,
+   "c": 77,
+   "f": 42,
+   "sat": 28,
+   "sugar": 62,
+   "fibre": 1,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cotton Candy Shake (regular)",
+   "cat": "drink",
+   "serve": "regular (20 fl oz)",
+   "cal": 960,
+   "kj": null,
+   "p": 13,
+   "c": 103,
+   "f": 56,
+   "sat": 37,
+   "sugar": 83,
+   "fibre": 1,
+   "sodium": 360,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Snicker Shake (small)",
+   "cat": "drink",
+   "serve": "small (12 fl oz)",
+   "cal": 950,
+   "kj": null,
+   "p": 14,
+   "c": 108,
+   "f": 52,
+   "sat": 32,
+   "sugar": 77,
+   "fibre": 1,
+   "sodium": 350,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Snicker Shake (regular)",
+   "cat": "drink",
+   "serve": "regular (20 fl oz)",
+   "cal": 1270,
+   "kj": null,
+   "p": 18,
+   "c": 143,
+   "f": 70,
+   "sat": 42,
+   "sugar": 102,
+   "fibre": 2,
+   "sodium": 470,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Shake (small)",
+   "cat": "drink",
+   "serve": "small (12 fl oz)",
+   "cal": 680,
+   "kj": null,
+   "p": 9,
+   "c": 77,
+   "f": 38,
+   "sat": 28,
+   "sugar": 67,
+   "fibre": 1,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Shake (regular)",
+   "cat": "drink",
+   "serve": "regular (20 fl oz)",
+   "cal": 860,
+   "kj": null,
+   "p": 12,
+   "c": 98,
+   "f": 49,
+   "sat": 35,
+   "sugar": 85,
+   "fibre": 1,
+   "sodium": 190,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Vanilla Shake (small)",
+   "cat": "drink",
+   "serve": "small (12 fl oz)",
+   "cal": 670,
+   "kj": null,
+   "p": 10,
+   "c": 68,
+   "f": 42,
+   "sat": 31,
+   "sugar": 57,
+   "fibre": 0,
+   "sodium": 150,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Vanilla Shake (regular)",
+   "cat": "drink",
+   "serve": "regular (20 fl oz)",
+   "cal": 880,
+   "kj": null,
+   "p": 13,
+   "c": 89,
+   "f": 55,
+   "sat": 40,
+   "sugar": 75,
+   "fibre": 0,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Banana Split",
+   "cat": "sweet",
+   "serve": "1 serving (558 g)",
+   "cal": 1290,
+   "kj": null,
+   "p": 21,
+   "c": 153,
+   "f": 73,
+   "sat": 40,
+   "sugar": 107,
+   "fibre": 11,
+   "sodium": 250,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Classic Sundae (Fudge)",
+   "cat": "sweet",
+   "serve": "1 serving (222 g)",
+   "cal": 530,
+   "kj": null,
+   "p": 8,
+   "c": 59,
+   "f": 31,
+   "sat": 21,
+   "sugar": 48,
+   "fibre": 1,
+   "sodium": 105,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "peanut"
+   ],
+   "may": [
+    "treenut"
+   ]
+  },
+  {
+   "name": "Fudge Brownie Delight",
+   "cat": "sweet",
+   "serve": "1 serving (270 g)",
+   "cal": 730,
+   "kj": null,
+   "p": 10,
+   "c": 84,
+   "f": 41,
+   "sat": 24,
+   "sugar": 66,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Short Cake",
+   "cat": "sweet",
+   "serve": "1 serving (260 g)",
+   "cal": 590,
+   "kj": null,
+   "p": 8,
+   "c": 72,
+   "f": 31,
+   "sat": 20,
+   "sugar": 46,
+   "fibre": 0,
+   "sodium": 150,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Better Batter Boogie (child)",
+   "cat": "sweet",
+   "serve": "child (5 oz, 142 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 5,
+   "c": 51,
+   "f": 18,
+   "sat": 9,
+   "sugar": 35,
+   "fibre": 0,
+   "sodium": 120,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Better Batter Boogie (small)",
+   "cat": "sweet",
+   "serve": "small (9.5 oz, 269 g)",
+   "cal": 700,
+   "kj": null,
+   "p": 9,
+   "c": 93,
+   "f": 33,
+   "sat": 18,
+   "sugar": 65,
+   "fibre": 1,
+   "sodium": 220,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Better Batter Boogie (regular)",
+   "cat": "sweet",
+   "serve": "regular (14 oz, 397 g)",
+   "cal": 1030,
+   "kj": null,
+   "p": 14,
+   "c": 136,
+   "f": 49,
+   "sat": 26,
+   "sugar": 94,
+   "fibre": 1,
+   "sodium": 320,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Better Batter Boogie (best value)",
+   "cat": "sweet",
+   "serve": "best value (19 oz, 524 g)",
+   "cal": 1350,
+   "kj": null,
+   "p": 18,
+   "c": 178,
+   "f": 64,
+   "sat": 35,
+   "sugar": 124,
+   "fibre": 2,
+   "sodium": 420,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Better Batter Cake (child)",
+   "cat": "sweet",
+   "serve": "child (5 oz, 135 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 5,
+   "c": 55,
+   "f": 19,
+   "sat": 12,
+   "sugar": 37,
+   "fibre": 1,
+   "sodium": 130,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Better Batter Cake (small)",
+   "cat": "sweet",
+   "serve": "small (9 oz, 262 g)",
+   "cal": 800,
+   "kj": null,
+   "p": 10,
+   "c": 107,
+   "f": 38,
+   "sat": 23,
+   "sugar": 71,
+   "fibre": 1,
+   "sodium": 260,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Better Batter Cake (regular)",
+   "cat": "sweet",
+   "serve": "regular (14 oz, 390 g)",
+   "cal": 1190,
+   "kj": null,
+   "p": 14,
+   "c": 158,
+   "f": 57,
+   "sat": 35,
+   "sugar": 105,
+   "fibre": 2,
+   "sodium": 380,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Better Batter Cake (best value)",
+   "cat": "sweet",
+   "serve": "best value (18 oz, 517 g)",
+   "cal": 1580,
+   "kj": null,
+   "p": 19,
+   "c": 210,
+   "f": 75,
+   "sat": 46,
+   "sugar": 139,
+   "fibre": 3,
+   "sodium": 510,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Birthday Bonanza (child)",
+   "cat": "sweet",
+   "serve": "child (4 oz, 113 g)",
+   "cal": 280,
+   "kj": null,
+   "p": 3,
+   "c": 41,
+   "f": 11,
+   "sat": 7,
+   "sugar": 26,
+   "fibre": 0,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Birthday Bonanza (small)",
+   "cat": "sweet",
+   "serve": "small (8 oz, 227 g)",
+   "cal": 560,
+   "kj": null,
+   "p": 6,
+   "c": 83,
+   "f": 23,
+   "sat": 15,
+   "sugar": 53,
+   "fibre": 0,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Birthday Bonanza (regular)",
+   "cat": "sweet",
+   "serve": "regular (12 oz, 340 g)",
+   "cal": 840,
+   "kj": null,
+   "p": 9,
+   "c": 124,
+   "f": 34,
+   "sat": 22,
+   "sugar": 79,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Birthday Bonanza (best value)",
+   "cat": "sweet",
+   "serve": "best value (16 oz, 454 g)",
+   "cal": 1130,
+   "kj": null,
+   "p": 12,
+   "c": 166,
+   "f": 46,
+   "sat": 30,
+   "sugar": 106,
+   "fibre": 0,
+   "sodium": 280,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Caramel Fudge (child)",
+   "cat": "sweet",
+   "serve": "child (4 oz, 120 g)",
+   "cal": 330,
+   "kj": null,
+   "p": 5,
+   "c": 41,
+   "f": 17,
+   "sat": 11,
+   "sugar": 29,
+   "fibre": 1,
+   "sodium": 115,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Caramel Fudge (small)",
+   "cat": "sweet",
+   "serve": "small (8 oz, 234 g)",
+   "cal": 650,
+   "kj": null,
+   "p": 9,
+   "c": 78,
+   "f": 34,
+   "sat": 20,
+   "sugar": 56,
+   "fibre": 2,
+   "sodium": 240,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Caramel Fudge (regular)",
+   "cat": "sweet",
+   "serve": "regular (12 oz, 347 g)",
+   "cal": 960,
+   "kj": null,
+   "p": 14,
+   "c": 115,
+   "f": 50,
+   "sat": 30,
+   "sugar": 83,
+   "fibre": 2,
+   "sodium": 350,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Caramel Fudge (best value)",
+   "cat": "sweet",
+   "serve": "best value (16 oz, 461 g)",
+   "cal": 1270,
+   "kj": null,
+   "p": 18,
+   "c": 152,
+   "f": 67,
+   "sat": 40,
+   "sugar": 109,
+   "fibre": 3,
+   "sodium": 470,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cherry Vanilla (child)",
+   "cat": "sweet",
+   "serve": "child (5 oz, 135 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 5,
+   "c": 48,
+   "f": 17,
+   "sat": 9,
+   "sugar": 32,
+   "fibre": 0,
+   "sodium": 160,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cherry Vanilla (small)",
+   "cat": "sweet",
+   "serve": "small (9 oz, 255 g)",
+   "cal": 680,
+   "kj": null,
+   "p": 9,
+   "c": 87,
+   "f": 32,
+   "sat": 18,
+   "sugar": 59,
+   "fibre": 0,
+   "sodium": 300,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cherry Vanilla (regular)",
+   "cat": "sweet",
+   "serve": "regular (14 oz, 383 g)",
+   "cal": 1000,
+   "kj": null,
+   "p": 13,
+   "c": 129,
+   "f": 47,
+   "sat": 26,
+   "sugar": 88,
+   "fibre": 1,
+   "sodium": 430,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cherry Vanilla (best value)",
+   "cat": "sweet",
+   "serve": "best value (18 oz, 510 g)",
+   "cal": 1330,
+   "kj": null,
+   "p": 17,
+   "c": 172,
+   "f": 63,
+   "sat": 35,
+   "sugar": 117,
+   "fibre": 1,
+   "sodium": 560,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate 2 The Xtreme (child)",
+   "cat": "sweet",
+   "serve": "child (5 oz, 135 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 6,
+   "c": 53,
+   "f": 20,
+   "sat": 13,
+   "sugar": 38,
+   "fibre": 3,
+   "sodium": 170,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate 2 The Xtreme (small)",
+   "cat": "sweet",
+   "serve": "small (9 oz, 262 g)",
+   "cal": 800,
+   "kj": null,
+   "p": 11,
+   "c": 103,
+   "f": 39,
+   "sat": 25,
+   "sugar": 72,
+   "fibre": 5,
+   "sodium": 340,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate 2 The Xtreme (regular)",
+   "cat": "sweet",
+   "serve": "regular (14 oz, 390 g)",
+   "cal": 1190,
+   "kj": null,
+   "p": 16,
+   "c": 152,
+   "f": 59,
+   "sat": 38,
+   "sugar": 107,
+   "fibre": 8,
+   "sodium": 500,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate 2 The Xtreme (best value)",
+   "cat": "sweet",
+   "serve": "best value (18 oz, 517 g)",
+   "cal": 1570,
+   "kj": null,
+   "p": 22,
+   "c": 201,
+   "f": 78,
+   "sat": 50,
+   "sugar": 141,
+   "fibre": 10,
+   "sodium": 670,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookie Dough Drizzle (child)",
+   "cat": "sweet",
+   "serve": "child (5 oz, 135 g)",
+   "cal": 410,
+   "kj": null,
+   "p": 5,
+   "c": 56,
+   "f": 19,
+   "sat": 10,
+   "sugar": 35,
+   "fibre": 1,
+   "sodium": 180,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookie Dough Drizzle (small)",
+   "cat": "sweet",
+   "serve": "small (9 oz, 262 g)",
+   "cal": 790,
+   "kj": null,
+   "p": 10,
+   "c": 108,
+   "f": 37,
+   "sat": 19,
+   "sugar": 68,
+   "fibre": 2,
+   "sodium": 350,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookie Dough Drizzle (regular)",
+   "cat": "sweet",
+   "serve": "regular (14 oz, 390 g)",
+   "cal": 1180,
+   "kj": null,
+   "p": 14,
+   "c": 160,
+   "f": 55,
+   "sat": 29,
+   "sugar": 100,
+   "fibre": 3,
+   "sodium": 520,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookie Dough Drizzle (best value)",
+   "cat": "sweet",
+   "serve": "best value (18 oz, 517 g)",
+   "cal": 1560,
+   "kj": null,
+   "p": 19,
+   "c": 213,
+   "f": 73,
+   "sat": 38,
+   "sugar": 132,
+   "fibre": 4,
+   "sodium": 700,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookies & Cake (child)",
+   "cat": "sweet",
+   "serve": "child (4 oz, 113 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 4,
+   "c": 44,
+   "f": 17,
+   "sat": 9,
+   "sugar": 26,
+   "fibre": 1,
+   "sodium": 160,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookies & Cake (small)",
+   "cat": "sweet",
+   "serve": "small (8 oz, 227 g)",
+   "cal": 680,
+   "kj": null,
+   "p": 8,
+   "c": 88,
+   "f": 34,
+   "sat": 17,
+   "sugar": 52,
+   "fibre": 1,
+   "sodium": 320,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookies & Cake (regular)",
+   "cat": "sweet",
+   "serve": "regular (12 oz, 340 g)",
+   "cal": 1030,
+   "kj": null,
+   "p": 13,
+   "c": 132,
+   "f": 51,
+   "sat": 26,
+   "sugar": 78,
+   "fibre": 2,
+   "sodium": 480,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookies & Cake (best value)",
+   "cat": "sweet",
+   "serve": "best value (16 oz, 454 g)",
+   "cal": 1370,
+   "kj": null,
+   "p": 17,
+   "c": 176,
+   "f": 68,
+   "sat": 35,
+   "sugar": 104,
+   "fibre": 2,
+   "sodium": 640,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cotton Candy Ski Jump (child)",
+   "cat": "sweet",
+   "serve": "child (4.5 oz, 128 g)",
+   "cal": 310,
+   "kj": null,
+   "p": 4,
+   "c": 41,
+   "f": 15,
+   "sat": 10,
+   "sugar": 30,
+   "fibre": 0,
+   "sodium": 100,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cotton Candy Ski Jump (small)",
+   "cat": "sweet",
+   "serve": "small (9 oz, 255 g)",
+   "cal": 650,
+   "kj": null,
+   "p": 8,
+   "c": 86,
+   "f": 31,
+   "sat": 20,
+   "sugar": 63,
+   "fibre": 0,
+   "sodium": 210,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cotton Candy Ski Jump (regular)",
+   "cat": "sweet",
+   "serve": "regular (14 oz, 383 g)",
+   "cal": 980,
+   "kj": null,
+   "p": 12,
+   "c": 131,
+   "f": 46,
+   "sat": 30,
+   "sugar": 96,
+   "fibre": 0,
+   "sodium": 310,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cotton Candy Ski Jump (best value)",
+   "cat": "sweet",
+   "serve": "best value (18 oz, 510 g)",
+   "cal": 1320,
+   "kj": null,
+   "p": 16,
+   "c": 176,
+   "f": 52,
+   "sat": 40,
+   "sugar": 129,
+   "fibre": 0,
+   "sodium": 420,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peanut Butter Galaxy (child)",
+   "cat": "sweet",
+   "serve": "child (5 oz, 135 g)",
+   "cal": 480,
+   "kj": null,
+   "p": 12,
+   "c": 44,
+   "f": 30,
+   "sat": 13,
+   "sugar": 31,
+   "fibre": 3,
+   "sodium": 300,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peanut Butter Galaxy (small)",
+   "cat": "sweet",
+   "serve": "small (9 oz, 262 g)",
+   "cal": 910,
+   "kj": null,
+   "p": 22,
+   "c": 86,
+   "f": 57,
+   "sat": 26,
+   "sugar": 61,
+   "fibre": 6,
+   "sodium": 560,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peanut Butter Galaxy (regular)",
+   "cat": "sweet",
+   "serve": "regular (14 oz, 390 g)",
+   "cal": 1340,
+   "kj": null,
+   "p": 32,
+   "c": 120,
+   "f": 83,
+   "sat": 39,
+   "sugar": 92,
+   "fibre": 8,
+   "sodium": 820,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Peanut Butter Galaxy (best value)",
+   "cat": "sweet",
+   "serve": "best value (18 oz, 517 g)",
+   "cal": 1780,
+   "kj": null,
+   "p": 42,
+   "c": 170,
+   "f": 110,
+   "sat": 52,
+   "sugar": 122,
+   "fibre": 11,
+   "sodium": 1090,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Rainbow-Nanza (child)",
+   "cat": "sweet",
+   "serve": "child (5 oz, 135 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 4,
+   "c": 38,
+   "f": 15,
+   "sat": 10,
+   "sugar": 29,
+   "fibre": 0,
+   "sodium": 90,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Rainbow-Nanza (small)",
+   "cat": "sweet",
+   "serve": "small (9 oz, 262 g)",
+   "cal": 600,
+   "kj": null,
+   "p": 7,
+   "c": 74,
+   "f": 31,
+   "sat": 20,
+   "sugar": 56,
+   "fibre": 1,
+   "sodium": 170,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Rainbow-Nanza (regular)",
+   "cat": "sweet",
+   "serve": "regular (14 oz, 404 g)",
+   "cal": 910,
+   "kj": null,
+   "p": 11,
+   "c": 113,
+   "f": 46,
+   "sat": 30,
+   "sugar": 87,
+   "fibre": 1,
+   "sodium": 270,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Rainbow-Nanza (best value)",
+   "cat": "sweet",
+   "serve": "best value (18.8 oz, 532 g)",
+   "cal": 1210,
+   "kj": null,
+   "p": 15,
+   "c": 149,
+   "f": 61,
+   "sat": 40,
+   "sugar": 114,
+   "fibre": 2,
+   "sodium": 350,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "S'More (child)",
+   "cat": "sweet",
+   "serve": "child (4 oz, 120 g)",
+   "cal": 360,
+   "kj": null,
+   "p": 5,
+   "c": 48,
+   "f": 18,
+   "sat": 11,
+   "sugar": 30,
+   "fibre": 2,
+   "sodium": 170,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "S'More (small)",
+   "cat": "sweet",
+   "serve": "small (9 oz, 241 g)",
+   "cal": 720,
+   "kj": null,
+   "p": 9,
+   "c": 95,
+   "f": 35,
+   "sat": 21,
+   "sugar": 59,
+   "fibre": 4,
+   "sodium": 330,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "S'More (regular)",
+   "cat": "sweet",
+   "serve": "regular (13 oz, 361 g)",
+   "cal": 1080,
+   "kj": null,
+   "p": 14,
+   "c": 143,
+   "f": 53,
+   "sat": 32,
+   "sugar": 89,
+   "fibre": 6,
+   "sodium": 500,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "S'More (best value)",
+   "cat": "sweet",
+   "serve": "best value (17 oz, 482 g)",
+   "cal": 1440,
+   "kj": null,
+   "p": 18,
+   "c": 190,
+   "f": 71,
+   "sat": 43,
+   "sugar": 119,
+   "fibre": 7,
+   "sodium": 670,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Snickerdoodle (child)",
+   "cat": "sweet",
+   "serve": "child (4 oz, 120 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 5,
+   "c": 43,
+   "f": 16,
+   "sat": 10,
+   "sugar": 29,
+   "fibre": 0,
+   "sodium": 160,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Snickerdoodle (small)",
+   "cat": "sweet",
+   "serve": "small (8 oz, 234 g)",
+   "cal": 650,
+   "kj": null,
+   "p": 9,
+   "c": 81,
+   "f": 32,
+   "sat": 19,
+   "sugar": 55,
+   "fibre": 1,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Snickerdoodle (regular)",
+   "cat": "sweet",
+   "serve": "regular (12 oz, 347 g)",
+   "cal": 960,
+   "kj": null,
+   "p": 13,
+   "c": 119,
+   "f": 48,
+   "sat": 29,
+   "sugar": 81,
+   "fibre": 1,
+   "sodium": 430,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Snickerdoodle (best value)",
+   "cat": "sweet",
+   "serve": "best value (16 oz, 461 g)",
+   "cal": 1280,
+   "kj": null,
+   "p": 18,
+   "c": 156,
+   "f": 64,
+   "sat": 39,
+   "sugar": 107,
+   "fibre": 1,
+   "sodium": 570,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Skydive (child)",
+   "cat": "sweet",
+   "serve": "child (5 oz, 142 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 4,
+   "c": 47,
+   "f": 16,
+   "sat": 9,
+   "sugar": 33,
+   "fibre": 1,
+   "sodium": 160,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Skydive (small)",
+   "cat": "sweet",
+   "serve": "small (10 oz, 269 g)",
+   "cal": 650,
+   "kj": null,
+   "p": 8,
+   "c": 89,
+   "f": 30,
+   "sat": 17,
+   "sugar": 61,
+   "fibre": 3,
+   "sodium": 310,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Skydive (regular)",
+   "cat": "sweet",
+   "serve": "regular (12 oz, 347 g)",
+   "cal": 900,
+   "kj": null,
+   "p": 12,
+   "c": 117,
+   "f": 45,
+   "sat": 26,
+   "sugar": 76,
+   "fibre": 3,
+   "sodium": 450,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Skydive (best value)",
+   "cat": "sweet",
+   "serve": "best value (16 oz, 461 g)",
+   "cal": 1200,
+   "kj": null,
+   "p": 16,
+   "c": 154,
+   "f": 60,
+   "sat": 34,
+   "sugar": 100,
+   "fibre": 4,
+   "sodium": 600,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Heaven Cake (6\" cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (145 g), 8 per cake",
+   "cal": 430,
+   "kj": null,
+   "p": 6,
+   "c": 48,
+   "f": 24,
+   "sat": 17,
+   "sugar": 35,
+   "fibre": 2,
+   "sodium": 170,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Heaven Cake (8\" cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (144 g), 14 per cake",
+   "cal": 420,
+   "kj": null,
+   "p": 6,
+   "c": 47,
+   "f": 24,
+   "sat": 16,
+   "sugar": 35,
+   "fibre": 2,
+   "sodium": 170,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Heaven Cake (1/4 sheet cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (144 g), 24 per cake",
+   "cal": 420,
+   "kj": null,
+   "p": 6,
+   "c": 47,
+   "f": 24,
+   "sat": 16,
+   "sugar": 35,
+   "fibre": 2,
+   "sodium": 170,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookie Jar Chaos Cake (6\" cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (174 g), 8 per cake",
+   "cal": 520,
+   "kj": null,
+   "p": 6,
+   "c": 66,
+   "f": 27,
+   "sat": 16,
+   "sugar": 42,
+   "fibre": 1,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookie Jar Chaos Cake (8\" cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (175 g), 14 per cake",
+   "cal": 510,
+   "kj": null,
+   "p": 6,
+   "c": 66,
+   "f": 26,
+   "sat": 15,
+   "sugar": 46,
+   "fibre": 1,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookie Jar Chaos Cake (1/4 sheet cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (175 g), 24 per cake",
+   "cal": 510,
+   "kj": null,
+   "p": 6,
+   "c": 66,
+   "f": 26,
+   "sat": 15,
+   "sugar": 46,
+   "fibre": 1,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookies 'n' Cream Cake (6\" cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (156 g), 8 per cake",
+   "cal": 470,
+   "kj": null,
+   "p": 5,
+   "c": 55,
+   "f": 25,
+   "sat": 15,
+   "sugar": 36,
+   "fibre": 1,
+   "sodium": 230,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookies 'n' Cream Cake (8\" cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (149 g), 14 per cake",
+   "cal": 430,
+   "kj": null,
+   "p": 5,
+   "c": 50,
+   "f": 24,
+   "sat": 15,
+   "sugar": 33,
+   "fibre": 1,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cookies 'n' Cream Cake (1/4 sheet cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (149 g), 24 per cake",
+   "cal": 430,
+   "kj": null,
+   "p": 5,
+   "c": 50,
+   "f": 24,
+   "sat": 15,
+   "sugar": 33,
+   "fibre": 1,
+   "sodium": 200,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Sprinkles Cake (6\" cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (176 g), 8 per cake",
+   "cal": 410,
+   "kj": null,
+   "p": 4,
+   "c": 52,
+   "f": 20,
+   "sat": 14,
+   "sugar": 38,
+   "fibre": 0,
+   "sodium": 95,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Sprinkles Cake (8\" cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (158 g), 14 per cake",
+   "cal": 380,
+   "kj": null,
+   "p": 4,
+   "c": 47,
+   "f": 19,
+   "sat": 14,
+   "sugar": 34,
+   "fibre": 0,
+   "sodium": 90,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Sprinkles Cake (1/4 sheet cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (158 g), 24 per cake",
+   "cal": 380,
+   "kj": null,
+   "p": 4,
+   "c": 47,
+   "f": 19,
+   "sat": 14,
+   "sugar": 34,
+   "fibre": 0,
+   "sodium": 90,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Shortcake (6\" cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (156 g), 8 per cake",
+   "cal": 560,
+   "kj": null,
+   "p": 8,
+   "c": 70,
+   "f": 27,
+   "sat": 15,
+   "sugar": 47,
+   "fibre": 1,
+   "sodium": 440,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Shortcake (8\" cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (157 g), 14 per cake",
+   "cal": 570,
+   "kj": null,
+   "p": 8,
+   "c": 71,
+   "f": 27,
+   "sat": 16,
+   "sugar": 47,
+   "fibre": 1,
+   "sodium": 440,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Strawberry Shortcake (1/4 sheet cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (157 g), 24 per cake",
+   "cal": 570,
+   "kj": null,
+   "p": 8,
+   "c": 71,
+   "f": 27,
+   "sat": 16,
+   "sugar": 47,
+   "fibre": 1,
+   "sodium": 440,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Turtle Cake (6\" cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (189 g), 8 per cake",
+   "cal": 650,
+   "kj": null,
+   "p": 8,
+   "c": 65,
+   "f": 42,
+   "sat": 17,
+   "sugar": 44,
+   "fibre": 3,
+   "sodium": 160,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "treenut",
+    "wheat"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Turtle Cake (8\" cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (183 g), 14 per cake",
+   "cal": 630,
+   "kj": null,
+   "p": 8,
+   "c": 63,
+   "f": 41,
+   "sat": 16,
+   "sugar": 42,
+   "fibre": 3,
+   "sodium": 160,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "treenut",
+    "wheat"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Turtle Cake (1/4 sheet cake, 1 slice)",
+   "cat": "sweet",
+   "serve": "1 slice (183 g), 24 per cake",
+   "cal": 630,
+   "kj": null,
+   "p": 8,
+   "c": 63,
+   "f": 41,
+   "sat": 16,
+   "sugar": 42,
+   "fibre": 3,
+   "sodium": 160,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "treenut",
+    "wheat"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Oreo Cookie Slabwich",
+   "cat": "sweet",
+   "serve": "1 serving (130 g)",
+   "cal": 370,
+   "kj": null,
+   "p": 6,
+   "c": 46,
+   "f": 19,
+   "sat": 10,
+   "sugar": 24,
+   "fibre": 1,
+   "sodium": 290,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Basketball Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (121 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 4,
+   "c": 44,
+   "f": 17,
+   "sat": 12,
+   "sugar": 33,
+   "fibre": 0,
+   "sodium": 80,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Birthday Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (139 g)",
+   "cal": 440,
+   "kj": null,
+   "p": 5,
+   "c": 57,
+   "f": 21,
+   "sat": 15,
+   "sugar": 45,
+   "fibre": 1,
+   "sodium": 90,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Carrot Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (142 g)",
+   "cal": 440,
+   "kj": null,
+   "p": 4,
+   "c": 50,
+   "f": 24,
+   "sat": 19,
+   "sugar": 40,
+   "fibre": 0,
+   "sodium": 100,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cherry Chocolate Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (104 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 5,
+   "c": 39,
+   "f": 13,
+   "sat": 8,
+   "sugar": 21,
+   "fibre": 1,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Chocolate Heaven Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (118 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 5,
+   "c": 41,
+   "f": 18,
+   "sat": 13,
+   "sugar": 32,
+   "fibre": 1,
+   "sodium": 100,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Classic Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (117 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 4,
+   "c": 38,
+   "f": 21,
+   "sat": 13,
+   "sugar": 27,
+   "fibre": 1,
+   "sodium": 125,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cool Swirl Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (128 g)",
+   "cal": 370,
+   "kj": null,
+   "p": 4,
+   "c": 46,
+   "f": 19,
+   "sat": 14,
+   "sugar": 36,
+   "fibre": 0,
+   "sodium": 85,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Cotton Candy Carnival Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (120 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 4,
+   "c": 41,
+   "f": 18,
+   "sat": 13,
+   "sugar": 32,
+   "fibre": 0,
+   "sodium": 50,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Eyeball Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (97 g)",
+   "cal": 260,
+   "kj": null,
+   "p": 4,
+   "c": 31,
+   "f": 13,
+   "sat": 8,
+   "sugar": 23,
+   "fibre": 0,
+   "sodium": 55,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Football Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (121 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 4,
+   "c": 44,
+   "f": 17,
+   "sat": 12,
+   "sugar": 33,
+   "fibre": 0,
+   "sodium": 80,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "treenut",
+    "wheat"
+   ],
+   "may": [
+    "peanut"
+   ]
+  },
+  {
+   "name": "Frankenstein Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (106 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 4,
+   "c": 35,
+   "f": 15,
+   "sat": 11,
+   "sugar": 27,
+   "fibre": 1,
+   "sodium": 80,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Gummy Graveyard Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (130 g)",
+   "cal": 420,
+   "kj": null,
+   "p": 5,
+   "c": 57,
+   "f": 19,
+   "sat": 10,
+   "sugar": 34,
+   "fibre": 1,
+   "sodium": 160,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": null,
+   "may": [
+    "milk",
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Heart Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (151 g)",
+   "cal": 440,
+   "kj": null,
+   "p": 4,
+   "c": 53,
+   "f": 23,
+   "sat": 19,
+   "sugar": 42,
+   "fibre": 1,
+   "sodium": 70,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Ho Ho Ho Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (120 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 3,
+   "c": 54,
+   "f": 18,
+   "sat": 8,
+   "sugar": 47,
+   "fibre": 0,
+   "sodium": 50,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Holly Leaves Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (106 g)",
+   "cal": 300,
+   "kj": null,
+   "p": 4,
+   "c": 35,
+   "f": 15,
+   "sat": 11,
+   "sugar": 27,
+   "fibre": 1,
+   "sodium": 80,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Jack-O-Lantern Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (107 g)",
+   "cal": 290,
+   "kj": null,
+   "p": 4,
+   "c": 36,
+   "f": 14,
+   "sat": 10,
+   "sugar": 28,
+   "fibre": 1,
+   "sodium": 75,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Mummy Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (97 g)",
+   "cal": 260,
+   "kj": null,
+   "p": 4,
+   "c": 30,
+   "f": 13,
+   "sat": 9,
+   "sugar": 23,
+   "fibre": 0,
+   "sodium": 40,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pink Flower Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (130 g)",
+   "cal": 390,
+   "kj": null,
+   "p": 4,
+   "c": 46,
+   "f": 21,
+   "sat": 16,
+   "sugar": 35,
+   "fibre": 2,
+   "sodium": 90,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Pumpkin Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (127 g)",
+   "cal": 380,
+   "kj": null,
+   "p": 4,
+   "c": 48,
+   "f": 21,
+   "sat": 13,
+   "sugar": 35,
+   "fibre": 1,
+   "sodium": 140,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Reindeer Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (107 g)",
+   "cal": 290,
+   "kj": null,
+   "p": 4,
+   "c": 36,
+   "f": 14,
+   "sat": 10,
+   "sugar": 28,
+   "fibre": 1,
+   "sodium": 75,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Snowcap Blush Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (128 g)",
+   "cal": 370,
+   "kj": null,
+   "p": 4,
+   "c": 45,
+   "f": 18,
+   "sat": 13,
+   "sugar": 36,
+   "fibre": 1,
+   "sodium": 45,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Sprinkle Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (128 g)",
+   "cal": 340,
+   "kj": null,
+   "p": 4,
+   "c": 42,
+   "f": 18,
+   "sat": 13,
+   "sugar": 33,
+   "fibre": 0,
+   "sodium": 50,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  },
+  {
+   "name": "Sunflower Cupcake",
+   "cat": "sweet",
+   "serve": "1 cupcake (149 g)",
+   "cal": 460,
+   "kj": null,
+   "p": 5,
+   "c": 53,
+   "f": 26,
+   "sat": 20,
+   "sugar": 40,
+   "fibre": 1,
+   "sodium": 110,
+   "salt": null,
+   "vg": null,
+   "meat": null,
+   "contains": [
+    "egg",
+    "milk",
+    "soy",
+    "wheat"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ]
+  }
+ ]
+}

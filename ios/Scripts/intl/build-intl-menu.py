@@ -1196,7 +1196,8 @@ COUNTRIES = {
         ({'id': 'ca-tims', 'name': 'Tim Hortons', 'how': 'Official nutrition guide', 'url': 'https://www.timhortons.ca/nutrition-and-allergens',
           'src': "Tim Hortons Nutrition Information, Canadian edition ({checked}). Iced Capps, Chai Latte and London Fog are left out: their rows couldn't be read reliably from the guide. No allergens yet: they're in a separate chart"},
          tims),
-        generic_chain('ca-aw'), generic_chain('ca-popeyes'), generic_chain('ca-sub'), generic_chain('ca-marybrowns'),
+        generic_chain('ca-aw'), generic_chain('ca-popeyes'), generic_chain('ca-sub'), generic_chain('ca-marybrowns'), generic_chain('ca-cora'), generic_chain('ca-boosterjuice'),
+        generic_chain('ca-menchies'), generic_chain('ca-baskinrobbins'),
     ],
     'GB': [
         ({'id': 'uk-mcd', 'name': "McDonald's", 'how': 'Official website item pages', 'url': 'https://www.mcdonalds.com/gb/en-gb/menu.html',
@@ -1226,7 +1227,7 @@ COUNTRIES = {
         ({'id': 'nz-sub', 'name': 'Subway', 'how': 'Official nutrition guide', 'url': 'https://www.subway.com/en-nz/menunutrition/nutrition',
           'src': "Subway New Zealand Nutritional Summary, October 2025 ({checked}), per serve as listed. Footlongs are double the 6\", as Subway says"},
          subway_nz),
-        generic_chain('nz-bk'), generic_chain('nz-burgerfuel'), generic_chain('nz-stpierres'),
+        generic_chain('nz-bk'), generic_chain('nz-burgerfuel'), generic_chain('nz-stpierres'), generic_chain('nz-muffinbreak'), generic_chain('nz-krispykreme'),
     ],
     'ZA': [
         ({'id': 'za-mcd', 'name': "McDonald's", 'how': 'Official website item pages', 'url': 'https://www.mcdonalds.co.za/menu',
@@ -1244,7 +1245,7 @@ COUNTRIES = {
         ({'id': 'za-kauai', 'name': 'Kauai', 'how': 'Official menu nutrition', 'url': 'https://kauai.co.za/menu/',
           'src': "Kauai menu nutrition and allergens ({checked}), per serving as ready to eat. Smoothies are listed at 350 ml and 500 ml"},
          kauai),
-        generic_chain('za-simplyasia'),
+        generic_chain('za-simplyasia'), generic_chain('za-cinnabon'), generic_chain('za-milkylane'),
     ],
     'IN': [
         ({'id': 'in-mcd', 'name': "McDonald's", 'how': 'Official menu booklet', 'url': 'https://mcdindia.com/',
@@ -1256,7 +1257,7 @@ COUNTRIES = {
         ({'id': 'in-pizzahut', 'name': 'Pizza Hut', 'how': 'Official nutrition booklet', 'url': 'https://www.pizzahut.co.in/nutrition/',
           'src': "Pizza Hut India Nutrition & Allergen Information Booklet ({checked}). Pizzas are the whole pizza, one row per size and crust. Calories as published; kilojoules are worked out"},
          pizzahut_in),
-        generic_chain('in-bbqnation'),
+        generic_chain('in-bbqnation'), generic_chain('in-theobroma'), generic_chain('in-bwc'), generic_chain('in-naturals'),
     ],
     'SG': [
         ({'id': 'sg-mcd', 'name': "McDonald's", 'how': 'Official nutrition calculator', 'url': 'https://www.mcdonalds.com.sg/nutrition-calculator',

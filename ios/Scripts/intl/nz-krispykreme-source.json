@@ -1,0 +1,1393 @@
+{
+ "chain": "nz-krispykreme",
+ "name": "Krispy Kreme",
+ "how": "Official product pages",
+ "url": "https://www.krispykreme.co.nz/products",
+ "src": "Krispy Kreme NZ product pages on krispykreme.co.nz/products (panels updated 06 Jan 2026 to 08 Jan 2026), per serving as sold; kJ and Cal both printed. Left out: packs, dozens, party packs, combos, the doughnut stand and dog treats; 19 items whose page has no nutrition panel (Flat White, Cappuccino, Latte, Chai Latte, Mocha, Vanilla Chai Latte, White Mocha, Black Coffee, Short Black, Hot Chocolate, White Hot Chocolate, Powerade ION4 Mountain Blast, Fanta, Sprite, Diet Coke, Coke Zero, Coke Classic, Mount Franklin Lightly Sparkling Water, Mount Franklin Spring Water); Original Glazed Shake (separate drive-thru and in-store recipes). Allergens from each page's CONTAINS / MAY BE PRESENT (or MAY CONTAIN) statement (FSANZ list).",
+ "checked": "2026-12-14",
+ "energy": "kj",
+ "halal": false,
+ "appStoreID": 0,
+ "appName": null,
+ "covers": [
+  "gluten",
+  "wheat",
+  "milk",
+  "egg",
+  "soy",
+  "sesame",
+  "peanut",
+  "treenut",
+  "fish",
+  "shellfish",
+  "lupin",
+  "sulphites"
+ ],
+ "items": [
+  {
+   "name": "Snowflake Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (67 g)",
+   "cal": 343,
+   "kj": 1440,
+   "p": 3.4,
+   "c": 38.9,
+   "f": 19.1,
+   "sat": 8.4,
+   "sugar": 26.2,
+   "fibre": null,
+   "sodium": 120,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Christmas Lights Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (90 g)",
+   "cal": 313,
+   "kj": 1310,
+   "p": 4.6,
+   "c": 34.5,
+   "f": 15.4,
+   "sat": 8.4,
+   "sugar": 17.6,
+   "fibre": null,
+   "sodium": 176,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Pistachio Overload Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (86 g)",
+   "cal": 373,
+   "kj": 1560,
+   "p": 5.9,
+   "c": 37.7,
+   "f": 21.5,
+   "sat": 8.7,
+   "sugar": 18.5,
+   "fibre": null,
+   "sodium": 157,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Santa Belly Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (92 g)",
+   "cal": 384,
+   "kj": 1610,
+   "p": 4.7,
+   "c": 41.9,
+   "f": 21.9,
+   "sat": 10.3,
+   "sugar": 22.7,
+   "fibre": null,
+   "sodium": 176,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Christmas Tree Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (79 g)",
+   "cal": 335,
+   "kj": 1400,
+   "p": 5,
+   "c": 35,
+   "f": 19.4,
+   "sat": 9,
+   "sugar": 15.8,
+   "fibre": null,
+   "sodium": 162,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Original Glazed Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (49 g)",
+   "cal": 183,
+   "kj": 764,
+   "p": 2.4,
+   "c": 23.3,
+   "f": 8.8,
+   "sat": 3.2,
+   "sugar": 11.6,
+   "fibre": null,
+   "sodium": 94,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Kookies 'n' Kreme Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (97.5 g)",
+   "cal": 401,
+   "kj": 1680,
+   "p": 4.5,
+   "c": 54.6,
+   "f": 18.1,
+   "sat": 8,
+   "sugar": 30.4,
+   "fibre": null,
+   "sodium": 262,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Strawberry Sprinkles Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (58 g)",
+   "cal": 236,
+   "kj": 989,
+   "p": 2.8,
+   "c": 28,
+   "f": 12.6,
+   "sat": 5.3,
+   "sugar": 16.1,
+   "fibre": null,
+   "sodium": 99,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Biscoff Crème Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (80 g)",
+   "cal": 351,
+   "kj": 1470,
+   "p": 3,
+   "c": 40.7,
+   "f": 19.4,
+   "sat": 6.2,
+   "sugar": 24.4,
+   "fibre": null,
+   "sodium": 113,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Strawberry Jam Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (72.5 g)",
+   "cal": 220,
+   "kj": 922,
+   "p": 3.7,
+   "c": 29.1,
+   "f": 9.7,
+   "sat": 3.7,
+   "sugar": 9.8,
+   "fibre": null,
+   "sodium": 155,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Caramel Delight Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (88 g)",
+   "cal": 351,
+   "kj": 1470,
+   "p": 4.9,
+   "c": 40.3,
+   "f": 18.9,
+   "sat": 9.3,
+   "sugar": 18.4,
+   "fibre": null,
+   "sodium": 194,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Choc Iced Custard Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (84 g)",
+   "cal": 282,
+   "kj": 1180,
+   "p": 4.2,
+   "c": 35,
+   "f": 13.8,
+   "sat": 7.4,
+   "sugar": 14.3,
+   "fibre": null,
+   "sodium": 173,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Apple Custard Crumble Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (94 g)",
+   "cal": 310,
+   "kj": 1300,
+   "p": 4.1,
+   "c": 46.8,
+   "f": 11.6,
+   "sat": 4.4,
+   "sugar": 23.9,
+   "fibre": null,
+   "sodium": 167,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegan",
+   "meat": null
+  },
+  {
+   "name": "Choc Hazelnut Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (59 g)",
+   "cal": 265,
+   "kj": 1110,
+   "p": 3.9,
+   "c": 25.8,
+   "f": 16.2,
+   "sat": 5.2,
+   "sugar": 13.9,
+   "fibre": null,
+   "sodium": 114,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Choc Iced Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (58 g)",
+   "cal": 230,
+   "kj": 964,
+   "p": 2.7,
+   "c": 28.5,
+   "f": 11.7,
+   "sat": 5.9,
+   "sugar": 16.5,
+   "fibre": null,
+   "sodium": 98,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Traditional Cinnamon Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (41 g)",
+   "cal": 160,
+   "kj": 671,
+   "p": 2.4,
+   "c": 18.1,
+   "f": 8.7,
+   "sat": 3.2,
+   "sugar": 6.4,
+   "fibre": null,
+   "sodium": 94,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Vanilla Slice Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (87 g)",
+   "cal": 310,
+   "kj": 1300,
+   "p": 4.5,
+   "c": 34.9,
+   "f": 16.8,
+   "sat": 7.3,
+   "sugar": 14.6,
+   "fibre": null,
+   "sodium": 177,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Choc Iced Sprinkles Doughnut",
+   "cat": "sweet",
+   "serve": "1 serving (67 g)",
+   "cal": 270,
+   "kj": 1130,
+   "p": 2.7,
+   "c": 36.4,
+   "f": 12.5,
+   "sat": 6.7,
+   "sugar": 23.6,
+   "fibre": null,
+   "sodium": 99,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Original Glazed Bites",
+   "cat": "sweet",
+   "serve": "3 pieces (39.5 g)",
+   "cal": 140,
+   "kj": 585,
+   "p": 1.8,
+   "c": 21.2,
+   "f": 5.2,
+   "sat": 2,
+   "sugar": 12.1,
+   "fibre": null,
+   "sodium": 73,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Bagel with Spreads",
+   "cat": "breakfast",
+   "serve": "1 serving (129 g)",
+   "cal": 377,
+   "kj": 1580,
+   "p": 10.9,
+   "c": 64.4,
+   "f": 7.5,
+   "sat": 4.5,
+   "sugar": 3.1,
+   "fibre": null,
+   "sodium": 594,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cream Cheese Bagel",
+   "cat": "breakfast",
+   "serve": "1 serving (164 g)",
+   "cal": 430,
+   "kj": 1800,
+   "p": 13.2,
+   "c": 66.3,
+   "f": 10.9,
+   "sat": 7,
+   "sugar": 4.1,
+   "fibre": null,
+   "sodium": 1410,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Smashed Avocado Bagel",
+   "cat": "main",
+   "serve": "1 serving (164 g)",
+   "cal": 412,
+   "kj": 1720,
+   "p": 11.8,
+   "c": 65.3,
+   "f": 10.2,
+   "sat": 2.2,
+   "sugar": 3.2,
+   "fibre": null,
+   "sodium": 1280,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "egg",
+    "peanut",
+    "treenut",
+    "fish",
+    "lupin",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Ham & Cheese Bagel",
+   "cat": "main",
+   "serve": "1 serving (166 g)",
+   "cal": 366,
+   "kj": 1530,
+   "p": 19.3,
+   "c": 66.2,
+   "f": 7.3,
+   "sat": 4.1,
+   "sugar": 3.4,
+   "fibre": null,
+   "sodium": 1700,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Chicken & Avocado Bagel",
+   "cat": "main",
+   "serve": "1 serving (254 g)",
+   "cal": 653,
+   "kj": 2730,
+   "p": 20.3,
+   "c": 67,
+   "f": 32.6,
+   "sat": 4.9,
+   "sugar": 3.6,
+   "fibre": null,
+   "sodium": 1640,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Smoked Salmon Bagel",
+   "cat": "main",
+   "serve": "1 serving (211 g)",
+   "cal": 495,
+   "kj": 2070,
+   "p": 20.5,
+   "c": 66.8,
+   "f": 14.7,
+   "sat": 7.7,
+   "sugar": 4.6,
+   "fibre": null,
+   "sodium": 1870,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "fish"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": [
+    "fish"
+   ]
+  },
+  {
+   "name": "Iced Strawberry Matcha Latte (small)",
+   "cat": "drink",
+   "serve": "small (355 ml)",
+   "cal": 172,
+   "kj": 718,
+   "p": 5.9,
+   "c": 25.3,
+   "f": 5.1,
+   "sat": 3.3,
+   "sugar": 23.4,
+   "fibre": null,
+   "sodium": 73,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Iced Strawberry Matcha Latte (regular)",
+   "cat": "drink",
+   "serve": "regular (473 ml)",
+   "cal": 202,
+   "kj": 847,
+   "p": 7.5,
+   "c": 27.7,
+   "f": 6.8,
+   "sat": 4.3,
+   "sugar": 25.8,
+   "fibre": null,
+   "sodium": 97,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Iced Strawberry Matcha Latte (large)",
+   "cat": "drink",
+   "serve": "large (591 ml)",
+   "cal": 277,
+   "kj": 1160,
+   "p": 8.8,
+   "c": 42.7,
+   "f": 7.7,
+   "sat": 4.9,
+   "sugar": 39.8,
+   "fibre": null,
+   "sodium": 113,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Iced Strawberry Matcha Latte (extra large)",
+   "cat": "drink",
+   "serve": "extra large (710 ml)",
+   "cal": 305,
+   "kj": 1270,
+   "p": 10.3,
+   "c": 44.8,
+   "f": 9.2,
+   "sat": 5.8,
+   "sugar": 41.9,
+   "fibre": null,
+   "sodium": 136,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Iced Matcha Latte (small)",
+   "cat": "drink",
+   "serve": "small (355 ml)",
+   "cal": 133,
+   "kj": 555,
+   "p": 5.8,
+   "c": 15.8,
+   "f": 5.1,
+   "sat": 3.3,
+   "sugar": 14.1,
+   "fibre": null,
+   "sodium": 74,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Iced Matcha Latte (regular)",
+   "cat": "drink",
+   "serve": "regular (473 ml)",
+   "cal": 163,
+   "kj": 684,
+   "p": 7.4,
+   "c": 18.2,
+   "f": 6.8,
+   "sat": 4.3,
+   "sugar": 16.4,
+   "fibre": null,
+   "sodium": 98,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Iced Matcha Latte (large)",
+   "cat": "drink",
+   "serve": "large (591 ml)",
+   "cal": 199,
+   "kj": 833,
+   "p": 8.7,
+   "c": 23.8,
+   "f": 7.6,
+   "sat": 4.9,
+   "sugar": 21.1,
+   "fibre": null,
+   "sodium": 115,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Iced Matcha Latte (extra large)",
+   "cat": "drink",
+   "serve": "extra large (710 ml)",
+   "cal": 227,
+   "kj": 949,
+   "p": 10.2,
+   "c": 25.9,
+   "f": 9.1,
+   "sat": 5.8,
+   "sugar": 23.2,
+   "fibre": null,
+   "sodium": 138,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Matcha Latte (small)",
+   "cat": "drink",
+   "serve": "small (355 ml)",
+   "cal": 113,
+   "kj": 471,
+   "p": 5.4,
+   "c": 11.4,
+   "f": 5,
+   "sat": 3.2,
+   "sugar": 10.6,
+   "fibre": null,
+   "sodium": 74,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Matcha Latte (regular)",
+   "cat": "drink",
+   "serve": "regular (473 ml)",
+   "cal": 143,
+   "kj": 600,
+   "p": 7,
+   "c": 13.8,
+   "f": 6.7,
+   "sat": 4.3,
+   "sugar": 12.9,
+   "fibre": null,
+   "sodium": 98,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Matcha Latte (large)",
+   "cat": "drink",
+   "serve": "large (591 ml)",
+   "cal": 194,
+   "kj": 813,
+   "p": 9.1,
+   "c": 20.5,
+   "f": 8.4,
+   "sat": 5.3,
+   "sugar": 18.7,
+   "fibre": null,
+   "sodium": 123,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Matcha Latte (extra large)",
+   "cat": "drink",
+   "serve": "extra large (710 ml)",
+   "cal": 225,
+   "kj": 942,
+   "p": 10.7,
+   "c": 22.9,
+   "f": 10.1,
+   "sat": 6.4,
+   "sugar": 21.1,
+   "fibre": null,
+   "sodium": 147,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": "vegetarian",
+   "meat": null
+  },
+  {
+   "name": "Strawberries & Kreme Shake",
+   "cat": "drink",
+   "serve": "1 serving (470 g)",
+   "cal": 1070,
+   "kj": 4490,
+   "p": 12.8,
+   "c": 142,
+   "f": 46.7,
+   "sat": 32.3,
+   "sugar": 139,
+   "fibre": null,
+   "sodium": 225,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "lupin",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Vanilla Milkshake",
+   "cat": "drink",
+   "serve": "1 serving (265 g)",
+   "cal": 254,
+   "kj": 1060,
+   "p": 8.8,
+   "c": 31.7,
+   "f": 10.1,
+   "sat": 6.2,
+   "sugar": 30.7,
+   "fibre": null,
+   "sodium": 126,
+   "salt": null,
+   "contains": [
+    "milk",
+    "sulphites"
+   ],
+   "may": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Kookies & Kreme Shake",
+   "cat": "drink",
+   "serve": "1 serving (470 g)",
+   "cal": 1360,
+   "kj": 5680,
+   "p": 19.8,
+   "c": 164,
+   "f": 64.8,
+   "sat": 38.7,
+   "sugar": 101,
+   "fibre": null,
+   "sodium": 1270,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "peanut",
+    "treenut",
+    "lupin",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chocolate Milkshake",
+   "cat": "drink",
+   "serve": "1 serving (280 g)",
+   "cal": 294,
+   "kj": 1230,
+   "p": 9.1,
+   "c": 41,
+   "f": 10.4,
+   "sat": 6.5,
+   "sugar": 38.8,
+   "fibre": null,
+   "sodium": 147,
+   "salt": null,
+   "contains": [
+    "milk",
+    "sulphites"
+   ],
+   "may": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caramel Milkshake",
+   "cat": "drink",
+   "serve": "1 serving (280 g)",
+   "cal": 292,
+   "kj": 1220,
+   "p": 9.1,
+   "c": 41.1,
+   "f": 10.1,
+   "sat": 6.2,
+   "sugar": 39.2,
+   "fibre": null,
+   "sodium": 131,
+   "salt": null,
+   "contains": [
+    "milk",
+    "sulphites"
+   ],
+   "may": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Strawberry Milkshake",
+   "cat": "drink",
+   "serve": "1 serving (265 g)",
+   "cal": 249,
+   "kj": 1040,
+   "p": 8.9,
+   "c": 30.6,
+   "f": 10.2,
+   "sat": 6.3,
+   "sugar": 29.1,
+   "fibre": null,
+   "sodium": 127,
+   "salt": null,
+   "contains": [
+    "milk",
+    "sulphites"
+   ],
+   "may": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Banana Milkshake",
+   "cat": "drink",
+   "serve": "1 serving (265 g)",
+   "cal": 252,
+   "kj": 1060,
+   "p": 8.9,
+   "c": 31.4,
+   "f": 10.1,
+   "sat": 6.2,
+   "sugar": 29.9,
+   "fibre": null,
+   "sodium": 126,
+   "salt": null,
+   "contains": [
+    "milk",
+    "sulphites"
+   ],
+   "may": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Ice Cream Coffee",
+   "cat": "drink",
+   "serve": "1 serving (500 g)",
+   "cal": 375,
+   "kj": 1570,
+   "p": 13.4,
+   "c": 45.7,
+   "f": 15.1,
+   "sat": 9.3,
+   "sugar": 44.5,
+   "fibre": null,
+   "sodium": 182,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Iced Long Black",
+   "cat": "drink",
+   "serve": "1 serving (500 g)",
+   "cal": 0,
+   "kj": 2,
+   "p": 0.1,
+   "c": 0,
+   "f": 0.1,
+   "sat": 0.1,
+   "sugar": 0,
+   "fibre": null,
+   "sodium": 3,
+   "salt": null,
+   "contains": null,
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Iced Latte",
+   "cat": "drink",
+   "serve": "1 serving (500 g)",
+   "cal": 187,
+   "kj": 785,
+   "p": 6.7,
+   "c": 24.4,
+   "f": 6.8,
+   "sat": 4.3,
+   "sugar": 24.4,
+   "fibre": null,
+   "sodium": 83,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  }
+ ]
+}

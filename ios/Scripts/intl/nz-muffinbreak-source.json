@@ -1,0 +1,5809 @@
+{
+ "chain": "nz-muffinbreak",
+ "name": "Muffin Break",
+ "how": "Official menu item pages",
+ "url": "https://muffinbreak.co.nz/our-menu/",
+ "src": "Muffin Break NZ menu item pages on muffinbreak.co.nz/our-menu (read 14 Dec 2026; pages are undated), per serving as sold; kJ and Cal both printed. Left out: deleted (\"__trashed\") links, 14 pages with no nutrition table, 3 of 60 Cal or more whose energy is over a third away from their macros (Roast Beef, Caramalised Onion & Rocket Sandwich (385 Cal, macros add up to 228); Apple Banana Wholemeal Muffin (477 Cal, macros add up to 692); Peach & Blueberry Yoghurt Cake (2243 Cal, macros add up to 221)). Allergens from each page's Contains / may contain traces statement (FSANZ list).",
+ "checked": "2026-12-14",
+ "energy": "kj",
+ "halal": false,
+ "appStoreID": 0,
+ "appName": null,
+ "covers": [
+  "gluten",
+  "wheat",
+  "milk",
+  "egg",
+  "soy",
+  "sesame",
+  "peanut",
+  "treenut",
+  "fish",
+  "shellfish",
+  "lupin",
+  "sulphites"
+ ],
+ "items": [
+  {
+   "name": "Bacon & Eggs",
+   "cat": "breakfast",
+   "serve": "1 serving (255 g)",
+   "cal": 581,
+   "kj": 2430,
+   "p": 31.6,
+   "c": 17.7,
+   "f": 43,
+   "sat": 15.7,
+   "sugar": 2,
+   "fibre": null,
+   "sodium": 1401,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Bacon, Avocado, Lettuce & Tomato Fancy Toastie",
+   "cat": "breakfast",
+   "serve": "1 serving (214 g)",
+   "cal": 438,
+   "kj": 1830,
+   "p": 16.7,
+   "c": 38.4,
+   "f": 24,
+   "sat": 8,
+   "sugar": 5.2,
+   "fibre": null,
+   "sodium": 782,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Big Breakfast",
+   "cat": "breakfast",
+   "serve": "1 serving (729 g)",
+   "cal": 1560,
+   "kj": 6510,
+   "p": 61.9,
+   "c": 81.6,
+   "f": 110,
+   "sat": 26.5,
+   "sugar": 26.8,
+   "fibre": null,
+   "sodium": 3104,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Breakfast Bagel",
+   "cat": "breakfast",
+   "serve": "1 serving (289 g)",
+   "cal": 663,
+   "kj": 2770,
+   "p": 36.5,
+   "c": 56.2,
+   "f": 32.3,
+   "sat": 13,
+   "sugar": 4.7,
+   "fibre": null,
+   "sodium": 1526,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg"
+   ],
+   "may": [
+    "sesame"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Breakfast Sandwich",
+   "cat": "breakfast",
+   "serve": "1 serving (229 g)",
+   "cal": 410,
+   "kj": 1710,
+   "p": 22.3,
+   "c": 38.9,
+   "f": 18.1,
+   "sat": 4.8,
+   "sugar": 5.2,
+   "fibre": null,
+   "sodium": 758,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Brekky Puff'n",
+   "cat": "breakfast",
+   "serve": "1 serving (165 g)",
+   "cal": 427,
+   "kj": 1780,
+   "p": 21.8,
+   "c": 21,
+   "f": 28.5,
+   "sat": 15.1,
+   "sugar": 2.3,
+   "fibre": null,
+   "sodium": 816,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sesame"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cheese & Onion Toastie",
+   "cat": "breakfast",
+   "serve": "1 serving (134 g)",
+   "cal": 333,
+   "kj": 1390,
+   "p": 17.6,
+   "c": 37.2,
+   "f": 12.3,
+   "sat": 6.6,
+   "sugar": 3.6,
+   "fibre": null,
+   "sodium": 573,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken, Avocado, Swiss Fancy Toastie",
+   "cat": "breakfast",
+   "serve": "1 serving (249 g)",
+   "cal": 610,
+   "kj": 2550,
+   "p": 33.6,
+   "c": 40,
+   "f": 34.9,
+   "sat": 15,
+   "sugar": 4.3,
+   "fibre": null,
+   "sodium": 1234,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Corn Fritters",
+   "cat": "breakfast",
+   "serve": "1 serving (465 g)",
+   "cal": 995,
+   "kj": 4160,
+   "p": 48.2,
+   "c": 133,
+   "f": 29.1,
+   "sat": 10.5,
+   "sugar": 9.5,
+   "fibre": null,
+   "sodium": 1152,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Creamy Mushrooms with Bacon",
+   "cat": "breakfast",
+   "serve": "1 serving (541 g)",
+   "cal": 665,
+   "kj": 2780,
+   "p": 34,
+   "c": 73.6,
+   "f": 24.8,
+   "sat": 11.8,
+   "sugar": 7.6,
+   "fibre": null,
+   "sodium": 1596,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Eggs Benedict with Bacon",
+   "cat": "breakfast",
+   "serve": "1 serving (432 g)",
+   "cal": 718,
+   "kj": 3000,
+   "p": 33.3,
+   "c": 27.1,
+   "f": 53.3,
+   "sat": 16,
+   "sugar": 2.7,
+   "fibre": null,
+   "sodium": 1735,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "English Breakfast Muffin",
+   "cat": "breakfast",
+   "serve": "1 serving (198 g)",
+   "cal": 502,
+   "kj": 2100,
+   "p": 23.5,
+   "c": 31.7,
+   "f": 31.3,
+   "sat": 17.1,
+   "sugar": 4,
+   "fibre": null,
+   "sodium": 918,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "French Toast",
+   "cat": "breakfast",
+   "serve": "1 serving (774 g)",
+   "cal": 900,
+   "kj": 3760,
+   "p": 50.3,
+   "c": 73.4,
+   "f": 44.7,
+   "sat": 20.7,
+   "sugar": 37.9,
+   "fibre": null,
+   "sodium": 2339,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Ham & Cheese Toastie",
+   "cat": "breakfast",
+   "serve": "1 serving (199 g)",
+   "cal": 443,
+   "kj": 1850,
+   "p": 30.8,
+   "c": 39.8,
+   "f": 17.6,
+   "sat": 9.9,
+   "sugar": 4.6,
+   "fibre": null,
+   "sodium": 1213,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Ham Cheese Pineapple Toastie",
+   "cat": "breakfast",
+   "serve": "1 serving (199 g)",
+   "cal": 423,
+   "kj": 1770,
+   "p": 24.3,
+   "c": 42.8,
+   "f": 17,
+   "sat": 9.6,
+   "sugar": 8.4,
+   "fibre": null,
+   "sodium": 909,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Ham Pickle Cheese Tomato Fancy Toastie",
+   "cat": "breakfast",
+   "serve": "1 serving (229 g)",
+   "cal": 521,
+   "kj": 2180,
+   "p": 28,
+   "c": 45,
+   "f": 25.3,
+   "sat": 12.9,
+   "sugar": 11.9,
+   "fibre": null,
+   "sodium": 1198,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Hotcakes",
+   "cat": "breakfast",
+   "serve": "1 serving (364 g)",
+   "cal": 557,
+   "kj": 2330,
+   "p": 11.5,
+   "c": 86.2,
+   "f": 18,
+   "sat": 9.1,
+   "sugar": 45.1,
+   "fibre": null,
+   "sodium": 469,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg"
+   ],
+   "may": [
+    "soy"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Omelette",
+   "cat": "breakfast",
+   "serve": "1 serving (439 g)",
+   "cal": 1130,
+   "kj": 4700,
+   "p": 70.4,
+   "c": 36.8,
+   "f": 77.8,
+   "sat": 45.3,
+   "sugar": 3.2,
+   "fibre": null,
+   "sodium": 1940,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Waffles with Blueberries",
+   "cat": "breakfast",
+   "serve": "1 serving (293 g)",
+   "cal": 1060,
+   "kj": 4420,
+   "p": 12.1,
+   "c": 127,
+   "f": 55.4,
+   "sat": 84.5,
+   "sugar": 73.1,
+   "fibre": null,
+   "sodium": 843,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cheese Rolls",
+   "cat": "main",
+   "serve": "1 serving (85 g)",
+   "cal": 284,
+   "kj": 1190,
+   "p": 17.1,
+   "c": 20.2,
+   "f": 14.9,
+   "sat": 8.4,
+   "sugar": 4,
+   "fibre": null,
+   "sodium": 428,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "fish"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Apple Pie",
+   "cat": "main",
+   "serve": "1 serving (377 g)",
+   "cal": 630,
+   "kj": 2630,
+   "p": 5.8,
+   "c": 102,
+   "f": 20.5,
+   "sat": 11.5,
+   "sugar": 29.8,
+   "fibre": null,
+   "sodium": 359,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Bacon & Egg Pie",
+   "cat": "main",
+   "serve": "1 serving (247 g)",
+   "cal": 485,
+   "kj": 2030,
+   "p": 30.4,
+   "c": 19.6,
+   "f": 31.8,
+   "sat": 14.7,
+   "sugar": 1.9,
+   "fibre": null,
+   "sodium": 1133,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Bacon Mushroom & Mustard Gourmet Tartlet",
+   "cat": "main",
+   "serve": "1 serving (154 g)",
+   "cal": 320,
+   "kj": 1340,
+   "p": 17.6,
+   "c": 7.9,
+   "f": 24.4,
+   "sat": 13.6,
+   "sugar": 2.6,
+   "fibre": null,
+   "sodium": 697,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Bacon, Lettuce & Tomato (BLT)",
+   "cat": "main",
+   "serve": "1 serving (189 g)",
+   "cal": 359,
+   "kj": 1500,
+   "p": 17.3,
+   "c": 38.9,
+   "f": 14.5,
+   "sat": 3.9,
+   "sugar": 5.1,
+   "fibre": null,
+   "sodium": 780,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Bacon, Lettuce & Tomato Bagel",
+   "cat": "main",
+   "serve": "1 serving (285 g)",
+   "cal": 536,
+   "kj": 2240,
+   "p": 25.1,
+   "c": 60.3,
+   "f": 21.1,
+   "sat": 7.6,
+   "sugar": 8.1,
+   "fibre": null,
+   "sodium": 1445,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "BLT Sandwich & Fries",
+   "cat": "main",
+   "serve": "1 serving (289 g)",
+   "cal": 514,
+   "kj": 2150,
+   "p": 19.9,
+   "c": 64.7,
+   "f": 19,
+   "sat": 4.3,
+   "sugar": 5.6,
+   "fibre": null,
+   "sodium": 824,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "sesame",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caesar Salad",
+   "cat": "main",
+   "serve": "1 serving (153 g)",
+   "cal": 135,
+   "kj": 566,
+   "p": 11.6,
+   "c": 1.5,
+   "f": 8.9,
+   "sat": 3.6,
+   "sugar": 0.72,
+   "fibre": null,
+   "sodium": 290,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "fish"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chicken & Asparagus Quiches",
+   "cat": "main",
+   "serve": "1 serving (165 g)",
+   "cal": 393,
+   "kj": 1640,
+   "p": 19.4,
+   "c": 7.8,
+   "f": 31.9,
+   "sat": 19.3,
+   "sugar": 2.3,
+   "fibre": null,
+   "sodium": 709,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken & Avocado Sandwich",
+   "cat": "main",
+   "serve": "1 serving (184 g)",
+   "cal": 391,
+   "kj": 1630,
+   "p": 20.7,
+   "c": 40.7,
+   "f": 16,
+   "sat": 2.5,
+   "sugar": 5.3,
+   "fibre": null,
+   "sodium": 1042,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken & Cranberry Panini",
+   "cat": "main",
+   "serve": "1 serving (297 g)",
+   "cal": 775,
+   "kj": 3240,
+   "p": 41.3,
+   "c": 72.2,
+   "f": 35.4,
+   "sat": 21.9,
+   "sugar": 16.4,
+   "fibre": null,
+   "sodium": 1868,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken & Sweet Chilli Wrap",
+   "cat": "main",
+   "serve": "1 serving (177 g)",
+   "cal": 348,
+   "kj": 1450,
+   "p": 15,
+   "c": 34.3,
+   "f": 16.4,
+   "sat": 5.5,
+   "sugar": 6.1,
+   "fibre": null,
+   "sodium": 720,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "fish"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Caesar Wrap",
+   "cat": "main",
+   "serve": "1 serving (161 g)",
+   "cal": 354,
+   "kj": 1480,
+   "p": 17.9,
+   "c": 30.2,
+   "f": 17.8,
+   "sat": 5.7,
+   "sugar": 2,
+   "fibre": null,
+   "sodium": 743,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "fish"
+   ],
+   "may": [
+    "soy"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken Schnitzel Wrap",
+   "cat": "main",
+   "serve": "1 serving (153 g)",
+   "cal": 267,
+   "kj": 1110,
+   "p": 9.9,
+   "c": 30.7,
+   "f": 11.3,
+   "sat": 3,
+   "sugar": 3.5,
+   "fibre": null,
+   "sodium": 530,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "milk"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken, Avo, Bacon Roll",
+   "cat": "main",
+   "serve": "1 serving (308 g)",
+   "cal": 590,
+   "kj": 2470,
+   "p": 28.9,
+   "c": 69,
+   "f": 21.6,
+   "sat": 5,
+   "sugar": 2,
+   "fibre": null,
+   "sodium": 1378,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "sulphites"
+   ],
+   "may": [
+    "soy"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken",
+    "pork"
+   ]
+  },
+  {
+   "name": "Chicken, Bacon & Swiss Turkish Melts",
+   "cat": "main",
+   "serve": "1 serving (241 g)",
+   "cal": 548,
+   "kj": 2290,
+   "p": 36.4,
+   "c": 62.7,
+   "f": 16.3,
+   "sat": 5.7,
+   "sugar": 11.6,
+   "fibre": null,
+   "sodium": 2083,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sesame",
+    "sulphites"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken",
+    "pork"
+   ]
+  },
+  {
+   "name": "Chicken, Capsicum, Red Pesto Gourmet Tartlet",
+   "cat": "main",
+   "serve": "1 serving (154 g)",
+   "cal": 316,
+   "kj": 1320,
+   "p": 17.5,
+   "c": 9,
+   "f": 23.5,
+   "sat": 13.3,
+   "sugar": 3.2,
+   "fibre": null,
+   "sodium": 674,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken, Lettuce & Mayo Sandwich",
+   "cat": "main",
+   "serve": "1 serving (153 g)",
+   "cal": 335,
+   "kj": 1400,
+   "p": 14,
+   "c": 36.5,
+   "f": 14.6,
+   "sat": 5.2,
+   "sugar": 6,
+   "fibre": null,
+   "sodium": 959,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chicken, Mayo & Spinach Baguette",
+   "cat": "main",
+   "serve": "1 serving (240 g)",
+   "cal": 574,
+   "kj": 2400,
+   "p": 34.5,
+   "c": 65.4,
+   "f": 18.9,
+   "sat": 9,
+   "sugar": 2.8,
+   "fibre": null,
+   "sodium": 1711,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Chorizo & Caramelized Onion Gourmet Tartlet",
+   "cat": "main",
+   "serve": "1 serving (145 g)",
+   "cal": 350,
+   "kj": 1460,
+   "p": 17.6,
+   "c": 11.5,
+   "f": 26.1,
+   "sat": 14.4,
+   "sugar": 5.9,
+   "fibre": null,
+   "sodium": 672,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Egg, Chive & Lettuce Sandwich",
+   "cat": "main",
+   "serve": "1 serving (178 g)",
+   "cal": 333,
+   "kj": 1390,
+   "p": 13.9,
+   "c": 32.5,
+   "f": 16.1,
+   "sat": 6.2,
+   "sugar": 4.3,
+   "fibre": null,
+   "sodium": 477,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Fries with Aioli",
+   "cat": "main",
+   "serve": "1 serving (142 g)",
+   "cal": 263,
+   "kj": 1100,
+   "p": 3.3,
+   "c": 31.9,
+   "f": 13.5,
+   "sat": 1.7,
+   "sugar": 1.6,
+   "fibre": null,
+   "sodium": 244,
+   "salt": null,
+   "contains": [
+    "milk",
+    "sulphites"
+   ],
+   "may": [
+    "gluten"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Ham & Swiss Turkish Melt",
+   "cat": "main",
+   "serve": "1 serving (173 g)",
+   "cal": 429,
+   "kj": 1790,
+   "p": 19.2,
+   "c": 63.3,
+   "f": 10.5,
+   "sat": 4.8,
+   "sugar": 15.9,
+   "fibre": null,
+   "sodium": 1060,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "sesame",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Ham Cheese & Tomato Quiche",
+   "cat": "main",
+   "serve": "1 serving (161 g)",
+   "cal": 378,
+   "kj": 1580,
+   "p": 16.7,
+   "c": 7.5,
+   "f": 31.5,
+   "sat": 18.5,
+   "sugar": 2.8,
+   "fibre": null,
+   "sodium": 623,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Ham Parmesan & Rocket Gourmet Tartlet",
+   "cat": "main",
+   "serve": "1 serving (145 g)",
+   "cal": 292,
+   "kj": 1220,
+   "p": 16.9,
+   "c": 8.3,
+   "f": 21.4,
+   "sat": 12.9,
+   "sugar": 3,
+   "fibre": null,
+   "sodium": 587,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Ham, Cheese & Caramelised Onion Baguette",
+   "cat": "main",
+   "serve": "1 serving (264 g)",
+   "cal": 544,
+   "kj": 2270,
+   "p": 32.2,
+   "c": 68.4,
+   "f": 15.2,
+   "sat": 6.8,
+   "sugar": 4.1,
+   "fibre": null,
+   "sodium": 1593,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "sesame"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Ham, Cheese & Pickle Baguette",
+   "cat": "main",
+   "serve": "1 serving (204 g)",
+   "cal": 465,
+   "kj": 1940,
+   "p": 23.3,
+   "c": 65.6,
+   "f": 11.6,
+   "sat": 5.7,
+   "sugar": 2.6,
+   "fibre": null,
+   "sodium": 1177,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "sesame"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Leek Mushroom & Capsicum Gourmet Tartlet",
+   "cat": "main",
+   "serve": "1 serving (150 g)",
+   "cal": 294,
+   "kj": 1230,
+   "p": 13.9,
+   "c": 8.5,
+   "f": 22.8,
+   "sat": 13.3,
+   "sugar": 3.3,
+   "fibre": null,
+   "sodium": 454,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Lorraine Gourmet Tartlet",
+   "cat": "main",
+   "serve": "1 serving (152 g)",
+   "cal": 316,
+   "kj": 1320,
+   "p": 18.1,
+   "c": 8.9,
+   "f": 23.2,
+   "sat": 13.4,
+   "sugar": 3.4,
+   "fibre": null,
+   "sodium": 641,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Lorraine Quiche",
+   "cat": "main",
+   "serve": "1 serving (167 g)",
+   "cal": 430,
+   "kj": 1800,
+   "p": 22.1,
+   "c": 7,
+   "f": 35.1,
+   "sat": 20.4,
+   "sugar": 2.9,
+   "fibre": null,
+   "sodium": 821,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Mushroom, Pesto & Swiss Turkish Melt",
+   "cat": "main",
+   "serve": "1 serving (193 g)",
+   "cal": 480,
+   "kj": 2010,
+   "p": 16.4,
+   "c": 49.5,
+   "f": 23.7,
+   "sat": 11.7,
+   "sugar": 3.4,
+   "fibre": null,
+   "sodium": 648,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "sesame",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Pumpkin & Bacon Quiche",
+   "cat": "main",
+   "serve": "1 serving (175 g)",
+   "cal": 384,
+   "kj": 1600,
+   "p": 17.1,
+   "c": 8.5,
+   "f": 31.4,
+   "sat": 18.5,
+   "sugar": 3.6,
+   "fibre": null,
+   "sodium": 649,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Roast Beef & Grainy Mustard Wrap",
+   "cat": "main",
+   "serve": "1 serving (149 g)",
+   "cal": 262,
+   "kj": 1090,
+   "p": 14,
+   "c": 26,
+   "f": 11,
+   "sat": 4.9,
+   "sugar": 2.9,
+   "fibre": null,
+   "sodium": 800,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "beef"
+   ]
+  },
+  {
+   "name": "Roast Pumpkin Ciabatta",
+   "cat": "main",
+   "serve": "1 serving (305 g)",
+   "cal": 421,
+   "kj": 1760,
+   "p": 24,
+   "c": 68.2,
+   "f": 5.1,
+   "sat": 0.67,
+   "sugar": 7.1,
+   "fibre": null,
+   "sodium": 998,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Roasted Veggies",
+   "cat": "main",
+   "serve": "1 serving (150 g)",
+   "cal": 33,
+   "kj": 139,
+   "p": 0.37,
+   "c": 0.77,
+   "f": 3.2,
+   "sat": 0.36,
+   "sugar": 0.05,
+   "fibre": null,
+   "sodium": 197,
+   "salt": null,
+   "contains": [],
+   "may": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Salad Sandwich",
+   "cat": "main",
+   "serve": "1 serving (200 g)",
+   "cal": 272,
+   "kj": 1140,
+   "p": 6.6,
+   "c": 35.8,
+   "f": 10.8,
+   "sat": 4.5,
+   "sugar": 7.4,
+   "fibre": null,
+   "sodium": 425,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Sausage Roll",
+   "cat": "main",
+   "serve": "1 serving (229 g)",
+   "cal": 582,
+   "kj": 2430,
+   "p": 18.3,
+   "c": 55.1,
+   "f": 32,
+   "sat": 16.3,
+   "sugar": 4.2,
+   "fibre": null,
+   "sodium": 465,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Spicy Veggie Pastie",
+   "cat": "main",
+   "serve": "1 serving (146 g)",
+   "cal": 122,
+   "kj": 508,
+   "p": 2.1,
+   "c": 14.5,
+   "f": 6.1,
+   "sat": 2.6,
+   "sugar": 1.1,
+   "fibre": null,
+   "sodium": 323,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Spinach & 3 Cheese Parcel",
+   "cat": "main",
+   "serve": "1 serving (128 g)",
+   "cal": 210,
+   "kj": 879,
+   "p": 10,
+   "c": 9.2,
+   "f": 14.7,
+   "sat": 9.3,
+   "sugar": 2.8,
+   "fibre": null,
+   "sodium": 813,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "sesame"
+   ],
+   "may": [
+    "egg",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Spinach, Feta & Pine Nut Quiches",
+   "cat": "main",
+   "serve": "1 serving (155 g)",
+   "cal": 392,
+   "kj": 1640,
+   "p": 15.3,
+   "c": 8,
+   "f": 33.5,
+   "sat": 19.1,
+   "sugar": 2.4,
+   "fibre": null,
+   "sodium": 603,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "sesame",
+    "peanut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Sweet Chilli Chicken Filo",
+   "cat": "main",
+   "serve": "1 serving (237 g)",
+   "cal": 446,
+   "kj": 1860,
+   "p": 15.4,
+   "c": 78.5,
+   "f": 7.1,
+   "sat": 3,
+   "sugar": 15.1,
+   "fibre": null,
+   "sodium": 1183,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "sesame"
+   ],
+   "may": [
+    "soy",
+    "peanut",
+    "treenut",
+    "fish"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Sweet Chilli Chicken Panini",
+   "cat": "main",
+   "serve": "1 serving (285 g)",
+   "cal": 610,
+   "kj": 2550,
+   "p": 28.6,
+   "c": 79.5,
+   "f": 19.2,
+   "sat": 12.3,
+   "sugar": 22,
+   "fibre": null,
+   "sodium": 1970,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "treenut",
+    "fish"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Sweet Chilli Chicken Sandwich",
+   "cat": "main",
+   "serve": "1 serving (204 g)",
+   "cal": 421,
+   "kj": 1760,
+   "p": 22.7,
+   "c": 50.5,
+   "f": 13.9,
+   "sat": 5.7,
+   "sugar": 16,
+   "fibre": null,
+   "sodium": 1350,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "fish"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Sweet Soy Chicken Wrap",
+   "cat": "main",
+   "serve": "1 serving (151 g)",
+   "cal": 328,
+   "kj": 1370,
+   "p": 14.9,
+   "c": 33.9,
+   "f": 14.5,
+   "sat": 5.3,
+   "sugar": 5.6,
+   "fibre": null,
+   "sodium": 707,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "Tomato Rocket & Feta Gourmet Tartlet",
+   "cat": "main",
+   "serve": "1 serving (151 g)",
+   "cal": 298,
+   "kj": 1250,
+   "p": 14.1,
+   "c": 8.1,
+   "f": 23.4,
+   "sat": 13.6,
+   "sugar": 3.1,
+   "fibre": null,
+   "sodium": 528,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Traditional Club Sandwich",
+   "cat": "main",
+   "serve": "1 serving (318 g)",
+   "cal": 425,
+   "kj": 1770,
+   "p": 27.1,
+   "c": 50.3,
+   "f": 12.2,
+   "sat": 3.1,
+   "sugar": 7.3,
+   "fibre": null,
+   "sodium": 913,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Tuna Mayo Baguette",
+   "cat": "main",
+   "serve": "1 serving (235 g)",
+   "cal": 542,
+   "kj": 2270,
+   "p": 30.9,
+   "c": 64.7,
+   "f": 17.3,
+   "sat": 8.6,
+   "sugar": 2.3,
+   "fibre": null,
+   "sodium": 1215,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "fish"
+   ],
+   "may": [
+    "sesame"
+   ],
+   "vg": null,
+   "meat": [
+    "fish"
+   ]
+  },
+  {
+   "name": "Vegetable Quiche",
+   "cat": "main",
+   "serve": "1 serving (175 g)",
+   "cal": 379,
+   "kj": 1580,
+   "p": 14.9,
+   "c": 9.4,
+   "f": 31.4,
+   "sat": 18.9,
+   "sugar": 3.5,
+   "fibre": null,
+   "sodium": 454,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Vegetarian Wrap",
+   "cat": "main",
+   "serve": "1 serving (168 g)",
+   "cal": 218,
+   "kj": 911,
+   "p": 13.5,
+   "c": 27.8,
+   "f": 5.4,
+   "sat": 2.8,
+   "sugar": 5.8,
+   "fibre": null,
+   "sodium": 626,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Vegetarian Bagel",
+   "cat": "main",
+   "serve": "1 serving (185 g)",
+   "cal": 352,
+   "kj": 1470,
+   "p": 15.5,
+   "c": 56.1,
+   "f": 6.6,
+   "sat": 3.3,
+   "sugar": 4.6,
+   "fibre": null,
+   "sodium": 529,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk"
+   ],
+   "may": [
+    "sesame"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Vegetarian Club (Kiwi Club) Sandwich",
+   "cat": "main",
+   "serve": "1 serving (116 g)",
+   "cal": 233,
+   "kj": 975,
+   "p": 14.7,
+   "c": 15.9,
+   "f": 12.1,
+   "sat": 6.7,
+   "sugar": 2.1,
+   "fibre": null,
+   "sodium": 359,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Wedges",
+   "cat": "main",
+   "serve": "1 serving (389 g)",
+   "cal": 805,
+   "kj": 3360,
+   "p": 30,
+   "c": 68.7,
+   "f": 45.6,
+   "sat": 21.2,
+   "sugar": 18.1,
+   "fibre": null,
+   "sodium": 2308,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "3 Cheese and Chive Scones",
+   "cat": "side",
+   "serve": "1 serving (235 g)",
+   "cal": 589,
+   "kj": 2460,
+   "p": 30.7,
+   "c": 61,
+   "f": 24.4,
+   "sat": 14,
+   "sugar": 8.3,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Apple Berry Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (168 g)",
+   "cal": 428,
+   "kj": 1790,
+   "p": 3.7,
+   "c": 69.5,
+   "f": 14.7,
+   "sat": 1.7,
+   "sugar": 28.8,
+   "fibre": null,
+   "sodium": 397,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Apple Cinnamon Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 441,
+   "kj": 1840,
+   "p": 7.7,
+   "c": 56.6,
+   "f": 20.2,
+   "sat": 2.6,
+   "sugar": 26.5,
+   "fibre": null,
+   "sodium": 365,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Apple Cinnamon Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (151 g)",
+   "cal": 426,
+   "kj": 1780,
+   "p": 3.6,
+   "c": 68.8,
+   "f": 14.7,
+   "sat": 1.7,
+   "sugar": 28.2,
+   "fibre": null,
+   "sodium": 397,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Apple Cinnamon Crunch Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 580,
+   "kj": 2420,
+   "p": 8.5,
+   "c": 78.3,
+   "f": 25.5,
+   "sat": 5.1,
+   "sugar": 48.1,
+   "fibre": null,
+   "sodium": 431,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "peanut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Apple Cinnamon Wholemeal Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (156 g)",
+   "cal": 275,
+   "kj": 1150,
+   "p": 3.6,
+   "c": 32.3,
+   "f": 14.6,
+   "sat": 2.6,
+   "sugar": 11.2,
+   "fibre": null,
+   "sodium": 286,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat"
+   ],
+   "may": [
+    "milk",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Apple Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 440,
+   "kj": 1840,
+   "p": 7.6,
+   "c": 56.5,
+   "f": 20.2,
+   "sat": 2.6,
+   "sugar": 26.4,
+   "fibre": null,
+   "sodium": 364,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Apricot Banana Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 459,
+   "kj": 1920,
+   "p": 7.9,
+   "c": 60.8,
+   "f": 20.2,
+   "sat": 2.6,
+   "sugar": 29.9,
+   "fibre": null,
+   "sodium": 366,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Apricot Choc Chip Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 485,
+   "kj": 2030,
+   "p": 7.9,
+   "c": 63.3,
+   "f": 22.1,
+   "sat": 4.5,
+   "sugar": 32.9,
+   "fibre": null,
+   "sodium": 366,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Apricot Cream Cheese Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 499,
+   "kj": 2080,
+   "p": 8.3,
+   "c": 58.8,
+   "f": 25.5,
+   "sat": 6.2,
+   "sugar": 28.4,
+   "fibre": null,
+   "sodium": 468,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Bacon & Cheese Savoury Muffin",
+   "cat": "side",
+   "serve": "1 serving (164 g)",
+   "cal": 389,
+   "kj": 1630,
+   "p": 16.2,
+   "c": 59.4,
+   "f": 9.2,
+   "sat": 5,
+   "sugar": null,
+   "fibre": null,
+   "sodium": 1106,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Banana Berry Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (163 g)",
+   "cal": 451,
+   "kj": 1880,
+   "p": 4.1,
+   "c": 74.4,
+   "f": 14.7,
+   "sat": 1.7,
+   "sugar": 32,
+   "fibre": null,
+   "sodium": 397,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Banana Cream Cheese Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 499,
+   "kj": 2080,
+   "p": 8.3,
+   "c": 59.5,
+   "f": 25.1,
+   "sat": 5.9,
+   "sugar": 28.5,
+   "fibre": null,
+   "sodium": 459,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Banana Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 471,
+   "kj": 1970,
+   "p": 8.1,
+   "c": 63.2,
+   "f": 20.3,
+   "sat": 2.6,
+   "sugar": 30.8,
+   "fibre": null,
+   "sodium": 364,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Berry Citrus Burst HF Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (171 g)",
+   "cal": 614,
+   "kj": 2570,
+   "p": 8.7,
+   "c": 83.1,
+   "f": 27.2,
+   "sat": 5.5,
+   "sugar": 51.8,
+   "fibre": null,
+   "sodium": 429,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Berry Crunch Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (383 g)",
+   "cal": 867,
+   "kj": 3620,
+   "p": 15.5,
+   "c": 128,
+   "f": 32,
+   "sat": 10.3,
+   "sugar": 49,
+   "fibre": null,
+   "sodium": 442,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Blackberry Apple Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 443,
+   "kj": 1850,
+   "p": 7.8,
+   "c": 57.2,
+   "f": 20.2,
+   "sat": 2.6,
+   "sugar": 26.8,
+   "fibre": null,
+   "sodium": 364,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Blackberry Choc Chip Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 470,
+   "kj": 1970,
+   "p": 7.9,
+   "c": 60.6,
+   "f": 21.7,
+   "sat": 4.1,
+   "sugar": 30.2,
+   "fibre": null,
+   "sodium": 364,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Blueberry Apple Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 446,
+   "kj": 1860,
+   "p": 7.6,
+   "c": 58.1,
+   "f": 20.2,
+   "sat": 2.6,
+   "sugar": 27.7,
+   "fibre": null,
+   "sodium": 364,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Blueberry Apple Wholemeal Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (168 g)",
+   "cal": 436,
+   "kj": 1820,
+   "p": 5.5,
+   "c": 52.1,
+   "f": 22.8,
+   "sat": 4,
+   "sugar": 18.8,
+   "fibre": null,
+   "sodium": 446,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Blueberry Coconut Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 480,
+   "kj": 2010,
+   "p": 8,
+   "c": 58.7,
+   "f": 23.6,
+   "sat": 5.7,
+   "sugar": 28,
+   "fibre": null,
+   "sodium": 364,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Blueberry Creme Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (171 g)",
+   "cal": 480,
+   "kj": 2010,
+   "p": 7.2,
+   "c": 65.3,
+   "f": 20.9,
+   "sat": 4.9,
+   "sugar": 38.7,
+   "fibre": null,
+   "sodium": 357,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Blueberry Lemon Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (154 g)",
+   "cal": 436,
+   "kj": 1820,
+   "p": 3.7,
+   "c": 71.3,
+   "f": 14.7,
+   "sat": 1.7,
+   "sugar": 30.2,
+   "fibre": null,
+   "sodium": 397,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Blueberry Lemon Wholemeal Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (172 g)",
+   "cal": 440,
+   "kj": 1840,
+   "p": 5.6,
+   "c": 52.9,
+   "f": 22.8,
+   "sat": 4,
+   "sugar": 19.5,
+   "fibre": null,
+   "sodium": 446,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Blueberry Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (144 g)",
+   "cal": 435,
+   "kj": 1820,
+   "p": 3.6,
+   "c": 71.4,
+   "f": 14.7,
+   "sat": 1.7,
+   "sugar": 30.2,
+   "fibre": null,
+   "sodium": 397,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Boysenberry Choc Chip Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (143 g)",
+   "cal": 458,
+   "kj": 1920,
+   "p": 4,
+   "c": 73.1,
+   "f": 16.3,
+   "sat": 3.3,
+   "sugar": 32.4,
+   "fibre": null,
+   "sodium": 402,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "gluten",
+    "wheat",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Boysenberry Coconut Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 477,
+   "kj": 1990,
+   "p": 8.1,
+   "c": 57.8,
+   "f": 23.6,
+   "sat": 5.7,
+   "sugar": 27.4,
+   "fibre": null,
+   "sodium": 365,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caramel Apple Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 492,
+   "kj": 2060,
+   "p": 7.9,
+   "c": 65.4,
+   "f": 21.9,
+   "sat": 3.8,
+   "sugar": 35,
+   "fibre": null,
+   "sodium": 413,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caramel Apple & Walnut Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (173 g)",
+   "cal": 628,
+   "kj": 2620,
+   "p": 9.8,
+   "c": 81,
+   "f": 29.2,
+   "sat": 6.5,
+   "sugar": 50.9,
+   "fibre": null,
+   "sodium": null,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caramel Coconut Muffin",
+   "cat": "sweet",
+   "serve": "1 serving",
+   "cal": 531,
+   "kj": 2220,
+   "p": 8.3,
+   "c": 66.8,
+   "f": 25.4,
+   "sat": 6.9,
+   "sugar": 36.1,
+   "fibre": null,
+   "sodium": 418,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caramel Latte Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 642,
+   "kj": 2680,
+   "p": 9.5,
+   "c": 86.3,
+   "f": 28.5,
+   "sat": 9.1,
+   "sugar": 56.4,
+   "fibre": null,
+   "sodium": 457,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cherry & Dark Chocolate Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (165 g)",
+   "cal": 599,
+   "kj": 2500,
+   "p": 9,
+   "c": 81.4,
+   "f": 26.2,
+   "sat": 7.1,
+   "sugar": 51.6,
+   "fibre": null,
+   "sodium": 416,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Choc Caramel Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 600,
+   "kj": 2510,
+   "p": 9.2,
+   "c": 81.2,
+   "f": 26.3,
+   "sat": 5.7,
+   "sugar": 48.8,
+   "fibre": null,
+   "sodium": 474,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Choc Hazelnut Duffin",
+   "cat": "sweet",
+   "serve": "1 serving (145 g)",
+   "cal": 581,
+   "kj": 2430,
+   "p": 9.6,
+   "c": 65.7,
+   "f": 31,
+   "sat": 15.8,
+   "sugar": 35.8,
+   "fibre": null,
+   "sodium": 349,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "sesame",
+    "peanut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Choc Strawberry Lamington Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (172 g)",
+   "cal": 603,
+   "kj": 2520,
+   "p": 8.6,
+   "c": 80.8,
+   "f": 27,
+   "sat": 8.9,
+   "sugar": 49.6,
+   "fibre": null,
+   "sodium": 376,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Christmas Pavlova Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (185 g)",
+   "cal": 584,
+   "kj": 2440,
+   "p": 8.8,
+   "c": 80.7,
+   "f": 24.8,
+   "sat": 5.8,
+   "sugar": 50.4,
+   "fibre": null,
+   "sodium": 417,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Churro Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (167 g)",
+   "cal": 364,
+   "kj": 1520,
+   "p": 5.2,
+   "c": 53.8,
+   "f": 14,
+   "sat": 3.4,
+   "sugar": 33.8,
+   "fibre": null,
+   "sodium": 314,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Coffee Cream Cheese Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 492,
+   "kj": 2060,
+   "p": 8.2,
+   "c": 57.3,
+   "f": 25.5,
+   "sat": 6.2,
+   "sugar": 27.1,
+   "fibre": null,
+   "sodium": 467,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Coffee Cream Cheese Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (142 g)",
+   "cal": 337,
+   "kj": 1410,
+   "p": 3,
+   "c": 49.1,
+   "f": 14.2,
+   "sat": 3.7,
+   "sugar": 20.3,
+   "fibre": null,
+   "sodium": 353,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Coffee Walnut Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 501,
+   "kj": 2090,
+   "p": 9,
+   "c": 57.1,
+   "f": 26.2,
+   "sat": 3.2,
+   "sugar": 26.6,
+   "fibre": null,
+   "sodium": 364,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Date Apple Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (145 g)",
+   "cal": 445,
+   "kj": 1860,
+   "p": 3.8,
+   "c": 73.7,
+   "f": 14.7,
+   "sat": 1.7,
+   "sugar": 33.2,
+   "fibre": null,
+   "sodium": 397,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Date Apple Wholemeal Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (166 g)",
+   "cal": 461,
+   "kj": 1920,
+   "p": 5.8,
+   "c": 57.8,
+   "f": 22.8,
+   "sat": 4,
+   "sugar": 24.9,
+   "fibre": null,
+   "sodium": 447,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Double Choc Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 475,
+   "kj": 1990,
+   "p": 8,
+   "c": 60.8,
+   "f": 22,
+   "sat": 4,
+   "sugar": 30.3,
+   "fibre": null,
+   "sodium": 370,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Easter Surprise Muffin – Mini Chocolate Egg",
+   "cat": "sweet",
+   "serve": "1 serving (155 g)",
+   "cal": 533,
+   "kj": 2230,
+   "p": 8.5,
+   "c": 70.8,
+   "f": 23.8,
+   "sat": 4.9,
+   "sugar": 40.6,
+   "fibre": null,
+   "sodium": 395,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Easter Surprise Muffin – Mini M&M's",
+   "cat": "sweet",
+   "serve": "1 serving (151 g)",
+   "cal": 516,
+   "kj": 2150,
+   "p": 8.4,
+   "c": 68.1,
+   "f": 23.1,
+   "sat": 4.5,
+   "sugar": 37.8,
+   "fibre": null,
+   "sodium": 392,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Gingerbread Crunch Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 483,
+   "kj": 2020,
+   "p": 8.2,
+   "c": 63,
+   "f": 21.8,
+   "sat": 2.9,
+   "sugar": 31.5,
+   "fibre": null,
+   "sodium": 371,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Gooey Choc Mallow Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (160 g)",
+   "cal": 562,
+   "kj": 2350,
+   "p": 8.6,
+   "c": 73.5,
+   "f": 25.8,
+   "sat": 7.4,
+   "sugar": 43.2,
+   "fibre": null,
+   "sodium": 417,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Ham & Cheese Savoury Muffin",
+   "cat": "side",
+   "serve": "1 serving (170 g)",
+   "cal": 389,
+   "kj": 1630,
+   "p": 15.7,
+   "c": 60.1,
+   "f": 9.1,
+   "sat": 5,
+   "sugar": 11.2,
+   "fibre": null,
+   "sodium": 1073,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Ham Cheese Savoury Muffin (gluten free)",
+   "cat": "side",
+   "serve": "1 serving (233 g)",
+   "cal": 591,
+   "kj": 2470,
+   "p": 20.8,
+   "c": 61.2,
+   "f": 29.1,
+   "sat": 8.7,
+   "sugar": 5.2,
+   "fibre": null,
+   "sodium": 1588,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Ham Cheese Tomato Muffin (gluten free)",
+   "cat": "side",
+   "serve": "1 serving (250 g)",
+   "cal": 594,
+   "kj": 2480,
+   "p": 21,
+   "c": 61.6,
+   "f": 29.1,
+   "sat": 8.7,
+   "sugar": 5.5,
+   "fibre": null,
+   "sodium": 1590,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": [
+    "pork"
+   ]
+  },
+  {
+   "name": "Kit Kat Gold Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (161 g)",
+   "cal": 559,
+   "kj": 2340,
+   "p": 8.8,
+   "c": 73,
+   "f": 25.6,
+   "sat": 6.1,
+   "sugar": 42.2,
+   "fibre": null,
+   "sodium": 414,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Kit Kat Triple Choc Whirl Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (171 g)",
+   "cal": 589,
+   "kj": 2460,
+   "p": 9.3,
+   "c": 75.9,
+   "f": 27.3,
+   "sat": 6.7,
+   "sugar": 44.1,
+   "fibre": null,
+   "sodium": 414,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Lemon & Meringue Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (179 g)",
+   "cal": 611,
+   "kj": 2550,
+   "p": 7.5,
+   "c": 80.3,
+   "f": 28.6,
+   "sat": 4.6,
+   "sugar": 51.5,
+   "fibre": null,
+   "sodium": 393,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Lemon Coconut Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (140 g)",
+   "cal": 317,
+   "kj": 1320,
+   "p": 2.8,
+   "c": 49.3,
+   "f": 11.8,
+   "sat": 2.4,
+   "sugar": 20.3,
+   "fibre": null,
+   "sodium": 283,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Lemon Cream Cheese Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 494,
+   "kj": 2070,
+   "p": 8.3,
+   "c": 57.5,
+   "f": 25.5,
+   "sat": 6.2,
+   "sugar": 27.3,
+   "fibre": null,
+   "sodium": 467,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Lemon Cream Cheese Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (153 g)",
+   "cal": 314,
+   "kj": 1310,
+   "p": 2.8,
+   "c": 45.7,
+   "f": 13.1,
+   "sat": 3.4,
+   "sugar": 19,
+   "fibre": null,
+   "sodium": 328,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Lemon Raspberry Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (139 g)",
+   "cal": 559,
+   "kj": 2330,
+   "p": 8.9,
+   "c": 75.3,
+   "f": 24.3,
+   "sat": 5.3,
+   "sugar": 45.6,
+   "fibre": null,
+   "sodium": 416,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Loaded Double Choc Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (221 g)",
+   "cal": 794,
+   "kj": 3320,
+   "p": 10.6,
+   "c": 102,
+   "f": 38.1,
+   "sat": 13.7,
+   "sugar": 66.4,
+   "fibre": null,
+   "sodium": 580,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Mitey Cheese Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (173 g)",
+   "cal": 432,
+   "kj": 1810,
+   "p": 22.2,
+   "c": 53.2,
+   "f": 14.2,
+   "sat": 8.1,
+   "sugar": 7.5,
+   "fibre": null,
+   "sodium": 1445,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Mixed Berry Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 444,
+   "kj": 1850,
+   "p": 7.8,
+   "c": 57.4,
+   "f": 20.2,
+   "sat": 2.6,
+   "sugar": 27.3,
+   "fibre": null,
+   "sodium": 364,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Mixed Berry Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (141 g)",
+   "cal": 305,
+   "kj": 1270,
+   "p": 2.7,
+   "c": 49.5,
+   "f": 10.4,
+   "sat": 1.2,
+   "sugar": 20.6,
+   "fibre": null,
+   "sodium": 282,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Mixed Berry Wholemeal Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (173 g)",
+   "cal": 470,
+   "kj": 1970,
+   "p": 6.2,
+   "c": 55.7,
+   "f": 24.7,
+   "sat": 4.3,
+   "sugar": 19.9,
+   "fibre": null,
+   "sodium": 484,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Orange Choc Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 498,
+   "kj": 2080,
+   "p": 8.8,
+   "c": 63.7,
+   "f": 22.9,
+   "sat": 3.2,
+   "sugar": 31.8,
+   "fibre": null,
+   "sodium": 368,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Peach Walnut Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (164 g)",
+   "cal": 484,
+   "kj": 2020,
+   "p": 8.4,
+   "c": 60.1,
+   "f": 23.2,
+   "sat": 2.9,
+   "sugar": 29.6,
+   "fibre": null,
+   "sodium": 365,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Pineapple Apricot Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 455,
+   "kj": 1900,
+   "p": 7.8,
+   "c": 60.1,
+   "f": 20.2,
+   "sat": 2.6,
+   "sugar": 29.9,
+   "fibre": null,
+   "sodium": 365,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Pineapple Coconut Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (146 g)",
+   "cal": 454,
+   "kj": 1900,
+   "p": 3.9,
+   "c": 71.6,
+   "f": 16.5,
+   "sat": 3.3,
+   "sugar": 30.9,
+   "fibre": null,
+   "sodium": 397,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Pineapple Cream Cheese Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (164 g)",
+   "cal": 503,
+   "kj": 2100,
+   "p": 8.3,
+   "c": 59.7,
+   "f": 25.5,
+   "sat": 6.2,
+   "sugar": 29.5,
+   "fibre": null,
+   "sodium": 467,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Pumpkin Spice Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (130 g)",
+   "cal": 541,
+   "kj": 2260,
+   "p": 7.7,
+   "c": 72.5,
+   "f": 24.2,
+   "sat": 6,
+   "sugar": 47,
+   "fibre": null,
+   "sodium": 400,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "sesame",
+    "peanut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Raspberry Apple Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (150 g)",
+   "cal": 428,
+   "kj": 1790,
+   "p": 3.7,
+   "c": 69.5,
+   "f": 14.7,
+   "sat": 1.7,
+   "sugar": 28.8,
+   "fibre": null,
+   "sodium": 397,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Raspberry Apple Wholemeal Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (182 g)",
+   "cal": 470,
+   "kj": 1960,
+   "p": 6.1,
+   "c": 55.5,
+   "f": 24.7,
+   "sat": 4.3,
+   "sugar": 19.8,
+   "fibre": null,
+   "sodium": 484,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Raspberry Choc Chip Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (148 g)",
+   "cal": 471,
+   "kj": 1970,
+   "p": 7.9,
+   "c": 60.7,
+   "f": 21.7,
+   "sat": 4.1,
+   "sugar": 30.5,
+   "fibre": null,
+   "sodium": 364,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Raspberry Coconut Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 477,
+   "kj": 1990,
+   "p": 8.1,
+   "c": 57.8,
+   "f": 23.6,
+   "sat": 5.7,
+   "sugar": 27.4,
+   "fibre": null,
+   "sodium": 365,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Raspberry Cream Cheese Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 491,
+   "kj": 2050,
+   "p": 8.3,
+   "c": 57.9,
+   "f": 25.1,
+   "sat": 5.9,
+   "sugar": 27.6,
+   "fibre": null,
+   "sodium": 459,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Raspberry Cream Cheese Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (153 g)",
+   "cal": 481,
+   "kj": 2010,
+   "p": 4.3,
+   "c": 70.3,
+   "f": 20,
+   "sat": 5.2,
+   "sugar": 29.9,
+   "fibre": null,
+   "sodium": 500,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Raspberry White Choc Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 480,
+   "kj": 2010,
+   "p": 8.1,
+   "c": 61.7,
+   "f": 22.1,
+   "sat": 4.4,
+   "sugar": 31.5,
+   "fibre": null,
+   "sodium": 370,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Satay Vegetable Muffin (gluten free)",
+   "cat": "side",
+   "serve": "1 serving (232 g)",
+   "cal": 524,
+   "kj": 2190,
+   "p": 8.6,
+   "c": 64.7,
+   "f": 25.5,
+   "sat": 5,
+   "sugar": 5.2,
+   "fibre": null,
+   "sodium": 1388,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Satay Vegetable Savoury Muffin",
+   "cat": "side",
+   "serve": "1 serving (162 g)",
+   "cal": 489,
+   "kj": 2000,
+   "p": 7.2,
+   "c": 40.1,
+   "f": 32.3,
+   "sat": 4.6,
+   "sugar": 1.9,
+   "fibre": null,
+   "sodium": 564,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "milk",
+    "sesame",
+    "peanut"
+   ],
+   "vg": "vegan",
+   "meat": null
+  },
+  {
+   "name": "Spinach & Feta Savoury Muffin",
+   "cat": "side",
+   "serve": "1 serving (188 g)",
+   "cal": 407,
+   "kj": 1700,
+   "p": 16.4,
+   "c": 60.7,
+   "f": 10.5,
+   "sat": 5.9,
+   "sugar": 11.2,
+   "fibre": null,
+   "sodium": 1173,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Spinach Cream Cheese Savoury Muffin",
+   "cat": "side",
+   "serve": "1 serving (190 g)",
+   "cal": 432,
+   "kj": 1810,
+   "p": 15,
+   "c": 61.1,
+   "f": 13.7,
+   "sat": 8.3,
+   "sugar": 11.7,
+   "fibre": null,
+   "sodium": 1096,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Spinach Cream Cheese Savoury Muffin (gluten free)",
+   "cat": "side",
+   "serve": "1 serving (263 g)",
+   "cal": 533,
+   "kj": 2230,
+   "p": 6,
+   "c": 63.6,
+   "f": 28.2,
+   "sat": 9.1,
+   "sugar": 5.5,
+   "fibre": null,
+   "sodium": 1252,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Spinach Feta Savoury Muffin (gluten free)",
+   "cat": "side",
+   "serve": "1 serving (265 g)",
+   "cal": 511,
+   "kj": 2130,
+   "p": 10.2,
+   "c": 63.7,
+   "f": 23.7,
+   "sat": 5.1,
+   "sugar": 5,
+   "fibre": null,
+   "sodium": 1590,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Spinach, Tomato, Chickpea Savoury Muffin",
+   "cat": "side",
+   "serve": "1 serving (178 g)",
+   "cal": 477,
+   "kj": 1990,
+   "p": 8.4,
+   "c": 40.9,
+   "f": 31.2,
+   "sat": 3.2,
+   "sugar": 2,
+   "fibre": null,
+   "sodium": 566,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "milk",
+    "sesame",
+    "peanut"
+   ],
+   "vg": "vegan",
+   "meat": null
+  },
+  {
+   "name": "Strawberries & Cream with Milky Bar Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (176 g)",
+   "cal": 620,
+   "kj": 2590,
+   "p": 8.9,
+   "c": 82.5,
+   "f": 28,
+   "sat": 9.2,
+   "sugar": 54.3,
+   "fibre": null,
+   "sodium": 392,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Strawberry Choc Chip Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 471,
+   "kj": 1970,
+   "p": 7.8,
+   "c": 60.7,
+   "f": 21.8,
+   "sat": 4.2,
+   "sugar": 30.5,
+   "fibre": null,
+   "sodium": 364,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Strawberry Coconut Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 478,
+   "kj": 2000,
+   "p": 8.1,
+   "c": 57.8,
+   "f": 23.7,
+   "sat": 5.8,
+   "sugar": 27.5,
+   "fibre": null,
+   "sodium": 365,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Strawberry Cream Cheese Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 447,
+   "kj": 1870,
+   "p": 7.7,
+   "c": 57.2,
+   "f": 20.6,
+   "sat": 3,
+   "sugar": 27.1,
+   "fibre": null,
+   "sodium": 372,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Strawberry Cream Cheese Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (153 g)",
+   "cal": 482,
+   "kj": 2010,
+   "p": 4.3,
+   "c": 70.3,
+   "f": 20.1,
+   "sat": 5.3,
+   "sugar": 29.6,
+   "fibre": null,
+   "sodium": 500,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Strawberry Lemon Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 447,
+   "kj": 1870,
+   "p": 7.8,
+   "c": 57.7,
+   "f": 20.3,
+   "sat": 2.7,
+   "sugar": 27.6,
+   "fibre": null,
+   "sodium": 364,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Strawberry Lemon Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (150 g)",
+   "cal": 431,
+   "kj": 1800,
+   "p": 3.8,
+   "c": 69.7,
+   "f": 14.8,
+   "sat": 1.8,
+   "sugar": 29.1,
+   "fibre": null,
+   "sodium": 397,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Tropical White Choc Muffin",
+   "cat": "sweet",
+   "serve": "1 serving (177 g)",
+   "cal": 673,
+   "kj": 2810,
+   "p": 9.3,
+   "c": 85.6,
+   "f": 32.4,
+   "sat": 12.7,
+   "sugar": 54.4,
+   "fibre": null,
+   "sodium": 458,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Yoghurt Berry Treat Muffin (gluten free)",
+   "cat": "sweet",
+   "serve": "1 serving (152 g)",
+   "cal": 433,
+   "kj": 1810,
+   "p": 4.4,
+   "c": 69.8,
+   "f": 14.8,
+   "sat": 1.8,
+   "sugar": 29.1,
+   "fibre": null,
+   "sodium": 403,
+   "salt": null,
+   "contains": [
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cookies & Cream Duffin",
+   "cat": "sweet",
+   "serve": "1 serving (142 g)",
+   "cal": 542,
+   "kj": 2260,
+   "p": 8.9,
+   "c": 54.9,
+   "f": 31.9,
+   "sat": 21.3,
+   "sugar": 19,
+   "fibre": null,
+   "sodium": 424,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Salted Caramel Choc Top Duffin",
+   "cat": "sweet",
+   "serve": "1 serving (158 g)",
+   "cal": 610,
+   "kj": 2550,
+   "p": 9.3,
+   "c": 68,
+   "f": 33.3,
+   "sat": 23.9,
+   "sugar": 35,
+   "fibre": null,
+   "sodium": 525,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "ANZAC Cookies",
+   "cat": "sweet",
+   "serve": "1 serving (67 g)",
+   "cal": 294,
+   "kj": 1230,
+   "p": 3.5,
+   "c": 37.9,
+   "f": 14.2,
+   "sat": 10.1,
+   "sugar": 20.8,
+   "fibre": null,
+   "sodium": 208,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "sulphites"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Apricot Almond Slice",
+   "cat": "sweet",
+   "serve": "1 serving (79 g)",
+   "cal": 331,
+   "kj": 1390,
+   "p": 4,
+   "c": 33.2,
+   "f": 20.4,
+   "sat": 11.9,
+   "sugar": 21.7,
+   "fibre": null,
+   "sodium": 198,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "treenut",
+    "sulphites"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "peanut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Belgium Slice",
+   "cat": "sweet",
+   "serve": "1 serving (129 g)",
+   "cal": 525,
+   "kj": 2190,
+   "p": 6.7,
+   "c": 83.6,
+   "f": 17.8,
+   "sat": 9.7,
+   "sugar": 63.8,
+   "fibre": null,
+   "sodium": 121,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Blueberry Cheesecake",
+   "cat": "sweet",
+   "serve": "1 serving (138 g)",
+   "cal": 417,
+   "kj": 1740,
+   "p": 3.6,
+   "c": 35,
+   "f": 29.3,
+   "sat": 18.7,
+   "sugar": 27.5,
+   "fibre": null,
+   "sodium": 379,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caramel Berry Slice",
+   "cat": "sweet",
+   "serve": "1 serving (113 g)",
+   "cal": 453,
+   "kj": 1890,
+   "p": 6,
+   "c": 56.9,
+   "f": 22.3,
+   "sat": 14.8,
+   "sugar": 39.8,
+   "fibre": null,
+   "sodium": 296,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk"
+   ],
+   "may": [
+    "soy",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caramel Macacroon Slice",
+   "cat": "sweet",
+   "serve": "1 serving (120 g)",
+   "cal": 564,
+   "kj": 2630,
+   "p": 6.1,
+   "c": 60.4,
+   "f": 33.1,
+   "sat": 21.5,
+   "sugar": 43.5,
+   "fibre": null,
+   "sodium": 356,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "treenut"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "peanut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caramel Meringue",
+   "cat": "sweet",
+   "serve": "1 serving (84 g)",
+   "cal": 308,
+   "kj": 1290,
+   "p": 5,
+   "c": 43.2,
+   "f": 12.6,
+   "sat": 8,
+   "sugar": 32.4,
+   "fibre": null,
+   "sodium": 203,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "sulphites"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Carrot Cake",
+   "cat": "sweet",
+   "serve": "1 serving (187 g)",
+   "cal": 748,
+   "kj": 3130,
+   "p": 8.6,
+   "c": 78.6,
+   "f": 44.3,
+   "sat": 8.2,
+   "sugar": 61.3,
+   "fibre": null,
+   "sodium": 506,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "treenut"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "peanut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Choc Caramel Slice",
+   "cat": "sweet",
+   "serve": "1 serving (101 g)",
+   "cal": 458,
+   "kj": 1910,
+   "p": 5.2,
+   "c": 54.9,
+   "f": 24.1,
+   "sat": 15.2,
+   "sugar": 40.9,
+   "fibre": null,
+   "sodium": 251,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Choc Peppermint Slice",
+   "cat": "sweet",
+   "serve": "1 serving (86 g)",
+   "cal": 427,
+   "kj": 1790,
+   "p": 2.9,
+   "c": 51.8,
+   "f": 23.1,
+   "sat": 14.5,
+   "sugar": 45.1,
+   "fibre": null,
+   "sodium": 198,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chocolate Mousse Cake",
+   "cat": "sweet",
+   "serve": "1 serving (137 g)",
+   "cal": 494,
+   "kj": 2070,
+   "p": 4.2,
+   "c": 41.7,
+   "f": 34.7,
+   "sat": 25.2,
+   "sugar": 34.9,
+   "fibre": null,
+   "sodium": 171,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "sesame",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Date Apple Walnut Loaf",
+   "cat": "sweet",
+   "serve": "1 serving (125 g)",
+   "cal": 250,
+   "kj": 1040,
+   "p": 5.7,
+   "c": 42.9,
+   "f": 5.9,
+   "sat": 0.58,
+   "sugar": 17,
+   "fibre": null,
+   "sodium": 419,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "treenut"
+   ],
+   "may": [
+    "milk",
+    "soy",
+    "sesame",
+    "peanut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Date Slice",
+   "cat": "sweet",
+   "serve": "1 serving (109 g)",
+   "cal": 395,
+   "kj": 1650,
+   "p": 3.8,
+   "c": 58,
+   "f": 16.2,
+   "sat": 10.3,
+   "sugar": 40.3,
+   "fibre": null,
+   "sodium": 260,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk"
+   ],
+   "may": [
+    "egg",
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Double Choc Cookies",
+   "cat": "sweet",
+   "serve": "1 serving (103 g)",
+   "cal": 438,
+   "kj": 1830,
+   "p": 6.9,
+   "c": 60.2,
+   "f": 18.6,
+   "sat": 11.3,
+   "sugar": 36.6,
+   "fibre": null,
+   "sodium": 226,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Flourless Orange & Almond Slice",
+   "cat": "sweet",
+   "serve": "1 serving (132 g)",
+   "cal": 451,
+   "kj": 1880,
+   "p": 18.1,
+   "c": 24.6,
+   "f": 31.3,
+   "sat": 3.9,
+   "sugar": 24.5,
+   "fibre": null,
+   "sodium": 201,
+   "salt": null,
+   "contains": [
+    "egg",
+    "treenut",
+    "fish"
+   ],
+   "may": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "sesame",
+    "peanut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Gingerbread Cookies",
+   "cat": "sweet",
+   "serve": "1 serving (46 g)",
+   "cal": 142,
+   "kj": 767,
+   "p": 2.5,
+   "c": 27.5,
+   "f": 6.9,
+   "sat": 4.3,
+   "sugar": 15.2,
+   "fibre": null,
+   "sodium": 142,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Lemon Coconut Cookies",
+   "cat": "sweet",
+   "serve": "1 serving (95 g)",
+   "cal": 362,
+   "kj": 1430,
+   "p": 5.8,
+   "c": 49,
+   "f": 13.5,
+   "sat": 9.3,
+   "sugar": 26.8,
+   "fibre": null,
+   "sodium": 214,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg"
+   ],
+   "may": [
+    "soy"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Lollie Slice",
+   "cat": "sweet",
+   "serve": "1 serving (96 g)",
+   "cal": 465,
+   "kj": 1940,
+   "p": 5.2,
+   "c": 52.9,
+   "f": 25.8,
+   "sat": 16.1,
+   "sugar": 36.2,
+   "fibre": null,
+   "sodium": 394,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "egg",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Macadamia Caramel Slice",
+   "cat": "sweet",
+   "serve": "1 serving (85 g)",
+   "cal": 432,
+   "kj": 1810,
+   "p": 6,
+   "c": 33.3,
+   "f": 30.5,
+   "sat": 13.1,
+   "sugar": 27.5,
+   "fibre": null,
+   "sodium": 183,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Mississippi Mud Cake",
+   "cat": "sweet",
+   "serve": "1 serving (215 g)",
+   "cal": 811,
+   "kj": 3390,
+   "p": 10.1,
+   "c": 82.6,
+   "f": 49.1,
+   "sat": 17.4,
+   "sugar": 58.2,
+   "fibre": null,
+   "sodium": 448,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Orange Coconut Cookies",
+   "cat": "sweet",
+   "serve": "1 serving (95 g)",
+   "cal": 345,
+   "kj": 1440,
+   "p": 5.8,
+   "c": 49.7,
+   "f": 13.5,
+   "sat": 9.3,
+   "sugar": 27.5,
+   "fibre": null,
+   "sodium": 214,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "sulphites"
+   ],
+   "may": [
+    "soy"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Passionfruit Cheesecake",
+   "cat": "sweet",
+   "serve": "1 serving (138 g)",
+   "cal": 417,
+   "kj": 1740,
+   "p": 3.6,
+   "c": 34.9,
+   "f": 29.3,
+   "sat": 18.7,
+   "sugar": 27.5,
+   "fibre": null,
+   "sodium": 380,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy",
+    "sulphites"
+   ],
+   "may": [
+    "egg",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Peanut Butter Cookies",
+   "cat": "sweet",
+   "serve": "1 serving (109 g)",
+   "cal": 477,
+   "kj": 1990,
+   "p": 9.7,
+   "c": 61.1,
+   "f": 21.3,
+   "sat": 11.9,
+   "sugar": 37.4,
+   "fibre": null,
+   "sodium": 250,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "peanut"
+   ],
+   "may": [
+    "sesame",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Rum Balls",
+   "cat": "sweet",
+   "serve": "1 serving (37.3 g)",
+   "cal": 138,
+   "kj": 575,
+   "p": 2.9,
+   "c": 16.6,
+   "f": 6.6,
+   "sat": 4.2,
+   "sugar": 13.4,
+   "fibre": null,
+   "sodium": 43,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut",
+    "sulphites"
+   ],
+   "may": [
+    "sesame",
+    "peanut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Strawberry & Almond Slice",
+   "cat": "sweet",
+   "serve": "1 serving (248 g)",
+   "cal": 980,
+   "kj": 4100,
+   "p": 16.5,
+   "c": 116,
+   "f": 49.9,
+   "sat": 12,
+   "sugar": 70.8,
+   "fibre": null,
+   "sodium": 572,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "milk",
+    "sesame",
+    "peanut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Strawberry & Rhubarb Crumble Slice",
+   "cat": "sweet",
+   "serve": "1 serving (108 g)",
+   "cal": 339,
+   "kj": 1420,
+   "p": 4.9,
+   "c": 53,
+   "f": 11.7,
+   "sat": 7.1,
+   "sugar": 28.1,
+   "fibre": null,
+   "sodium": 96,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Strawberry Cheesecake",
+   "cat": "sweet",
+   "serve": "1 serving (138 g)",
+   "cal": 417,
+   "kj": 1740,
+   "p": 3.6,
+   "c": 35.1,
+   "f": 29.3,
+   "sat": 18.8,
+   "sugar": 27.6,
+   "fibre": null,
+   "sodium": 380,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "egg",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caramel Latte (large)",
+   "cat": "drink",
+   "serve": "1 serving (490 g)",
+   "cal": 451,
+   "kj": 1880,
+   "p": 14.7,
+   "c": 51.2,
+   "f": 20.6,
+   "sat": 16.4,
+   "sugar": 44.6,
+   "fibre": null,
+   "sodium": 317,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caramel Latte (medium)",
+   "cat": "drink",
+   "serve": "1 serving (365 g)",
+   "cal": 353,
+   "kj": 1480,
+   "p": 11.6,
+   "c": 40,
+   "f": 16.2,
+   "sat": 12.9,
+   "sugar": 34.9,
+   "fibre": null,
+   "sodium": 248,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Caramel Latte (small)",
+   "cat": "drink",
+   "serve": "1 serving (255 ml)",
+   "cal": 243,
+   "kj": 1020,
+   "p": 7.8,
+   "c": 27.9,
+   "f": 11.1,
+   "sat": 8.9,
+   "sugar": 24.2,
+   "fibre": null,
+   "sodium": 172,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Double Fudge Latte (large)",
+   "cat": "drink",
+   "serve": "1 serving (490 ml)",
+   "cal": 465,
+   "kj": 1950,
+   "p": 15,
+   "c": 49.5,
+   "f": 22.9,
+   "sat": 17.5,
+   "sugar": 40.7,
+   "fibre": null,
+   "sodium": 290,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Double Fudge Latte (medium)",
+   "cat": "drink",
+   "serve": "1 serving (365 ml)",
+   "cal": 365,
+   "kj": 1520,
+   "p": 11.8,
+   "c": 38.7,
+   "f": 18,
+   "sat": 13.7,
+   "sugar": 31.9,
+   "fibre": null,
+   "sodium": 227,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Double Fudge Latte (small)",
+   "cat": "drink",
+   "serve": "1 serving (255 ml)",
+   "cal": 252,
+   "kj": 1050,
+   "p": 8,
+   "c": 27,
+   "f": 12.4,
+   "sat": 9.5,
+   "sugar": 22.1,
+   "fibre": null,
+   "sodium": 157,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Mocha Frappe",
+   "cat": "drink",
+   "serve": "1 serving (400 ml)",
+   "cal": 419,
+   "kj": 1750,
+   "p": 8.5,
+   "c": 55.4,
+   "f": 17.9,
+   "sat": 12.4,
+   "sugar": 48.8,
+   "fibre": null,
+   "sodium": 210,
+   "salt": null,
+   "contains": [
+    "milk",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "White Chocolate Latte (medium)",
+   "cat": "drink",
+   "serve": "1 serving (365 g)",
+   "cal": 368,
+   "kj": 1540,
+   "p": 10.8,
+   "c": 39.3,
+   "f": 18.5,
+   "sat": 15.2,
+   "sugar": 32.8,
+   "fibre": null,
+   "sodium": 258,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "White Chocolate Latte (small)",
+   "cat": "drink",
+   "serve": "1 serving (255 g)",
+   "cal": 253,
+   "kj": 1060,
+   "p": 7.3,
+   "c": 27.4,
+   "f": 12.7,
+   "sat": 10.5,
+   "sugar": 22.8,
+   "fibre": null,
+   "sodium": 179,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "White Chocolate Mocha (large)",
+   "cat": "drink",
+   "serve": "1 serving (585 g)",
+   "cal": 676,
+   "kj": 2820,
+   "p": 17.2,
+   "c": 93.3,
+   "f": 25.5,
+   "sat": 20.6,
+   "sugar": 82.4,
+   "fibre": null,
+   "sodium": 341,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "White Chocolate Mocha (medium)",
+   "cat": "drink",
+   "serve": "1 serving (405 ml)",
+   "cal": 523,
+   "kj": 2180,
+   "p": 13.1,
+   "c": 72.9,
+   "f": 19.5,
+   "sat": 15.8,
+   "sugar": 64.4,
+   "fibre": null,
+   "sodium": 260,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "White Chocolate Mocha (small)",
+   "cat": "drink",
+   "serve": "1 serving (285 ml)",
+   "cal": 370,
+   "kj": 1550,
+   "p": 9,
+   "c": 52.6,
+   "f": 13.5,
+   "sat": 11,
+   "sugar": 46.5,
+   "fibre": null,
+   "sodium": 180,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Kids Fluffy with marshmallow",
+   "cat": "drink",
+   "serve": "1 serving (140 g)",
+   "cal": 117,
+   "kj": 489,
+   "p": 4.6,
+   "c": 14.6,
+   "f": 4.4,
+   "sat": 3,
+   "sugar": 14,
+   "fibre": null,
+   "sodium": 53,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [
+    "soy"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Vanilla Latte (large)",
+   "cat": "drink",
+   "serve": "1 serving (490 ml)",
+   "cal": 451,
+   "kj": 1880,
+   "p": 15.4,
+   "c": 52,
+   "f": 20,
+   "sat": 15.8,
+   "sugar": 47.8,
+   "fibre": null,
+   "sodium": 300,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Vanilla Latte (medium)",
+   "cat": "drink",
+   "serve": "1 serving (365 ml)",
+   "cal": 353,
+   "kj": 1480,
+   "p": 12.1,
+   "c": 40.7,
+   "f": 15.7,
+   "sat": 12.4,
+   "sugar": 37.4,
+   "fibre": null,
+   "sodium": 235,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Vanilla Latte (small)",
+   "cat": "drink",
+   "serve": "1 serving (255 ml)",
+   "cal": 243,
+   "kj": 1020,
+   "p": 8.2,
+   "c": 28.3,
+   "f": 10.7,
+   "sat": 8.5,
+   "sugar": 26,
+   "fibre": null,
+   "sodium": 162,
+   "salt": null,
+   "contains": [
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "3 Berry Smoothie",
+   "cat": "drink",
+   "serve": "1 serving (490 g)",
+   "cal": 268,
+   "kj": 1120,
+   "p": 3,
+   "c": 49.1,
+   "f": 6.3,
+   "sat": 5,
+   "sugar": 42.1,
+   "fibre": null,
+   "sodium": 162,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Chai Latte Frappe",
+   "cat": "drink",
+   "serve": "1 serving (400 ml)",
+   "cal": 518,
+   "kj": 2160,
+   "p": 8.7,
+   "c": 72.8,
+   "f": 21.1,
+   "sat": 16.1,
+   "sugar": 61.9,
+   "fibre": null,
+   "sodium": 284,
+   "salt": null,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "soy"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Choc Caramel Frappe",
+   "cat": "drink",
+   "serve": "1 serving (420 g)",
+   "cal": 448,
+   "kj": 1870,
+   "p": 8.8,
+   "c": 59.4,
+   "f": 19.2,
+   "sat": 13.5,
+   "sugar": 52.8,
+   "fibre": null,
+   "sodium": 227,
+   "salt": null,
+   "contains": [
+    "milk",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Choc Plain Frappe",
+   "cat": "drink",
+   "serve": "1 serving (420 ml)",
+   "cal": 446,
+   "kj": 1860,
+   "p": 9.2,
+   "c": 57.9,
+   "f": 19.5,
+   "sat": 13.5,
+   "sugar": 51.4,
+   "fibre": null,
+   "sodium": 227,
+   "salt": null,
+   "contains": [
+    "milk",
+    "sulphites"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Choc Vanilla Frappe",
+   "cat": "drink",
+   "serve": "1 serving (490 g)",
+   "cal": 399,
+   "kj": 1670,
+   "p": 7,
+   "c": 61.6,
+   "f": 13.5,
+   "sat": 9,
+   "sugar": 59.6,
+   "fibre": null,
+   "sodium": 74,
+   "salt": null,
+   "contains": [
+    "milk",
+    "sulphites"
+   ],
+   "may": [
+    "soy",
+    "sesame",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Coffee Plain Frappe",
+   "cat": "drink",
+   "serve": "1 serving (420 g)",
+   "cal": 353,
+   "kj": 1470,
+   "p": 9.5,
+   "c": 36.7,
+   "f": 18.6,
+   "sat": 12.9,
+   "sugar": 30.7,
+   "fibre": null,
+   "sodium": 225,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Mango Frappe",
+   "cat": "drink",
+   "serve": "1 serving (410 g)",
+   "cal": 59,
+   "kj": 245,
+   "p": 0.36,
+   "c": 13.9,
+   "f": 0.06,
+   "sat": 0.03,
+   "sugar": 13.3,
+   "fibre": null,
+   "sodium": 1.1,
+   "salt": null,
+   "contains": [],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Mixed Berry Frappe",
+   "cat": "drink",
+   "serve": "1 serving (410 g)",
+   "cal": 41,
+   "kj": 170,
+   "p": 0.16,
+   "c": 9.8,
+   "f": 0.02,
+   "sat": 0.01,
+   "sugar": 9.3,
+   "fibre": null,
+   "sodium": 0.77,
+   "salt": null,
+   "contains": [],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Strawberry Smoothie",
+   "cat": "drink",
+   "serve": "1 serving (490 ml)",
+   "cal": 178,
+   "kj": 744,
+   "p": 2.7,
+   "c": 39.5,
+   "f": 0.72,
+   "sat": 0.88,
+   "sugar": 37.5,
+   "fibre": null,
+   "sodium": 24.6,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Vanilla Frappe",
+   "cat": "drink",
+   "serve": "1 serving (420 ml)",
+   "cal": 447,
+   "kj": 1870,
+   "p": 8.2,
+   "c": 61.2,
+   "f": 18.6,
+   "sat": 13.2,
+   "sugar": 54.2,
+   "fibre": null,
+   "sodium": 228,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": null
+  }
+ ]
+}

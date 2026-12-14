@@ -168,7 +168,10 @@ GUIDES = {"gyg": lambda: [link("https://www.guzmanygomez.com.au/nutrition/", r"N
           "betty": lambda: [link("https://www.bettysburgers.com.au/nutritional-and-allergens", r"nutritional-info")],
           "fiveguys": lambda: [link("https://www.fiveguys.com.au/nutritional-allergy-information/", r"Australia-EN")],
           "soul": lambda: [link("https://www.soulorigin.com.au/", r"Nutritionals")],
-          "yochi": lambda: [link("https://yochi.com.au/nutritional-and-allergen-information/", r"Nutritional-Info")]}
+          "yochi": lambda: [link("https://yochi.com.au/nutritional-and-allergen-information/", r"Nutritional-Info")],
+          "coldrock": lambda: [link("https://coldrock.com.au/", r"nutritional-info")],
+          # Not linked from the site (Isaiah found it, 14 Dec 2026): a new edition won't show up here, only changes to this file.
+          "pancakeparlour": lambda: ["https://static1.squarespace.com/static/5934a8cb46c3c4bfed65ba53/t/6736d6672cde910d8a43968f/1731647105593/2024-lam-spring-healthy-choices-guide.pdf"]}
 # Read in a real browser and saved to browser.json.
 BROWSER_LISTS = ("mcd", "kfc", "sub", "crust", "donutking", "michels", "brumbys", "thisbowl")
 
