@@ -316,7 +316,7 @@ import UniformTypeIdentifiers
         defer { try? FileManager.default.removeItem(at: root) }
         let catalogURL = URL(fileURLWithPath: CommandLine.arguments[1])
         let catalog = try JSONDecoder().decode(MenuCatalog.self,from: Data(contentsOf: catalogURL))
-        assert(catalog.foods.count == 4408)
+        assert(catalog.foods.count == 4412)
         // Sushi Jiro publishes calories per 100 g and a range for each macro; the app uses the middle of each range.
         let lionKing = catalog.foods.first { $0.id == "jiro:lion-king-roll" }!
         assert(lionKing.cal == 180 && lionKing.p == 5 && lionKing.c == 22.5 && lionKing.f == 5 && lionKing.servingWeight?.0 == 100)

@@ -7321,6 +7321,43 @@
       ],
       "may": [],
       "sizes": []
+    },
+    {
+      "id": "204770",
+      "name": "Medium Fries Mcshaker Pizza Seasoning",
+      "marketing": "Little Nero’s Pizza McShaker® Fries Medium",
+      "cats": [
+        "Snacks & Sides"
+      ],
+      "n": {
+        "calories": 340,
+        "protein": 5,
+        "carbohydrate": 46,
+        "fat": 15,
+        "sodium": 860,
+        "saturated_fat": 2,
+        "trans_fat": 0,
+        "cholesterol": 0,
+        "fibre": 4,
+        "sugars": 2,
+        "addedsugars": 1,
+        "vitaminD": 0,
+        "calcium": 40,
+        "iron": 1,
+        "potassium": 690,
+        "vitaminB6": 0,
+        "phosphorus": 0,
+        "caffeine": 0,
+        "calories_from_fat": 140,
+        "energy_kJ": 1410,
+        "fibre2015": 4
+      },
+      "al": [
+        "wheat",
+        "milk"
+      ],
+      "may": [],
+      "sizes": []
     }
   ]
 }

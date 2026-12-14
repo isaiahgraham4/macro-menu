@@ -1,5 +1,5 @@
 {
- "source": "mcdonalds.com/au item pages (the site's own itemDetails, read in a browser; ingredients and allergens of each component), 15 Oct 2026; new items read 31 Oct 2026; other sizes read 11 Nov 2026; McRib read 20 Nov 2026; McSpicy Deluxe, Everything Sundae McFlurry, Choc Mint Frappe and Little Nero's Pizza McShaker Fries read 28 Nov 2026",
+ "source": "mcdonalds.com/au item pages (the site's own itemDetails, read in a browser; ingredients and allergens of each component), 15 Oct 2026; new items read 31 Oct 2026; other sizes read 11 Nov 2026; McRib read 20 Nov 2026; McSpicy Deluxe, Everything Sundae McFlurry, Choc Mint Frappe and Little Nero's Pizza McShaker Fries read 28 Nov 2026; Quarter Pounder Bacon Deluxe, Double Quarter Pounder Bacon Deluxe, Big Mac Bacon and Pistachio Dubai McPop read 14 Dec 2026",
  "fetched": "2026-10-15",
  "items": {
   "200000": {
@@ -2744,6 +2744,56 @@
     "wheat"
    ],
    "may": []
+  },
+  "200983": {
+   "h": "quarter-pounder-bacon-deluxe",
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": []
+  },
+  "200984": {
+   "h": "double-quarter-pounder-bacon-deluxe",
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": []
+  },
+  "200985": {
+   "h": "big-mac-bacon",
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": []
+  },
+  "200946": {
+   "h": "pistachio-dubai-mcpop",
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "treenut",
+    "wheat"
+   ],
+   "may": [
+    "sesame",
+    "soy"
+   ]
   }
  }
 }

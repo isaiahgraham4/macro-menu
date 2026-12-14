@@ -29,6 +29,21 @@
     "wheat"
    ]
   },
+  "mcd:big-mac-bacon": {
+   "meat": [
+    "beef",
+    "pork"
+   ],
+   "src": "ingredients",
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ]
+  },
   "mcd:quarter-pounder": {
    "meat": [
     "beef"
@@ -65,6 +80,22 @@
    "meat": [
     "beef",
     "chicken"
+   ],
+   "src": "ingredients",
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ]
+  },
+  "mcd:quarter-pounder-bacon-deluxe": {
+   "meat": [
+    "beef",
+    "chicken",
+    "pork"
    ],
    "src": "ingredients",
    "al": [
@@ -1348,6 +1379,22 @@
     "wheat"
    ]
   },
+  "mcd:double-quarter-pounder-bacon-deluxe": {
+   "meat": [
+    "beef",
+    "chicken",
+    "pork"
+   ],
+   "src": "ingredients",
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ]
+  },
   "mcd:double-quarter-pounder-bbq-bacon": {
    "meat": [
     "beef",
@@ -1497,6 +1544,21 @@
    "may": [
     "sesame",
     "treenut"
+   ]
+  },
+  "mcd:pistachio-dubai-mcpop": {
+   "meat": null,
+   "src": null,
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "treenut",
+    "wheat"
+   ],
+   "may": [
+    "sesame",
+    "soy"
    ]
   },
   "mcd:apple-crumble-muffin": {

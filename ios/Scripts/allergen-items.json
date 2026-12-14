@@ -25,6 +25,18 @@
    "may": [],
    "src": "guide"
   },
+  "mcd:big-mac-bacon": {
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": [],
+   "src": "guide"
+  },
   "mcd:quarter-pounder": {
    "al": [
     "gluten",
@@ -52,6 +64,18 @@
    "src": "guide"
   },
   "mcd:quarter-pounder-deluxe": {
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": [],
+   "src": "guide"
+  },
+  "mcd:quarter-pounder-bacon-deluxe": {
    "al": [
     "egg",
     "gluten",
@@ -1116,6 +1140,18 @@
    "may": [],
    "src": "guide"
   },
+  "mcd:double-quarter-pounder-bacon-deluxe": {
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "may": [],
+   "src": "guide"
+  },
   "mcd:double-quarter-pounder-bbq-bacon": {
    "al": [
     "gluten",
@@ -1240,6 +1276,20 @@
    "may": [
     "sesame",
     "treenut"
+   ],
+   "src": "guide"
+  },
+  "mcd:pistachio-dubai-mcpop": {
+   "al": [
+    "egg",
+    "gluten",
+    "milk",
+    "treenut",
+    "wheat"
+   ],
+   "may": [
+    "sesame",
+    "soy"
    ],
    "src": "guide"
   },

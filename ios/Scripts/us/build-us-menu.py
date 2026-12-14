@@ -201,8 +201,8 @@ def mcd():
         elif 'Breakfast' in cats or 'bagel' in low:
             cat = 'breakfast'
         elif re.search(r'shake|frapp|smoothie|coffee|latte|mocha|cappuccino|macchiato|americano|tea\b|chocolate \(|coke|coca|sprite|pepper|hi-c|fanta|'
-                       r'lemonade|refresher|red bull|juice|water|swirl|dream|punch|splash|blast|hot chocolate', low):
-            cat = 'drink'
+                       r'lemonade|refresher|red bull|juice|water|swirl|dream|punch|splash|blast|hot chocolate', low) and 'fries' not in low:
+            cat = 'drink'   # not fries: "McShaker" would match "shake"
         elif 'Desserts' in cats:
             cat = 'sweet'
         elif 'Snacks & Sides' in cats:

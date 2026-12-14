@@ -25786,6 +25786,88 @@
           "label": "Snack Size"
         }
       ]
+    },
+    {
+      "id": "201058",
+      "name": "Banana chocolate chunk  muffin",
+      "marketing": "Banana Chocolate Chunk Muffin",
+      "cats": [
+        "Snacks & Sides",
+        "McCafé & Bakery",
+        "Featured Items "
+      ],
+      "n": {
+        "primary_serving_size": 127,
+        "calories": 440,
+        "fat": 14,
+        "saturated_fat": 3,
+        "trans_fat": 0.1,
+        "saturated_trans_fat": 3.1,
+        "carbohydrate": 73,
+        "fibre": 3,
+        "sugars": 42,
+        "protein": 7,
+        "cholesterol": 0,
+        "sodium": 400,
+        "potassium": 300,
+        "calcium": 50,
+        "iron": 3,
+        "energy_kJ": 1840,
+        "vitaminA": 30,
+        "VitaminD": 0
+      },
+      "u": {
+        "primary_serving_size": "g",
+        "calories": "Cals",
+        "fat": "g",
+        "saturated_fat": "g",
+        "trans_fat": "g",
+        "saturated_trans_fat": "g",
+        "carbohydrate": "g",
+        "fibre": "g",
+        "sugars": "g",
+        "protein": "g",
+        "cholesterol": "mg",
+        "sodium": "mg",
+        "potassium": "mg",
+        "calcium": "mg",
+        "iron": "mg",
+        "energy_kJ": "kJ",
+        "vitaminA": "µg",
+        "VitaminD": {}
+      },
+      "item_al": "Contains Egg, Milk, Oat, Soy, Wheat.",
+      "item_may": "",
+      "flags": [
+        [
+          "Allergen Egg",
+          "C"
+        ],
+        [
+          "Allergen Milk",
+          "C"
+        ],
+        [
+          "Allergen Oat",
+          "C"
+        ],
+        [
+          "Allergen Soy",
+          "C"
+        ],
+        [
+          "Allergen Wheat",
+          "C"
+        ]
+      ],
+      "comp_al": [
+        "Soy, Wheat, Oat, Milk, Egg."
+      ],
+      "comp_may": [
+        ""
+      ],
+      "serve": {},
+      "sizes": []
     }
   ]
 }
