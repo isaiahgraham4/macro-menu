@@ -69,28 +69,18 @@ struct SettingsView: View {
                     .font(.roboto(.caption)).foregroundStyle(.secondary)
             }
             Section {
-                // Gym packs stay out of sight until their code is redeemed (or the pack is bought): Redeem a code, at the bottom, is the way in.
-                ForEach(ColourPack.all.filter { Premium.shows(pack: $0.partner?.pack) }) { pack in
-                    let locked = pack.isLocked
-                    // A pack still saved from before (a gym pack, or Even Leanrrr that has ended) isn't what's drawn, so no tick.
-                    let chosen = !locked && pack == currentPack
-                    Button { if locked { openLocked(pack.partner?.pack) } else { applyPack(pack) } } label: {
-                        ColourPackRow(pack: pack, selected: chosen, locked: locked,
-                                      note: locked ? pack.partner.map { String(localized: "Free with \($0.aCode)") } : nil)
+                NavigationLink { colourPacks } label: {
+                    LabeledContent {
+                        // A gym pack owned without Even Leanrrr is usable, so it shows by name rather than a lock.
+                        if let pack = currentPack, !pack.isLocked { Text(pack.name) }
+                        else if Premium.isUnlocked { Text("Your own mix") }
+                        else { Image(systemName: "lock.fill").font(.roboto(.caption)) }
+                    } label: {
+                        Label("Colour packs", systemImage: "swatchpalette")
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(locked ? "\(pack.name) colour pack, \(lockReason(pack.partner?.pack))" : "\(pack.name) colour pack")
-                    .accessibilityHint(pack.detail)
-                    .accessibilityAddTraits(chosen ? .isSelected : [])
                 }
-            } header: {
-                Text("Colour packs")
             } footer: {
-                if Premium.isUnlocked {
-                    Text("\(currentPack?.name ?? String(localized: "Your own mix")) · Sets the app icon, app colour, macro colours and background together. You can still change any of them below.")
-                } else {
-                    Label("Colour packs come with Even Leanrrr.", systemImage: "lock.fill")
-                }
+                Text("Sets the app icon, app colour, macro colours and background together.")
             }
             Section {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 16) {
@@ -199,7 +189,7 @@ struct SettingsView: View {
                 NavigationLink { WaterSettings() } label: { Label("Water target", systemImage: "drop") }
                 NavigationLink { StepsSettings() } label: { Label("Steps", systemImage: "figure.walk") }
                 NavigationLink { ActiveEnergySettings() } label: { Label("Calories burnt", systemImage: "flame") }
-                NavigationLink { FastingSettings() } label: { Label("Fasting", systemImage: "timer") }
+                NavigationLink { FastingView() } label: { Label("Fasting", systemImage: "timer") }
                 Toggle(isOn: $suggestFoods) { Label("Suggest foods for what's left", systemImage: "lightbulb") }
                 Toggle(isOn: $featureTips) { Label("Show tips for features I haven't tried", systemImage: "sparkles") }
                 NavigationLink { MacroColourSettings() } label: { Label("Target colours", systemImage: "paintpalette") }
@@ -318,6 +308,35 @@ struct SettingsView: View {
                 Text(health.lastError ?? String(localized: "Check that Health is set up on this device, then try again."))
             }
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+    }
+
+    /// Every colour pack, opened from its row in Settings so the list doesn't fill the page.
+    private var colourPacks: some View {
+        LeanrList {
+            Section {
+                // Gym packs stay out of sight until their code is redeemed (or the pack is bought): Redeem a code, at the bottom, is the way in.
+                ForEach(ColourPack.all.filter { Premium.shows(pack: $0.partner?.pack) }) { pack in
+                    let locked = pack.isLocked
+                    // A pack still saved from before (a gym pack, or Even Leanrrr that has ended) isn't what's drawn, so no tick.
+                    let chosen = !locked && pack == currentPack
+                    Button { if locked { openLocked(pack.partner?.pack) } else { applyPack(pack) } } label: {
+                        ColourPackRow(pack: pack, selected: chosen, locked: locked,
+                                      note: locked ? pack.partner.map { String(localized: "Free with \($0.aCode)") } : nil)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(locked ? "\(pack.name) colour pack, \(lockReason(pack.partner?.pack))" : "\(pack.name) colour pack")
+                    .accessibilityHint(pack.detail)
+                    .accessibilityAddTraits(chosen ? .isSelected : [])
+                }
+            } footer: {
+                if Premium.isUnlocked {
+                    Text("\(currentPack?.name ?? String(localized: "Your own mix")) · Sets the app icon, app colour, macro colours and background together. You can still change any of them in Settings.")
+                } else {
+                    Label("Colour packs come with Even Leanrrr.", systemImage: "lock.fill")
+                }
+            }
+        }
+        .navigationTitle("Colour packs")
     }
 
     /// A locked swatch or pack: a gym pack's own screen, Even Leanrrr for everything else.

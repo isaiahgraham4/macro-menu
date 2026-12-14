@@ -20,7 +20,7 @@ struct Fast: Codable, Identifiable, Hashable, Sendable {
 }
 
 /// Time-restricted eating: a fast timer with a goal, a log of past fasts and what the research says about them.
-/// Off until it's switched on in Settings, and kept apart from food so it never touches calories or macros.
+/// It lives in Settings → Fasting, and is kept apart from food so it never touches calories or macros.
 enum Fasting {
     static let defaultGoal = 16.0
     static let goalRange = 10.0...24.0
@@ -38,7 +38,6 @@ enum Fasting {
     static let defaultStart = 20 * 60
     static let minutesInDay = 24 * 60
 
-    static func isOn(_ data: AppData) -> Bool { data.fastingOn ?? false }
     static func goal(_ data: AppData) -> Double { data.fastGoal ?? defaultGoal }
     /// When the daily fast is planned to start, in minutes after midnight.
     static func startMinute(_ data: AppData) -> Int { data.fastFrom ?? defaultStart }

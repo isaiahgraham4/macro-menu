@@ -445,9 +445,6 @@ final class AppStore {
         let rounded = ((Int((Double(minute) / 15).rounded()) * 15) % Fasting.minutesInDay + Fasting.minutesInDay) % Fasting.minutesInDay
         return change { $0.fastFrom = rounded }
     }
-    @discardableResult func setFasting(on: Bool) -> Bool {
-        change { $0.fastingOn = on ? true : nil }
-    }
     /// Saves the daily step goal if it's within range.
     @discardableResult func setStepGoal(_ goal: Double) -> Bool {
         guard Steps.goalRange.contains(goal) else { return false }

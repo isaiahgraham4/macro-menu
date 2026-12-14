@@ -5,132 +5,37 @@ import UserNotifications
 /// The fasting tracker's colour, kept apart from the accent the way water has cyan.
 private let fastTint = Color.indigo
 
-/// Today's fast: a bar towards the goal with start and end buttons. Shown once fasting is switched on in Settings.
-/// On an earlier day it shows the fasts that ended that day.
-struct FastingRow: View {
-    @Environment(AppStore.self) private var store
-    /// The day being looked at on Today.
-    let date: Date
-    @State private var open = false
-
-    var body: some View {
-        if Fasting.isOn(store.data) {
-            Group {
-                if Calendar.current.isDateInToday(date) {
-                    TimelineView(.periodic(from: .now, by: 30)) { context in live(now: context.date) }
-                } else {
-                    past
-                }
-            }
-            .padding(.vertical, 4)
-            .sheet(isPresented: $open) { FastingView() }
-            .onChange(of: Fasting.current(store.data), initial: true) { FastingAlert.refresh(store.data) }
-        }
-    }
-
-    private func header(_ detail: String) -> some View {
-        Button { open = true } label: {
-            HStack(spacing: 14) {
-                Image(systemName: "timer").font(.title2).foregroundStyle(fastTint).frame(width: 32)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("Fasting").font(.roboto(.headline))
-                    Text(detail).font(.roboto(.caption)).foregroundStyle(.secondary).monospacedDigit()
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityHint("Opens the fast timer, plan and history")
-    }
-
-    @ViewBuilder private func live(now: Date) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            if let fast = Fasting.current(store.data) {
-                let length = fast.length(at: now)
-                header(String(localized: "\(Fasting.text(length)) of \(Fasting.planName(fast.goalHours)) · \(Fasting.stage(hours: fast.hours(at: now)).title)"))
-                ProgressView(value: min(1, length / (fast.goalHours * 3600))).tint(fastTint)
-                    .accessibilityLabel("Fast").accessibilityValue("\(Fasting.text(length)) of \(Int(fast.goalHours)) hours")
-                if let food = Fasting.foodDuring(fast, in: store.data, now: now) {
-                    Text("Food logged at \(food.formatted(date: .omitted, time: .shortened)) during this fast.")
-                        .font(.roboto(.caption)).foregroundStyle(.secondary)
-                    chips {
-                        Button("End at \(food.formatted(date: .omitted, time: .shortened))") { store.endFast(at: food) }
-                        Button("End now") { store.endFast() }
-                    }
-                } else {
-                    if length > Fasting.checkAfter {
-                        Text("This fast has gone over 48 hours. Check the start time, or end it.").font(.roboto(.caption)).foregroundStyle(.orange)
-                    } else if fast.reachedGoal(at: now) {
-                        Text("Goal reached at \(fast.goalTime.formatted(date: .omitted, time: .shortened)). End the fast when you eat.")
-                            .font(.roboto(.caption)).foregroundStyle(.secondary)
-                    } else {
-                        Text("Goal at \(fast.goalTime.formatted(date: .omitted, time: .shortened))").font(.roboto(.caption)).foregroundStyle(.secondary)
-                    }
-                    chips { Button("End fast") { store.endFast() } }
-                }
-            } else {
-                header(idleDetail(now: now))
-                chips {
-                    Button("Start now") { store.startFast() }
-                    if let planned = Fasting.missedStart(store.data, now: now) {
-                        Button("From \(planned.formatted(date: .omitted, time: .shortened))") { store.startFast(at: planned) }
-                    } else if let food = Fasting.lastFood(store.data, now: now) {
-                        Button("From last food, \(food.formatted(date: .omitted, time: .shortened))") { store.startFast(at: food) }
-                    }
-                }
-            }
-        }
-    }
-
-    private func idleDetail(now: Date) -> String {
-        let plan = Fasting.planName(Fasting.goal(store.data))
-        let start = Fasting.startMinute(store.data)
-        let end = Fasting.endMinute(start: start, hours: Fasting.goal(store.data))
-        return String(localized: "\(plan) · fast \(Fasting.clockText(start)) to \(Fasting.clockText(end))")
-    }
-
-    @ViewBuilder private var past: some View {
-        let key = dayKey(date)
-        let fasts = Fasting.finished(store.data).filter { $0.end.map(dayKey) == key }
-        if !fasts.isEmpty {
-            header(fasts.map { fast in
-                fast.reachedGoal(at: Date()) ? String(localized: "Fasted \(Fasting.text(fast.length(at: Date()))), goal reached")
-                    : String(localized: "Fasted \(Fasting.text(fast.length(at: Date())))")
-            }.joined(separator: " · "))
-        }
-    }
-
-    private func chips<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
-        HStack(spacing: 8) { content() }
-            .font(.roboto(.subheadline, weight: .medium)).monospacedDigit().lineLimit(1)
-            .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small).tint(fastTint)
-    }
-}
-
-/// The fast timer, the plan, what's happening in the body, the last week, the history and what the research says.
+/// Settings → Fasting: the fast timer, the plan, what's happening in the body, the last week, the history and what the
+/// research says. Everything about fasting lives here, away from Today. The tracker is for adults only.
 struct FastingView: View {
     @Environment(AppStore.self) private var store
-    @Environment(\.dismiss) private var dismiss
+    @AppStorage(FastingAlert.onKey) private var alert = true
+    @AppStorage(AgeCheck.categoryKey) private var age = ""
     @State private var editing: Fast?
     @State private var adding = false
 
+    private var adult: Bool { AgeCategory(rawValue: age).map { $0 == .adult } ?? true }
+
     var body: some View {
-        NavigationStack {
-            LeanrList {
+        LeanrList {
+            if adult {
                 timer
                 FastingPlanSection()
+                Section {
+                    Toggle("Tell me when I reach my goal", isOn: $alert)
+                        .onChange(of: alert) { FastingAlert.refresh(store.data) }
+                } footer: { Text("Fasts never change your calories or targets.") }
                 stages
                 week
                 history
-                FastingFacts()
+            } else {
+                Section { Text("The fasting tracker is for adults (18 and over).") }
             }
-            .navigationTitle("Fasting").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-            .sheet(item: $editing) { fast in FastEditor(fast: fast) }
-            .sheet(isPresented: $adding) { FastEditor(fast: nil) }
+            FastingFacts()
         }
+        .navigationTitle("Fasting")
+        .sheet(item: $editing) { fast in FastEditor(fast: fast) }
+        .sheet(isPresented: $adding) { FastEditor(fast: nil) }
     }
 
     /// The ring ticks every second; the rows and buttons under it every 30 seconds. Each sits in its own row, since a
@@ -593,49 +498,20 @@ private struct SummaryLabelStyle: LabelStyle {
     }
 }
 
-/// Switches the tracker on or off, sets the plan and the goal alert. The tracker is for adults only.
-struct FastingSettings: View {
-    @Environment(AppStore.self) private var store
-    @AppStorage(FastingAlert.onKey) private var alert = true
-    @AppStorage(AgeCheck.categoryKey) private var age = ""
-
-    private var adult: Bool { AgeCategory(rawValue: age).map { $0 == .adult } ?? true }
-
-    var body: some View {
-        LeanrList {
-            Section {
-                Toggle(isOn: Binding(get: { Fasting.isOn(store.data) && adult }, set: { on in
-                    store.setFasting(on: on)
-                    FastingAlert.refresh(store.data)
-                })) { Label("Fasting on Today", systemImage: "timer") }
-                .disabled(!adult)
-            } footer: {
-                Text(adult ? "Adds a fast timer to Today, between water and steps. Fasts never change your calories or targets."
-                     : "The fasting tracker is for adults (18 and over).")
-            }
-            if Fasting.isOn(store.data) && adult {
-                FastingPlanSection()
-                Section {
-                    Toggle("Tell me when I reach my goal", isOn: $alert)
-                        .onChange(of: alert) { FastingAlert.refresh(store.data) }
-                }
-            }
-            FastingFacts()
-        }
-        .navigationTitle("Fasting")
-    }
-}
-
 /// One notification when the running fast reaches its goal. Rebooked whenever the fast changes.
 @MainActor enum FastingAlert {
     static let onKey = "fasting.alert"
     static let id = "fasting.goal"
     static var isOn: Bool { UserDefaults.standard.object(forKey: onKey) as? Bool ?? true }
+    /// The tracker is for adults only, so no alert once the age check says otherwise.
+    private static var adult: Bool {
+        UserDefaults.standard.string(forKey: AgeCheck.categoryKey).flatMap(AgeCategory.init(rawValue:)).map { $0 == .adult } ?? true
+    }
 
     static func refresh(_ data: AppData) {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [id])
-        guard isOn, Fasting.isOn(data), let fast = Fasting.current(data), fast.goalTime.timeIntervalSinceNow > 5 else { return }
+        guard isOn, adult, let fast = Fasting.current(data), fast.goalTime.timeIntervalSinceNow > 5 else { return }
         let plan = Fasting.planName(fast.goalHours)
         Task {
             guard await MealReminders.requestPermission() else { return }

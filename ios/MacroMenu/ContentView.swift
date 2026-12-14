@@ -83,6 +83,8 @@ struct ContentView: View {
         .onChange(of: proteinColour) { store.refreshWidgets() }
         .onChange(of: carbsColour) { store.refreshWidgets() }
         .onChange(of: fatColour) { store.refreshWidgets() }
+        // The fasting goal alert follows the running fast wherever it changes: Settings → Fasting, Undo, a restore or Erase.
+        .onChange(of: Fasting.current(store.data), initial: true) { FastingAlert.refresh(store.data) }
         .onChange(of: scenePhase) {
             if scenePhase != .active { UserDefaults.standard.set(Date(), forKey: ReminderPrompt.lastActiveKey) }
             if scenePhase == .active {

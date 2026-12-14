@@ -295,7 +295,7 @@ import UniformTypeIdentifiers
         let t0 = Date(timeIntervalSinceReferenceDate: 800_000_000)
         func at(_ hours: Double) -> Date { t0.addingTimeInterval(hours * 3600) }
         var data = AppData()
-        assert(Fasting.isValid(data) && Fasting.current(data) == nil && !Fasting.isOn(data) && Fasting.goal(data) == 16)
+        assert(Fasting.isValid(data) && Fasting.current(data) == nil && Fasting.goal(data) == 16)
         assert(Fasting.planName(16) == "16:8" && Fasting.planName(12) == "12:12" && Fasting.planName(24) == "24 h")
         // Start, a second start is refused, a start in the future becomes now.
         assert(Fasting.starting(at: at(0), goal: 16, now: at(0), in: &data))

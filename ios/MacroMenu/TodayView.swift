@@ -283,7 +283,6 @@ struct TodayView: View {
             }
             Section {
                 WaterRow(date: date)
-                FastingRow(date: date)
                 StepsRow(date: date)
                 ActiveEnergyRow(date: date)
             }

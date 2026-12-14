@@ -358,8 +358,9 @@ struct AppData: Codable, Sendable {
     var waterSips: [WaterSip]? = nil
     /// The daily step goal (see `Steps`). The step counts themselves stay in Apple Health.
     var stepGoal: Double? = nil
-    /// Fasts, the fasting goal in hours, and whether the fasting tracker is switched on (see `Fasting`). Optional so saved data
-    /// and backups from before fasting still load.
+    /// Fasts and the fasting goal in hours (see `Fasting`). Optional so saved data and backups from before fasting still load.
+    /// `fastingOn` was the switch that put fasting on Today (Builds 189-190); fasting now lives only in Settings, so it's
+    /// kept for decoding and no longer read.
     var fasts: [Fast]? = nil
     var fastGoal: Double? = nil
     var fastingOn: Bool? = nil
