@@ -3508,6 +3508,76 @@
         }
       }
     },
+    "%@ of %lld hours" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$lld hours"
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ de %lld hora"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ de %lld horas"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ sur %lld heure"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ sur %lld heures"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ / %lld घंटा"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ / %lld घंटे"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / %lld 小时"
+          }
+        }
+      }
+    },
     "%@ of your calories come after 8 pm." : {
       "localizations" : {
         "es" : {
@@ -3560,6 +3630,102 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "App Store 上的 %@"
+          }
+        }
+      }
+    },
+    "%@ past %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ past %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ más que el %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ dépassé de %1$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ से %1$@ ज़्यादा"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超过 %2$@ %1$@"
+          }
+        }
+      }
+    },
+    "%@ plan · last fast %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ plan · last fast %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan %1$@ · último ayuno %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan %1$@ · dernier jeûne %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ प्लान · पिछला फ़ास्ट %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 计划 · 上次断食 %2$@"
+          }
+        }
+      }
+    },
+    "%@ plan · not fasting" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan %@ · sin ayunar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan %@ · pas de jeûne en cours"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ प्लान · फ़ास्ट नहीं चल रहा"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 计划 · 未在断食"
           }
         }
       }
@@ -3836,6 +4002,68 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@目标"
+          }
+        }
+      }
+    },
+    "%@ to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ to %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ à %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ से %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 至 %@"
+          }
+        }
+      }
+    },
+    "%@ to go" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faltan %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ बाकी"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还剩 %@"
           }
         }
       }
@@ -6726,6 +6954,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld英尺%@英寸"
+          }
+        }
+      }
+    },
+    "%lld h" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld h"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld h"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld घंटे"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 小时"
           }
         }
       }
@@ -9866,6 +10122,34 @@
         }
       }
     },
+    "A fast ends after it starts, can't be in the future and lasts up to a week." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un ayuno termina después de empezar, no puede estar en el futuro y dura como máximo una semana."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un jeûne se termine après son début, ne peut pas être dans le futur et dure au plus une semaine."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट शुरू होने के बाद ही खत्म हो सकता है, भविष्य में नहीं हो सकता और ज़्यादा से ज़्यादा एक हफ़्ते का हो सकता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食的结束时间须晚于开始时间，不能在未来，最长一周。"
+          }
+        }
+      }
+    },
     "A feature idea" : {
       "localizations" : {
         "es" : {
@@ -11199,6 +11483,34 @@
         }
       }
     },
+    "Add a past fast" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agregar un ayuno pasado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un jeûne passé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछला फ़ास्ट जोड़ें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加过去的断食"
+          }
+        }
+      }
+    },
     "Add a serving size, like 150 g or 1 bar." : {
       "localizations" : {
         "es" : {
@@ -12011,6 +12323,34 @@
         }
       }
     },
+    "Adds a fast timer to Today, between water and steps. Fasts never change your calories or targets." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega un temporizador de ayuno a Hoy, entre el agua y los pasos. Los ayunos nunca cambian tus calorías ni tus objetivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute un minuteur de jeûne à Aujourd’hui, entre l’eau et les pas. Les jeûnes ne changent jamais vos calories ni vos objectifs."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज में पानी और कदमों के बीच फ़ास्ट टाइमर जोड़ता है। फ़ास्ट से आपकी कैलोरी या लक्ष्य कभी नहीं बदलते।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“今天”的饮水和步数之间添加断食计时器。断食不会改变你的热量或目标。"
+          }
+        }
+      }
+    },
     "Adds water to today in Leanrrr: a glass, a 500 mL bottle, a litre or an amount in millilitres." : {
       "localizations" : {
         "en-US" : {
@@ -12069,6 +12409,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "之后"
+          }
+        }
+      }
+    },
+    "After about 12 hours without food the body switches from glucose to fat and ketones. Researchers think this switch drives many of fasting's effects, but most of that evidence comes from animals and short human trials." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Después de unas 12 horas sin comer, el cuerpo pasa de la glucosa a la grasa y las cetonas. Los investigadores creen que este cambio explica muchos de los efectos del ayuno, pero la mayor parte de esa evidencia viene de animales y de ensayos cortos en personas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après environ 12 heures sans manger, le corps passe du glucose aux graisses et aux cétones. Les chercheurs pensent que cette bascule explique bien des effets du jeûne, mais la plupart des preuves viennent d’études sur les animaux et de courts essais chez l’humain."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बिना खाए लगभग 12 घंटे बाद शरीर ग्लूकोज़ से फ़ैट और कीटोन पर स्विच करता है। रिसर्चर मानते हैं कि फ़ास्टिंग के कई असर इसी स्विच से आते हैं, लेकिन ज़्यादातर सबूत जानवरों और इंसानों पर छोटे ट्रायल से हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不进食约 12 小时后，身体会从使用葡萄糖切换为使用脂肪和酮体。研究人员认为断食的许多效果都源于这种切换，但大部分证据来自动物实验和短期人体试验。"
           }
         }
       }
@@ -12907,6 +13275,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "其他营养素"
+          }
+        }
+      }
+    },
+    "Anton et al., Obesity 2018: flipping the metabolic switch" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anton et al., Obesity 2018: activar el cambio metabólico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anton et al., Obesity 2018 : activer la bascule métabolique"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anton et al., Obesity 2018: मेटाबॉलिक स्विच"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anton 等，Obesity 2018：拨动代谢开关"
           }
         }
       }
@@ -14751,6 +15147,34 @@
         }
       }
     },
+    "Before you fast" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de ayunar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avant de jeûner"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट करने से पहले"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食之前"
+          }
+        }
+      }
+    },
     "Before you wind down" : {
       "localizations" : {
         "es" : {
@@ -14973,6 +15397,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "黑、白和亮橙"
+          }
+        }
+      }
+    },
+    "Blood sugar settles and the liver releases its stored glucose (glycogen) to keep you going." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El azúcar en la sangre se estabiliza y el hígado libera la glucosa que tiene guardada (glucógeno) para darte energía."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La glycémie se stabilise et le foie libère son glucose en réserve (glycogène) pour vous donner de l’énergie."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लड शुगर स्थिर होती है और लिवर जमा ग्लूकोज़ (ग्लाइकोजन) छोड़ता है ताकि आपको ऊर्जा मिलती रहे।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "血糖趋于平稳，肝脏释放储存的葡萄糖（糖原）为你供能。"
           }
         }
       }
@@ -17362,6 +17814,34 @@
         }
       }
     },
+    "Change fast" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar ayuno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier le jeûne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट बदलें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "修改断食"
+          }
+        }
+      }
+    },
     "Change photo" : {
       "localizations" : {
         "es" : {
@@ -17420,6 +17900,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "可在你的 Apple 账户中更改方案、取消订阅或查看收据。取消后，Even Leanrrr 仍可使用至已付费周期结束。"
+          }
+        }
+      }
+    },
+    "Change start" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier le début"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शुरुआत बदलें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "修改开始时间"
+          }
+        }
+      }
+    },
+    "Change when this fast started" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar cuándo empezó este ayuno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier l’heure de début de ce jeûne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह फ़ास्ट कब शुरू हुआ, बदलें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "修改这次断食的开始时间"
           }
         }
       }
@@ -22191,6 +22727,34 @@
         }
       }
     },
+    "Delete fast" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar ayuno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer le jeûne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट हटाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除断食"
+          }
+        }
+      }
+    },
     "Delete from log" : {
       "localizations" : {
         "es" : {
@@ -22356,6 +22920,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已删除%@ kg 的称重记录"
+          }
+        }
+      }
+    },
+    "Deleted a fast" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuno eliminado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûne supprimé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक फ़ास्ट हटाया गया"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已删除一次断食"
           }
         }
       }
@@ -22721,6 +23313,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "记录过的不同餐厅菜品。还有很多可以尝试。"
+          }
+        }
+      }
+    },
+    "Digesting" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digestión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digestion"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पाचन"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "消化中"
           }
         }
       }
@@ -23399,6 +24019,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "饮品"
+          }
+        }
+      }
+    },
+    "During a fast" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante un ayuno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendant un jeûne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट के दौरान"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食期间"
           }
         }
       }
@@ -24194,6 +24842,118 @@
         }
       }
     },
+    "End at %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminar a las %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finir à %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ पर खत्म करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 %@ 结束"
+          }
+        }
+      }
+    },
+    "End at %@, when food was logged" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminar a las %@, cuando registraste comida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finir à %@, quand un aliment a été consigné"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ पर खत्म करें, जब खाना लॉग हुआ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 %@ 结束（记录食物的时间）"
+          }
+        }
+      }
+    },
+    "End fast" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminar ayuno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finir le jeûne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट खत्म करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "结束断食"
+          }
+        }
+      }
+    },
+    "End now" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminar ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finir maintenant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी खत्म करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "现在结束"
+          }
+        }
+      }
+    },
     "End-of-day check-in" : {
       "localizations" : {
         "es" : {
@@ -24218,6 +24978,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "睡前打卡"
+          }
+        }
+      }
+    },
+    "Ended" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खत्म"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "结束"
+          }
+        }
+      }
+    },
+    "Ended your fast after %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminaste tu ayuno después de %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûne terminé après %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका फ़ास्ट %@ बाद खत्म हुआ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食已结束，共 %@"
           }
         }
       }
@@ -25657,6 +26473,334 @@
         }
       }
     },
+    "Fast" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食"
+          }
+        }
+      }
+    },
+    "Fast %lld hours, eat in %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Fast %1$lld hours, eat in %2$lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuna %lld horas, come en %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûne de %lld heures, repas sur %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld घंटे फ़ास्ट, %lld घंटे में खाना"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食 %lld 小时，进食 %lld 小时"
+          }
+        }
+      }
+    },
+    "Fast complete" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuno completado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûne terminé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट पूरा हुआ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食完成"
+          }
+        }
+      }
+    },
+    "Fast for %lld hours" : {
+      "localizations" : {
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ayunar %lld hora"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ayunar %lld horas"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Jeûner %lld heure"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Jeûner %lld heures"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld घंटा फ़ास्ट करें"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld घंटे फ़ास्ट करें"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食 %lld 小时"
+          }
+        }
+      }
+    },
+    "Fast for %lld hours and eat within the other %lld. Changing the plan also changes the fast that's going. 12:12 is the gentlest start." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Fast for %1$lld hours and eat within the other %2$lld. Changing the plan also changes the fast that's going. 12:12 is the gentlest start."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuna %lld horas y come dentro de las otras %lld. Cambiar el plan también cambia el ayuno en curso. 12:12 es el comienzo más suave."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûnez %lld heures et mangez pendant les %lld autres. Changer le plan modifie aussi le jeûne en cours. Le 12:12 est le départ le plus doux."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld घंटे फ़ास्ट करें और बाकी %lld घंटों में खाएँ। प्लान बदलने से चल रहा फ़ास्ट भी बदल जाता है। 12:12 सबसे आसान शुरुआत है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食 %lld 小时，在其余 %lld 小时内进食。更改计划也会改变正在进行的断食。12:12 最容易上手。"
+          }
+        }
+      }
+    },
+    "Fasted %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayunaste %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûne de %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ फ़ास्ट किया"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已断食 %@"
+          }
+        }
+      }
+    },
+    "Fasted %@, goal reached" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayunaste %@, objetivo cumplido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûne de %@, objectif atteint"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ फ़ास्ट किया, लक्ष्य पूरा"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已断食 %@，达成目标"
+          }
+        }
+      }
+    },
+    "Fasting" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्टिंग"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食"
+          }
+        }
+      }
+    },
+    "Fasting on Today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuno en Hoy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûne dans Aujourd’hui"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज में फ़ास्टिंग"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“今天”显示断食"
+          }
+        }
+      }
+    },
+    "Fasts" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayunos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûnes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食次数"
+          }
+        }
+      }
+    },
     "Fat" : {
       "localizations" : {
         "es" : {
@@ -27026,6 +28170,34 @@
         }
       }
     },
+    "Food logged at %@ during this fast." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comida registrada a las %@ durante este ayuno."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aliment consigné à %@ pendant ce jeûne."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस फ़ास्ट के दौरान %@ पर खाना लॉग हुआ।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此次断食期间于 %@ 记录了食物。"
+          }
+        }
+      }
+    },
     "Food, product or restaurant" : {
       "localizations" : {
         "es" : {
@@ -27302,6 +28474,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "适用于按克计量的食物，比如鸡胸肉。会代替份数使用。"
+          }
+        }
+      }
+    },
+    "For most people the liver's glycogen runs low after about 12 hours. The body turns to fat, breaking it into fatty acids and ketones for energy." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la mayoría de las personas, el glucógeno del hígado baja después de unas 12 horas. El cuerpo recurre a la grasa y la convierte en ácidos grasos y cetonas para obtener energía."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chez la plupart des gens, le glycogène du foie baisse après environ 12 heures. Le corps se tourne vers les graisses et les transforme en acides gras et en cétones pour produire de l’énergie."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ज़्यादातर लोगों में लगभग 12 घंटे बाद लिवर का ग्लाइकोजन कम हो जाता है। शरीर फ़ैट की ओर मुड़ता है और ऊर्जा के लिए उसे फ़ैटी एसिड और कीटोन में तोड़ता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "对大多数人来说，大约 12 小时后肝糖原就会降低。身体转而使用脂肪，把它分解成脂肪酸和酮体来供能。"
           }
         }
       }
@@ -27862,6 +29062,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "从上方拍摄，让食物填满方框"
+          }
+        }
+      }
+    },
+    "From healthdirect, the Australian Government's health advice service. Leanrrr isn't medical advice." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Según healthdirect, el servicio de consejos de salud del Gobierno de Australia. Leanrrr no es consejo médico."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selon healthdirect, le service de conseils santé du gouvernement australien. Leanrrr ne remplace pas un avis médical."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑस्ट्रेलियाई सरकार की स्वास्थ्य सलाह सेवा healthdirect से। Leanrrr मेडिकल सलाह नहीं है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自澳大利亚政府的健康咨询服务 healthdirect。Leanrrr 不提供医疗建议。"
+          }
+        }
+      }
+    },
+    "From last food, %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde la última comida, %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depuis le dernier repas, %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले खाने से, %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从上一餐 %@ 起"
           }
         }
       }
@@ -28630,6 +29886,62 @@
         }
       }
     },
+    "Goal at %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objetivo a las %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objectif à %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लक्ष्य %@ पर"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目标时间 %@"
+          }
+        }
+      }
+    },
+    "Goal not reached" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objetivo no cumplido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objectif non atteint"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लक्ष्य पूरा नहीं हुआ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未达成目标"
+          }
+        }
+      }
+    },
     "Goal reached" : {
       "localizations" : {
         "es" : {
@@ -28654,6 +29966,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已达成目标"
+          }
+        }
+      }
+    },
+    "Goal reached at %@. End the fast when you eat." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objetivo cumplido a las %@. Termina el ayuno cuando comas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objectif atteint à %@. Finissez le jeûne quand vous mangez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लक्ष्य %@ पर पूरा हुआ। खाते समय फ़ास्ट खत्म करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已于 %@ 达成目标。进食时请结束断食。"
           }
         }
       }
@@ -29838,6 +31178,98 @@
         }
       }
     },
+    "Hours" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heures"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "घंटे"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小时"
+          }
+        }
+      }
+    },
+    "Hours fasted for your last %lld fasts, against your goal" : {
+      "localizations" : {
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Horas de ayuno de tu último ayuno, frente a tu objetivo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Horas de ayuno de tus últimos %lld ayunos, frente a tu objetivo"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Heures de jeûne de votre dernier jeûne, comparées à votre objectif"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Heures de jeûne de vos %lld derniers jeûnes, comparées à votre objectif"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "आपके पिछले फ़ास्ट के घंटे, आपके लक्ष्य की तुलना में"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "आपके पिछले %lld फ़ास्ट के घंटे, आपके लक्ष्य की तुलना में"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近 %lld 次断食的时长与目标对比"
+          }
+        }
+      }
+    },
     "How Much Water Today" : {
       "localizations" : {
         "es" : {
@@ -30410,6 +31842,34 @@
         }
       }
     },
+    "If you take diabetes medicines or are having cancer treatment, talk to your doctor first." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si tomas medicamentos para la diabetes o estás en tratamiento contra el cáncer, habla primero con tu médico."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous prenez des médicaments contre le diabète ou suivez un traitement contre le cancer, parlez-en d’abord à votre médecin."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगर आप डायबिटीज़ की दवाएँ लेते हैं या कैंसर का इलाज चल रहा है, तो पहले अपने डॉक्टर से बात करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果你在服用糖尿病药物或正在接受癌症治疗，请先咨询医生。"
+          }
+        }
+      }
+    },
     "If you've already answered, change it in the Health app → your profile → Apps → Leanrrr." : {
       "localizations" : {
         "es" : {
@@ -30692,6 +32152,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在“我的食物”中 · %@"
+          }
+        }
+      }
+    },
+    "In a 12-month trial of 139 adults (NEJM 2022), people who cut calories and ate only between 8 am and 4 pm lost 8.0 kg, and people who only cut calories lost 6.3 kg. The gap wasn't statistically clear. An eating window mostly helps by making it easier to eat less." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En un ensayo de 12 meses con 139 adultos (NEJM 2022), quienes redujeron calorías y comieron solo entre las 8 a. m. y las 4 p. m. bajaron 8.0 kg, y quienes solo redujeron calorías bajaron 6.3 kg. La diferencia no fue estadísticamente clara. Una ventana para comer ayuda sobre todo porque facilita comer menos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans un essai de 12 mois auprès de 139 adultes (NEJM 2022), les personnes qui réduisaient leurs calories et mangeaient seulement entre 8 h et 16 h ont perdu 8,0 kg, et celles qui réduisaient seulement leurs calories ont perdu 6,3 kg. L’écart n’était pas statistiquement net. Une fenêtre de repas aide surtout en rendant plus facile de manger moins."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "139 वयस्कों पर 12 महीने के एक ट्रायल (NEJM 2022) में, जिन लोगों ने कैलोरी कम की और सिर्फ़ सुबह 8 से शाम 4 बजे के बीच खाया, उनका वज़न 8.0 kg घटा, और जिन्होंने सिर्फ़ कैलोरी कम की उनका 6.3 kg। यह अंतर सांख्यिकीय रूप से साफ़ नहीं था। खाने की विंडो ज़्यादातर कम खाना आसान बनाकर मदद करती है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在一项针对 139 名成人、为期 12 个月的试验中（NEJM 2022），限制热量并只在早上 8 点到下午 4 点之间进食的人减重 8.0 千克，只限制热量的人减重 6.3 千克。两者差异在统计上并不明确。进食窗口主要是让少吃变得更容易。"
+          }
+        }
+      }
+    },
+    "In a 12-week trial of 16:8 with no other changes (JAMA Internal Medicine 2020), weight loss was no better than eating three meals a day, and the fasting group lost a little more lean mass. Keep an eye on your protein target in your eating window." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En un ensayo de 12 semanas de 16:8 sin otros cambios (JAMA Internal Medicine 2020), la pérdida de peso no fue mejor que comer tres veces al día, y el grupo que ayunó perdió un poco más de masa magra. Vigila tu objetivo de proteína en tu ventana para comer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans un essai de 12 semaines sur le 16:8 sans autre changement (JAMA Internal Medicine 2020), la perte de poids n’était pas meilleure qu’avec trois repas par jour, et le groupe qui jeûnait a perdu un peu plus de masse maigre. Surveillez votre objectif de protéines pendant votre fenêtre de repas."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बिना किसी और बदलाव के 16:8 के 12 हफ़्ते के एक ट्रायल (JAMA Internal Medicine 2020) में, वज़न दिन में तीन बार खाने से ज़्यादा नहीं घटा, और फ़ास्टिंग ग्रुप का लीन मास थोड़ा ज़्यादा घटा। अपनी खाने की विंडो में प्रोटीन लक्ष्य पर ध्यान रखें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在一项为期 12 周、只做 16:8 不做其他改变的试验中（JAMA Internal Medicine 2020），减重效果并不比一日三餐更好，而且断食组流失的瘦体重略多。请在进食窗口内留意你的蛋白质目标。"
+          }
+        }
+      }
+    },
+    "In a review of 99 trials (BMJ 2025), every kind of intermittent fasting led to some weight loss compared with eating as usual, about the same as cutting calories every day. Alternate-day fasting did a little better in short trials, about 1.3 kg more, which the authors judged too small to matter." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En una revisión de 99 ensayos (BMJ 2025), todos los tipos de ayuno intermitente lograron algo de pérdida de peso comparado con comer como siempre, más o menos lo mismo que reducir calorías todos los días. El ayuno en días alternos funcionó un poco mejor en ensayos cortos, alrededor de 1.3 kg más, una diferencia que los autores consideraron demasiado pequeña para importar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans une revue de 99 essais (BMJ 2025), toutes les formes de jeûne intermittent ont fait perdre un peu de poids comparé à une alimentation habituelle, à peu près autant que réduire ses calories chaque jour. Le jeûne un jour sur deux a fait un peu mieux dans les essais courts, environ 1,3 kg de plus, un écart que les auteurs ont jugé trop petit pour compter."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "99 ट्रायल के एक रिव्यू (BMJ 2025) में, हर तरह की इंटरमिटेंट फ़ास्टिंग से सामान्य खाने की तुलना में कुछ वज़न घटा, लगभग उतना ही जितना रोज़ कैलोरी कम करने से। एक दिन छोड़कर फ़ास्टिंग छोटे ट्रायल में थोड़ी बेहतर रही, लगभग 1.3 kg ज़्यादा, जिसे लेखकों ने मायने रखने के लिए बहुत छोटा माना।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在一项涵盖 99 项试验的综述中（BMJ 2025），与正常饮食相比，各种间歇性断食都带来了一定的减重，效果与每天限制热量差不多。隔日断食在短期试验中略好，多减约 1.3 千克，但作者认为差距太小，意义不大。"
           }
         }
       }
@@ -31080,6 +32624,34 @@
         }
       }
     },
+    "Intermittent fasting isn't recommended for children and teenagers, older adults, or anyone who is underweight, pregnant or breastfeeding, has or has had an eating disorder, or takes daily medicine that must be taken with food." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El ayuno intermitente no se recomienda para niños y adolescentes, adultos mayores, ni para quien tenga bajo peso, esté embarazada o amamantando, tenga o haya tenido un trastorno alimentario, o tome a diario un medicamento que debe tomarse con comida."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le jeûne intermittent n’est pas recommandé aux enfants et aux adolescents, aux personnes âgées, ni aux personnes de poids insuffisant, enceintes ou qui allaitent, qui ont ou ont eu un trouble alimentaire, ou qui prennent chaque jour un médicament à prendre avec de la nourriture."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंटरमिटेंट फ़ास्टिंग बच्चों और किशोरों, बुज़ुर्गों, या ऐसे किसी के लिए सुझाई नहीं जाती जिसका वज़न कम है, जो गर्भवती है या स्तनपान करा रही है, जिसे ईटिंग डिसऑर्डर है या रहा है, या जो रोज़ ऐसी दवा लेता है जिसे खाने के साथ लेना ज़रूरी है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "间歇性断食不建议儿童和青少年、老年人，以及体重过轻、怀孕或哺乳、患有或曾患进食障碍、或每天需随餐服药的人尝试。"
+          }
+        }
+      }
+    },
     "Iron" : {
       "localizations" : {
         "es" : {
@@ -31418,6 +32990,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "它已从最新菜单中下架。你已记录的内容保留原来的数据。"
+          }
+        }
+      }
+    },
+    "Johns Hopkins Medicine: de Cabo and Mattson's NEJM 2019 fasting review" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Johns Hopkins Medicine: la revisión sobre el ayuno de de Cabo y Mattson (NEJM 2019)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Johns Hopkins Medicine : la revue sur le jeûne de de Cabo et Mattson (NEJM 2019)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Johns Hopkins Medicine: de Cabo और Mattson का NEJM 2019 फ़ास्टिंग रिव्यू"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "约翰斯·霍普金斯医学：de Cabo 和 Mattson 的 NEJM 2019 断食综述"
           }
         }
       }
@@ -32093,6 +33693,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最近%lld次称重，最新为%@ kg"
+          }
+        }
+      }
+    },
+    "Last 7 days" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Últimos 7 días"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 derniers jours"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले 7 दिन"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近 7 天"
           }
         }
       }
@@ -33242,6 +34870,34 @@
         }
       }
     },
+    "Length" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duración"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अवधि"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "时长"
+          }
+        }
+      }
+    },
     "Licence" : {
       "localizations" : {
         "en-US" : {
@@ -33540,6 +35196,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "升"
+          }
+        }
+      }
+    },
+    "Liu et al., NEJM 2022: calorie restriction with or without time-restricted eating" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liu et al., NEJM 2022: restricción calórica con o sin alimentación con horario restringido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liu et al., NEJM 2022 : restriction calorique avec ou sans alimentation à heures limitées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liu et al., NEJM 2022: टाइम-रिस्ट्रिक्टेड ईटिंग के साथ या बिना कैलोरी कम करना"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liu 等，NEJM 2022：限制热量，配合或不配合限时进食"
           }
         }
       }
@@ -35828,6 +37512,34 @@
         }
       }
     },
+    "Longest" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El más largo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plus long"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सबसे लंबा"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最长"
+          }
+        }
+      }
+    },
     "Longest streak" : {
       "localizations" : {
         "es" : {
@@ -36386,6 +38098,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "低"
+          }
+        }
+      }
+    },
+    "Lowe et al., JAMA Internal Medicine 2020: 16:8 eating and weight loss" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lowe et al., JAMA Internal Medicine 2020: ayuno 16:8 y pérdida de peso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lowe et al., JAMA Internal Medicine 2020 : jeûne 16:8 et perte de poids"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lowe et al., JAMA Internal Medicine 2020: 16:8 ईटिंग और वज़न घटाना"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lowe 等，JAMA Internal Medicine 2020：16:8 进食与减重"
           }
         }
       }
@@ -38069,6 +39809,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "合并此备份？"
+          }
+        }
+      }
+    },
+    "Metabolic switch" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambio metabólico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bascule métabolique"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेटाबॉलिक स्विच"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代谢切换"
           }
         }
       }
@@ -42274,6 +44042,34 @@
         }
       }
     },
+    "Now" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前"
+          }
+        }
+      }
+    },
     "Now %@ kg" : {
       "localizations" : {
         "es" : {
@@ -43661,6 +45457,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开编辑器以移动宏量营养素或调整照片构图。"
+          }
+        }
+      }
+    },
+    "Opens the fast timer, plan and history" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre el temporizador de ayuno, el plan y el historial"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre le minuteur de jeûne, le plan et l’historique"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट टाइमर, प्लान और इतिहास खोलता है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开断食计时器、计划和历史记录"
           }
         }
       }
@@ -49151,6 +50975,62 @@
         }
       }
     },
+    "Rough timings from fasting research. When the switch happens depends on what you last ate and how active you've been." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempos aproximados según la investigación sobre el ayuno. Cuándo ocurre el cambio depende de lo último que comiste y de qué tan activo has estado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des durées approximatives tirées de la recherche sur le jeûne. Le moment de la bascule dépend de ce que vous avez mangé en dernier et de votre niveau d’activité."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्टिंग रिसर्च से लिया गया अनुमानित समय। स्विच कब होता है, यह इस पर निर्भर करता है कि आपने आखिरी बार क्या खाया और आप कितने एक्टिव रहे।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这些时间来自断食研究，仅供参考。切换发生的时间取决于你上一餐吃了什么以及你的活动量。"
+          }
+        }
+      }
+    },
+    "Running on stored glucose" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usando glucosa guardada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glucose en réserve"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जमा ग्लूकोज़ पर"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "消耗储存的葡萄糖"
+          }
+        }
+      }
+    },
     "Sage" : {
       "comment" : "App icon name\nBackground tint name\nColour pack name",
       "localizations" : {
@@ -50954,6 +52834,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "查看趋势，设定目标和预计达成日期"
+          }
+        }
+      }
+    },
+    "Semnani-Azad et al., BMJ 2025: intermittent fasting vs other diets, 99 trials" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semnani-Azad et al., BMJ 2025: ayuno intermitente frente a otras dietas, 99 ensayos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semnani-Azad et al., BMJ 2025 : jeûne intermittent et autres régimes, 99 essais"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semnani-Azad et al., BMJ 2025: इंटरमिटेंट फ़ास्टिंग बनाम दूसरी डाइट, 99 ट्रायल"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semnani-Azad 等，BMJ 2025：间歇性断食与其他饮食方式对比，99 项试验"
           }
         }
       }
@@ -53914,6 +55822,34 @@
         }
       }
     },
+    "Sources" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuentes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sources"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्रोत"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来源"
+          }
+        }
+      }
+    },
     "South Africa" : {
       "comment" : "Country name",
       "localizations" : {
@@ -54224,6 +56160,62 @@
         }
       }
     },
+    "Start fast" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar ayuno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer le jeûne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट शुरू करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始断食"
+          }
+        }
+      }
+    },
+    "Start from last food, %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar desde la última comida, %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer au dernier repas, %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले खाने से शुरू करें, %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从上一餐（%@）开始"
+          }
+        }
+      }
+    },
     "Start my free week" : {
       "localizations" : {
         "es" : {
@@ -54280,6 +56272,34 @@
         }
       }
     },
+    "Start now" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी शुरू करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "现在开始"
+          }
+        }
+      }
+    },
     "Start the day on the board" : {
       "localizations" : {
         "es" : {
@@ -54332,6 +56352,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "从你喜欢的食物开始。"
+          }
+        }
+      }
+    },
+    "Started" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Début"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शुरू हुआ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始时间"
           }
         }
       }
@@ -54746,6 +56794,34 @@
         }
       }
     },
+    "Stop and see a doctor if you feel weak, anxious or irritable, can't concentrate, or can't do your usual activities." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detente y consulta a un médico si te sientes débil, ansioso o irritable, no puedes concentrarte o no puedes hacer tus actividades de siempre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêtez et consultez un médecin si vous vous sentez faible, anxieux ou irritable, si vous n’arrivez pas à vous concentrer ou à faire vos activités habituelles."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगर आप कमज़ोर, बेचैन या चिड़चिड़ा महसूस करें, ध्यान न लगा पाएँ या रोज़ के काम न कर पाएँ, तो रुकें और डॉक्टर से मिलें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果感到虚弱、焦虑或烦躁、无法集中注意力或无法进行日常活动，请停止断食并就医。"
+          }
+        }
+      }
+    },
     "Story buttons" : {
       "localizations" : {
         "es" : {
@@ -54770,6 +56846,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "快拍按钮"
+          }
+        }
+      }
+    },
+    "Streak" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Racha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Série"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्ट्रीक"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连续打卡"
           }
         }
       }
@@ -55224,6 +57328,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "超市"
+          }
+        }
+      }
+    },
+    "Sutton et al., Cell Metabolism 2018: early time-restricted eating in prediabetes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sutton et al., Cell Metabolism 2018: comer temprano en el día con prediabetes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sutton et al., Cell Metabolism 2018 : manger tôt dans la journée en cas de prédiabète"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sutton et al., Cell Metabolism 2018: प्रीडायबिटीज़ में दिन में जल्दी खाना"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sutton 等，Cell Metabolism 2018：糖尿病前期人群的早时段限时进食"
           }
         }
       }
@@ -56302,6 +58434,34 @@
         }
       }
     },
+    "Tap a fast to change its times. Swipe to delete." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca un ayuno para cambiar sus horas. Desliza para eliminarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez un jeûne pour modifier ses heures. Balayez pour le supprimer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "समय बदलने के लिए किसी फ़ास्ट पर टैप करें। हटाने के लिए स्वाइप करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点断食可修改时间，滑动可删除。"
+          }
+        }
+      }
+    },
     "Tap a food to change it. Swipe to remove it." : {
       "localizations" : {
         "es" : {
@@ -57155,6 +59315,34 @@
         }
       }
     },
+    "Tell me when I reach my goal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisarme cuando cumpla mi objetivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M’avertir quand j’atteins mon objectif"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लक्ष्य पूरा होने पर मुझे बताएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "达成目标时通知我"
+          }
+        }
+      }
+    },
     "Terms" : {
       "localizations" : {
         "es" : {
@@ -57477,6 +59665,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "没有成功，请重试。"
+          }
+        }
+      }
+    },
+    "That fast overlaps another one. Check the times." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ese ayuno se cruza con otro. Revisa las horas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce jeûne chevauche un autre jeûne. Vérifiez les heures."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह फ़ास्ट किसी दूसरे फ़ास्ट से टकराता है। समय जाँचें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这次断食与另一次重叠，请检查时间。"
           }
         }
       }
@@ -58021,6 +60237,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "能量与蛋白质、碳水和脂肪不符（按它们计算为%@千卡，输入为%@千卡）。请核对标签。"
+          }
+        }
+      }
+    },
+    "The fasting stages and research notes come from these studies and healthdirect's advice." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las etapas del ayuno y las notas de investigación vienen de estos estudios y de los consejos de healthdirect."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les étapes du jeûne et les notes de recherche viennent de ces études et des conseils de healthdirect."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्टिंग के चरण और रिसर्च नोट्स इन स्टडीज़ और healthdirect की सलाह से लिए गए हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食阶段和研究说明来自这些研究和 healthdirect 的建议。"
+          }
+        }
+      }
+    },
+    "The fasting tracker is for adults (18 and over)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El seguimiento del ayuno es solo para adultos (18 años o más)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le suivi du jeûne est réservé aux adultes (18 ans et plus)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्टिंग ट्रैकर सिर्फ़ वयस्कों (18 साल और ऊपर) के लिए है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食追踪仅供成人（18 岁及以上）使用。"
           }
         }
       }
@@ -58738,6 +61010,34 @@
         }
       }
     },
+    "This fast has gone over 48 hours. Check the start time, or end it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este ayuno ya pasa de 48 horas. Revisa la hora de inicio o termínalo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce jeûne dure depuis plus de 48 heures. Vérifiez l’heure de début, ou terminez-le."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह फ़ास्ट 48 घंटे से ज़्यादा हो गया है। शुरुआत का समय जाँचें, या इसे खत्म करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这次断食已超过 48 小时。请检查开始时间，或结束断食。"
+          }
+        }
+      }
+    },
     "This is optional. You can review the estimate before applying it, and change your targets later in Settings." : {
       "localizations" : {
         "es" : {
@@ -59088,6 +61388,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "该喝水了"
+          }
+        }
+      }
+    },
+    "Timing may matter for blood sugar. In a small 5-week trial of 8 men with prediabetes (Cell Metabolism 2018), eating within 6 hours and finishing before 3 pm improved insulin sensitivity and blood pressure without any weight loss." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El horario podría importar para el azúcar en la sangre. En un pequeño ensayo de 5 semanas con 8 hombres con prediabetes (Cell Metabolism 2018), comer dentro de 6 horas y terminar antes de las 3 p. m. mejoró la sensibilidad a la insulina y la presión arterial sin pérdida de peso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’heure des repas pourrait compter pour la glycémie. Dans un petit essai de 5 semaines auprès de 8 hommes prédiabétiques (Cell Metabolism 2018), manger sur 6 heures et finir avant 15 h a amélioré la sensibilité à l’insuline et la tension artérielle, sans perte de poids."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लड शुगर के लिए खाने का समय मायने रख सकता है। प्रीडायबिटीज़ वाले 8 पुरुषों पर 5 हफ़्ते के एक छोटे ट्रायल (Cell Metabolism 2018) में, 6 घंटे के अंदर खाने और दोपहर 3 बजे से पहले खत्म करने से वज़न घटे बिना इंसुलिन सेंसिटिविटी और ब्लड प्रेशर में सुधार हुआ।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进食时间可能会影响血糖。在一项针对 8 名糖尿病前期男性、为期 5 周的小型试验中（Cell Metabolism 2018），在 6 小时内进食并在下午 3 点前吃完，即使体重没有下降，胰岛素敏感性和血压也有所改善。"
           }
         }
       }
@@ -63484,6 +65812,34 @@
         }
       }
     },
+    "What the research says" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que dice la investigación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que dit la recherche"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिसर्च क्या कहती है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "研究怎么说"
+          }
+        }
+      }
+    },
     "What was it? (optional)" : {
       "localizations" : {
         "es" : {
@@ -64895,6 +67251,34 @@
         }
       }
     },
+    "You can drink water at any time, including while fasting. Expect to feel hungry at first, and maybe get headaches." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes tomar agua en cualquier momento, incluso mientras ayunas. Es normal tener hambre al principio, y quizás dolor de cabeza."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pouvez boire de l’eau à tout moment, même pendant le jeûne. Attendez-vous à avoir faim au début, et peut-être à des maux de tête."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप किसी भी समय पानी पी सकते हैं, फ़ास्ट के दौरान भी। शुरू में भूख लगेगी, और शायद सिरदर्द भी हो।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你可以随时喝水，断食期间也可以。刚开始会感到饥饿，也可能头痛。"
+          }
+        }
+      }
+    },
     "You can pin up to %lld foods. Unpin one first." : {
       "localizations" : {
         "en" : {
@@ -65477,6 +67861,76 @@
         }
       }
     },
+    "You've fasted %lld hours, your %@ goal. End the fast in Leanrrr when you eat." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You've fasted %1$lld hours, your %2$@ goal. End the fast in Leanrrr when you eat."
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ayunaste %lld hora, tu objetivo de %@. Termina el ayuno en Leanrrr cuando comas."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ayunaste %lld horas, tu objetivo de %@. Termina el ayuno en Leanrrr cuando comas."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Vous avez jeûné %lld heure, votre objectif %@. Terminez le jeûne dans Leanrrr quand vous mangez."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Vous avez jeûné %lld heures, votre objectif %@. Terminez le jeûne dans Leanrrr quand vous mangez."
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "आपने %lld घंटा फ़ास्ट किया, आपका %@ लक्ष्य। खाते समय Leanrrr में फ़ास्ट खत्म करें।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "आपने %lld घंटे फ़ास्ट किया, आपका %@ लक्ष्य। खाते समय Leanrrr में फ़ास्ट खत्म करें।"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已断食 %lld 小时，达成 %@ 目标。进食时请在 Leanrrr 中结束断食。"
+          }
+        }
+      }
+    },
     "You've gained" : {
       "localizations" : {
         "es" : {
@@ -65793,6 +68247,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这台%@上、iCloud 中和“健康”中的 Leanrrr 数据将被删除。"
+          }
+        }
+      }
+    },
+    "Your body is still using energy from your last meal." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu cuerpo todavía usa la energía de tu última comida."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre corps utilise encore l’énergie de votre dernier repas."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका शरीर अब भी पिछले खाने की ऊर्जा इस्तेमाल कर रहा है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的身体仍在使用上一餐提供的能量。"
           }
         }
       }
@@ -68324,6 +70806,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自开始时的%@ kg 以来增加。你现在是%@ kg。"
+          }
+        }
+      }
+    },
+    "healthdirect (Australian Government): intermittent fasting" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "healthdirect (Gobierno de Australia): ayuno intermitente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "healthdirect (gouvernement australien) : jeûne intermittent"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "healthdirect (ऑस्ट्रेलियाई सरकार): इंटरमिटेंट फ़ास्टिंग"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "healthdirect（澳大利亚政府）：间歇性断食"
           }
         }
       }

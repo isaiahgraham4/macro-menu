@@ -358,6 +358,11 @@ struct AppData: Codable, Sendable {
     var waterSips: [WaterSip]? = nil
     /// The daily step goal (see `Steps`). The step counts themselves stay in Apple Health.
     var stepGoal: Double? = nil
+    /// Fasts, the fasting goal in hours, and whether the fasting tracker is switched on (see `Fasting`). Optional so saved data
+    /// and backups from before fasting still load.
+    var fasts: [Fast]? = nil
+    var fastGoal: Double? = nil
+    var fastingOn: Bool? = nil
     /// Weekly check-ins and the pace they aim for (see `CheckIn`). Optional so saved data and backups from before check-ins still load.
     var checkIns: [CheckInRecord]? = nil
     var checkInPace: Double? = nil
@@ -375,7 +380,7 @@ struct AppData: Codable, Sendable {
             && logs.keys.allSatisfy { $0.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil }
         let targets = goalSets.allSatisfy(\.isValid) && dayGoals.values.allSatisfy(\.isValid)
         let body = weightLog.allSatisfy(\.isValid) && (weightGoal?.isValid ?? true)
-            && measurementLog.allSatisfy(\.isValid) && Water.isValid(self) && Steps.isValid(self)
+            && measurementLog.allSatisfy(\.isValid) && Water.isValid(self) && Steps.isValid(self) && Fasting.isValid(self)
         let ahead = CheckIn.isValid(self) && MealPlan.isValid(self)
         let unique = Set(foods.map(\.id)).count == foods.count && Set(meals.map(\.id)).count == meals.count
             && Set(goalSets.map(\.id)).count == goalSets.count && Set(measurementLog.map(\.id)).count == measurementLog.count

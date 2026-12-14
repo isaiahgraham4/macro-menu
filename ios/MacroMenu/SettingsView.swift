@@ -199,6 +199,7 @@ struct SettingsView: View {
                 NavigationLink { WaterSettings() } label: { Label("Water target", systemImage: "drop") }
                 NavigationLink { StepsSettings() } label: { Label("Steps", systemImage: "figure.walk") }
                 NavigationLink { ActiveEnergySettings() } label: { Label("Calories burnt", systemImage: "flame") }
+                NavigationLink { FastingSettings() } label: { Label("Fasting", systemImage: "timer") }
                 Toggle(isOn: $suggestFoods) { Label("Suggest foods for what's left", systemImage: "lightbulb") }
                 Toggle(isOn: $featureTips) { Label("Show tips for features I haven't tried", systemImage: "sparkles") }
                 NavigationLink { MacroColourSettings() } label: { Label("Target colours", systemImage: "paintpalette") }

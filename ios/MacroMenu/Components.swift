@@ -178,6 +178,10 @@ struct SourcesView: View {
                 Text("1 g of protein for every 10 Cal scores 10. It looks at protein and calories only and isn't a health rating.").font(.roboto(.subheadline))
                 ForEach(ProteinScore.sources, id: \.url) { source in Link(source.title, destination: source.url) }
             }
+            Section("Fasting") {
+                Text("The fasting stages and research notes come from these studies and healthdirect's advice.").font(.roboto(.subheadline))
+                ForEach(Fasting.sources, id: \.url) { source in Link(source.title, destination: source.url) }
+            }
             ForEach(store.supermarketChains) { chain in
                 Section(chain.name) {
                     Text(chain.src ?? "").font(.roboto(.subheadline))

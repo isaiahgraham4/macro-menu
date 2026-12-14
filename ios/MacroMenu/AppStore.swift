@@ -406,6 +406,43 @@ final class AppStore {
         guard Water.targetRange.contains(target), Water.glassRange.contains(glass) else { return false }
         return change { $0.waterTarget = target; $0.waterGlass = glass }
     }
+    /// Starts a fast, from now or an earlier time such as the last food logged.
+    @discardableResult func startFast(at time: Date = Date()) -> Bool {
+        guard Fasting.current(data) == nil else { return false }
+        return change { Fasting.starting(at: time, goal: Fasting.goal($0), in: &$0) }
+    }
+    /// Ends the running fast. The banner offers to undo it, so a mis-tap doesn't lose the fast.
+    @discardableResult func endFast(at time: Date = Date()) -> Bool {
+        guard let fast = Fasting.current(data) else { return false }
+        let label = String(localized: "Ended your fast after \(Fasting.text(time.timeIntervalSince(fast.start)))")
+        return change(undo: label) { Fasting.ending(at: time, in: &$0) }
+    }
+    @discardableResult func editFast(_ id: UUID, start: Date, end: Date?, goal: Double? = nil) -> Bool {
+        var check = data
+        guard Fasting.editing(id, start: start, end: end, goal: goal, in: &check) else { return false }
+        return change { Fasting.editing(id, start: start, end: end, goal: goal, in: &$0) }
+    }
+    /// Logs a fast that has already ended, such as one kept before using Leanrrr.
+    @discardableResult func addFast(start: Date, end: Date, goal: Double) -> Bool {
+        var check = data
+        guard Fasting.adding(start: start, end: end, goal: goal, in: &check) else { return false }
+        return change { Fasting.adding(start: start, end: end, goal: goal, in: &$0) }
+    }
+    @discardableResult func deleteFast(_ id: UUID) -> Bool {
+        change(undo: String(localized: "Deleted a fast")) { Fasting.deleting(id, in: &$0) }
+    }
+    /// Saves the fasting goal. A fast already going keeps the goal it started with unless `current` is set.
+    @discardableResult func setFastGoal(_ hours: Double, current: Bool = true) -> Bool {
+        let hours = hours.rounded()
+        guard Fasting.goalRange.contains(hours) else { return false }
+        return change { state in
+            state.fastGoal = hours
+            if current, let index = state.fasts?.lastIndex(where: { $0.end == nil }) { state.fasts?[index].goalHours = hours }
+        }
+    }
+    @discardableResult func setFasting(on: Bool) -> Bool {
+        change { $0.fastingOn = on ? true : nil }
+    }
     /// Saves the daily step goal if it's within range.
     @discardableResult func setStepGoal(_ goal: Double) -> Bool {
         guard Steps.goalRange.contains(goal) else { return false }

@@ -291,6 +291,61 @@ import UniformTypeIdentifiers
     }
 
     /// 1 g of protein per 10 Cal is a 10; half that is a 5; it stops at 10 and skips foods under 5 Cal.
+    static func fastingChecks() {
+        let t0 = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        func at(_ hours: Double) -> Date { t0.addingTimeInterval(hours * 3600) }
+        var data = AppData()
+        assert(Fasting.isValid(data) && Fasting.current(data) == nil && !Fasting.isOn(data) && Fasting.goal(data) == 16)
+        assert(Fasting.planName(16) == "16:8" && Fasting.planName(12) == "12:12" && Fasting.planName(24) == "24 h")
+        // Start, a second start is refused, a start in the future becomes now.
+        assert(Fasting.starting(at: at(0), goal: 16, now: at(0), in: &data))
+        assert(!Fasting.starting(at: at(1), goal: 16, now: at(1), in: &data))
+        assert(Fasting.current(data)?.start == at(0) && Fasting.isValid(data))
+        assert(Fasting.stage(hours: 2).from == 0 && Fasting.stage(hours: 5).from == 4 && Fasting.stage(hours: 13).from == 12)
+        // Ending within a minute drops it as a mis-tap; a real end keeps it.
+        var tapped = AppData()
+        Fasting.starting(at: at(0), goal: 16, now: at(0), in: &tapped)
+        Fasting.ending(at: at(0).addingTimeInterval(30), in: &tapped)
+        assert(tapped.fasts == nil)
+        assert(Fasting.ending(at: at(16.5), in: &data))
+        let first = Fasting.finished(data)[0]
+        assert(first.reachedGoal(at: at(20)) && abs(first.hours(at: at(20)) - 16.5) < 0.0001 && Fasting.current(data) == nil)
+        // A past fast can't overlap another, and an edit can't either.
+        assert(!Fasting.adding(start: at(10), end: at(20), goal: 16, now: at(40), in: &data))
+        assert(Fasting.adding(start: at(24), end: at(38), goal: 16, now: at(40), in: &data))
+        let second = Fasting.finished(data)[0]
+        assert(!second.reachedGoal(at: at(40)))
+        assert(!Fasting.editing(second.id, start: at(16), end: at(38), now: at(40), in: &data))
+        assert(Fasting.editing(second.id, start: at(21), end: at(38), now: at(40), in: &data) && Fasting.finished(data)[0].reachedGoal(at: at(40)))
+        assert(!Fasting.editing(second.id, start: at(30), end: at(25), now: at(40), in: &data), "end before start")
+        // Week and streak: two fasts reaching 16 h on two days in a row.
+        let week = Fasting.week(data, now: at(40))
+        assert(week.count == 2 && week.reached == 2 && abs((week.longestHours ?? 0) - 17) < 0.0001)
+        var calendar = Calendar(identifier: .gregorian); calendar.timeZone = .current
+        assert(Fasting.streak(data, now: at(40), calendar: calendar) >= 1)
+        // Starting from the last food is offered only after the last fast ended.
+        var fed = data
+        fed.logs[dayKey(at(39))] = [LogEntry(name: "Wrap", items: [Portion(food: Food(chain: "mine", name: "Wrap", kj: 1000, cal: 240, p: 20))], time: at(39))]
+        assert(Fasting.lastFood(fed, now: at(40), calendar: calendar) == at(39))
+        assert(Fasting.lastFood(fed, now: at(38.5), calendar: calendar) == nil)
+        assert(Fasting.starting(at: at(39), goal: 16, now: at(40), in: &fed))
+        assert(Fasting.foodDuring(Fasting.current(fed)!, in: fed, now: at(41), calendar: calendar) == nil)
+        fed.logs[dayKey(at(39))]!.append(LogEntry(name: "Wrap", items: fed.logs[dayKey(at(39))]![0].items, time: at(40.5)))
+        assert(Fasting.foodDuring(Fasting.current(fed)!, in: fed, now: at(41), calendar: calendar) == at(40.5))
+        assert(Fasting.isValid(fed))
+        // Deleting, and a goal outside the range is invalid.
+        Fasting.deleting(second.id, in: &data)
+        assert(Fasting.finished(data).count == 1)
+        var odd = data; odd.fastGoal = 40
+        assert(!Fasting.isValid(odd) && !odd.isValid)
+        // Older data without fasting fields still decodes.
+        let decoded = try! JSONDecoder().decode(AppData.self, from: JSONEncoder().encode(AppData()))
+        assert(decoded.fasts == nil && decoded.isValid)
+        let round = try! JSONDecoder().decode(AppData.self, from: JSONEncoder().encode(fed))
+        assert(round.fasts == fed.fasts)
+        print("Fasting checks passed")
+    }
+
     static func proteinScoreChecks() {
         assert(ProteinScore.score(protein: 10, calories: 100) == 10)
         assert(ProteinScore.score(protein: 5, calories: 100) == 5)
@@ -311,6 +366,7 @@ import UniformTypeIdentifiers
         try barcodeChecks()
         dayBreakdownChecks()
         proteinScoreChecks()
+        fastingChecks()
         let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: root,withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
