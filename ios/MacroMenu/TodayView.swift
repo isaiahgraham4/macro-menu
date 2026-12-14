@@ -519,6 +519,8 @@ struct LogEditor: View {
     @State private var confirmingDelete = false
     @State private var sharingImage = false
     @State private var original: LogEntry
+    /// Which amounts are shown in grams or mL rather than servings, by portion. Only how they're shown: the log keeps servings.
+    @State private var byWeight: [Portion.ID: Bool] = [:]
     let day: String
 
     init(entry: LogEntry, day: String) {
@@ -529,6 +531,17 @@ struct LogEditor: View {
         _original = State(initialValue: entry)
         _entry = State(initialValue: entry)
         _date = State(initialValue: Self.date(of: day) ?? entry.time)
+        // Foods start the way they were logged; a recipe's weighed ingredients start in grams, as the recipe lists them.
+        var weighed: [Portion.ID: Bool] = [:]
+        for item in entry.items {
+            if item.setup?.byWeight == true, item.food.servingWeight != nil { weighed[item.id] = true }
+            for ingredient in item.ingredientPortions ?? [] where ingredient.food.servingWeight != nil { weighed[ingredient.id] = true }
+        }
+        _byWeight = State(initialValue: weighed)
+    }
+
+    private func unit(_ id: Portion.ID) -> Binding<Bool> {
+        Binding(get: { byWeight[id] ?? false }, set: { byWeight[id] = $0 })
     }
 
     private var newDay: String { dayKey(date) }
@@ -557,7 +570,8 @@ struct LogEditor: View {
                         Text(item.food.name).font(.roboto(.headline))
                         Text("\((item.food.cal * item.quantity).number) Cal · \((item.food.p * item.quantity).number) g protein")
                             .font(.roboto(.caption)).foregroundStyle(.secondary)
-                        NumberField(title: String(localized: "Servings"), value: $item.quantity, places: 2, spokenTitle: String(localized: "Servings of \(item.food.name)"))
+                        PortionAmountField(servings: $item.quantity, weight: item.food.servingWeight, byWeight: unit(item.id),
+                                           spokenTitle: String(localized: "Amount of \(item.food.name)"))
                     }
                     .padding(.vertical, 2)
                 }
@@ -568,14 +582,12 @@ struct LogEditor: View {
                 if let ingredients = item.ingredientPortions {
                     Section {
                         ForEach(ingredients) { ingredient in
-                            let weight = ingredient.food.servingWeight
                             VStack(alignment: .leading, spacing: 6) {
                                 Text(ingredient.food.name).font(.roboto(.headline))
                                 Text("\((ingredient.food.cal * ingredient.quantity).rounded().number) Cal · \((ingredient.food.p * ingredient.quantity).number) g protein")
                                     .font(.roboto(.caption)).foregroundStyle(.secondary)
-                                NumberField(title: weight.map { $0.1 == "g" ? String(localized: "Grams") : String(localized: "mL", comment: "Millilitres") } ?? String(localized: "Servings"),
-                                            value: amount(of: ingredient.id, in: item.id), places: weight == nil ? 2 : 1,
-                                            spokenTitle: String(localized: "Amount of \(ingredient.food.name)"))
+                                PortionAmountField(servings: amount(of: ingredient.id, in: item.id), weight: ingredient.food.servingWeight,
+                                                   byWeight: unit(ingredient.id), spokenTitle: String(localized: "Amount of \(ingredient.food.name)"))
                             }
                             .padding(.vertical, 2)
                         }
@@ -632,24 +644,22 @@ struct LogEditor: View {
         }
     }
 
-    /// How much of a recipe's ingredient is in this logged portion, in grams or mL when it's weighed, otherwise servings.
+    /// How many servings of a recipe's ingredient are in this logged portion.
     /// Setting it changes the recipe for this meal only and works its figures out again.
     private func amount(of ingredientID: Portion.ID, in itemID: Portion.ID) -> Binding<Double> {
         Binding(get: {
             guard let item = entry.items.first(where: { $0.id == itemID }),
                   let ingredient = item.ingredientPortions?.first(where: { $0.id == ingredientID }) else { return 0 }
-            return (ingredient.food.servingWeight?.0 ?? 1) * ingredient.quantity
+            return ingredient.quantity
         }, set: { value in
             guard let i = entry.items.firstIndex(where: { $0.id == itemID }), value.isFinite, value > 0,
                   var ingredients = entry.items[i].food.ingredients,
                   let j = ingredients.firstIndex(where: { $0.id == ingredientID }) else { return }
             let item = entry.items[i]
-            let unit = ingredients[j].food.servingWeight?.0 ?? 1
             // Only an actual change: tapping into the field mustn't rework the figures and turn on Save.
-            if let shown = item.ingredientPortions?[j], abs(shown.quantity * unit - value) < 0.0001 { return }
+            if let shown = item.ingredientPortions?[j], abs(shown.quantity - value) < 0.000001 { return }
             // Back from this portion to the whole recipe, which the saved figures are worked out from.
-            let inPortion = value / unit
-            ingredients[j].quantity = inPortion * (item.food.recipeYield ?? 1) / max(item.quantity, 0.001)
+            ingredients[j].quantity = value * (item.food.recipeYield ?? 1) / max(item.quantity, 0.001)
             entry.items[i].food = item.food.withIngredients(ingredients)
         })
     }
@@ -681,6 +691,59 @@ struct LogEditor: View {
         let formatter = DateFormatter(); formatter.calendar = Calendar(identifier: .gregorian)
         formatter.locale = Locale(identifier: "en_US_POSIX"); formatter.dateFormat = "yyyy-MM-dd"
         return formatter.date(from: day)
+    }
+}
+
+/// An amount you can type in servings, or in grams or mL for a food with a serving weight, chosen from the menu on the left.
+/// `servings` is always servings; switching only changes how it's shown, so the portion stays the same.
+struct PortionAmountField: View {
+    @Binding var servings: Double
+    let weight: (Double, String)?
+    @Binding var byWeight: Bool
+    var spokenTitle: String
+
+    private var weighed: Bool { byWeight && weight != nil }
+    private var unitName: String {
+        weight?.1 == "mL" ? String(localized: "mL", comment: "Millilitres") : String(localized: "Grams")
+    }
+    private var shown: Binding<Double> {
+        Binding(get: {
+            guard weighed, let weight else { return servings }
+            return (servings * weight.0).tenth
+        }, set: { value in
+            guard value.isFinite, value > 0 else { return }
+            if weighed, let weight {
+                // Typing the weight it already shows (tapping into the field) mustn't change the servings behind it.
+                if abs((servings * weight.0).tenth - value) < 0.0001 { return }
+                servings = value / weight.0
+            } else { servings = value }
+        })
+    }
+
+    var body: some View {
+        HStack {
+            if weight != nil {
+                Menu {
+                    Picker("Measure in", selection: $byWeight) {
+                        Text("Servings").tag(false)
+                        Text(unitName).tag(true)
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(weighed ? unitName : String(localized: "Servings"))
+                        Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.semibold))
+                    }
+                }
+                .accessibilityLabel("Measure in")
+                .accessibilityValue(weighed ? unitName : String(localized: "Servings"))
+            } else {
+                Text("Servings").accessibilityHidden(true)
+            }
+            Spacer()
+            TextField(weighed ? unitName : String(localized: "Servings"), value: shown, format: decimalFormat(weighed ? 1 : 2))
+                .keyboardType(.decimalPad).multilineTextAlignment(.trailing).frame(maxWidth: 120)
+                .accessibilityLabel(spokenTitle)
+        }
     }
 }
 
