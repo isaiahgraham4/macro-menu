@@ -134,7 +134,7 @@ import UniformTypeIdentifiers
 
     /// Canada, the UK, New Zealand, South Africa, India and Singapore: each its own file and chain prefix, with nicknames, quiz meals and store links that resolve.
     @MainActor static func intlMenuChecks(_ catalogURL: URL, australia: MenuCatalog) throws {
-        let expected: [MenuRegion: Set<String>] = [.canada: ["mine", "ca-mcd", "ca-bk", "ca-tims", "ca-aw", "ca-popeyes", "ca-sub", "ca-marybrowns", "ca-cora", "ca-boosterjuice", "ca-menchies", "ca-baskinrobbins"], .unitedKingdom: ["mine", "uk-mcd", "uk-greggs", "uk-kfc", "uk-nandos", "uk-pret", "uk-sub", "uk-fiveguys", "uk-leon", "uk-costa", "uk-itsu"],
+        let expected: [MenuRegion: Set<String>] = [.canada: ["mine", "ca-mcd", "ca-bk", "ca-tims", "ca-aw", "ca-popeyes", "ca-sub", "ca-marybrowns", "ca-cora", "ca-boosterjuice", "ca-menchies", "ca-baskinrobbins"], .unitedKingdom: ["mine", "uk-mcd", "uk-greggs", "uk-kfc", "uk-nandos", "uk-pret", "uk-sub", "uk-fiveguys", "uk-leon", "uk-costa", "uk-itsu", "uk-wimpy", "uk-benscookies", "uk-auntieannes"],
                                                    .newZealand: ["mine", "nz-mcd", "nz-dominos", "nz-sub", "nz-bk", "nz-burgerfuel", "nz-stpierres", "nz-muffinbreak", "nz-krispykreme"],
                                                    .southAfrica: ["mine", "za-mcd", "za-nandos", "za-wimpy", "za-debonairs", "za-kauai", "za-simplyasia", "za-cinnabon", "za-milkylane"],
                                                    .india: ["mine", "in-mcd", "in-kfc", "in-pizzahut", "in-bbqnation", "in-theobroma", "in-bwc", "in-naturals"],

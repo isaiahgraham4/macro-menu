@@ -1,0 +1,840 @@
+{
+ "chain": "uk-benscookies",
+ "name": "Ben's Cookies",
+ "how": "Official nutrition table",
+ "url": "https://www.benscookies.com/nutritional-information/",
+ "src": "Ben's Cookies nutritional index (benscookies.com/nutritional-information, undated, read 2026-12-14), per 85 g cookie; carbs are Ben's available carbohydrate. Allergens and may-contain from benscookies.com/allergens (the 14 UK allergens); Ben's says no cookie suits egg, milk, nut, peanut, soya or sulphite allergy sufferers, and the vegan cookies are made where milk and egg are present. Left out 1: Orange & Dark Chocolate (no carbohydrate figure). Not on the allergens page, so allergens from the nutrition table and Ben's blanket list as may-contain: Vegan Classic, Vegan Double.",
+ "checked": "2026-12-14",
+ "energy": "cal",
+ "halal": false,
+ "appStoreID": 0,
+ "appName": null,
+ "covers": [
+  "gluten",
+  "wheat",
+  "milk",
+  "egg",
+  "soy",
+  "sesame",
+  "peanut",
+  "treenut",
+  "fish",
+  "shellfish",
+  "lupin",
+  "sulphites"
+ ],
+ "items": [
+  {
+   "name": "Caramelized Crunch Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 391,
+   "kj": 1638,
+   "p": 5.1,
+   "c": 50.7,
+   "f": 18.4,
+   "sat": 8.2,
+   "sugar": 22.8,
+   "fibre": 1.2,
+   "sodium": null,
+   "salt": 0.7,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Coconut Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 389.3,
+   "kj": 1629.5,
+   "p": 5.1,
+   "c": 46.9,
+   "f": 19.6,
+   "sat": 11.7,
+   "sugar": 21.6,
+   "fibre": 2.3,
+   "sodium": null,
+   "salt": 0.6,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "sulphites"
+   ],
+   "may": [
+    "soy",
+    "peanut",
+    "treenut"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Cranberry & White Chocolate Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 388.5,
+   "kj": 1629.5,
+   "p": 4.8,
+   "c": 48,
+   "f": 17.5,
+   "sat": 9.4,
+   "sugar": 30.6,
+   "fibre": 1.1,
+   "sodium": null,
+   "salt": 0.5,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Dark Chocolate Chunk Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 406.3,
+   "kj": 1698.3,
+   "p": 5.4,
+   "c": 48,
+   "f": 20.9,
+   "sat": 11.4,
+   "sugar": 27.4,
+   "fibre": 2,
+   "sodium": null,
+   "salt": 0.6,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Dark Chocolate & Nuts Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 419.9,
+   "kj": 1755.3,
+   "p": 6.4,
+   "c": 44,
+   "f": 23.6,
+   "sat": 10.5,
+   "sugar": 25,
+   "fibre": 2.8,
+   "sodium": null,
+   "salt": 0.5,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "peanut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Date & Milk Chocolate Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 384.2,
+   "kj": 1611.6,
+   "p": 5.4,
+   "c": 52.7,
+   "f": 16.9,
+   "sat": 9.1,
+   "sugar": 32.7,
+   "fibre": 0.1,
+   "sodium": null,
+   "salt": 0.6,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Double Chocolate Chunk Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 413.1,
+   "kj": 1724.7,
+   "p": 6,
+   "c": 45.1,
+   "f": 22.5,
+   "sat": 11.6,
+   "sugar": 27.6,
+   "fibre": 3.1,
+   "sodium": null,
+   "salt": 0.6,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Double Chocolate & Nuts Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 407.2,
+   "kj": 1700,
+   "p": 6.2,
+   "c": 43.9,
+   "f": 22.2,
+   "sat": 9,
+   "sugar": 25.8,
+   "fibre": 3.3,
+   "sodium": null,
+   "salt": 0.7,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "peanut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Fruit, Nut & Milk Chocolate Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 398.7,
+   "kj": 1666.9,
+   "p": 5.6,
+   "c": 48.1,
+   "f": 20.1,
+   "sat": 9.2,
+   "sugar": 28.9,
+   "fibre": 1.4,
+   "sodium": null,
+   "salt": 0.5,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "peanut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Ginger & Dark Chocolate Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 398.7,
+   "kj": 1670.3,
+   "p": 5.3,
+   "c": 49.1,
+   "f": 19.7,
+   "sat": 10.7,
+   "sugar": 27.2,
+   "fibre": 1.9,
+   "sodium": null,
+   "salt": 0.6,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Ginger Ginger Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 373.2,
+   "kj": 1564.9,
+   "p": 4.4,
+   "c": 53,
+   "f": 15.6,
+   "sat": 7.8,
+   "sugar": 28.5,
+   "fibre": 1.2,
+   "sodium": null,
+   "salt": 0.6,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg"
+   ],
+   "may": [
+    "soy",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Lemon Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 379.1,
+   "kj": 1588.7,
+   "p": 5.1,
+   "c": 50.4,
+   "f": 17.2,
+   "sat": 8.7,
+   "sugar": 22.2,
+   "fibre": 1.3,
+   "sodium": null,
+   "salt": 0.7,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg"
+   ],
+   "may": [
+    "soy",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Macadamia & White Chocolate Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 416.5,
+   "kj": 1742.5,
+   "p": 5.8,
+   "c": 47.6,
+   "f": 22.4,
+   "sat": 10.6,
+   "sugar": 26.2,
+   "fibre": 1.1,
+   "sodium": null,
+   "salt": 0.6,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "peanut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Matcha & White Chocolate Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 391,
+   "kj": 1638.8,
+   "p": 5.6,
+   "c": 49.3,
+   "f": 19,
+   "sat": 10.2,
+   "sugar": 24.5,
+   "fibre": 0.1,
+   "sodium": null,
+   "salt": 0.7,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Milk Chocolate Chunk Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 415.7,
+   "kj": 1740,
+   "p": 5.4,
+   "c": 49.1,
+   "f": 21.7,
+   "sat": 12.2,
+   "sugar": 30.8,
+   "fibre": 1.4,
+   "sodium": null,
+   "salt": 0.5,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Oatmeal & Raisin Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 365.5,
+   "kj": 1531.7,
+   "p": 5,
+   "c": 50.8,
+   "f": 15,
+   "sat": 7.5,
+   "sugar": 27.5,
+   "fibre": 3.3,
+   "sodium": null,
+   "salt": 0.4,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg"
+   ],
+   "may": [
+    "soy",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Orange & Milk Chocolate Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 408,
+   "kj": 1708.5,
+   "p": 5.1,
+   "c": 49.4,
+   "f": 20.7,
+   "sat": 11.9,
+   "sugar": 29.9,
+   "fibre": 2.1,
+   "sodium": null,
+   "salt": 0.6,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Peanut Butter Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 411.4,
+   "kj": 1717.9,
+   "p": 8.8,
+   "c": 42.3,
+   "f": 22.5,
+   "sat": 6.9,
+   "sugar": 18.6,
+   "fibre": 2.1,
+   "sodium": null,
+   "salt": 0.9,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "peanut"
+   ],
+   "may": [
+    "soy",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Peanut Butter & Milk Chocolate Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 424.2,
+   "kj": 1772.3,
+   "p": 7.1,
+   "c": 47.7,
+   "f": 22.4,
+   "sat": 10.3,
+   "sugar": 25.9,
+   "fibre": 1.9,
+   "sodium": null,
+   "salt": 0.6,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "peanut"
+   ],
+   "may": [
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Praline & Milk Chocolate Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 424.2,
+   "kj": 1766.3,
+   "p": 6.1,
+   "c": 47.3,
+   "f": 22.9,
+   "sat": 9.9,
+   "sugar": 28.6,
+   "fibre": 1.8,
+   "sodium": null,
+   "salt": 0.5,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "peanut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Rum & Raisin Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 422.5,
+   "kj": 1621,
+   "p": 4.9,
+   "c": 50.5,
+   "f": 18.4,
+   "sat": 9.6,
+   "sugar": 28.7,
+   "fibre": 0.1,
+   "sodium": null,
+   "salt": 0.6,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Snickerdoodle Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 375.7,
+   "kj": 1573.4,
+   "p": 5.8,
+   "c": 49.2,
+   "f": 16.9,
+   "sat": 8.3,
+   "sugar": 26.7,
+   "fibre": 1.5,
+   "sodium": null,
+   "salt": 0.7,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg"
+   ],
+   "may": [
+    "soy",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Triple Chocolate Chunk Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 401.2,
+   "kj": 1678.8,
+   "p": 6,
+   "c": 48.4,
+   "f": 19.8,
+   "sat": 9.8,
+   "sugar": 29.2,
+   "fibre": 2.6,
+   "sodium": null,
+   "salt": 0.6,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "White Chocolate Chunk Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 411.4,
+   "kj": 1723,
+   "p": 5.5,
+   "c": 49.5,
+   "f": 21.1,
+   "sat": 11.7,
+   "sugar": 29.8,
+   "fibre": 1,
+   "sodium": null,
+   "salt": 0.7,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy"
+   ],
+   "may": [
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "The Rose Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 398.7,
+   "kj": 1667.7,
+   "p": 5.4,
+   "c": 48.3,
+   "f": 20.1,
+   "sat": 11.1,
+   "sugar": 29.1,
+   "fibre": 1.7,
+   "sodium": null,
+   "salt": 0.7,
+   "contains": [
+    "gluten",
+    "wheat",
+    "milk",
+    "egg",
+    "soy",
+    "treenut"
+   ],
+   "may": [
+    "peanut",
+    "sulphites"
+   ],
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Vegan Classic Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 418.2,
+   "kj": 1747.6,
+   "p": 4.2,
+   "c": 49,
+   "f": 22.3,
+   "sat": 9.4,
+   "sugar": 24.2,
+   "fibre": 2.4,
+   "sodium": null,
+   "salt": 0.7,
+   "contains": [
+    "gluten",
+    "wheat"
+   ],
+   "may": [
+    "milk",
+    "egg",
+    "soy",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": "vegan",
+   "meat": null
+  },
+  {
+   "name": "Vegan Double Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 430.1,
+   "kj": 1796.1,
+   "p": 4.8,
+   "c": 46.1,
+   "f": 24.6,
+   "sat": 9.5,
+   "sugar": 22,
+   "fibre": 2.8,
+   "sodium": null,
+   "salt": 0.8,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "egg",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": "vegan",
+   "meat": null
+  },
+  {
+   "name": "Vegan Dark Cookie",
+   "cat": "sweet",
+   "serve": "1 cookie (85 g)",
+   "cal": 412,
+   "kj": 1723,
+   "p": 4.2,
+   "c": 47.1,
+   "f": 22.4,
+   "sat": 10.2,
+   "sugar": 26,
+   "fibre": 0.9,
+   "sodium": null,
+   "salt": 0.67,
+   "contains": [
+    "gluten",
+    "wheat",
+    "soy"
+   ],
+   "may": [
+    "milk",
+    "egg",
+    "peanut",
+    "treenut",
+    "sulphites"
+   ],
+   "vg": "vegan",
+   "meat": null
+  }
+ ]
+}

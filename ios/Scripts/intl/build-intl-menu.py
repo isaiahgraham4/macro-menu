@@ -1129,7 +1129,13 @@ COVERS = {
     'za-simplyasia': [k for k in ALL12 if k != 'lupin'],
 }
 
-PREPARE = {'uk-fiveguys': five_guys_uk, 'uk-sub': subway_uk, 'sg-saladstop': toppings_as_extras, 'sg-dailycut': toppings_as_extras, 'sg-bk': no_per_100}
+def auntie_anne_uk(items):
+    """Auntie Anne's UK prints the Mocha with the Hot Chocolate's figures and The Big Bun with the Bacon, Egg And Cheese Bun's,
+    to the decimal: copies of another item, so they're left out (as with other chains' copied rows)."""
+    return [o for o in items if not o['name'].startswith(('Mocha', 'The Big Bun'))]
+
+
+PREPARE = {'uk-auntieannes': auntie_anne_uk, 'uk-fiveguys': five_guys_uk, 'uk-sub': subway_uk, 'sg-saladstop': toppings_as_extras, 'sg-dailycut': toppings_as_extras, 'sg-bk': no_per_100}
 
 
 def generic(chain):
@@ -1215,7 +1221,7 @@ COUNTRIES = {
         ({'id': 'uk-pret', 'name': 'Pret A Manger', 'how': 'Official product pages', 'url': 'https://www.pret.co.uk/en-GB',
           'src': "Pret A Manger UK product nutrition and allergens ({checked}), per item as sold. Sodium is worked out from the salt Pret lists. Hot drinks are Pret's standard recipe"},
          pret_uk),
-        generic_chain('uk-sub'), generic_chain('uk-fiveguys'), generic_chain('uk-leon'), generic_chain('uk-costa'), generic_chain('uk-itsu'),
+        generic_chain('uk-sub'), generic_chain('uk-fiveguys'), generic_chain('uk-leon'), generic_chain('uk-costa'), generic_chain('uk-itsu'), generic_chain('uk-wimpy'), generic_chain('uk-benscookies'), generic_chain('uk-auntieannes'),
     ],
     'NZ': [
         ({'id': 'nz-mcd', 'name': "McDonald's", 'how': 'Official website item pages', 'url': 'https://www.mcdonalds.com/nz/en-nz/menu.html',
