@@ -24,6 +24,8 @@ struct TodayView: View {
     @State private var tip: FeatureTip?
     @State private var planning = false
     @State private var breakdown = false
+    /// The day the calorie bank row was closed on; it's back the next day.
+    @AppStorage("calorieBank.hiddenDay") private var bankHiddenDay = ""
     @Environment(HealthSync.self) private var health
     @Environment(Navigator.self) private var nav
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -40,6 +42,10 @@ struct TodayView: View {
     private struct DayFigure: Equatable { var day: String; var calories: Double }
     var goals: Goals { key == dayKey(now) ? store.goals : store.data.dayGoals[key] ?? store.goals }
     var isToday: Bool { key == dayKey(now) }
+    /// What the calorie bank adds to this day's target (only on a day it was opened), and what it holds going into today.
+    var bankExtra: Double { CalorieBank.extra(store.data, goals: goals, on: date) }
+    var bankBalance: Double { CalorieBank.balance(store.data, goals: store.goals, before: date) }
+    var calorieTarget: Double? { goals.values["cal"].map { $0 + bankExtra } }
     /// Targets other than calories, split into the three macros and everything else.
     var macroKeys: [String] { ["p", "c", "f"].filter { goals.values[$0] != nil } }
     var otherKeys: [String] { nutrientNames.map(\.key).filter { !["cal", "p", "c", "f"].contains($0) && goals.values[$0] != nil } }
@@ -125,13 +131,13 @@ struct TodayView: View {
                     // The ring sits above the bars at the largest text sizes, so neither gets squeezed.
                     let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 20)) : AnyLayout(HStackLayout(spacing: 20))
                     layout {
-                        if let cal = goals.values["cal"] {
+                        if let cal = calorieTarget {
                             CalorieRing(eaten: shown.cal, target: cal).overlay(alignment: .top) {
                                 if let gained { GainedFigure(amount: gained.calories).id(gained.id) }
                             }
                         }
                         VStack(spacing: 14) {
-                            if let cal = goals.values["cal"] {
+                            if let cal = calorieTarget {
                                 // Eaten and target beside the ring, so the ring's "left" figure has its working.
                                 // Side by side normally; stacked at larger sizes so "2,200 Cal" stays on one line.
                                 let statLayout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(spacing: 16))
@@ -163,6 +169,7 @@ struct TodayView: View {
                 .accessibilityAddTraits(.isButton)
                 .accessibilityHint("Shows everything logged on this day, with micronutrients.")
                 .accessibilityAction { breakdown = true }
+                if CalorieBank.isOn(store.data), isToday, bankHiddenDay != key, goals.values["cal"] != nil { bankRow }
             } header: {
                 HStack {
                     Text(goals.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().hasSuffix("targets") ? goals.displayName : String(localized: "\(goals.displayName) targets"))
@@ -401,6 +408,61 @@ struct TodayView: View {
         if Premium.isUnlocked { scanningMenu = true } else { showPremium = true }
     }
     /// Plan ahead is part of Even Leanrrr too. Meals already planned still show on Today and can be ticked off.
+    /// The calorie bank under the ring: what's saved this week, and a button to add it to today's target or take it off again.
+    /// A day that saved a lot is named, since a big saving is often a meal that wasn't logged. The X hides it until tomorrow.
+    private var bankRow: some View {
+        let open = CalorieBank.isOpen(store.data, on: key)
+        let check = open ? nil : CalorieBank.dayToCheck(store.data, goals: store.goals, before: date)
+        return HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "banknote").foregroundStyle(.tint).padding(.top, 2).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        if open {
+                            Text("\(bankExtra.rounded().number) Cal from your bank").font(.roboto(.subheadline, weight: .medium))
+                            Text("Added to today's target").font(.roboto(.caption)).foregroundStyle(.secondary)
+                        } else if bankBalance > 0 {
+                            Text("\(bankBalance.rounded().number) Cal banked this week").font(.roboto(.subheadline, weight: .medium))
+                            Text("Save it for a bigger meal out, or use it today").font(.roboto(.caption)).foregroundStyle(.secondary)
+                        } else {
+                            Text("Calorie bank").font(.roboto(.subheadline, weight: .medium))
+                            Text("Finish a day under your target to start saving").font(.roboto(.caption)).foregroundStyle(.secondary)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if open {
+                        Button("Put back") { store.openCalorieBank(false) }
+                            .buttonStyle(.bordered).font(.roboto(.subheadline, weight: .medium))
+                    } else if bankBalance > 0 {
+                        Button("Use today") {
+                            if Premium.isUnlocked {
+                                if store.openCalorieBank(true) { store.notice = String(localized: "Added \(bankBalance.rounded().number) Cal to today") }
+                            } else { showPremium = true }
+                        }
+                        .buttonStyle(.borderedProminent).font(.roboto(.subheadline, weight: .medium))
+                    }
+                }
+                if let check, let day = Water.date(of: check.day) {
+                    let weekday = day.formatted(.dateTime.weekday(.wide))
+                    Button { date = day.addingTimeInterval(12 * 3600) } label: {
+                        Text("\(check.saved.rounded().number) Cal of it is from \(weekday). Missed a meal? Check \(weekday) \(Image(systemName: "chevron.right"))")
+                            .font(.roboto(.caption, weight: .medium)).multilineTextAlignment(.leading)
+                    }
+                    .buttonStyle(.borderless)
+                }
+            }
+            Button {
+                withAnimation { bankHiddenDay = key }
+                store.notice = String(localized: "Calorie bank hidden until tomorrow")
+            } label: {
+                Image(systemName: "xmark").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+                    .frame(width: 32, height: 32).contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel("Hide the calorie bank until tomorrow")
+        }
+        .accessibilityElement(children: .contain)
+    }
     private func planAhead() {
         if Premium.isUnlocked { planning = true } else { showPremium = true }
     }

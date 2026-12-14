@@ -376,6 +376,9 @@ struct AppData: Codable, Sendable {
     var pinned: [Food]? = nil
     /// Milestones already marked, and targets marked today (see `Moment`). Optional so saved data and backups from before them still load.
     var celebrated: Set<String>? = nil
+    /// The calorie bank's weekly limit and the days it was opened (see `CalorieBank`). Nil while it's off, and in saved data
+    /// and backups from before it existed.
+    var calorieBank: CalorieBank.Settings? = nil
     var isValid: Bool {
         guard version == 2, !goalSets.isEmpty else { return false }
         let contents = foods.allSatisfy(\.isValid) && meals.allSatisfy(\.isValid) && tray.allSatisfy(\.isValid) && (pinned ?? []).allSatisfy(\.isValid)
@@ -384,7 +387,7 @@ struct AppData: Codable, Sendable {
         let targets = goalSets.allSatisfy(\.isValid) && dayGoals.values.allSatisfy(\.isValid)
         let body = weightLog.allSatisfy(\.isValid) && (weightGoal?.isValid ?? true)
             && measurementLog.allSatisfy(\.isValid) && Water.isValid(self) && Steps.isValid(self) && Fasting.isValid(self)
-        let ahead = CheckIn.isValid(self) && MealPlan.isValid(self)
+        let ahead = CheckIn.isValid(self) && MealPlan.isValid(self) && CalorieBank.isValid(self)
         let unique = Set(foods.map(\.id)).count == foods.count && Set(meals.map(\.id)).count == meals.count
             && Set(goalSets.map(\.id)).count == goalSets.count && Set(measurementLog.map(\.id)).count == measurementLog.count
         return contents && history && targets && body && ahead && unique

@@ -57,7 +57,170 @@ struct SettingsView: View {
                     }
                 }
             }
-            Section("Appearance") {
+            Section {
+                NavigationLink { appearancePage } label: {
+                    LabeledContent {
+                        Text(currentPack.map { $0.isLocked ? String(localized: "Your own mix") : $0.name } ?? String(localized: "Your own mix"))
+                    } label: {
+                        Label("Appearance", systemImage: "paintpalette")
+                    }
+                }
+            } footer: {
+                Text("Theme, colour packs, app colour, background, app icon and macro colours.")
+            }
+            Section {
+                Picker(selection: Binding(get: { store.region }, set: { if !AppServices.useRegion($0) { countryFailed = true } })) {
+                    ForEach(MenuRegion.allCases) { Text($0.name).tag($0) }
+                } label: { Label("Country", systemImage: "globe") }
+                .id(pickerRefresh)
+                NavigationLink { RestaurantOrderView() } label: { Label("Restaurant order", systemImage: "list.number") }
+            } header: { Text("Restaurant menus") } footer: {
+                Text("Country changes which restaurants Leanrrr shows. Restaurant order puts the ones you use most first. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia.")
+            }
+            Section("Targets") {
+                NavigationLink { TargetsView() } label: { Label("Targets & target sets", systemImage: "target") }
+                Button { estimating = true } label: { Label("Calculate my macros", systemImage: "function") }
+                NavigationLink { WaterSettings() } label: { Label("Water target", systemImage: "drop") }
+                NavigationLink { StepsSettings() } label: { Label("Steps", systemImage: "figure.walk") }
+                NavigationLink { ActiveEnergySettings() } label: { Label("Calories burnt", systemImage: "flame") }
+                NavigationLink { FastingView() } label: { Label("Fasting", systemImage: "timer") }
+                Toggle(isOn: $suggestFoods) { Label("Suggest foods for what's left", systemImage: "lightbulb") }
+                Toggle(isOn: $featureTips) { Label("Show tips for features I haven't tried", systemImage: "sparkles") }
+                NavigationLink { ReminderSettings() } label: { Label("Reminders", systemImage: "bell") }
+            }
+            Section {
+                Toggle(isOn: $adaptiveTargets) { Label("Adaptive targets", systemImage: "arrow.triangle.2.circlepath") }
+                    .disabled(!Premium.isUnlocked)
+                    .onChange(of: adaptiveTargets) {
+                        // Switched on again later, a hand-set target's pace is taken afresh from the target at the time.
+                        if adaptiveTargets { AppServices.checkAdaptiveTargets() } else { UserDefaults.standard.removeObject(forKey: AdaptiveTargets.paceKey) }
+                    }
+                if adaptiveTargets, let change = UserDefaults.standard.string(forKey: AdaptiveTargets.lastChangeKey) {
+                    LabeledContent("Last change", value: change)
+                }
+                Toggle(isOn: $menuAlerts) { Label("Menu change alerts", systemImage: "bell.badge") }
+                    .disabled(!Premium.isUnlocked)
+                    .onChange(of: menuAlerts) { if menuAlerts { Task { _ = await MealReminders.requestPermission() } } }
+                Toggle(isOn: $travelMode) { Label("Travel mode", systemImage: "airplane") }
+                    .disabled(!Premium.isUnlocked)
+                    // Looked at afresh, so the country you're in now counts on the next check.
+                    .onChange(of: travelMode) { UserDefaults.standard.removeObject(forKey: TravelMode.lastCountryKey) }
+                if !Premium.isUnlocked { PremiumPromptRow(message: String(localized: "These come with Even Leanrrr.")) }
+            } header: { Text("Smart extras") } footer: {
+                Text("Adaptive targets moves your calorie target once a week toward what your log and weigh-ins say you burn, plus the pace you chose in Calculate my macros (or, if you set your target yourself, the gap it already has), by up to 150 Cal at a time, and never below 1,200 Cal. It starts once there are 10 logged days and two weeks of weigh-ins. Menu change alerts tell you when a pinned food or an item in a saved meal changes or leaves the menu. Travel mode switches to the menus of the country you’re in, using your location while Leanrrr is open, and switches back when you’re home.")
+            }
+            Section {
+                Toggle(isOn: Binding(get: { CalorieBank.isOn(store.data) }, set: { store.setCalorieBank($0) })) {
+                    Label("Calorie bank", systemImage: "banknote")
+                }
+                .disabled(!Premium.isUnlocked && !CalorieBank.isOn(store.data))
+                if let bank = store.data.calorieBank {
+                    Picker("Weekly limit", selection: Binding(get: { bank.limit }, set: { store.setCalorieBankLimit($0) })) {
+                        ForEach(CalorieBank.limits, id: \.self) { Text("\($0.number) Cal").tag($0) }
+                    }
+                }
+                if !Premium.isUnlocked && !CalorieBank.isOn(store.data) { PremiumPromptRow(message: String(localized: "The calorie bank comes with Even Leanrrr.")) }
+            } footer: {
+                Text("Saves what you leave under your calorie target each day, up to 500 Cal a day, so you can add it to one day's target later in the week, like a Friday meal out. Going over takes from it, and it starts again every Monday. Days logged under 60% of your target don't count, since that's usually a meal that wasn't logged.")
+            }
+            Section {
+                Toggle(isOn: $liveDay) { Label("Calories on the Lock Screen", systemImage: "lock.iphone") }
+                    .onChange(of: liveDay) { LiveDay.refresh(store) }
+            } footer: {
+                Text("Shows the calories you have left on the Lock Screen and in the Dynamic Island. iOS ends it after about 8 hours, and it comes back when you next open Leanrrr.")
+            }
+            Section {
+                if health.isAvailable {
+                    Toggle(isOn: Binding(get: { health.enabled }, set: { on in
+                        if on { Task { if !(await health.connect()) { healthFailed = true } } } else { health.disconnect() }
+                    })) { Label("Connect Apple Health", systemImage: "heart") }
+                } else {
+                    Text("Apple Health isn’t available on this device.").foregroundStyle(.secondary)
+                }
+            } header: { Text("Apple Health") } footer: {
+                Text("Saves the food and water you log and your weigh-ins to Health, and reads your weight, active energy and steps. To choose exactly what Leanrrr can read or write, open the Health app → your profile → Apps → Leanrrr.")
+            }
+            Section {
+                Toggle(isOn: Binding(get: { cloud.enabled }, set: { cloud.enabled = $0 })) { Label("Sync with iCloud", systemImage: "icloud") }
+                if cloud.enabled {
+                    if let problem = cloud.problem {
+                        Text(problem).font(.roboto(.caption)).foregroundStyle(.orange)
+                    } else if let last = cloud.lastSynced {
+                        LabeledContent("Last synced", value: last.formatted(.relative(presentation: .named)))
+                    }
+                    Button("Sync now") { Task { await cloud.sync() } }.disabled(cloud.syncing)
+                }
+            } header: { Text("iCloud") } footer: {
+                Text("Keeps your foods, logs, targets and weigh-ins the same on every device signed in to your Apple Account. Your current meal and settings like colours stay on each device.")
+            }
+            SharedFoodsSection()
+            BackupSection()
+            Section {
+                NavigationLink { SuggestionsView() } label: { Label("Suggest something", systemImage: "lightbulb.max") }
+                Link(destination: ReviewPrompt.writeReviewURL) { Label("Rate Leanrrr on the App Store", systemImage: "star") }
+            } header: { Text("Suggestions") } footer: {
+                Text("A restaurant you'd like added, a feature idea or a food that looks wrong.")
+            }
+            Section("About") {
+                LabeledContent("App", value: "Leanrrr")
+                LabeledContent("Developer", value: AppInfo.developer)
+                if let email = AppInfo.contactEmail, let url = URL(string: "mailto:\(email)") {
+                    Link(destination: url) { LabeledContent("Contact", value: email) }
+                }
+                Button("Play the calorie quiz") { showQuiz = true }
+                Button("Take the tour of the tabs") { nav.tourRequested = true }
+                NavigationLink { SourcesView() } label: { Label("Menu sources", systemImage: "info.circle") }
+                LabeledContent("Menu updated", value: menuDate)
+                LabeledContent("Version", value: version)
+            }
+            Section("Privacy and legal") {
+                NavigationLink { LegalDocumentView(document: .privacy) } label: { Label("Privacy policy", systemImage: "hand.raised") }
+                // Washington's My Health My Data Act wants its own policy, linked from the app's settings and the App Store page.
+                NavigationLink { LegalDocumentView(document: .healthData) } label: { Label("Consumer health data", systemImage: "heart.text.square") }
+                NavigationLink { LegalDocumentView(document: .terms) } label: { Label("Terms of use", systemImage: "doc.text") }
+                NavigationLink { AcknowledgementsView() } label: { Label("Acknowledgements", systemImage: "text.book.closed") }
+                NavigationLink { DeleteDataView() } label: { Label("Delete all my data", systemImage: "trash").foregroundStyle(.red) }
+            }
+            if Premium.subscriptionsEnabled {
+                // Last in Settings, shown with or without Even Leanrrr so a code can still be used.
+                // Apple's own sheet for offer codes made in App Store Connect (App Review rule 3.1.1 allows no other kind).
+                Section {
+                    Button { redeeming = true } label: { Label("Redeem a code", systemImage: "ticket") }
+                } footer: {
+                    Text(Premium.isUnlocked ? "Got a code for Even Leanrrr or from your gym? You can still enter it here." : "Got a code for Even Leanrrr or from your gym? Enter it here.")
+                }
+            }
+        }.navigationTitle("Settings")
+            // Rebuilt in the same update, a picker still picks up the old tint, so wait a turn of the run loop.
+            .onChange(of: accentRaw) { DispatchQueue.main.async { pickerRefresh += 1 } }
+            .sheet(isPresented: $showQuiz) { LeanrOnboarding(askCountry: false) { showQuiz = false } }
+            .alert("Couldn’t load that menu", isPresented: $countryFailed) {
+                Button("OK", role: .cancel) {}
+            } message: { Text("Your restaurant menus haven’t changed.") }
+            .sheet(isPresented: $showPremium) { PremiumView() }
+            .sheet(item: $partnerSheet) { partner in
+                PartnerPackView(partner: partner) {
+                    if let pack = ColourPack.all.first(where: { $0.id == partner.pack }) { applyPack(pack) }
+                }
+            }
+            .offerCodeRedemption(isPresented: $redeeming) { _ in Task { await Purchases.shared.refresh(); await RevenueCatLink.sync() } }
+            .sheet(isPresented: $estimating) {
+                NavigationStack {
+                    TargetCalculator { values in
+                        if store.applyEstimatedTargets(values) { estimating = false; store.notice = String(localized: "Targets updated") }
+                    }
+                }
+            }
+            .alert("Couldn’t connect to Apple Health", isPresented: $healthFailed) { Button("OK") {} } message: {
+                Text(health.lastError ?? String(localized: "Check that Health is set up on this device, then try again."))
+            }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+    }
+
+    /// Every way to change how Leanrrr looks, on one page: theme, colour packs, app colour, background, app icon and macro colours.
+    private var appearancePage: some View {
+        LeanrList {
+            Section {
                 Picker("Theme", selection: $appearance) {
                     ForEach(AppAppearance.allCases) { option in
                         Text(option.name).tag(option)
@@ -174,140 +337,9 @@ struct SettingsView: View {
             } footer: {
                 Text(Premium.isUnlocked ? "\(currentIcon.name)" : "\(currentIcon.name) · More icon packs come with Even Leanrrr.")
             }
-            Section {
-                Picker(selection: Binding(get: { store.region }, set: { if !AppServices.useRegion($0) { countryFailed = true } })) {
-                    ForEach(MenuRegion.allCases) { Text($0.name).tag($0) }
-                } label: { Label("Country", systemImage: "globe") }
-                .id(pickerRefresh)
-                NavigationLink { RestaurantOrderView() } label: { Label("Restaurant order", systemImage: "list.number") }
-            } header: { Text("Restaurant menus") } footer: {
-                Text("Country changes which restaurants Leanrrr shows. Restaurant order puts the ones you use most first. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia.")
-            }
-            Section("Targets") {
-                NavigationLink { TargetsView() } label: { Label("Targets & target sets", systemImage: "target") }
-                Button { estimating = true } label: { Label("Calculate my macros", systemImage: "function") }
-                NavigationLink { WaterSettings() } label: { Label("Water target", systemImage: "drop") }
-                NavigationLink { StepsSettings() } label: { Label("Steps", systemImage: "figure.walk") }
-                NavigationLink { ActiveEnergySettings() } label: { Label("Calories burnt", systemImage: "flame") }
-                NavigationLink { FastingView() } label: { Label("Fasting", systemImage: "timer") }
-                Toggle(isOn: $suggestFoods) { Label("Suggest foods for what's left", systemImage: "lightbulb") }
-                Toggle(isOn: $featureTips) { Label("Show tips for features I haven't tried", systemImage: "sparkles") }
-                NavigationLink { MacroColourSettings() } label: { Label("Target colours", systemImage: "paintpalette") }
-                NavigationLink { ReminderSettings() } label: { Label("Reminders", systemImage: "bell") }
-            }
-            Section {
-                Toggle(isOn: $adaptiveTargets) { Label("Adaptive targets", systemImage: "arrow.triangle.2.circlepath") }
-                    .disabled(!Premium.isUnlocked)
-                    .onChange(of: adaptiveTargets) {
-                        // Switched on again later, a hand-set target's pace is taken afresh from the target at the time.
-                        if adaptiveTargets { AppServices.checkAdaptiveTargets() } else { UserDefaults.standard.removeObject(forKey: AdaptiveTargets.paceKey) }
-                    }
-                if adaptiveTargets, let change = UserDefaults.standard.string(forKey: AdaptiveTargets.lastChangeKey) {
-                    LabeledContent("Last change", value: change)
-                }
-                Toggle(isOn: $menuAlerts) { Label("Menu change alerts", systemImage: "bell.badge") }
-                    .disabled(!Premium.isUnlocked)
-                    .onChange(of: menuAlerts) { if menuAlerts { Task { _ = await MealReminders.requestPermission() } } }
-                Toggle(isOn: $travelMode) { Label("Travel mode", systemImage: "airplane") }
-                    .disabled(!Premium.isUnlocked)
-                    // Looked at afresh, so the country you're in now counts on the next check.
-                    .onChange(of: travelMode) { UserDefaults.standard.removeObject(forKey: TravelMode.lastCountryKey) }
-                if !Premium.isUnlocked { PremiumPromptRow(message: String(localized: "These come with Even Leanrrr.")) }
-            } header: { Text("Smart extras") } footer: {
-                Text("Adaptive targets moves your calorie target once a week toward what your log and weigh-ins say you burn, plus the pace you chose in Calculate my macros (or, if you set your target yourself, the gap it already has), by up to 150 Cal at a time, and never below 1,200 Cal. It starts once there are 10 logged days and two weeks of weigh-ins. Menu change alerts tell you when a pinned food or an item in a saved meal changes or leaves the menu. Travel mode switches to the menus of the country you’re in, using your location while Leanrrr is open, and switches back when you’re home.")
-            }
-            Section {
-                Toggle(isOn: $liveDay) { Label("Calories on the Lock Screen", systemImage: "lock.iphone") }
-                    .onChange(of: liveDay) { LiveDay.refresh(store) }
-            } footer: {
-                Text("Shows the calories you have left on the Lock Screen and in the Dynamic Island. iOS ends it after about 8 hours, and it comes back when you next open Leanrrr.")
-            }
-            Section {
-                if health.isAvailable {
-                    Toggle(isOn: Binding(get: { health.enabled }, set: { on in
-                        if on { Task { if !(await health.connect()) { healthFailed = true } } } else { health.disconnect() }
-                    })) { Label("Connect Apple Health", systemImage: "heart") }
-                } else {
-                    Text("Apple Health isn’t available on this device.").foregroundStyle(.secondary)
-                }
-            } header: { Text("Apple Health") } footer: {
-                Text("Saves the food and water you log and your weigh-ins to Health, and reads your weight, active energy and steps. To choose exactly what Leanrrr can read or write, open the Health app → your profile → Apps → Leanrrr.")
-            }
-            Section {
-                Toggle(isOn: Binding(get: { cloud.enabled }, set: { cloud.enabled = $0 })) { Label("Sync with iCloud", systemImage: "icloud") }
-                if cloud.enabled {
-                    if let problem = cloud.problem {
-                        Text(problem).font(.roboto(.caption)).foregroundStyle(.orange)
-                    } else if let last = cloud.lastSynced {
-                        LabeledContent("Last synced", value: last.formatted(.relative(presentation: .named)))
-                    }
-                    Button("Sync now") { Task { await cloud.sync() } }.disabled(cloud.syncing)
-                }
-            } header: { Text("iCloud") } footer: {
-                Text("Keeps your foods, logs, targets and weigh-ins the same on every device signed in to your Apple Account. Your current meal and settings like colours stay on each device.")
-            }
-            SharedFoodsSection()
-            BackupSection()
-            Section {
-                NavigationLink { SuggestionsView() } label: { Label("Suggest something", systemImage: "lightbulb.max") }
-                Link(destination: ReviewPrompt.writeReviewURL) { Label("Rate Leanrrr on the App Store", systemImage: "star") }
-            } header: { Text("Suggestions") } footer: {
-                Text("A restaurant you'd like added, a feature idea or a food that looks wrong.")
-            }
-            Section("About") {
-                LabeledContent("App", value: "Leanrrr")
-                LabeledContent("Developer", value: AppInfo.developer)
-                if let email = AppInfo.contactEmail, let url = URL(string: "mailto:\(email)") {
-                    Link(destination: url) { LabeledContent("Contact", value: email) }
-                }
-                Button("Play the calorie quiz") { showQuiz = true }
-                Button("Take the tour of the tabs") { nav.tourRequested = true }
-                NavigationLink { SourcesView() } label: { Label("Menu sources", systemImage: "info.circle") }
-                LabeledContent("Menu updated", value: menuDate)
-                LabeledContent("Version", value: version)
-            }
-            Section("Privacy and legal") {
-                NavigationLink { LegalDocumentView(document: .privacy) } label: { Label("Privacy policy", systemImage: "hand.raised") }
-                // Washington's My Health My Data Act wants its own policy, linked from the app's settings and the App Store page.
-                NavigationLink { LegalDocumentView(document: .healthData) } label: { Label("Consumer health data", systemImage: "heart.text.square") }
-                NavigationLink { LegalDocumentView(document: .terms) } label: { Label("Terms of use", systemImage: "doc.text") }
-                NavigationLink { AcknowledgementsView() } label: { Label("Acknowledgements", systemImage: "text.book.closed") }
-                NavigationLink { DeleteDataView() } label: { Label("Delete all my data", systemImage: "trash").foregroundStyle(.red) }
-            }
-            if Premium.subscriptionsEnabled {
-                // Last in Settings, shown with or without Even Leanrrr so a code can still be used.
-                // Apple's own sheet for offer codes made in App Store Connect (App Review rule 3.1.1 allows no other kind).
-                Section {
-                    Button { redeeming = true } label: { Label("Redeem a code", systemImage: "ticket") }
-                } footer: {
-                    Text(Premium.isUnlocked ? "Got a code for Even Leanrrr or from your gym? You can still enter it here." : "Got a code for Even Leanrrr or from your gym? Enter it here.")
-                }
-            }
-        }.navigationTitle("Settings")
-            // Rebuilt in the same update, a picker still picks up the old tint, so wait a turn of the run loop.
-            .onChange(of: accentRaw) { DispatchQueue.main.async { pickerRefresh += 1 } }
-            .sheet(isPresented: $showQuiz) { LeanrOnboarding(askCountry: false) { showQuiz = false } }
-            .alert("Couldn’t load that menu", isPresented: $countryFailed) {
-                Button("OK", role: .cancel) {}
-            } message: { Text("Your restaurant menus haven’t changed.") }
-            .sheet(isPresented: $showPremium) { PremiumView() }
-            .sheet(item: $partnerSheet) { partner in
-                PartnerPackView(partner: partner) {
-                    if let pack = ColourPack.all.first(where: { $0.id == partner.pack }) { applyPack(pack) }
-                }
-            }
-            .offerCodeRedemption(isPresented: $redeeming) { _ in Task { await Purchases.shared.refresh(); await RevenueCatLink.sync() } }
-            .sheet(isPresented: $estimating) {
-                NavigationStack {
-                    TargetCalculator { values in
-                        if store.applyEstimatedTargets(values) { estimating = false; store.notice = String(localized: "Targets updated") }
-                    }
-                }
-            }
-            .alert("Couldn’t connect to Apple Health", isPresented: $healthFailed) { Button("OK") {} } message: {
-                Text(health.lastError ?? String(localized: "Check that Health is set up on this device, then try again."))
-            }
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            MacroColourSections()
+        }
+        .navigationTitle("Appearance")
     }
 
     /// Every colour pack, opened from its row in Settings so the list doesn't fill the page.
@@ -517,24 +549,23 @@ extension ThemeColour {
     }
 }
 
-struct MacroColourSettings: View {
+/// The protein, carbs and fat colours, as sections of the Appearance page.
+struct MacroColourSections: View {
     @AppStorage(MacroColours.proteinKey) private var protein = "blue"
     @AppStorage(MacroColours.carbsKey) private var carbs = "orange"
     @AppStorage(MacroColours.fatKey) private var fat = "red"
     var body: some View {
-        LeanrList {
-            if !Premium.isUnlocked { Section { PremiumPromptRow(message: String(localized: "Separate macro colours come with Even Leanrrr.")) } }
-            Group {
-                swatches(String(localized: "Protein"), key: "p", selection: $protein)
-                swatches(String(localized: "Carbs"), key: "c", selection: $carbs)
-                swatches(String(localized: "Fat"), key: "f", selection: $fat)
-                Section {
-                    Button("Reset to default colours") { protein = "blue"; carbs = "orange"; fat = "red" }
-                } footer: {
-                    Text("Choose separate colours for your macros in Leanrrr and its widgets.")
-                }
-            }.disabled(!Premium.isUnlocked)
-        }.navigationTitle("Target colours")
+        if !Premium.isUnlocked { Section { PremiumPromptRow(message: String(localized: "Separate macro colours come with Even Leanrrr.")) } }
+        Group {
+            swatches(String(localized: "Protein"), key: "p", selection: $protein)
+            swatches(String(localized: "Carbs"), key: "c", selection: $carbs)
+            swatches(String(localized: "Fat"), key: "f", selection: $fat)
+            Section {
+                Button("Reset to default colours") { protein = "blue"; carbs = "orange"; fat = "red" }
+            } footer: {
+                Text("Choose separate colours for your macros in Leanrrr and its widgets.")
+            }
+        }.disabled(!Premium.isUnlocked)
     }
     /// Real colour swatches, like App colour: a menu picker redraws its icons in the tint colour, so every choice looked the same.
     private func swatches(_ title: String, key: String, selection: Binding<String>) -> some View {

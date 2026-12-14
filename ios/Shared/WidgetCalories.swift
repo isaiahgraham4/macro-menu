@@ -36,6 +36,8 @@ struct WidgetCalories: Codable, Equatable, Sendable {
     /// Water by day for the last week in mL and the daily target, for the Water widget.
     var water: [String: Double]? = nil
     var waterTarget: Double? = nil
+    /// Calories added to a day's target by opening the calorie bank, by day. Only today's is sent.
+    var bankExtra: [String: Double]? = nil
     func waterDrunk(on date: Date) -> Double { water?[WidgetCalories.dayKey(date)] ?? 0 }
     /// The planned meals still to log on `date`; none once the day they were for has passed.
     func plannedMeals(on date: Date) -> [WidgetQuickLog] {
@@ -60,7 +62,13 @@ struct WidgetCalories: Codable, Equatable, Sendable {
         (steps ?? [:]).values.allSatisfy { $0.isFinite && $0 >= 0 } && (stepGoal.map { $0.isFinite && $0 > 0 } ?? true) &&
         (activeEnergy ?? [:]).values.allSatisfy { $0.isFinite && $0 >= 0 } &&
         (water ?? [:]).values.allSatisfy { $0.isFinite && $0 >= 0 } && (waterTarget.map { $0.isFinite && $0 > 0 } ?? true) &&
-        (dailyNutrients ?? [:]).values.allSatisfy { $0.values.allSatisfy { $0.isFinite && $0 >= 0 } }
+        (dailyNutrients ?? [:]).values.allSatisfy { $0.values.allSatisfy { $0.isFinite && $0 >= 0 } } &&
+        (bankExtra ?? [:]).values.allSatisfy { $0.isFinite && $0 >= 0 }
+    }
+
+    /// The calorie target on `date`, with anything the calorie bank added that day.
+    func target(on date: Date, timeZone: TimeZone = .current) -> Double? {
+        target.map { $0 + (bankExtra?[Self.dayKey(date, timeZone: timeZone)] ?? 0) }
     }
 
     func eaten(on date: Date, timeZone: TimeZone = .current) -> Double {
@@ -68,7 +76,7 @@ struct WidgetCalories: Codable, Equatable, Sendable {
     }
 
     func remaining(on date: Date, timeZone: TimeZone = .current) -> Double? {
-        target.map { $0 - eaten(on: date, timeZone: timeZone) }
+        target(on: date, timeZone: timeZone).map { $0 - eaten(on: date, timeZone: timeZone) }
     }
 
     static func dayKey(_ date: Date, timeZone: TimeZone = .current) -> String {

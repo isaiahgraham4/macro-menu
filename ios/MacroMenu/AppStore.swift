@@ -431,6 +431,20 @@ final class AppStore {
     @discardableResult func deleteFast(_ id: UUID) -> Bool {
         change(undo: String(localized: "Deleted a fast")) { Fasting.deleting(id, in: &$0) }
     }
+    /// Turns the calorie bank on (with the default weekly limit) or off. Off forgets which days it was opened.
+    @discardableResult func setCalorieBank(_ on: Bool) -> Bool {
+        guard on != CalorieBank.isOn(data) else { return true }
+        return change { $0.calorieBank = on ? CalorieBank.Settings() : nil }
+    }
+    @discardableResult func setCalorieBankLimit(_ limit: Double) -> Bool {
+        guard CalorieBank.limits.contains(limit), data.calorieBank != nil else { return false }
+        return change { $0.calorieBank?.limit = limit }
+    }
+    /// Adds what's banked to today's target, or takes it back off.
+    @discardableResult func openCalorieBank(_ open: Bool, on date: Date = Date()) -> Bool {
+        guard CalorieBank.isOn(data), CalorieBank.isOpen(data, on: dayKey(date)) != open else { return false }
+        return change(undo: open ? String(localized: "Used banked calories") : nil) { CalorieBank.setting(open: open, on: date, in: &$0) }
+    }
     /// Saves the fasting goal. A fast already going keeps the goal it started with unless `current` is set.
     @discardableResult func setFastGoal(_ hours: Double, current: Bool = true) -> Bool {
         let hours = hours.rounded()
@@ -552,6 +566,7 @@ final class AppStore {
             state.checkIns = Array(records.sorted { $0.date < $1.date }.suffix(52))
         }
         if state.checkInPace == nil { state.checkInPace = backup.checkInPace }
+        state.calorieBank = CalorieBank.merged(state.calorieBank, backup.calorieBank)
         if let incoming = backup.plans {
             var plans = state.plans ?? [:]
             for (day, entries) in incoming {
@@ -634,6 +649,8 @@ final class AppStore {
         state.water = water.isEmpty ? nil : water
         state.waterSips = WaterWeight.keepingLocal(state.waterSips, local: local.waterSips, base: base.waterSips)
         WaterWeight.tidy(&state)
+        // The bank switched, its limit changed or a day opened or closed here wins over the merge's union of open days.
+        if local.calorieBank != base.calorieBank { state.calorieBank = local.calorieBank }
         return state
     }
 }

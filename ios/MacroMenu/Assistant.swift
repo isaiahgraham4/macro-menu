@@ -11,7 +11,8 @@ enum Assistant {
     static func remaining(_ data: AppData, goals: Goals, now: Date = Date()) -> (calories: Double?, protein: Double?) {
         let key = dayKey(now), eaten = Nutrition((data.logs[key] ?? []).flatMap(\.items))
         let target = data.dayGoals[key] ?? goals
-        return (target.values["cal"].map { $0 - eaten.cal }, target.values["p"].map { $0 - eaten.p })
+        let banked = CalorieBank.extra(data, goals: goals, on: now)
+        return (target.values["cal"].map { $0 + banked - eaten.cal }, target.values["p"].map { $0 - eaten.p })
     }
 
     /// What to look for at one restaurant. Before 4 pm there's still a meal to come, so it's capped at your typical meal;

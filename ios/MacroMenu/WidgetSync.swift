@@ -16,6 +16,10 @@ extension AppData {
                                         target: target, minimum: goal?.minimums.contains(nutrient.key) == true)
         }
         snapshot.nutrientTargets = targets
+        if let goal {
+            let now = Date(), banked = CalorieBank.extra(self, goals: goal, on: now)
+            if banked > 0 { snapshot.bankExtra = [dayKey(now): banked] }
+        }
         snapshot.trackedDays = logs.filter { !$0.value.flatMap(\.items).isEmpty }.keys.sorted()
         snapshot.dailyNutrients = logs.mapValues { entries in
             let total = Nutrition(entries.flatMap(\.items))
@@ -82,7 +86,8 @@ extension AppStore {
             }
             return WatchSnapshot.Option(id: option.id, name: option.name, calories: option.calories, protein: protein, loggedToday: option.lastLogged == key)
         }
-        return WatchSnapshot(day: key, calories: eaten.cal, calorieTarget: target.values["cal"], protein: eaten.p, proteinTarget: target.values["p"],
+        let banked = CalorieBank.extra(data, goals: goals, on: now)
+        return WatchSnapshot(day: key, calories: eaten.cal, calorieTarget: target.values["cal"].map { $0 + banked }, protein: eaten.p, proteinTarget: target.values["p"],
                              water: Water.total(data, on: key), waterTarget: Water.target(data), glass: Water.glass(data), options: options,
                              energy: widgetEnergy[key].flatMap { $0 > 0 ? $0 : nil })
     }

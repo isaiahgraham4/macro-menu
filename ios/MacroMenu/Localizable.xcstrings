@@ -686,6 +686,34 @@
         }
       }
     },
+    "%@ Cal banked this week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Cal ahorradas esta semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Cal en banque cette semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस हफ़्ते %@ कैलोरी बचीं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本周已存 %@ 千卡"
+          }
+        }
+      }
+    },
     "%@ Cal eaten" : {
       "localizations" : {
         "es" : {
@@ -710,6 +738,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已吃%@千卡"
+          }
+        }
+      }
+    },
+    "%@ Cal from your bank" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Cal de tu banco"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Cal de votre banque"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके बैंक से %@ कैलोरी"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自热量银行的 %@ 千卡"
           }
         }
       }
@@ -766,6 +822,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今天剩余%@千卡。"
+          }
+        }
+      }
+    },
+    "%@ Cal of it is from %@. Missed a meal? Check %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ Cal of it is from %2$@. Missed a meal? Check %3$@ %4$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ Cal vienen del %2$@. ¿Te faltó una comida? Revisa el %3$@ %4$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ Cal viennent de %2$@. Un repas oublié? Vérifier %3$@ %4$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इनमें से %1$@ कैलोरी %2$@ से हैं। कोई खाना छूट गया? %3$@ देखें %4$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "其中 %1$@ 千卡来自%2$@。漏记了一餐？查看%3$@ %4$@"
           }
         }
       }
@@ -12446,6 +12536,34 @@
         }
       }
     },
+    "Added %@ Cal to today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se sumaron %@ Cal a hoy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Cal ajoutées à aujourd’hui"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज में %@ कैलोरी जोड़ी गईं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已给今天加上 %@ 千卡"
+          }
+        }
+      }
+    },
     "Added %@ of water" : {
       "localizations" : {
         "es" : {
@@ -12470,6 +12588,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已添加 %@ 水"
+          }
+        }
+      }
+    },
+    "Added to today's target" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sumadas al objetivo de hoy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutées à l’objectif d’aujourd’hui"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज के लक्ष्य में जोड़ी गईं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已加到今天的目标"
           }
         }
       }
@@ -17157,6 +17303,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "计算我的宏量营养素"
+          }
+        }
+      }
+    },
+    "Calorie bank" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banco de calorías"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banque de calories"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैलोरी बैंक"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "热量银行"
+          }
+        }
+      }
+    },
+    "Calorie bank hidden until tomorrow" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banco de calorías oculto hasta mañana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banque de calories masquée jusqu’à demain"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैलोरी बैंक कल तक छिपा दिया गया"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "热量银行已隐藏到明天"
           }
         }
       }
@@ -28663,6 +28865,34 @@
         }
       }
     },
+    "Finish a day under your target to start saving" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termina un día bajo tu objetivo para empezar a ahorrar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminez une journée sous votre objectif pour commencer à épargner"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बचत शुरू करने के लिए एक दिन लक्ष्य से कम पर पूरा करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有一天低于目标就开始存了"
+          }
+        }
+      }
+    },
     "First" : {
       "localizations" : {
         "es" : {
@@ -31748,6 +31978,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隐藏此人的食物"
+          }
+        }
+      }
+    },
+    "Hide the calorie bank until tomorrow" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar el banco de calorías hasta mañana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer la banque de calories jusqu’à demain"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैलोरी बैंक को कल तक छिपाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏热量银行到明天"
           }
         }
       }
@@ -49878,6 +50136,34 @@
         }
       }
     },
+    "Put back" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devolver"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remettre"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वापस रखें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放回"
+          }
+        }
+      }
+    },
     "Put the restaurants you use most first when you filter and choose foods." : {
       "localizations" : {
         "en-US" : {
@@ -52733,6 +53019,34 @@
         }
       }
     },
+    "Save it for a bigger meal out, or use it today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guárdalas para una comida grande fuera, o úsalas hoy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gardez-les pour un gros repas au restaurant, ou utilisez-les aujourd’hui"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इन्हें बाहर के किसी बड़े खाने के लिए बचाएँ, या आज इस्तेमाल करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "留着出去吃顿大餐，或者今天就用"
+          }
+        }
+      }
+    },
     "Save the food you log to Health, and bring in your weight and active energy for a smarter calorie target. You choose exactly what to share on the next screen." : {
       "localizations" : {
         "es" : {
@@ -53177,6 +53491,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将你记录的食物、饮水和称重保存到“健康”，并读取你的体重、活动能量和步数。要精确选择 Leanrrr 可读取或写入的内容，请打开“健康”App → 你的个人资料 → App → Leanrrr。"
+          }
+        }
+      }
+    },
+    "Saves what you leave under your calorie target each day, up to 500 Cal a day, so you can add it to one day's target later in the week, like a Friday meal out. Going over takes from it, and it starts again every Monday. Days logged under 60% of your target don't count, since that's usually a meal that wasn't logged." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahorra lo que te queda bajo tu objetivo de calorías cada día, hasta 500 Cal por día, para sumarlo al objetivo de otro día más adelante en la semana, como una comida fuera el viernes. Pasarte le resta, y empieza de nuevo cada lunes. Los días registrados por debajo del 60 % de tu objetivo no cuentan, porque casi siempre falta una comida."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met de côté ce qui reste sous votre objectif de calories chaque jour, jusqu’à 500 Cal par jour, pour l’ajouter à l’objectif d’un autre jour plus tard dans la semaine, comme un repas au restaurant le vendredi. Dépasser votre objectif en retire, et elle repart à zéro chaque lundi. Les jours consignés sous 60 % de votre objectif ne comptent pas, car il manque souvent un repas."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर दिन आपके कैलोरी लक्ष्य से जो बचता है, उसे बचाता है, दिन में ज़्यादा से ज़्यादा 500 कैलोरी, ताकि आप उसे हफ़्ते में बाद के किसी दिन के लक्ष्य में जोड़ सकें, जैसे शुक्रवार को बाहर का खाना। लक्ष्य से ज़्यादा खाने पर उसमें से कटता है, और हर सोमवार यह फिर से शुरू होता है। जिन दिनों लक्ष्य के 60% से कम लॉग हुआ हो, वे नहीं गिने जाते, क्योंकि अक्सर कोई खाना लॉग होने से रह गया होता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每天把低于热量目标的部分存起来，每天最多 500 千卡，之后可以加到本周某一天的目标上，比如周五出去吃一顿。超出目标会从中扣除，每周一重新开始。记录不到目标 60% 的日子不计入，因为这通常是漏记了一餐。"
           }
         }
       }
@@ -60375,6 +60717,7 @@
       }
     },
     "Target colours" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -61419,6 +61762,34 @@
         }
       }
     },
+    "The calorie bank comes with Even Leanrrr." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El banco de calorías viene con Even Leanrrr."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La banque de calories est incluse avec Even Leanrrr."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैलोरी बैंक Even Leanrrr के साथ आता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "热量银行是 Even Leanrrr 的功能。"
+          }
+        }
+      }
+    },
     "The camera couldn’t capture this label. Try again or choose an existing photo." : {
       "localizations" : {
         "es" : {
@@ -62121,6 +62492,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "主题"
+          }
+        }
+      }
+    },
+    "Theme, colour packs, app colour, background, app icon and macro colours." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Theme, color packs, app color, background, app icon and macro colors."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tema, paquetes de colores, color de la app, fondo, ícono de la app y colores de los macros."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thème, ensembles de couleurs, couleur de l’app, arrière-plan, icône de l’app et couleurs des macros."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "थीम, कलर पैक, ऐप का रंग, बैकग्राउंड, ऐप आइकन और मैक्रोज़ के रंग।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主题、配色包、App 颜色、背景、App 图标和宏量营养素颜色。"
           }
         }
       }
@@ -65706,6 +66111,34 @@
         }
       }
     },
+    "Use today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar hoy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser aujourd’hui"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज इस्तेमाल करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天用"
+          }
+        }
+      }
+    },
     "Use what you wrote" : {
       "localizations" : {
         "es" : {
@@ -65758,6 +66191,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "用掉今天剩余的"
+          }
+        }
+      }
+    },
+    "Used banked calories" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usaste calorías ahorradas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calories mises de côté utilisées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बचाई गई कैलोरी इस्तेमाल की"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已使用存下的热量"
           }
         }
       }
@@ -66741,6 +67202,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每周复盘"
+          }
+        }
+      }
+    },
+    "Weekly limit" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Límite semanal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite par semaine"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हफ़्ते की सीमा"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周上限"
           }
         }
       }

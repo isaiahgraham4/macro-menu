@@ -7,12 +7,12 @@ struct CaloriesEntry: TimelineEntry {
     var remaining: Double? { calories?.remaining(on: date) }
     var value: String { remaining.map { abs($0).formatted(.number.precision(.fractionLength(0))) } ?? "—" }
     var eatenValue: String { calories.map { $0.eaten(on: date).formatted(.number.precision(.fractionLength(0))) } ?? "—" }
-    var targetValue: String { calories?.target.map { $0.formatted(.number.grouping(.never).precision(.fractionLength(0))) } ?? "—" }
+    var targetValue: String { calories?.target(on: date).map { $0.formatted(.number.grouping(.never).precision(.fractionLength(0))) } ?? "—" }
     var caption: String { (remaining ?? 0) < 0 ? String(localized: "Cal over target") : String(localized: "Cals left today") }
     /// The figure and its caption as one phrase, so translators can order them.
     var summary: String { (remaining ?? 0) < 0 ? String(localized: "\(value) Cal over target") : String(localized: "\(value) Cals left today") }
     var progress: Double {
-        guard let target = calories?.target else { return 0 }
+        guard let target = calories?.target(on: date) else { return 0 }
         return min(1, max(0, (calories?.eaten(on: date) ?? 0) / target))
     }
     var prompt: String { calories == nil ? String(localized: "Open Leanrrr to sync") : String(localized: "Set a calorie target") }
@@ -111,7 +111,7 @@ struct CaloriesWidgetView: View {
                     Text(entry.caption).font(.roboto(.subheadline, weight: .medium))
                         .lineLimit(1).minimumScaleFactor(0.75)
                     Spacer(minLength: 2)
-                    Text("\(formatted(entry.calories?.eaten(on: entry.date) ?? 0)) / \(formatted(entry.calories?.target ?? 0)) Cal")
+                    Text("\(formatted(entry.calories?.eaten(on: entry.date) ?? 0)) / \(formatted(entry.calories?.target(on: entry.date) ?? 0)) Cal")
                         .font(.roboto(.caption2)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
                 } else {
                     Text(entry.prompt).font(.roboto(.headline))

@@ -300,6 +300,84 @@ import UniformTypeIdentifiers
         try? FileManager.default.removeItem(at: root)
     }
 
+    /// The calorie bank: what each day under target saves, the daily and weekly caps, going over, unlogged days, opening it,
+    /// the Monday reset, sync merging and the widget's target.
+    static func calorieBankChecks() {
+        var calendar = Calendar(identifier: .gregorian); calendar.timeZone = .current
+        // Monday 14 Dec 2026 to Monday 21 Dec, at noon.
+        func day(_ d: Int) -> Date { calendar.date(from: DateComponents(year: 2026, month: 12, day: d, hour: 12))! }
+        func eat(_ cal: Double, on d: Int, in data: inout AppData) {
+            data.logs[dayKey(day(d)), default: []].append(LogEntry(name: "Meal", items: [Portion(food: Food(chain: "mine", name: "Meal", kj: cal * 4.184, cal: cal, p: 30))], time: day(d)))
+        }
+        let goals = Goals(values: ["cal": 2000, "p": 150])
+        var data = AppData(); data.goalSets = [goals]
+        eat(1700, on: 14, in: &data)   // +300
+        eat(1300, on: 15, in: &data)   // 700 under, saves the 500 a day most
+        // Wednesday 16th: nothing logged, so nothing saved.
+        eat(2100, on: 17, in: &data)   // over by 100
+        assert(CalorieBank.balance(data, goals: goals, before: day(18), calendar: calendar) == 0, "off banks nothing")
+        assert(CalorieBank.isValid(data) && data.isValid)
+        data.calorieBank = CalorieBank.Settings()
+        assert(CalorieBank.earlierDays(before: day(14), calendar: calendar).isEmpty, "Monday starts the week")
+        assert(CalorieBank.earlierDays(before: day(20), calendar: calendar).count == 6, "Sunday is in the same week")
+        assert(CalorieBank.balance(data, goals: goals, before: day(14), calendar: calendar) == 0)
+        assert(CalorieBank.balance(data, goals: goals, before: day(15), calendar: calendar) == 300)
+        assert(CalorieBank.balance(data, goals: goals, before: day(17), calendar: calendar) == 800)
+        assert(CalorieBank.balance(data, goals: goals, before: day(18), calendar: calendar) == 700)
+        // The day that saved 500 is named to check for a missed meal; the 300 day isn't.
+        assert(CalorieBank.dayToCheck(data, goals: goals, before: day(18), calendar: calendar) == CalorieBank.Day(day: dayKey(day(15)), saved: 500))
+        assert(CalorieBank.ledger(data, goals: goals, before: day(18), calendar: calendar).days.map(\.saved) == [300, 500, -100])
+        // A day logged under 60% of its target is probably missing a meal, so it doesn't count.
+        var sparse = data; eat(1100, on: 16, in: &sparse)
+        assert(CalorieBank.balance(sparse, goals: goals, before: day(18), calendar: calendar) == 700)
+        sparse = data; eat(1250, on: 16, in: &sparse)
+        assert(CalorieBank.balance(sparse, goals: goals, before: day(18), calendar: calendar) == 900, "a 62% day counts: held at the 1,000 limit, then Thursday takes 100")
+        // The weekly limit holds it, and going over still takes from what's held.
+        var small = data; small.calorieBank?.limit = 500
+        assert(CalorieBank.balance(small, goals: goals, before: day(18), calendar: calendar) == 400)
+        // A day's own target set counts for that day.
+        var special = data; special.dayGoals[dayKey(day(14))] = Goals(values: ["cal": 1800])
+        assert(CalorieBank.balance(special, goals: goals, before: day(15), calendar: calendar) == 100)
+        // Nothing is added until it's opened; then that day's target and what's left include the balance.
+        assert(CalorieBank.extra(data, goals: goals, on: day(18), calendar: calendar) == 0)
+        CalorieBank.setting(open: true, on: day(18), in: &data, calendar: calendar)
+        assert(CalorieBank.isOpen(data, on: dayKey(day(18))) && data.isValid)
+        assert(CalorieBank.extra(data, goals: goals, on: day(18), calendar: calendar) == 700)
+        assert(CalorieBank.extra(data, goals: goals, on: day(17), calendar: calendar) == 0)
+        assert(Assistant.remaining(data, goals: goals, now: day(18)).calories == 2700)
+        eat(2500, on: 18, in: &data)
+        assert(Assistant.remaining(data, goals: goals, now: day(18)).calories == 200)
+        // Friday went 500 over the plain target, so 200 of the bank is left for the weekend.
+        assert(CalorieBank.balance(data, goals: goals, before: day(19), calendar: calendar) == 200)
+        // It's empty again on Monday.
+        assert(CalorieBank.balance(data, goals: goals, before: day(21), calendar: calendar) == 0)
+        // The widget's target and what's left include today's banked calories.
+        let widget = WidgetCalories(target: 2000, dailyCalories: [dayKey(day(18)): 2500], bankExtra: [dayKey(day(18)): 700])
+        assert(widget.target(on: day(18)) == 2700 && widget.remaining(on: day(18)) == 200 && widget.target(on: day(19)) == 2000 && widget.isValid)
+        // Putting it back, and old open days are dropped.
+        var closed = data
+        CalorieBank.setting(open: false, on: day(18), in: &closed, calendar: calendar)
+        assert(!CalorieBank.isOpen(closed, on: dayKey(day(18))) && CalorieBank.extra(closed, goals: goals, on: day(18), calendar: calendar) == 0)
+        var old = data; old.calorieBank?.opened = ["2026-10-01"]
+        CalorieBank.setting(open: true, on: day(18), in: &old, calendar: calendar)
+        assert(old.calorieBank?.opened == [dayKey(day(18))])
+        // Merging: open days from both copies; a copy with it off takes the other's.
+        let a = CalorieBank.Settings(limit: 750, opened: ["2026-12-18"]), b = CalorieBank.Settings(limit: 1000, opened: ["2026-12-11"])
+        assert(CalorieBank.merged(a, b) == CalorieBank.Settings(limit: 750, opened: ["2026-12-11", "2026-12-18"]))
+        assert(CalorieBank.merged(nil, b) == b && CalorieBank.merged(a, nil) == a)
+        // Only the offered limits, and real day keys.
+        var odd = data; odd.calorieBank?.limit = 600
+        assert(!CalorieBank.isValid(odd) && !odd.isValid)
+        odd = data; odd.calorieBank?.opened = ["Friday"]
+        assert(!CalorieBank.isValid(odd))
+        // Saved data from before the bank still decodes, with it off.
+        let encoded = try! JSONEncoder().encode(AppData())
+        var json = try! JSONSerialization.jsonObject(with: encoded) as! [String: Any]
+        json.removeValue(forKey: "calorieBank")
+        let decoded = try! JSONDecoder().decode(AppData.self, from: JSONSerialization.data(withJSONObject: json))
+        assert(!CalorieBank.isOn(decoded))
+    }
+
     /// 1 g of protein per 10 Cal is a 10; half that is a 5; it stops at 10 and skips foods under 5 Cal.
     static func fastingChecks() {
         let t0 = Date(timeIntervalSinceReferenceDate: 800_000_000)
@@ -392,6 +470,7 @@ import UniformTypeIdentifiers
         dayBreakdownChecks()
         proteinScoreChecks()
         fastingChecks()
+        calorieBankChecks()
         let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: root,withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
