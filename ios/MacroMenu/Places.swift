@@ -23,9 +23,16 @@ struct ChainPlace: Sendable {
     var launchTitle: String { appLink == nil ? String(localized: "\(appName) on App Store") : String(localized: "Open \(appName)") }
 
     var storeURL: URL { URL(string: "https://apps.apple.com/\(store)/app/id\(appStoreID)")! }
+    /// Whether a place's name is this chain. Each match word has to start a word ("jacks" isn't "Flapjacks"); one written with a
+    /// trailing space must also end one, for short names inside longer words ("pret " isn't "Pretzels", "leon " isn't "Leonardo's").
     func matches(_ name: String?) -> Bool {
-        let name = (name ?? "").lowercased()
-        return match.contains { name.contains($0) }
+        let padded = " " + Self.words(name ?? "") + " "
+        return match.contains { word in padded.contains(" " + Self.words(word) + (word.hasSuffix(" ") ? " " : "")) }
+    }
+
+    /// Lower case, with punctuation other than apostrophes and "&" turned into single spaces, so "Chick-fil-A" reads "chick fil a".
+    static func words(_ text: String) -> String {
+        text.lowercased().replacing(/[^\p{L}\p{N}'’&]+/, with: " ").trimmingCharacters(in: .whitespaces)
     }
 
     /// Keyed by chain id in MenuData.json. App Store ids are from the AU store (checked 26 Sep 2026; Zambrero and Boost Juice 30 Sep 2026; the last nine 31 Oct 2026; Coles and Woolworths 2 Nov 2026).
@@ -85,7 +92,7 @@ struct ChainPlace: Sendable {
         "us-jimmyjohns": ChainPlace(query: "Jimmy John's", match: ["jimmy john"], appName: "Jimmy John's", appStoreID: 409366411, appLink: nil, store: "us"),
         "us-firehouse": ChainPlace(query: "Firehouse Subs", match: ["firehouse subs"], appName: "Firehouse Subs", appStoreID: 894658475, appLink: nil, store: "us"),
         "us-krispykreme": ChainPlace(query: "Krispy Kreme", match: ["krispy kreme"], appName: "Krispy Kreme", appStoreID: 482752836, appLink: nil, store: "us"),
-        "us-jacks": ChainPlace(query: "Jack's Family Restaurants", match: ["jack's", "jacks", "jack’s"], appName: "Jack's", appStoreID: 1468067588, appLink: nil, store: "us"),
+        "us-jacks": ChainPlace(query: "Jack's Family Restaurants", match: ["jack's ", "jacks ", "jack’s "], appName: "Jack's", appStoreID: 1468067588, appLink: nil, store: "us"),
         // Added 10 Dec 2026 (US store ids checked that day).
         "us-culvers": ChainPlace(query: "Culver's", match: ["culver"], appName: "Culver's", appStoreID: 6450863099, appLink: nil, store: "us"),
         "us-kfc": ChainPlace(query: "KFC", match: ["kfc", "kentucky fried"], appName: "KFC US", appStoreID: 1538999662, appLink: nil, store: "us"),
@@ -133,12 +140,12 @@ struct ChainPlace: Sendable {
         "uk-greggs": ChainPlace(query: "Greggs", match: ["greggs"], appName: "Greggs", appStoreID: 1098233626, appLink: nil, store: "gb"),
         "uk-kfc": ChainPlace(query: "KFC", match: ["kfc"], appName: "KFC", appStoreID: 933130307, appLink: nil, store: "gb"),
         "uk-nandos": ChainPlace(query: "Nando's", match: ["nando"], appName: "Nando's", appStoreID: 488574854, appLink: nil, store: "gb"),
-        "uk-pret": ChainPlace(query: "Pret A Manger", match: ["pret"], appName: "Pret A Manger", appStoreID: 1530370563, appLink: nil, store: "gb"),
+        "uk-pret": ChainPlace(query: "Pret A Manger", match: ["pret ", "pret a manger"], appName: "Pret A Manger", appStoreID: 1530370563, appLink: nil, store: "gb"),
         "uk-sub": ChainPlace(query: "Subway", match: ["subway"], appName: "Subway", appStoreID: 6479604296, appLink: nil, store: "gb"),
         "uk-fiveguys": ChainPlace(query: "Five Guys", match: ["five guys"], appName: "Five Guys", appStoreID: 683336616, appLink: nil, store: "gb"),
-        "uk-leon": ChainPlace(query: "LEON", match: ["leon"], appName: "LEON Club", appStoreID: 1600714344, appLink: nil, store: "gb"),
-        "uk-costa": ChainPlace(query: "Costa Coffee", match: ["costa"], appName: "Costa Coffee Club", appStoreID: 578627826, appLink: nil, store: "gb"),
-        "uk-itsu": ChainPlace(query: "itsu", match: ["itsu"], appName: "itsu rewards", appStoreID: 1494506910, appLink: nil, store: "gb"),
+        "uk-leon": ChainPlace(query: "LEON", match: ["leon "], appName: "LEON Club", appStoreID: 1600714344, appLink: nil, store: "gb"),
+        "uk-costa": ChainPlace(query: "Costa Coffee", match: ["costa "], appName: "Costa Coffee Club", appStoreID: 578627826, appLink: nil, store: "gb"),
+        "uk-itsu": ChainPlace(query: "itsu", match: ["itsu "], appName: "itsu rewards", appStoreID: 1494506910, appLink: nil, store: "gb"),
         "uk-wimpy": ChainPlace(query: "Wimpy", match: ["wimpy"], appName: "Wimpy", appStoreID: 0, appLink: nil, store: "gb"),
         "uk-benscookies": ChainPlace(query: "Ben's Cookies", match: ["ben's cookies", "bens cookies"], appName: "Ben's Cookies", appStoreID: 0, appLink: nil, store: "gb"),
         "uk-auntieannes": ChainPlace(query: "Auntie Anne's", match: ["auntie anne"], appName: "Auntie Anne's Rewards UK", appStoreID: 1438343075, appLink: nil, store: "gb"),

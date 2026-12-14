@@ -164,20 +164,33 @@ nonisolated enum ContentFilter {
 
     /// Pro-eating-disorder, self-harm and dangerous weight-loss words. Only shared foods are checked, since other users see them
     /// (UK Online Safety Act: content promoting eating disorders or self-harm is harmful to children). Exact whole words, with no
-    /// shortening of repeated letters, so "Anna's Thins" or "Mia's pizza" spelt with two letters still pass.
+    /// shortening of repeated letters. "Ana" and "mia" are `nicknames` instead, since they're everyday words in food names.
     private static let harmWords: Set<String> = [
-        "ana", "mia", "proana", "promia", "proed", "thinspo", "thinspiration", "bonespo", "meanspo", "sweetspo", "edtwt",
+        "proana", "promia", "proed", "thinspo", "thinspiration", "bonespo", "meanspo", "sweetspo", "edtwt",
         "purge", "purges", "purged", "purging", "laxative", "laxatives", "dnp", "clen", "clenbuterol", "dietpills", "dietpill",
         "starve", "starving", "starvation", "selfharm", "selfharming", "suicide", "suicidal", "killmyself", "kms",
     ]
 
     /// Whether a shared food's text promotes eating disorders, self-harm or dangerous dieting.
     static func promotesHarm(_ text: String) -> Bool {
-        let tokens = pieces(text).map(unmasked)
+        let raw = pieces(text)
+        let tokens = raw.map(unmasked)
         let pairs = tokens.indices.dropLast().map { tokens[$0] + tokens[$0 + 1] }
         let triples = tokens.indices.dropLast(2).map { tokens[$0] + tokens[$0 + 1] + tokens[$0 + 2] }
-        return (tokens + pairs + triples).contains { harmWords.contains($0) }
+        if (tokens + pairs + triples).contains(where: { harmWords.contains($0) }) { return true }
+        return tokens.indices.contains { i in
+            guard nicknames.contains(tokens[i]) else { return false }
+            let before = i > 0 ? tokens[i - 1] : "", after = i + 1 < tokens.count ? tokens[i + 1] : ""
+            return raw[i] != tokens[i] || nicknameContext.contains(before) || nicknameContext.contains(after)
+        }
     }
+
+    /// The pro-anorexia and pro-bulimia nicknames. They're also names and ordinary words ("Pizza Mia", "Tacos de Ana"), so they
+    /// only count when disguised ("an4") or next to a word that gives them away ("Ana safe snack", "mia tips").
+    private static let nicknames: Set<String> = ["ana", "mia"]
+    private static let nicknameContext: Set<String> = [
+        "pro", "safe", "tip", "tips", "buddy", "buddies", "coach", "approved", "friendly", "inspo", "rules", "thin", "thinspo", "ed",
+    ]
 
     static func hasContactDetails(_ text: String) -> Bool {
         let lower = text.lowercased()

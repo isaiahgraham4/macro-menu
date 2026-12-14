@@ -111,7 +111,7 @@ struct ProgressTabView: View {
 
     /// This week at a glance, whatever range is chosen. The full review has earlier weeks and a card to share.
     @ViewBuilder private var achievementsSection: some View {
-        let shelf = store.data.achievements(chainNames: store.searchChainNames), earned = shelf.filter(\.earned).count
+        let shelf = store.data.achievements(chainNames: store.restaurantChainNames), earned = shelf.filter(\.earned).count
         Section {
             NavigationLink { AchievementsView() } label: {
                 HStack(spacing: 14) {

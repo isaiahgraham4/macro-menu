@@ -90,7 +90,7 @@ struct AcknowledgementsView: View {
                 credit(String(localized: "Restaurant nutrition"), String(localized: "Each chain's published nutrition information. See Settings → Menu sources."))
                 credit(String(localized: "Product data"), String(localized: "Contains information from Open Food Facts (openfoodfacts.org), made available under the Open Database License (ODbL). Leanrrr's supermarket list is built from it and is available under the ODbL on GitHub."),
                        links: [("Open Food Facts", "https://world.openfoodfacts.org"), ("ODbL", "https://opendatacommons.org/licenses/odbl/1-0/"),
-                               (String(localized: "Supermarket list"), "https://github.com/isaiahgraham4/macro-menu/blob/leanr-logging-and-menus/DATA-LICENSE.md")])
+                               (String(localized: "Supermarket list"), "https://github.com/isaiahgraham4/macro-menu/blob/fb8b02f5f39724fa7e339b75eeb5c0c9db3f9de6/DATA-LICENSE.md")])
                 credit(String(localized: "US packaged foods"), String(localized: "FoodData Central: USDA Global Branded Food Products Database (April 2026 release). U.S. Department of Agriculture, Agricultural Research Service. Public domain (CC0). Used for barcode scans; figures are the manufacturers' own, not checked or endorsed by USDA."),
                        link: "https://fdc.nal.usda.gov")
                 credit(String(localized: "Everyday foods"), String(localized: "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central (SR Legacy), public domain."),

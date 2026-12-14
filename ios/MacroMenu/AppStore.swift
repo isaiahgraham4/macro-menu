@@ -211,6 +211,29 @@ final class AppStore {
         Dictionary((catalog.chains + supermarketChains).map { ($0.id, $0.name) }) { a, _ in a }
             .merging([Food.everyday: chainName(Food.everyday), Food.community: chainName(Food.community)]) { a, _ in a }
     }
+    /// Restaurant names from every country's menu this device has used, saved so achievements keep them after a country switch.
+    @ObservationIgnored private var seenChainNames: [String: String]?
+    static let seenChainNamesKey = "leanr.seenChainNames"
+    /// Chain names for restaurant achievements (`restaurantLog`): this country's, any seen in an earlier country, and for a chain
+    /// logged in another country, the same chain's name here ("mcd" in Australia is "us-mcd" in the US). Naming them puts one
+    /// brand's menus together and keeps its Regular badges whichever country is chosen.
+    var restaurantChainNames: [String: String] {
+        let current = searchChainNames
+        var known = seenChainNames ?? (UserDefaults.standard.dictionary(forKey: Self.seenChainNamesKey) as? [String: String] ?? [:])
+        if catalog.chains.contains(where: { known[$0.id] != $0.name }) {
+            for chain in catalog.chains { known[chain.id] = chain.name }
+            UserDefaults.standard.set(known, forKey: Self.seenChainNamesKey)
+        }
+        seenChainNames = known
+        var names = known.merging(current) { _, new in new }
+        let prefixes = MenuRegion.allCases.map(\.chainPrefix).filter { !$0.isEmpty }
+        for id in Set(data.logs.values.joined().flatMap(\.items).map(\.food.chain)) where names[id] == nil {
+            // "mcd" ↔ "us-mcd" (and Hungry Jack's ↔ Burger King); Australia's ids have no prefix, so try the bare id too.
+            let bare = prefixes.first { id.hasPrefix($0) }.map { String(id.dropFirst($0.count)) } ?? id
+            if let here = MenuRegion.chain(id, in: current) ?? (current[bare] != nil ? bare : nil), let name = current[here] { names[id] = name }
+        }
+        return names
+    }
     /// The restaurant the newest item in a meal comes from, so the next search opens on its menu.
     /// Nil when that item is a supermarket, everyday, community or your own food.
     func restaurant(of items: [Portion]) -> String? {
@@ -226,7 +249,7 @@ final class AppStore {
     /// Saves a change. With `undo`, the banner offers to reverse it; any other change clears that offer.
     @discardableResult func change(undo label: String? = nil, _ action: (inout AppData) -> Void) -> Bool {
         var updated = data; action(&updated)
-        let earned = updated.earnMoments(comparedTo: data, chainNames: searchChainNames)
+        let earned = updated.earnMoments(comparedTo: data, chainNames: restaurantChainNames)
         let old = data
         do { try write(updated) } catch { errorMessage = String(localized: "Couldn’t save: \(error.localizedDescription)"); return false }
         data = updated

@@ -240,12 +240,12 @@ import UniformTypeIdentifiers
         assert(ContentFilter.flags(["Chicken", "150 g", "f*cking"]) && !ContentFilter.flags(["Chicken", "150 g"]))
         // Shared foods can't promote eating disorders, self-harm or risky weight-loss products; real foods with near names pass.
         for bad in ["Ana safe snack", "pro ana bar", "Thinspo shake", "Purge friendly soup", "Laxative tea", "DNP capsule", "Diet pills",
-                    "Self harm", "an4 cookie", "Starvation soup", "Clen stack"] {
+                    "Self harm", "an4 cookie", "Starvation soup", "Clen stack", "Mia tips bar", "pro-mia shake"] {
             var food = bar; food.name = bad
             assert(SharingRules.problem(food)?.contains("eating disorders") == true, bad)
         }
         for fine in ["Anna's Thins ginger", "Banana bread", "Mild salsa", "Diet Coke", "Purple carrot", "Analogue cafe muffin", "Cleanse juice",
-                     "Cutting meal prep", "Kumquat jam"] {
+                     "Cutting meal prep", "Kumquat jam", "Pizza Mia", "Pasta alla Mia", "Tacos de Ana", "Half an apple"] {
             var food = bar; food.name = fine
             assert(SharingRules.problem(food) == nil, fine)
         }
@@ -2512,6 +2512,9 @@ import UniformTypeIdentifiers
             assert(FoodPhrase.pieces(in: "3 Pieces of Chicken") == 3 && FoodPhrase.pieces(in: "BK Chicken Nuggets (9 pack)") == 9)
             assert(FoodPhrase.pieces(in: "3 Layer Queso Nachos") == nil && FoodPhrase.pieces(in: "1889 Margherita (Large)") == nil)
             assert(FoodPhrase.pieces(in: "Go Bucket 2 Wicked Wings") == nil && FoodPhrase.pieces(in: "Big Mac") == nil)
+            // A size, flavour or plate, not pieces.
+            assert(FoodPhrase.pieces(in: "12 oz. Ribeye") == nil && FoodPhrase.pieces(in: "3 Berry Smoothie") == nil)
+            assert(FoodPhrase.pieces(in: "2 eggs, potatoes") == nil && FoodPhrase.pieces(in: "10 Count Garlic Parmesan Chicken Wings") == 10)
             func wings(_ n: String) -> Food { Food(chain: "kfc", name: "\(n) Wicked Wings", kj: 1, cal: 1, p: 0) }
             let boxes = [wings("10"), wings("6"), wings("3"), Food(chain: "kfc", name: "Go Bucket 2 Wicked Wings", kj: 1, cal: 1, p: 0)]
             let kfcNames = ["kfc": "KFC"]

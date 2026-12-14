@@ -52,14 +52,21 @@ struct FoodPhrase: Equatable, Sendable {
     }
 
     /// How many pieces one serving of a menu item is, when its name says: "10 Wicked Wings", "Chicken McNuggets (6 pc)",
-    /// "3 Pieces of Chicken". Not "3 Layer Queso Nachos", "3 Meats (mini slice)" or "1889 Margherita".
+    /// "3 Pieces of Chicken". Not "3 Layer Queso Nachos", "3 Meats (mini slice)", "12 oz. Ribeye" or "1889 Margherita".
     static func pieces(in name: String) -> Double? {
         let lower = name.lowercased()
         if let match = lower.firstMatch(of: /\b(\d{1,2})\s?(?:pc|pcs|piece|pieces|pack)\b/), let value = Double(match.1), value >= 1 { return value }
         if let match = lower.firstMatch(of: /^(\d{1,2})\s+([a-z']+)/), let value = Double(match.1), value >= 1,
-           !["layer", "meat", "meats", "cheese", "bean", "way"].contains(String(match.2)) { return value }
+           !notPieces.contains(String(match.2)) { return value }
         return nil
     }
+
+    /// Words after a leading number that say it isn't a piece count: a recipe ("3 Layer"), a size or weight ("12 oz. Ribeye",
+    /// "6 inch"), a flavour ("3 Berry Smoothie"), a rating ("1 star") or what's on a plate ("2 eggs, potatoes").
+    private static let notPieces: Set<String> = [
+        "layer", "meat", "meats", "cheese", "bean", "way", "berry", "fruit", "star",
+        "egg", "eggs", "oz", "ounce", "lb", "inch", "in", "cm", "ml", "l", "g", "kg",
+    ]
 
     /// For a count of pieces, the matching item from the same place sold as that many ("3 wicked wings": "3 Wicked Wings"),
     /// or else the biggest one that adds up to it ("12 wicked wings": two "6 Wicked Wings"). Nil when the count isn't pieces.

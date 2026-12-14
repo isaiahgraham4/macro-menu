@@ -1,6 +1,6 @@
 # Leanrrr consumer health data privacy policy
 
-Effective 22 November 2026
+Effective 14 December 2026
 
 This policy is for Washington's My Health My Data Act, Nevada's consumer health data law and similar US state laws, and it applies to everyone who uses Leanrrr. It sits beside the main privacy policy, which has the full detail. Leanrrr is made by Isaiah Graham, an independent developer in Victoria, Australia. You can reach me at {{CONTACT}}.
 
@@ -34,6 +34,7 @@ Leanrrr only uses this data to give you the features you ask for. It's never use
 - **Apple Health:** the food, water and weights you choose to write, only if you connect Apple Health and allow it.
 - **Other Leanrrr users, through Apple's iCloud public database:** one food's name, serving, nutrition, category and barcode, with an anonymous ID, only for a food you choose to share. Nothing about you or your log is included.
 - **Open Food Facts (France):** a product's barcode number, or the words you search for packaged foods, only when you scan or search. Search words could hint at a diet, so nothing linking them to you is sent.
+- **Supabase (Leanrrr's food data host; data stored in Sydney, Australia):** a product's barcode number when you scan one, to look it up in the US packaged foods list. Nothing linking it to you is sent.
 
 No one else receives consumer health data. Leanrrr has no affiliates. RevenueCat, which manages Even Leanrrr purchases, receives purchase records only, never health data.
 
