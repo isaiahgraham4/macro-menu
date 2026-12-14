@@ -21,6 +21,8 @@ struct MealTextView: View {
     @State private var reading = false
     @State private var read = false
     @State private var failed = false
+    /// Apple Intelligence read the foods shown, so they carry the AI label.
+    @State private var byAI = false
     @State private var translator = MealTranslator()
     @FocusState private var typing: Bool
 
@@ -37,10 +39,17 @@ struct MealTextView: View {
                 }
                 .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || reading)
             } footer: {
-                Text("Type it, or tap the microphone on the keyboard and say it. Name a restaurant (\"from KFC\") to look there first. Your iPhone reads the words, and nothing is sent anywhere.")
+                if MealWords.isAvailable || AILabelDemo.on {
+                    Text("Type it, or tap the microphone on the keyboard and say it. Name a restaurant (\"from KFC\") to look there first. Apple Intelligence, the AI on your iPhone, reads the words, and nothing is sent anywhere.")
+                } else {
+                    Text("Type it, or tap the microphone on the keyboard and say it. Name a restaurant (\"from KFC\") to look there first. Your iPhone reads the words, and nothing is sent anywhere.")
+                }
             }
             if read && rows.isEmpty {
                 Section { Text("No foods found in that. Try naming each food, like \"chicken breast, rice and broccoli\".").foregroundStyle(.secondary) }
+            }
+            if byAI && !rows.isEmpty {
+                Section { AINote(text: String(localized: "Check each food before logging.")) }
             }
             FoodMatchSections(rows: $rows)
             if !portions.isEmpty {
@@ -73,13 +82,13 @@ struct MealTextView: View {
         typing = false; reading = true
         let foods = store.foods, names = store.chainNames
         Task {
-            let phrases = await MealWords.phrases(in: words, foods: foods, translator: translator)
+            let (phrases, readByAI) = await MealWords.reading(words, foods: foods, translator: translator)
             let found = await Task.detached(priority: .userInitiated) {
                 phrases.map { phrase in
                     FoodMatchRow.make(phrase, title: phrase.original.isEmpty ? phrase.name : phrase.original, in: foods, chainNames: names)
                 }
             }.value
-            rows = found; read = true; reading = false
+            rows = found; byAI = readByAI || AILabelDemo.on; read = true; reading = false
         }
     }
 }
@@ -168,24 +177,29 @@ enum MealWords {
     /// Spanish, Chinese and Hindi meals, that kept amounts and dishes far better than Apple Intelligence reading the
     /// language itself, which is only the fallback when the translation can't be had.
     @MainActor static func phrases(in words: String, foods: [Food], translator: MealTranslator) async -> [FoodPhrase] {
+        await reading(words, foods: foods, translator: translator).phrases
+    }
+
+    /// The foods, and whether Apple Intelligence read them, so the screen can say they were read by AI.
+    @MainActor static func reading(_ words: String, foods: [Food], translator: MealTranslator) async -> (phrases: [FoodPhrase], byAI: Bool) {
         guard let language = MealLanguage.other(in: words) else { return await english(words, foods: foods) }
         if await MealLanguage.canTranslate(from: language), let translated = await translator.english(words, from: language) {
             return await english(translated, foods: foods)
         }
         let read = await read(words, otherLanguage: true)
-        return read.isEmpty ? await english(words, foods: foods) : read
+        return read.isEmpty ? await english(words, foods: foods) : (read, true)
     }
 
     /// The foods in English words: Apple Intelligence's reading, or Leanr's own, which keeps known dishes like
     /// "fish and chips" whole.
-    private static func english(_ words: String, foods: [Food]) async -> [FoodPhrase] {
+    private static func english(_ words: String, foods: [Food]) async -> (phrases: [FoodPhrase], byAI: Bool) {
         let phrases = await read(words)
-        guard phrases.isEmpty else { return phrases }
+        guard phrases.isEmpty else { return (phrases, true) }
         let known = Set(foods.map { " " + FoodSearch.tokens($0.name).filter { !["and", "with", "n"].contains($0) }.joined(separator: " ") + " " })
-        return FoodPhrase.meal(words) { candidate in
+        return (FoodPhrase.meal(words) { candidate in
             let wanted = " " + FoodSearch.tokens(candidate).filter { !["and", "with", "n"].contains($0) }.joined(separator: " ") + " "
             return known.contains { $0.contains(wanted) }
-        }
+        }, false)
     }
 
     @available(iOS 26.0, *)

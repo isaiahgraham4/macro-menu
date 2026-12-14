@@ -147,6 +147,7 @@ struct AskLeanrView: View {
                 if let request {
                     // What was understood, so a misreading is easy to spot and fix by rewording.
                     FlowLayout(spacing: 6) {
+                        if usedModel { AIBadge() }
                         ForEach(request.understood, id: \.self) { part in
                             Text(part).font(.roboto(.caption, weight: .medium))
                                 .padding(.horizontal, 10).padding(.vertical, 5)
@@ -155,7 +156,14 @@ struct AskLeanrView: View {
                     }.accessibilityElement(children: .combine).accessibilityLabel("Understood: \(request.understood.joined(separator: ", "))")
                 }
             } footer: {
-                Text(usedModel ? "Read with Apple Intelligence on this \(DeviceName.current). The orders come from Leanrrr's menus." : "The orders come from Leanrrr's menus and the restaurants' published figures.")
+                if usedModel {
+                    Text("Read with Apple Intelligence on this \(DeviceName.current). The orders come from Leanrrr's menus.")
+                } else if request == nil && (AskLeanrModel.isAvailable || AILabelDemo.on) {
+                    // Said before the first question, so it's clear up front that AI reads what's typed.
+                    Text("Apple Intelligence, the AI on this \(DeviceName.current), reads your question. The orders come from Leanrrr's menus.")
+                } else {
+                    Text("The orders come from Leanrrr's menus and the restaurants' published figures.")
+                }
             }
             if asked.trimmingCharacters(in: .whitespaces).isEmpty {
                 // Nothing asked yet.
@@ -193,6 +201,7 @@ struct AskLeanrView: View {
         if AskLeanrModel.isAvailable, let filled = await AskLeanrModel.fill(text, request: parsed, chainNames: names) {
             parsed = filled; usedModel = true
         }
+        if AILabelDemo.on { usedModel = true }
         if parsed.usesRemaining {
             let left = Assistant.remaining(store.data, goals: store.goals)
             parsed.query.calories = max(0, left.calories ?? parsed.query.calories)
@@ -283,6 +292,39 @@ enum AskLeanrModel {
         let halal = out.understood.last.map { $0 == String(localized: "Halal isn't checked, only no pork") } ?? false
         out.understood = AskLeanr.summary(out, chainNames: chainNames) + (halal ? [String(localized: "Halal isn't checked, only no pork")] : [])
         return out
+    }
+}
+
+/// Debug builds only: `-demoAILabels` shows the AI labels as if Apple Intelligence had read, for the simulator, which has none.
+enum AILabelDemo {
+    static var on: Bool {
+        #if DEBUG
+        CommandLine.arguments.contains("-demoAILabels")
+        #else
+        false
+        #endif
+    }
+}
+
+/// Marks something Apple Intelligence read, so people know AI was involved (EU AI Act, Article 50).
+struct AIBadge: View {
+    var body: some View {
+        Label("Read by AI", systemImage: "sparkles")
+            .font(.roboto(.caption, weight: .semibold)).foregroundStyle(.secondary)
+            .padding(.horizontal, 10).padding(.vertical, 5)
+            .background(Color.secondary.opacity(0.14), in: Capsule())
+    }
+}
+
+/// The AI label with a line beside it, for a list section.
+struct AINote: View {
+    let text: String
+    var body: some View {
+        HStack(spacing: 10) {
+            AIBadge()
+            Text(text).font(.roboto(.caption)).foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

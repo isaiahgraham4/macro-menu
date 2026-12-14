@@ -13863,6 +13863,34 @@
         }
       }
     },
+    "Apple Intelligence, the AI on this %@, reads your question. The orders come from Leanrrr's menus." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence, la IA de este %@, lee tu pregunta. Los pedidos salen de los menús de Leanrrr."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence, l’IA de cet %@, lit votre question. Les commandes proviennent des menus de Leanrrr."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस %@ का AI, Apple Intelligence, आपका सवाल पढ़ता है। ऑर्डर Leanrrr के मेन्यू से आते हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的问题由这台%@上的 AI（Apple Intelligence）识别。点单来自 Leanrrr 的菜单。"
+          }
+        }
+      }
+    },
     "Around 12 hours is when most people's liver glycogen runs low and the body starts using more fat for energy (Obesity 2018)." : {
       "localizations" : {
         "es" : {
@@ -18389,6 +18417,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "再次检查"
+          }
+        }
+      }
+    },
+    "Check each food before logging." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa cada alimento antes de registrarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez chaque aliment avant de l’enregistrer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लॉग करने से पहले हर खाना जाँच लें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "记录前请逐一核对每种食物。"
           }
         }
       }
@@ -50087,6 +50143,34 @@
         }
       }
     },
+    "Read by AI" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leído por IA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lu par l’IA"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI द्वारा पढ़ा गया"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由 AI 识别"
+          }
+        }
+      }
+    },
     "Read with Apple Intelligence on this %@. The orders come from Leanrrr's menus." : {
       "localizations" : {
         "es" : {
@@ -64071,6 +64155,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "两件小事。"
+          }
+        }
+      }
+    },
+    "Type it, or tap the microphone on the keyboard and say it. Name a restaurant (\"from KFC\") to look there first. Apple Intelligence, the AI on your iPhone, reads the words, and nothing is sent anywhere." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escríbelo, o toca el micrófono del teclado y dilo. Nombra un restaurante (“de KFC”) para buscar ahí primero. Apple Intelligence, la IA de tu iPhone, lee las palabras y no se envía nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrivez-le, ou touchez le micro du clavier et dites-le. Nommez un restaurant (« de chez KFC ») pour y chercher en premier. Apple Intelligence, l’IA de votre iPhone, lit les mots, et rien n’est envoyé nulle part."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इसे लिखें, या कीबोर्ड पर माइक्रोफ़ोन टैप करके बोलें। पहले वहाँ देखने के लिए किसी रेस्टोरेंट का नाम लें (“KFC से”)। आपके iPhone का AI, Apple Intelligence, शब्द पढ़ता है, और कुछ भी कहीं नहीं भेजा जाता।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接输入，或点键盘上的麦克风说出来。写上餐厅名（“KFC 的”）会优先在那里查找。文字由你 iPhone 上的 AI（Apple Intelligence）识别，不会发送到任何地方。"
           }
         }
       }
