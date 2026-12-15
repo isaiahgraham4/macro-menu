@@ -44,7 +44,7 @@ enum Insights {
     /// To the nearest 10, which is as close as a pattern can honestly be.
     static func calories(_ value: Double) -> String { ((value / 10).rounded() * 10).number }
     /// To the nearest 5%.
-    static func percent(_ value: Double) -> String { "\(Int((value * 20).rounded() * 5))%" }
+    static func percent(_ value: Double) -> String { "\(((value * 20).rounded() * 5).roundedInt)%" }
 
     /// Weekends against weekdays, once there are at least two of one and three of the other and they're 150 Cal apart.
     static let weekendGap = 150.0

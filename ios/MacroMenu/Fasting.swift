@@ -8,7 +8,7 @@ struct Fast: Codable, Identifiable, Hashable, Sendable {
     var goalHours: Double
 
     var isValid: Bool {
-        start.timeIntervalSinceReferenceDate.isFinite && goalHours.isFinite && Fasting.goalRange.contains(goalHours)
+        Fasting.startRange.contains(start.timeIntervalSinceReferenceDate) && goalHours.isFinite && Fasting.goalRange.contains(goalHours)
             && (end.map { $0 > start && $0.timeIntervalSince(start) <= Fasting.longestFast } ?? true)
     }
     /// How long it has gone on, or went on once ended.
@@ -31,6 +31,9 @@ enum Fasting {
     /// Past this, Today asks whether the fast is still going rather than just counting up.
     static let checkAfter: TimeInterval = 48 * 3600
     static let historyLimit = 500
+    /// When a fast may have started: 2000 to 2200. A start from a file or an iCloud copy outside that is refused, so a running
+    /// fast's length always fits in a `Duration`.
+    static let startRange: ClosedRange<TimeInterval> = -31_622_400...6_311_347_200
     /// An ended fast shorter than this was a mis-tap, so it's dropped rather than logged.
     static let shortest: TimeInterval = 60
 

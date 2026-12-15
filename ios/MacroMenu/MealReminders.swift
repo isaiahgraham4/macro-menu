@@ -214,11 +214,11 @@ import UserNotifications
     nonisolated static func inputs(_ data: AppData, goals: Goals, now: Date = Date(), calendar: Calendar = .current, logReminders: Bool = true) -> Inputs {
         let today = calendar.startOfDay(for: now)
         let keys = (-7..<days).compactMap { calendar.date(byAdding: .day, value: $0, to: today) }.map(dayKey)
-        return Inputs(logs: Dictionary(uniqueKeysWithValues: keys.compactMap { key in data.logs[key].map { (key, $0) } }),
+        return Inputs(logs: Dictionary(keys.compactMap { key in data.logs[key].map { (key, $0) } }) { first, _ in first },
                       goals: goals.values,
-                      dayGoals: Dictionary(uniqueKeysWithValues: keys.compactMap { key in data.dayGoals[key].map { (key, $0.values) } }),
+                      dayGoals: Dictionary(keys.compactMap { key in data.dayGoals[key].map { (key, $0.values) } }) { first, _ in first },
                       weighIns: data.weightLog.count, lastWeight: data.weightLog.max { $0.date < $1.date },
-                      water: Dictionary(uniqueKeysWithValues: keys.compactMap { key in data.water?[key].map { (key, $0) } }),
+                      water: Dictionary(keys.compactMap { key in data.water?[key].map { (key, $0) } }) { first, _ in first },
                       waterTarget: Water.target(data), logReminders: logReminders)
     }
 

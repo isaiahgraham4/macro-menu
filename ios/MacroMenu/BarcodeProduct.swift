@@ -153,15 +153,17 @@ enum BarcodeLookup {
             number("energy-kcal_" + suffix) ?? (number("energy-kj_" + suffix) ?? number("energy_" + suffix)).map { $0 / 4.184 }
         }
         func text(_ key: String) -> String { (product[key] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
+        // A serving is a few words ("2 slices (60 g)"); anything longer is cut, so the weight is only ever looked for in a short line.
+        let serving = String(text("serving_size").prefix(Food.serveImportLimit))
         // Keep all nutrients on one basis. Never mix per-serving and per-100 values.
-        let hasServing = !text("serving_size").isEmpty && calories("serving") != nil && number("proteins_serving") != nil
+        let hasServing = !serving.isEmpty && calories("serving") != nil && number("proteins_serving") != nil
         let per100 = !hasServing && calories("100g") != nil && number("proteins_100g") != nil
         let suffix = per100 ? "100g" : "serving"
         guard let cal = calories(suffix), let protein = number("proteins_" + suffix),
-              per100 || !text("serving_size").isEmpty else { throw BarcodeLookupError.incomplete }
+              per100 || !serving.isEmpty else { throw BarcodeLookupError.incomplete }
         let name = text("product_name_en").isEmpty ? text("product_name") : text("product_name_en")
         guard !name.isEmpty else { throw BarcodeLookupError.incomplete }
-        let servingMeasure = LabelParser.measure(text("serving_size"))
+        let servingMeasure = LabelParser.measure(serving)
         let unit = servingMeasure?.unit ?? ([text("serving_quantity_unit"), text("product_quantity_unit")].contains { $0.lowercased() == "ml" } ? "mL" : "g")
         let source = URL(string: "https://world.openfoodfacts.org/product/\(code)")!
         var extras: [String: Double] = [:]
@@ -173,7 +175,7 @@ enum BarcodeLookup {
         let brand = text("brands")
         var food = Food(name: brand.isEmpty ? name : "\(name) · \(brand)", kj: cal * 4.184, cal: cal,
                         p: protein, c: number("carbohydrates_" + suffix), f: number("fat_" + suffix),
-                        serve: per100 ? "100 \(unit)" : text("serving_size"), nut: extras,
+                        serve: per100 ? "100 \(unit)" : serving, nut: extras,
                         note: "Source: Open Food Facts (ODbL) · \(source.absoluteString). Check against the package label.")
         food.barcode = code
         guard food.isValid else { throw BarcodeLookupError.incomplete }
@@ -182,7 +184,8 @@ enum BarcodeLookup {
             food.cal *= ratio; food.kj *= ratio; food.p *= ratio
             food.c = food.c.map { $0 * ratio }; food.f = food.f.map { $0 * ratio }
             food.nut = food.nut?.mapValues { $0 * ratio }
-            food.serve = text("serving_size")
+            food.serve = serving
+            guard food.isValid else { throw BarcodeLookupError.incomplete }
             return BarcodeProduct(food: food, per100: false, unit: unit, sourceURL: source)
         }
         return BarcodeProduct(food: food, per100: per100, unit: unit, sourceURL: source)
@@ -255,7 +258,7 @@ enum ProductSearch {
             let wrapped = try JSONSerialization.data(withJSONObject: ["status": 1, "product": hit])
             guard let product = try? BarcodeLookup.parse(wrapped, code: code), product.per100,
                   product.food.cal <= 950, product.food.p <= 100 else { continue }
-            let key = "\(product.food.name.lowercased())|\(Int(product.food.cal.rounded()))|\(Int(product.food.p.rounded()))"
+            let key = "\(product.food.name.lowercased())|\(product.food.cal.roundedInt)|\(product.food.p.roundedInt)"
             guard seen.insert(key).inserted else { continue }
             results.append(ProductHit(product: product, code: code))
             if results.count == limit { break }

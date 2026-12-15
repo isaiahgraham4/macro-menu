@@ -67,6 +67,8 @@ struct LogUsualMealIntent: AppIntent {
 struct WhatFitsIntent: AppIntent {
     static let title: LocalizedStringResource = "What Fits at a Restaurant"
     static let description = IntentDescription("Finds orders at a restaurant that fit what's left of today's calories and protein.")
+    // Says what's left of today's targets, so not on a locked phone.
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Restaurant", requestValueDialog: "Which restaurant?") var restaurant: RestaurantEntity
 
@@ -176,6 +178,8 @@ struct LogFoodIntent: AppIntent {
 struct FoodMacrosIntent: AppIntent {
     static let title: LocalizedStringResource = "Look Up a Food"
     static let description = IntentDescription("Says the calories, protein, carbs and fat in a food from Leanrrr's menus, everyday foods or your own.")
+    // Offers your own and recently logged foods, so not on a locked phone.
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
     @Parameter(title: "Food", requestValueDialog: "Which food?") var food: FoodEntity
     @MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
         AppServices.start()
@@ -249,6 +253,8 @@ struct LogWaterIntent: AppIntent {
 struct WaterTodayIntent: AppIntent {
     static let title: LocalizedStringResource = "How Much Water Today"
     static let description = IntentDescription("Says how much water you've logged today and how far that is from your target.")
+    // Says what you've logged, so not on a locked phone.
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
         AppServices.start()

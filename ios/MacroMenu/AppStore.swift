@@ -95,7 +95,7 @@ final class AppStore {
         }
         do {
             if FileManager.default.fileExists(atPath: url.path) {
-                let loaded = try JSONDecoder().decode(AppData.self, from: Data(contentsOf: url))
+                let loaded = try JSONDecoder().decode(AppData.self, from: Data(contentsOf: url)).droppingOutOfRangeDates()
                 guard loaded.isValid else { throw CocoaError(.fileReadCorruptFile) }
                 data = loaded
             } else if let legacyURL, FileManager.default.fileExists(atPath: legacyURL.path) {
@@ -307,6 +307,7 @@ final class AppStore {
     func dismissUndo(_ id: UndoStep.ID) { if undo?.id == id { undo = nil } }
     /// Takes data synced from another device. Doesn't touch Apple Health or trigger another upload.
     @discardableResult func applySynced(_ incoming: AppData) -> Bool {
+        let incoming = incoming.droppingOutOfRangeDates()
         guard incoming.isValid else { return false }
         do { try write(incoming) } catch { return false }
         data = incoming; undo = nil; refreshWidgets()
@@ -526,24 +527,31 @@ final class AppStore {
         return try encoder.encode(data)
     }
     func decodeBackup(_ bytes: Data) throws -> AppData {
-        if let current = try? JSONDecoder().decode(AppData.self, from: bytes), current.isValid { return current }
+        if let decoded = try? JSONDecoder().decode(AppData.self, from: bytes) {
+            let current = decoded.droppingOutOfRangeDates()
+            if current.isValid { return current }
+        }
         if let legacy = try? FoodBackup.decode(bytes) { var result = AppData(); result.foods = legacy.foods.map(Food.legacy); result.goalSets = data.goalSets; return result }
         return try WebBackup.decode(bytes, catalog: catalog)
     }
-    func merge(_ backup: AppData) -> Bool {
+    /// `premium`: whether Even Leanrrr is on, without which the backup can't turn on or open the calorie bank.
+    func merge(_ backup: AppData, premium: Bool) -> Bool {
         guard backup.isValid else { errorMessage = String(localized: "This backup is invalid."); return false }
-        return change { state in state = Self.merged(state, Self.withoutNewSharing(backup, over: state)) }
+        return change { state in state = Self.merged(state, Self.withoutNewSharing(backup, over: state), premium: premium) }
     }
     /// An imported file can't turn sharing on: that takes the switch in the food editor, after the sharing agreement.
-    /// A food already shared on this device stays shared. iCloud sync between your own devices doesn't go through this.
+    /// A food already shared on this device stays as it is here, so an import never changes what others see.
+    /// iCloud sync between your own devices doesn't go through this.
     static func withoutNewSharing(_ backup: AppData, over current: AppData) -> AppData {
         let sharedHere = Set(current.foods.filter { $0.shared == true }.map(\.id))
         var backup = backup
-        for i in backup.foods.indices where backup.foods[i].shared == true && !sharedHere.contains(backup.foods[i].id) { backup.foods[i].shared = nil }
+        backup.foods.removeAll { sharedHere.contains($0.id) }
+        for i in backup.foods.indices where backup.foods[i].shared == true { backup.foods[i].shared = nil }
         return backup
     }
     /// Everything in `current` plus `incoming`; entries with the same ID take the incoming version.
-    static func merged(_ current: AppData, _ backup: AppData) -> AppData {
+    /// Without `premium` (Even Leanrrr), the calorie bank can't be turned on or have days opened by the merge.
+    static func merged(_ current: AppData, _ backup: AppData, premium: Bool = false) -> AppData {
         var state = current
         for food in backup.foods {
             if let i = state.foods.firstIndex(where: { $0.id == food.id }) { state.foods[i] = food }
@@ -589,7 +597,7 @@ final class AppStore {
             state.checkIns = Array(records.sorted { $0.date < $1.date }.suffix(52))
         }
         if state.checkInPace == nil { state.checkInPace = backup.checkInPace }
-        state.calorieBank = CalorieBank.merged(state.calorieBank, backup.calorieBank)
+        state.calorieBank = CalorieBank.merged(state.calorieBank, premium ? backup.calorieBank : CalorieBank.withoutPremium(backup.calorieBank, over: state.calorieBank))
         if let incoming = backup.plans {
             var plans = state.plans ?? [:]
             for (day, entries) in incoming {

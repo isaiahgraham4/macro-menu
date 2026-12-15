@@ -54,7 +54,7 @@ struct WeightView: View {
 
             Section {
                 NumberField(title: String(localized: "Weight (kg)"), value: $kg, places: 2)
-                DatePicker("Date", selection: $date, in: ...Date())
+                DatePicker("Date", selection: $date, in: WeightEntry.earliest...Date())
                 if recentWater > 0 {
                     LabeledContent("Recent water", value: String(localized: "about \(recentWater.number) kg"))
                     if (20...400).contains(kg) {
@@ -168,7 +168,7 @@ struct WeightView: View {
                 case .lose, .gain:
                     LabeledContent("To go", value: status.direction == .lose ? String(localized: "\(status.remaining.number) kg to lose") : String(localized: "\(status.remaining.number) kg to gain"))
                     ProgressView(value: status.progress) {
-                        Text("\(Int((status.progress * 100).rounded()))% of the way from \(goal.startKg.number) kg").font(.roboto(.caption))
+                        Text("\((status.progress * 100).roundedInt)% of the way from \(goal.startKg.number) kg").font(.roboto(.caption))
                     }.tint(.accentColor)
                 }
                 projection(status)

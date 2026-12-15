@@ -90,7 +90,7 @@ final class CloudSync {
             if dirty && !fresh {
                 // Both sides changed: keep everything from both. An item changed on this device since the last sync keeps
                 // this device's version; anything else takes iCloud's.
-                var merged = AppStore.merged(store.data, remote.data)
+                var merged = AppStore.merged(store.data, remote.data, premium: Premium.isUnlocked)
                 if let base = Self.readBase() { merged = AppStore.keepingLocalEdits(merged, local: store.data, base: base) }
                 merged.tray = store.data.tray
                 guard store.applySynced(merged) else { problem = String(localized: "Couldn’t save synced data on this device."); return }
@@ -98,6 +98,8 @@ final class CloudSync {
             } else {
                 // The meal being built stays on each device.
                 var incoming = remote.data.keepingHealthWeights(from: store.data); incoming.tray = store.data.tray
+                // An edited iCloud copy can't turn on the calorie bank or open days without Even Leanrrr.
+                if !Premium.isUnlocked { incoming.calorieBank = CalorieBank.withoutPremium(incoming.calorieBank, over: store.data.calorieBank) }
                 guard store.applySynced(incoming) else { problem = String(localized: "Couldn’t save synced data on this device."); return }
                 Self.saveBase(remote.data)
                 defaults.set(remote.modified, forKey: Self.remoteKey)
@@ -163,8 +165,9 @@ final class CloudSync {
     /// Saved with plain dates, unlike the iCloud copy, so times compare exactly with the data on this device.
     private static var baseURL: URL { URL.applicationSupportDirectory.appending(path: "MacroMenu/icloud-base.json") }
     private static func readBase() -> AppData? {
-        guard let bytes = try? Data(contentsOf: baseURL), let base = try? JSONDecoder().decode(AppData.self, from: bytes), base.isValid else { return nil }
-        return base
+        guard let bytes = try? Data(contentsOf: baseURL), let decoded = try? JSONDecoder().decode(AppData.self, from: bytes) else { return nil }
+        let base = decoded.droppingOutOfRangeDates()
+        return base.isValid ? base : nil
     }
     private static func saveBase(_ data: AppData) {
         try? JSONEncoder().encode(data).write(to: baseURL, options: .atomic)
@@ -184,7 +187,9 @@ final class CloudSync {
                 result = Result {
                     guard let bytes = try? Data(contentsOf: url) else { throw NotDownloaded() }
                     let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
-                    return try decoder.decode(Snapshot.self, from: bytes)
+                    var snapshot = try decoder.decode(Snapshot.self, from: bytes)
+                    snapshot.data = snapshot.data.droppingOutOfRangeDates()
+                    return snapshot
                 }
             }
             if let coordinationError { throw coordinationError }

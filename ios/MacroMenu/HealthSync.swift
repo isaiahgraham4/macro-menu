@@ -9,6 +9,8 @@ final class HealthSync {
     private static let entryKey = "LeanrEntryID"
     private static let weightKey = "LeanrWeightID"
     private static let ignoredKey = "health.ignoredWeights"
+    /// The most weights one import reads from Apple Health, newest first. A year of several weigh-ins a day fits.
+    private static let weightImportLimit = 5000
     private static let waterKey = "LeanrWaterDay"
 
     private let health = HKHealthStore()
@@ -323,8 +325,10 @@ final class HealthSync {
         guard let store, let since = Calendar.current.date(byAdding: .year, value: -1, to: Date()) else { return }
         let query = HKSampleQueryDescriptor(
             predicates: [.quantitySample(type: Self.bodyMass, predicate: HKQuery.predicateForSamples(withStart: since, end: nil))],
-            sortDescriptors: [SortDescriptor(\.startDate)])
-        guard let samples = try? await query.result(for: health) else { return }
+            // The newest few thousand at most, oldest first.
+            sortDescriptors: [SortDescriptor(\.startDate, order: .reverse)], limit: Self.weightImportLimit)
+        guard let newest = try? await query.result(for: health) else { return }
+        let samples = newest.reversed()
         let ignored = Set(UserDefaults.standard.stringArray(forKey: Self.ignoredKey) ?? [])
         let known = Set(store.data.weightLog.compactMap(\.healthID))
         let fresh = samples.filter { sample in

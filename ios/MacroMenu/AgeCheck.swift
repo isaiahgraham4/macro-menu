@@ -84,8 +84,9 @@ private struct RequiredAgeCheck: ViewModifier {
             case .sharing(let range):
                 stored = AgeCategory(lower: range.lowerBound, upper: range.upperBound)?.rawValue ?? ""
             case .declinedSharing:
-                // Leanrrr can't tell, so it doesn't block anyone. It asks again the next day.
-                stored = ""
+                // Leanrrr can't tell, so it doesn't block anyone new. It asks again the next day. Someone already known
+                // to be under 18 stays that way: declining doesn't lift the block.
+                stored = AgeCategory.keptAfterDeclining(stored)
             @unknown default:
                 return
             }

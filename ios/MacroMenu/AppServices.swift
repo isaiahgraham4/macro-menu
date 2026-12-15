@@ -20,9 +20,9 @@ import UserNotifications
         health.store = store; cloud.store = store; community.store = store
         // Connected before? Steps arriving in the background keep the Steps widget current.
         health.watchSteps()
-        // Premium turning on or off changes the app colour, the widgets and which reminders are booked.
+        // Premium turning on or off changes the app colour, the widgets, the icon and which reminders are booked.
         if Premium.subscriptionsEnabled {
-            Purchases.shared.onChange = { store.refreshWidgets(); rebookReminders() }
+            Purchases.shared.onChange = { store.refreshWidgets(); rebookReminders(); AppIconTheme.resetIfLocked() }
             RevenueCatLink.start()
             Purchases.shared.start()
         }

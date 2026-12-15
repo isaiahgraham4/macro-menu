@@ -78,7 +78,7 @@ struct DayBreakdownView: View {
                     Text("\(macro.grams.number)\(macro.partial ? "+" : "") g").font(.roboto(.headline)).monospacedDigit()
                 }
                 HStack {
-                    Text("\(Int((macro.share * 100).rounded()))% of energy")
+                    Text("\((macro.share * 100).roundedInt)% of energy")
                     Spacer()
                     if let progress = DayBreakdown.progress(macro.grams, target: macro.target, minimum: macro.minimum, unit: String(localized: "g", comment: "Abbreviation for grams")) {
                         Text(progress).foregroundStyle(isOver(macro.grams, macro.target, macro.minimum) ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
@@ -170,7 +170,7 @@ struct DayBreakdownView: View {
                 Spacer()
                 Text("\(source.value.number) \(unit)").font(.roboto(.subheadline, weight: .medium)).monospacedDigit()
                 if total > 0 {
-                    Text("\(Int((source.value / total * 100).rounded()))%").font(.roboto(.caption)).foregroundStyle(.secondary)
+                    Text("\((source.value / total * 100).roundedInt)%").font(.roboto(.caption)).foregroundStyle(.secondary)
                         .monospacedDigit().frame(minWidth: 36, alignment: .trailing)
                 }
             }

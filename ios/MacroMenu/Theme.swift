@@ -248,6 +248,17 @@ extension AppAccent {
 }
 extension AppIconTheme {
     var partnerPack: String? { PartnerPacks.partner(pack: rawValue)?.pack }
+
+    /// Back to the default icon when the one in use is no longer allowed (Even Leanrrr ended, or a gym pack is gone),
+    /// as Android does.
+    @MainActor static func resetIfLocked() {
+        let saved = AppIconTheme(rawValue: UserDefaults.standard.string(forKey: storageKey) ?? "") ?? .standard
+        let inUse = allCases.first { $0.alternateName == UIApplication.shared.alternateIconName } ?? .standard
+        // A partner icon needs only its pack; the rest need Even Leanrrr.
+        guard [saved, inUse].contains(where: { $0 != .standard && !Premium.allows(pack: $0.partnerPack) }) else { return }
+        UserDefaults.standard.set(standard.rawValue, forKey: storageKey)
+        if inUse != .standard { UIApplication.shared.setAlternateIconName(nil) }
+    }
 }
 extension PaperTint {
     var partnerPack: String? {

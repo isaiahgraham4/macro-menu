@@ -136,7 +136,7 @@ struct CopycatComparison: Identifiable, Sendable {
 
     /// Percent change in energy from the shop's figure.
     func change(_ total: Nutrition) -> Int {
-        shop.kj > 0 ? Int(((total.kj - shop.kj) / shop.kj * 100).rounded()) : 0
+        shop.kj > 0 ? ((total.kj - shop.kj) / shop.kj * 100).roundedInt : 0
     }
     var verdict: CopycatVerdict { CopycatVerdict(change(home)) }
 }

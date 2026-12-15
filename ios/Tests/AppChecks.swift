@@ -249,6 +249,20 @@ import UniformTypeIdentifiers
             var food = bar; food.name = fine
             assert(SharingRules.problem(food) == nil, fine)
         }
+        // Broken into letters or short pieces, written with lookalike letters, or with invisible characters between letters.
+        for bad in ["p r o a n a bar", "t h i n s p o shake", "s t a r v e soup", "a n a tips", "th in sp o shake", "a n a bar", "m i a snack",
+                    "pro\u{0430}na bar", "\u{FF54}\u{FF48}\u{FF49}\u{FF4E}\u{FF53}\u{FF50}\u{FF4F}", "thin\u{200B}spo shake", "\u{0455}tarve soup",
+                    "pr\u{03BF}ana bar", "\u{1D42D}\u{1D421}\u{1D422}\u{1D427}\u{1D42C}\u{1D429}\u{1D428} shake", "PURGE\u{2060} tea"] {
+            var food = bar; food.name = bad
+            assert(SharingRules.problem(food)?.contains("eating disorders") == true, bad)
+        }
+        for fine in ["Diana's salad", "Santa Ana tacos", "Ahmia wrap", "Kemia plate", "Banana split", "B B Q chicken wrap", "Pan con tomate",
+                     "Pasta e fagioli", "Fish n chips", "Mi Goreng", "Pho bo", "Caf\u{00E9} latte", "\u{FF21}\u{FF22}\u{FF23} bar"] {
+            var food = bar; food.name = fine
+            assert(SharingRules.problem(food) == nil, fine)
+        }
+        assert(ContentFilter.promotesHarm("a n a") && ContentFilter.promotesHarm("m i a") && !ContentFilter.promotesHarm("Santa Ana"))
+        assert(!ContentFilter.isAcceptable("f\u{200B}uck pie") && !ContentFilter.isAcceptable("\u{0455}hit pie") && ContentFilter.isAcceptable("Борщ"))
         // Private food names aren't checked for these words, only shared ones.
         assert(ContentFilter.isAcceptable("Ana safe snack"))
         // Extra nutrients, the barcode and the kind of food are bounded too, since anyone can write a shared record.
@@ -302,7 +316,7 @@ import UniformTypeIdentifiers
 
     /// The calorie bank: what each day under target saves, the daily and weekly caps, going over, unlogged days, opening it,
     /// the Monday reset, sync merging and the widget's target.
-    static func calorieBankChecks() {
+    @MainActor static func calorieBankChecks() {
         var calendar = Calendar(identifier: .gregorian); calendar.timeZone = .current
         // Monday 14 Dec 2026 to Monday 21 Dec, at noon.
         func day(_ d: Int) -> Date { calendar.date(from: DateComponents(year: 2026, month: 12, day: d, hour: 12))! }
@@ -341,7 +355,7 @@ import UniformTypeIdentifiers
         // Nothing is added until it's opened; then that day's target and what's left include the balance.
         assert(CalorieBank.extra(data, goals: goals, on: day(18), calendar: calendar) == 0)
         CalorieBank.setting(open: true, on: day(18), in: &data, calendar: calendar)
-        assert(CalorieBank.isOpen(data, on: dayKey(day(18))) && data.isValid)
+        assert(CalorieBank.isOpen(data, on: dayKey(day(18))) && CalorieBank.isValid(data, now: day(18), calendar: calendar))
         assert(CalorieBank.extra(data, goals: goals, on: day(18), calendar: calendar) == 700)
         assert(CalorieBank.extra(data, goals: goals, on: day(17), calendar: calendar) == 0)
         assert(Assistant.remaining(data, goals: goals, now: day(18)).calories == 2700)
@@ -370,6 +384,19 @@ import UniformTypeIdentifiers
         assert(!CalorieBank.isValid(odd) && !odd.isValid)
         odd = data; odd.calorieBank?.opened = ["Friday"]
         assert(!CalorieBank.isValid(odd))
+        // No days opened far ahead, and no endless list.
+        odd = data; odd.calorieBank?.opened = ["2026-12-20"]
+        assert(CalorieBank.isValid(odd, now: day(18), calendar: calendar) && !CalorieBank.isValid(odd, now: day(17), calendar: calendar))
+        odd = data; odd.calorieBank?.opened = Array(repeating: "2026-12-01", count: CalorieBank.maxOpened + 1)
+        assert(!CalorieBank.isValid(odd, now: day(18), calendar: calendar))
+        // Without Even Leanrrr, a backup or iCloud copy can't turn the bank on or open days; it can still turn it off,
+        // and a bank already on here stays on.
+        var off = data; off.calorieBank = nil
+        assert(AppStore.merged(off, data).calorieBank == nil && AppStore.merged(off, data, premium: true).calorieBank == data.calorieBank)
+        var onHere = data; onHere.calorieBank?.opened = []
+        assert(AppStore.merged(onHere, data).calorieBank?.opened == [] && AppStore.merged(onHere, data, premium: true).calorieBank?.opened == [dayKey(day(18))])
+        assert(AppStore.merged(data, off).calorieBank == data.calorieBank)
+        assert(CalorieBank.withoutPremium(nil, over: data.calorieBank) == nil && CalorieBank.withoutPremium(data.calorieBank, over: nil) == nil)
         // Saved data from before the bank still decodes, with it off.
         let encoded = try! JSONEncoder().encode(AppData())
         var json = try! JSONSerialization.jsonObject(with: encoded) as! [String: Any]
@@ -464,6 +491,106 @@ import UniformTypeIdentifiers
         assert(ProteinScore.dayScore(protein: 50, target: nil) == nil && ProteinScore.dayScore(protein: 50, target: 0) == nil)
     }
 
+    /// Security audit run 4: limits on what a backup, iCloud copy, downloaded menu, scan or recipe page can hold, and the
+    /// Lock Screen and Siri rules. Every bundled food list still passes the new limits.
+    @MainActor static func auditLimitChecks(_ catalogURL: URL) throws {
+        let folder = catalogURL.deletingLastPathComponent()
+        var checked = 0
+        for name in try FileManager.default.contentsOfDirectory(atPath: folder.path).sorted()
+        where name.hasSuffix(".json") && (name.hasPrefix("MenuData") || name.hasPrefix("SupermarketFoods") || name == "GenericFoods.json" || name == "SurveyFoods.json") {
+            let bytes = try Data(contentsOf: folder.appending(path: name))
+            let menu = try? JSONDecoder().decode(MenuCatalog.self, from: bytes)
+            let foods = try menu?.foods ?? JSONDecoder().decode([Food].self, from: bytes)
+            assert((menu?.chains ?? []).allSatisfy { $0.url == nil || $0.link != nil }, "\(name): a source link that won't open")
+            assert(foods.allSatisfy(\.isValid), "\(name): \(foods.filter { !$0.isValid }.prefix(3).map(\.id))")
+            assert(foods.allSatisfy { $0.serve.count <= Food.serveScanLimit }, "\(name): a serving line longer than the weight search")
+            checked += foods.count
+        }
+        assert(checked > 30000)
+
+        // Figures: finite, not negative and no bigger than `Food.maxFigure`; the same for targets.
+        let plain = Food(name: "Burger", kj: 2000, cal: 478, p: 25)
+        var huge = plain; huge.cal = 1e19
+        assert(plain.isValid && !huge.isValid)
+        huge = plain; huge.nut = ["sodium": Food.maxFigure * 2]
+        assert(!huge.isValid)
+        huge = plain; huge.recipeYield = 1e9
+        assert(!huge.isValid)
+        var goals = Goals(); goals.values["cal"] = 1e19
+        assert(Goals().isValid && !goals.isValid)
+        var data = AppData(); data.dayGoals["2026-12-15"] = goals
+        assert(!data.isValid)
+        // Two removals with the same key: refused, and the finder never stops on such a list.
+        let cheese = Modifier(key: "r:cheese", id: "cheese", kind: "r", name: "No Cheese", kj: -300, p: -3)
+        var twice = plain; twice.modifiers = [cheese, { var m = cheese; m.id = "cheese-slice"; return m }()]
+        assert(!twice.isValid)
+        _ = MealFinder.variants(of: twice)
+        var otherKind = plain; otherKind.modifiers = [cheese, { var m = cheese; m.kind = "a"; return m }()]
+        assert(otherKind.isValid)
+        var notFinite = plain; notFinite.modifiers = [{ var m = cheese; m.kj = -.infinity; return m }()]
+        assert(!notFinite.isValid)
+        // Recipes inside recipes: a few levels are fine, a deep chain is refused.
+        func nested(_ depth: Int) -> Food {
+            var food = plain
+            for _ in 0..<depth { var recipe = plain; recipe.ingredients = [Portion(food: food)]; food = recipe }
+            return food
+        }
+        assert(nested(Food.maxNesting).isValid && !nested(Food.maxNesting + 1).isValid)
+        // Source links open only as http or https with a host; http stays http (Menchie's Canada has no working https).
+        assert(Chain(id: "x", name: "X", url: "http://www.menchies.ca/nutrition").link?.scheme == "http" && Chain(id: "x", name: "X", url: "https://a.com/n").link != nil)
+        for bad in ["javascript:alert(1)", "tel:0400000000", "file:///etc/hosts", "leanr://today", "http:///nohost", "not a link"] {
+            assert(Chain(id: "x", name: "X", url: bad).link == nil, bad)
+        }
+        // Whole numbers from any figure, however big.
+        assert((1e300).roundedInt > 0 && (-1e300).roundedInt < 0 && Double.nan.roundedInt == 0 && Double.infinity.roundedInt > 0 && (2.6).roundedInt == 3)
+        assert(FoodPhrase.ingredient("1e300 eggs")?.seen.count ?? 1 <= FoodPhrase.maxCount)
+        // A huge serving line is only searched near its start.
+        var longServe = plain; longServe.serve = String(repeating: "1", count: 200_000) + " g"
+        let started = ContinuousClock.now
+        assert(longServe.servingWeight == nil && ContinuousClock.now - started < .seconds(1))
+
+        // A web backup can't copy the same food into meals thousands of times.
+        func webBackup(items: Int, meals: Int) -> Data {
+            let item: [String: Any] = ["id": "w1", "qty": 1]
+            let json: [String: Any] = ["app": "macro-menu", "v": 1, "foods": [["id": "w1", "name": "Toast", "cal": 100, "p": 3]],
+                                       "meals": (0..<meals).map { ["id": "m\($0)", "name": "Meal \($0)", "items": Array(repeating: item, count: items)] }]
+            return try! JSONSerialization.data(withJSONObject: json)
+        }
+        let empty = MenuCatalog(chains: [], foods: [])
+        assert((try? WebBackup.decode(webBackup(items: 3, meals: 2), catalog: empty))?.meals.count == 2)
+        assert((try? WebBackup.decode(webBackup(items: WebBackup.maxMealItems + 1, meals: 1), catalog: empty)) == nil)
+        assert((try? WebBackup.decode(webBackup(items: WebBackup.maxMealItems, meals: WebBackup.maxExpandedFoods / WebBackup.maxMealItems + 1), catalog: empty)) == nil)
+
+        // Weigh-ins: dated from 2000 to a day ahead; others are dropped from saved data, backups and iCloud copies.
+        let now = Date()
+        assert(WeightEntry(date: now, kg: 80).isValid && !WeightEntry(date: Date(timeIntervalSince1970: 0), kg: 80).isValid)
+        assert(!WeightEntry(date: now.addingTimeInterval(3 * 24 * 3600), kg: 80).isValid)
+        var weighed = AppData(); weighed.weights = [WeightEntry(date: now, kg: 80), WeightEntry(date: .distantFuture, kg: 80)]
+        assert(!weighed.isValid && weighed.droppingOutOfRangeDates().isValid && weighed.droppingOutOfRangeDates().weightLog.count == 1)
+        let far = [WeightEntry(date: WeightEntry.earliest, kg: 80), WeightEntry(date: now, kg: 90)]
+        let trendStarted = ContinuousClock.now
+        assert(WeightTrend.points(far).count == 2 && ContinuousClock.now - trendStarted < .seconds(1))
+
+        // Siri and the Lock Screen: intents that read or change your day ask for unlock, and Lock Screen widgets hide figures.
+        let ios = folder.deletingLastPathComponent()
+        let intents = try String(contentsOf: ios.appending(path: "MacroMenu/LeanrIntents.swift"), encoding: .utf8)
+        for name in ["WhatFitsIntent", "FoodMacrosIntent", "WaterTodayIntent"] {
+            let body = intents.components(separatedBy: "struct \(name):")[1].components(separatedBy: "func perform")[0]
+            assert(body.contains("authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication"), name)
+        }
+        let endFast = try String(contentsOf: ios.appending(path: "Shared/EndFastIntent.swift"), encoding: .utf8)
+        assert(endFast.contains(".requiresAuthentication"))
+        for file in ["LeanrWidgets/LeanrWaterWidget.swift", "LeanrWidgets/LeanrFastingWidget.swift"] {
+            let widget = try String(contentsOf: ios.appending(path: file), encoding: .utf8)
+            assert(widget.contains(".privacySensitive()"), file)
+        }
+        let watch = try String(contentsOf: ios.appending(path: "LeanrWatchWidgets/LeanrWatchWidgets.swift"), encoding: .utf8)
+        assert(watch.components(separatedBy: "ComplicationView(entry: entry).privacySensitive()").count == 5)
+        // Where Community foods is off, nothing is reported.
+        let community = try String(contentsOf: ios.appending(path: "MacroMenu/SharedFoods.swift"), encoding: .utf8)
+        assert(community.contains("guard available, let name = recordName(food)"))
+    }
+
     @MainActor static func main() throws {
         sharingChecks()
         try barcodeChecks()
@@ -518,6 +645,7 @@ import UniformTypeIdentifiers
         assert(CopycatSort.saving.sorted(compared).first?.id == "popcorn" && compared.filter { $0.verdict == .homeLighter }.count == 7)
         assert(Set(catalog.foods.map(\.chain)).isSubset(of: Set(catalog.chains.map(\.id))))
         try supermarketChecks(catalogURL)
+        try auditLimitChecks(catalogURL)
         try usMenuChecks(catalogURL, australia: catalog)
         try intlMenuChecks(catalogURL, australia: catalog)
         // A juice bar has no mains, so its drinks are the order.
@@ -989,7 +1117,7 @@ import UniformTypeIdentifiers
         assert(store.log(store.data.tray,name: "Atomic meal",date: Date(),clearTray: true))
         assert(store.data.tray.isEmpty && store.data.logs[dayKey(Date())]?.count == 1)
         let second = AppStore(url: root.appending(path: "second.json"),catalogURL: catalogURL,legacyURL: nil)
-        assert(second.merge(backup)); assert(second.merge(backup))
+        assert(second.merge(backup, premium: true)); assert(second.merge(backup, premium: true))
         assert(second.data.foods.count == 2 && second.data.logs[dayKey(yesterday)]?.count == 1)
         // Adding a target set leaves today's targets alone; deleting the set in use moves today to the one left.
         let goalStore = AppStore(url: root.appending(path: "goal-sets.json"), catalogURL: nil, legacyURL: nil)
@@ -1012,7 +1140,7 @@ import UniformTypeIdentifiers
         let web = Data(#"{"app":"macro-menu","v":1,"foods":[{"id":"web1","name":"Toast","cal":100,"p":5,"c":15,"f":2,"other":[{"name":"Vitamin C","amt":5,"unit":"mg"}]}],"meals":[{"id":"m1","name":"Breakfast","items":[{"id":"web1","qty":2}]}],"goalSets":[{"id":"g1","name":"Training","goals":{"cal":2500,"p":180}}]}"#.utf8)
         let imported = try second.decodeBackup(web)
         assert(imported.foods[0].nut?["Vitamin C (mg)"] == 5 && imported.meals[0].items[0].quantity == 2)
-        assert(second.merge(imported)); assert(second.merge(imported))
+        assert(second.merge(imported, premium: true)); assert(second.merge(imported, premium: true))
         assert(second.data.meals.count == 1)
         let label = "Energy 840 kJ 1680 kJ\nProtein 10 g 20 g\nTotal Fat 5 g 10 g\nSaturated fat 1 g 2 g\nSodium 100 mg 200 mg\nSugars <1 g"
         let suggestions = LabelParser.suggestions(label,column: 1)
@@ -1570,15 +1698,19 @@ import UniformTypeIdentifiers
         assert(!pinStore.isPinned(zinger) && pinStore.notice == "Unpinned Zinger Burger")
         var pinsFromBackup = AppData(); pinsFromBackup.pinned = [zinger]
         assert(AppStore.merged(AppData(), pinsFromBackup).pinned?.map(\.id) == [zinger.id])
-        // An imported backup can't switch sharing on; a food already shared here stays shared, and iCloud sync is untouched.
+        // An imported backup can't switch sharing on; a food already shared here keeps its own figures (nothing new to upload),
+        // and iCloud sync is untouched.
         var sharedInBackup = zinger; sharedInBackup.shared = true
         var sharingBackup = AppData(); sharingBackup.foods = [sharedInBackup]
         var unsharedHere = AppData(); unsharedHere.foods = [zinger]
         assert(AppStore.withoutNewSharing(sharingBackup, over: AppData()).foods.map(\.shared) == [nil])
         assert(AppStore.withoutNewSharing(sharingBackup, over: unsharedHere).foods.map(\.shared) == [nil])
-        assert(AppStore.withoutNewSharing(sharingBackup, over: sharingBackup).foods.map(\.shared) == [true])
+        assert(AppStore.withoutNewSharing(sharingBackup, over: sharingBackup).foods.isEmpty)
+        var editedShared = sharedInBackup; editedShared.kj = 1; editedShared.cal = 0.2; editedShared.shared = nil
+        var editingBackup = AppData(); editingBackup.foods = [editedShared]
+        assert(AppStore.merged(sharingBackup, AppStore.withoutNewSharing(editingBackup, over: sharingBackup)).foods == [sharedInBackup])
         assert(AppStore.merged(AppData(), sharingBackup).foods.map(\.shared) == [true])
-        assert(pinStore.merge(sharingBackup) && pinStore.data.foods.first { $0.id == zinger.id }?.shared == nil)
+        assert(pinStore.merge(sharingBackup, premium: true) && pinStore.data.foods.first { $0.id == zinger.id }?.shared == nil)
 
         // Saving a scanned product to My foods: rounded like the editor, and the same barcode updates rather than duplicates.
         let scanStore = AppStore(url: root.appending(path: "scans.json"), catalogURL: catalogURL, legacyURL: nil)
@@ -1654,6 +1786,10 @@ import UniformTypeIdentifiers
         assert(AgeCategory(lower: 16, upper: 17) == .from16to17 && AgeCategory(lower: 18, upper: nil) == .adult && AgeCategory(lower: nil, upper: nil) == nil)
         assert(AgeCategory(lower: 0, upper: 12) == .under13 && AgeCategory(lower: 21, upper: 25) == .adult)
         assert(AgeCategory.allCases.filter { !$0.meetsMinimumAge } == [.under13] && AgeCategory.gates == (13, 16, 18) && AgeCategory.gates.0 == AgeCategory.minimumAge)
+        // Declining to share later never clears a category under 18 already given; an adult or unknown one is forgotten.
+        assert(AgeCategory.keptAfterDeclining("under13") == "under13" && AgeCategory.keptAfterDeclining("from13to15") == "from13to15"
+               && AgeCategory.keptAfterDeclining("from16to17") == "from16to17")
+        assert(AgeCategory.keptAfterDeclining("adult") == "" && AgeCategory.keptAfterDeclining("") == "")
         // The health data policy names the rights Washington's My Health My Data Act requires and promises no selling.
         let health = try String(contentsOf: legal.appending(path: "ConsumerHealthData.md"), encoding: .utf8)
         assert(["45 days", "Appeal", "deleted", "Withdraw", "never sells"].allSatisfy(health.contains))

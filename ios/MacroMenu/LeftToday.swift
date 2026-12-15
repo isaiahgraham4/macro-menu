@@ -15,8 +15,8 @@ final class LeftTodayModel {
     }
     static func key(_ store: AppStore, enabled: Bool, now: Date = Date()) -> Key {
         let left = Assistant.remaining(store.data, goals: store.goals, now: now)
-        return Key(day: dayKey(now), entries: store.data.logs[dayKey(now)]?.count ?? 0, calories: left.calories.map { Int($0.rounded()) },
-                   protein: left.protein.map { Int($0.rounded()) }, pinned: store.pinnedFoods.map(\.id),
+        return Key(day: dayKey(now), entries: store.data.logs[dayKey(now)]?.count ?? 0, calories: left.calories.map(\.roundedInt),
+                   protein: left.protein.map(\.roundedInt), pinned: store.pinnedFoods.map(\.id),
                    savedMeals: store.data.meals.count, lastMeal: Calendar.current.component(.hour, from: now) >= 16, enabled: enabled)
     }
 

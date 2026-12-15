@@ -62,7 +62,7 @@ enum MealFinder {
             .max { $0.p / $0.kj < $1.p / $1.kj } : nil
         var plans: [[String: Double]] = []
         for count in 1...min(3, max(1, removals.count)) where removals.count >= count {
-            plans.append(Dictionary(uniqueKeysWithValues: removals.prefix(count).map { ($0.key, 1.0) }))
+            plans.append(Dictionary(removals.prefix(count).map { ($0.key, 1.0) }) { first, _ in first })
         }
         if let protein {
             plans.append([protein.key: 1])

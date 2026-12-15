@@ -120,6 +120,7 @@ struct WaterWidgetView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
+        .privacySensitive()
         .widgetURL(URL(string: "leanr://today"))
         .containerBackground(for: .widget) { Color(.systemBackground) }
     }

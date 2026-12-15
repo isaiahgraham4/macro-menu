@@ -56,7 +56,7 @@ private func millilitres(_ value: Double) -> String {
 struct CaloriesComplication: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WatchStorage.caloriesKind, provider: WatchProvider()) { entry in
-            CaloriesComplicationView(entry: entry).containerBackground(for: .widget) {}
+            CaloriesComplicationView(entry: entry).privacySensitive().containerBackground(for: .widget) {}
         }
         .configurationDisplayName("Calories left")
         .description("What's left of today's calories, from Leanrrr on your iPhone.")
@@ -121,7 +121,7 @@ struct CaloriesComplicationView: View {
 struct ProteinComplication: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WatchStorage.proteinKind, provider: WatchProvider()) { entry in
-            ProteinComplicationView(entry: entry).containerBackground(for: .widget) {}
+            ProteinComplicationView(entry: entry).privacySensitive().containerBackground(for: .widget) {}
         }
         .configurationDisplayName("Protein")
         .description("Today's protein against your target.")
@@ -167,7 +167,7 @@ struct ProteinComplicationView: View {
 struct WaterComplication: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WatchStorage.waterKind, provider: WatchProvider()) { entry in
-            WaterComplicationView(entry: entry).containerBackground(for: .widget) {}
+            WaterComplicationView(entry: entry).privacySensitive().containerBackground(for: .widget) {}
         }
         .configurationDisplayName("Water")
         .description("Today's water against your target.")
@@ -210,7 +210,7 @@ struct WaterComplicationView: View {
 struct BurntComplication: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WatchStorage.burntKind, provider: WatchProvider()) { entry in
-            BurntComplicationView(entry: entry).containerBackground(for: .widget) {}
+            BurntComplicationView(entry: entry).privacySensitive().containerBackground(for: .widget) {}
         }
         .configurationDisplayName("Calories burnt")
         .description("Today's active calories from Apple Health.")

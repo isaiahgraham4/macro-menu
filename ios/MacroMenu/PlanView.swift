@@ -84,7 +84,7 @@ struct PlanView: View {
             }
         }
         .navigationTitle("Plan ahead")
-        .task(id: IdeasKey(day: key, planned: entries.map(\.id), calories: Int(total.cal), goal: goals.values["cal"])) { await refreshIdeas() }
+        .task(id: IdeasKey(day: key, planned: entries.map(\.id), calories: total.cal.roundedInt, goal: goals.values["cal"])) { await refreshIdeas() }
         .sheet(item: $choosing) { meal in
             NavigationStack {
                 BrowseView(pick: { portion in

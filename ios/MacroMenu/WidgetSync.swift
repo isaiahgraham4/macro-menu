@@ -24,7 +24,7 @@ extension AppData {
         snapshot.dailyNutrients = logs.mapValues { entries in
             let total = Nutrition(entries.flatMap(\.items))
             let keys = Set(targets.map(\.id)).union(["p", "c", "f"])
-            return Dictionary(uniqueKeysWithValues: keys.map { ($0, total.value($0)) })
+            return Dictionary(keys.map { ($0, total.value($0)) }) { first, _ in first }
         }
         snapshot.dailyPartialNutrients = logs.mapValues { entries in
             let total = Nutrition(entries.flatMap(\.items))
@@ -44,7 +44,7 @@ extension AppStore {
         func nutrients(_ items: [Portion]) -> [String: Double]? {
             guard !keys.isEmpty else { return nil }
             let total = Nutrition(items)
-            return Dictionary(uniqueKeysWithValues: keys.map { ($0, total.value($0)) })
+            return Dictionary(keys.map { ($0, total.value($0)) }) { first, _ in first }
         }
         let today = data.logs[dayKey(now)] ?? []
         var options: [WidgetQuickLog] = MealTime.allCases.compactMap { meal in
@@ -69,7 +69,7 @@ extension AppStore {
             .map { entry in
                 let total = Nutrition(entry.items)
                 return WidgetQuickLog(id: "plan:\(entry.id.uuidString)", name: entry.name, calories: total.cal, mealTime: (entry.mealTime ?? .snacks).rawValue,
-                                      nutrients: keys.isEmpty ? nil : Dictionary(uniqueKeysWithValues: keys.map { ($0, total.value($0)) }))
+                                      nutrients: keys.isEmpty ? nil : Dictionary(keys.map { ($0, total.value($0)) }) { first, _ in first })
             }
     }
 
@@ -160,7 +160,7 @@ extension AppStore {
             snapshot.activeEnergy = widgetEnergy.isEmpty ? nil : widgetEnergy
             snapshot.stepGoal = data.stepGoal ?? Steps.defaultGoal
             let week = (0..<7).compactMap { Calendar.current.date(byAdding: .day, value: -$0, to: Date()) }.map(dayKey)
-            snapshot.water = Dictionary(uniqueKeysWithValues: week.compactMap { day in data.water?[day].map { (day, $0) } })
+            snapshot.water = Dictionary(week.compactMap { day in data.water?[day].map { (day, $0) } }) { first, _ in first }
             snapshot.waterTarget = Water.target(data)
             let fast = Fasting.current(data)
             snapshot.fastStart = fast?.start

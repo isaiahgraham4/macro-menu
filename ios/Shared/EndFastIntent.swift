@@ -11,6 +11,8 @@ struct EndFastIntent: LiveActivityIntent {
     static let title: LocalizedStringResource = "End Fast"
     static let description = IntentDescription("Ends the fast you're on.")
     static let isDiscoverable = false
+    /// Unlock first, like the Fasting widget's End fast button (`LogAgainIntent`): it changes your fasting history.
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     init() {}
 

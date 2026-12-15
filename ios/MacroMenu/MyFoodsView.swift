@@ -123,7 +123,7 @@ struct BackupSection: View {
         }
         .confirmationDialog("Merge this backup?", isPresented: $confirm, titleVisibility: .visible) {
             Button("Import backup") {
-                if let pending { message = store.merge(pending) ? String(localized: "Backup imported.") : (store.errorMessage ?? String(localized: "Couldn’t import this backup.")); store.errorMessage = nil }
+                if let pending { message = store.merge(pending, premium: Premium.isUnlocked) ? String(localized: "Backup imported.") : (store.errorMessage ?? String(localized: "Couldn’t import this backup.")); store.errorMessage = nil }
                 pending = nil
             }
             Button("Cancel", role: .cancel) { pending = nil }

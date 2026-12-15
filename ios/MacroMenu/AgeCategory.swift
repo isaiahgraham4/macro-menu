@@ -29,6 +29,13 @@ nonisolated enum AgeCategory: String, Codable, Sendable, CaseIterable {
     /// Whether Leanrrr's terms allow this person to use it.
     var meetsMinimumAge: Bool { self != .under13 }
 
+    /// What stays stored when the person declines to share their age range: a category under 18 already given stays,
+    /// so declining can't lift the under-13 block or the rules for teenagers. Anything else is forgotten.
+    static func keptAfterDeclining(_ stored: String) -> String {
+        guard let category = AgeCategory(rawValue: stored), category != .adult else { return "" }
+        return stored
+    }
+
     /// How often to ask the App Store again, so a birthday is picked up.
     static let recheckEvery: TimeInterval = 24 * 3600
 }

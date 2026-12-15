@@ -11,7 +11,14 @@ struct WeightEntry: Codable, Identifiable, Hashable, Sendable {
     var waterKG: Double? = nil
     /// The reading less that water, which is what the trend follows.
     var adjustedKG: Double { kg - (waterKG ?? 0) }
-    var isValid: Bool { kg.isFinite && (20...400).contains(kg) && (waterKG.map { $0.isFinite && (0...5).contains($0) } ?? true) }
+    var isValid: Bool {
+        kg.isFinite && (20...400).contains(kg) && (waterKG.map { $0.isFinite && (0...5).contains($0) } ?? true)
+            && WeightEntry.dates().contains(date)
+    }
+    /// When a weigh-in can be dated: from 1 Jan 2000 to a day from now. A reading outside that (a scale with a wrong clock,
+    /// say) is left out rather than stretching the trend across decades.
+    static let earliest = Date(timeIntervalSince1970: 946_684_800)
+    static func dates(now: Date = Date()) -> ClosedRange<Date> { earliest...now.addingTimeInterval(24 * 3600) }
 }
 
 /// A weight to aim for, and where you started so progress can be shown.
@@ -57,6 +64,8 @@ enum WeightTrend {
     /// How far each day moves the trend towards that day's weight: enough to follow a real change within about a week,
     /// little enough that one salty or dehydrated day doesn't swing it.
     static let dailyWeight = 0.2
+    /// The most days filled in between two weigh-ins. Long before this the trend has reached the new reading.
+    static let maxGap = 3650
 
     /// One point per day with a weigh-in (the day's last), smoothed so each day moves the trend a fifth of the way to the scale
     /// (less any water drunk just before, which the scale shows but isn't real weight).
@@ -69,7 +78,8 @@ enum WeightTrend {
             let entry = byDay[day]!.max { $0.date < $1.date }!
             let kg = entry.kg, water = entry.waterKG ?? 0, adjusted = entry.adjustedKG
             guard let last = result.last else { result.append(Point(date: day, kg: kg, trend: adjusted, water: water)); continue }
-            let gap = max(1, calendar.dateComponents([.day], from: last.date, to: day).day ?? 1)
+            // At most ten years of days are filled in, however far apart the readings are.
+            let gap = min(maxGap, max(1, calendar.dateComponents([.day], from: last.date, to: day).day ?? 1))
             var trend = last.trend
             for step in 1...gap {
                 let scale = last.adjusted + (adjusted - last.adjusted) * Double(step) / Double(gap)

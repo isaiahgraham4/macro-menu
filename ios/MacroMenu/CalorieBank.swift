@@ -113,9 +113,33 @@ enum CalorieBank {
         data.calorieBank = settings
     }
 
-    static func isValid(_ data: AppData) -> Bool {
+    /// The most days kept as opened: far more than `keepDays`, since a merge joins two devices' lists before either drops old ones.
+    static let maxOpened = 366
+    /// How far ahead of today a day may be opened: the bank only opens on today, and two days covers time zones apart.
+    static let daysAhead = 2
+
+    static func isValid(_ data: AppData, now: Date = Date(), calendar: Calendar = .current) -> Bool {
         guard let settings = data.calorieBank else { return true }
-        return settings.limit.isFinite && limits.contains(settings.limit) && settings.opened.allSatisfy(Water.isDayKey)
+        let latest = calendar.date(byAdding: .day, value: daysAhead, to: now).map { key($0, calendar: calendar) } ?? ""
+        return settings.limit.isFinite && limits.contains(settings.limit) && settings.opened.count <= maxOpened
+            && settings.opened.allSatisfy { Water.isDayKey($0) && $0 <= latest }
+    }
+
+    /// The settings with days opened too far ahead closed and only the latest `maxOpened` kept, so saved data that was
+    /// fine before these limits still loads.
+    static func withinLimits(_ settings: Settings?, now: Date = Date(), calendar: Calendar = .current) -> Settings? {
+        guard var settings else { return nil }
+        let latest = calendar.date(byAdding: .day, value: daysAhead, to: now).map { key($0, calendar: calendar) } ?? ""
+        settings.opened = Array(settings.opened.filter { $0 <= latest }.sorted().suffix(maxOpened))
+        return settings
+    }
+
+    /// What a backup or another device's copy may change without Even Leanrrr: it can turn the bank off or close days, but not
+    /// turn it on or open days. A bank already on here stays on, as it does when a subscription lapses.
+    static func withoutPremium(_ incoming: Settings?, over current: Settings?) -> Settings? {
+        guard var incoming, let current else { return nil }
+        incoming.opened = incoming.opened.filter(current.opened.contains)
+        return incoming
     }
 
     /// Both copies' open days, for a sync merge. A copy with the bank off takes the other's settings.

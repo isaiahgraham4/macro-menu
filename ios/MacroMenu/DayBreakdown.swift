@@ -107,7 +107,7 @@ struct DayBreakdown: Sendable {
     /// "48 g of 150 g", "1,200 mg, at most 2,300 mg" and the like, for a figure against its target.
     static func progress(_ value: Double, target: Double?, minimum: Bool, unit: String) -> String? {
         guard let target, target > 0 else { return nil }
-        let percent = Int((value / target * 100).rounded())
+        let percent = (value / target * 100).roundedInt
         return minimum ? String(localized: "\(percent)% of \(target.number) \(unit) goal") : String(localized: "\(percent)% of \(target.number) \(unit) limit")
     }
 }

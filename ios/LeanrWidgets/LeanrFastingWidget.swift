@@ -74,6 +74,7 @@ struct FastingWidgetView: View {
                 }
             }
         }
+        .privacySensitive()
         .widgetURL(URL(string: "leanr://fasting"))
         .containerBackground(for: .widget) { Color(.systemBackground) }
     }

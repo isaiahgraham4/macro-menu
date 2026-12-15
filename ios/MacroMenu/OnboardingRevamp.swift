@@ -446,15 +446,15 @@ struct OnboardingRevamp: View {
                     .font(.roboto(.title3, weight: .bold))
                     .foregroundStyle(close ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.orange))
                 Text(close ? "Within 50. Nice."
-                     : gap > 0 ? "\(Int(abs(gap).rounded())) Cal too low."
-                     : "\(Int(abs(gap).rounded())) Cal too high.")
+                     : gap > 0 ? "\(abs(gap).roundedInt) Cal too low."
+                     : "\(abs(gap).roundedInt) Cal too high.")
                     .font(.display(size: 38))
             }
             GuessScale(range: Self.guessRange, guess: guess, actual: meal.cal)
             if close {
                 Text("Most people miss by 200 or more.").font(.roboto(.callout)).foregroundStyle(.secondary)
             } else if let eatOut, gap > 50 {
-                Text("Miss by that \(eatOut.rawValue) times a week and it’s about **\(Int((gap * Double(eatOut.rawValue)).rounded())) calories** you never counted.")
+                Text("Miss by that \(eatOut.rawValue) times a week and it’s about **\((gap * Double(eatOut.rawValue)).roundedInt) calories** you never counted.")
                     .font(.roboto(.callout)).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
@@ -879,7 +879,7 @@ private struct GuessScale: View {
     private func marker(_ label: LocalizedStringKey, value: Double, at x: CGFloat, width: CGFloat, style: AnyShapeStyle, above: Bool) -> some View {
         let tag = VStack(spacing: 0) {
             Text(label).font(.roboto(.caption2, weight: .bold)).textCase(.uppercase).tracking(1)
-            Text(Int(value.rounded()).formatted()).font(.roboto(.subheadline, weight: .black)).monospacedDigit()
+            Text(value.roundedInt.formatted()).font(.roboto(.subheadline, weight: .black)).monospacedDigit()
         }
         .foregroundStyle(style)
         .fixedSize()

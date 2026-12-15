@@ -123,7 +123,7 @@ enum MenuChangeAlerts {
                     String(localized: "It’s gone from the latest menu. What you’ve logged keeps its numbers."))
         case .changed(let old, let new):
             return (String(localized: "\(first.name) changed"),
-                    String(localized: "Now \(Int(new.rounded())) Cal, was \(Int(old.rounded())). Leanrrr has the new numbers."))
+                    String(localized: "Now \(new.roundedInt) Cal, was \(old.roundedInt). Leanrrr has the new numbers."))
         }
     }
 }

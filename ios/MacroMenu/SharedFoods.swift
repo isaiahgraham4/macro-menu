@@ -426,8 +426,9 @@ final class CommunityFoods {
         do { myID = try await backend.myID(); return nil } catch { return Self.describe(error) }
     }
 
+    /// Where Community foods is off (`available` false), nothing is sent: a report would put your iCloud ID in the public list.
     func report(_ food: Food, reason: ShareReportReason) async -> Bool {
-        guard let name = recordName(food) else { return false }
+        guard available, let name = recordName(food) else { return false }
         reported.insert(name)
         UserDefaults.standard.set(Array(reported), forKey: Self.reportedKey)
         publish()

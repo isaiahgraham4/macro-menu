@@ -171,7 +171,7 @@ struct SourcesView: View {
             ForEach(store.catalog.chains.filter { $0.id != "mine" }) { chain in
                 Section(chain.name) {
                     Text(chain.src ?? "").font(.roboto(.subheadline))
-                    if let raw = chain.url, let url = URL(string: raw) { Link("View source", destination: url) }
+                    if let url = chain.link { Link("View source", destination: url) }
                 }
             }
             Section("Protein score") {
@@ -185,7 +185,7 @@ struct SourcesView: View {
             ForEach(store.supermarketChains) { chain in
                 Section(chain.name) {
                     Text(chain.src ?? "").font(.roboto(.subheadline))
-                    if let raw = chain.url, let url = URL(string: raw) { Link("View source", destination: url) }
+                    if let url = chain.link { Link("View source", destination: url) }
                 }
             }
         }.navigationTitle("Menu sources")

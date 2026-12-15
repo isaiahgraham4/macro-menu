@@ -127,12 +127,31 @@ nonisolated enum ContentFilter {
 
     /// Lowercased words, keeping the symbols people swap in for letters.
     private static func pieces(_ text: String) -> [String] {
-        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil).lowercased()
+        canonical(text)
             .replacingOccurrences(of: "'", with: "").replacingOccurrences(of: "’", with: "")
             .split { !$0.isLetter && !$0.isNumber && !"*@$!|".contains($0) }
             .map { String($0).trimmingCharacters(in: CharacterSet(charactersIn: "!|*")) }
             .filter { !$0.isEmpty }
     }
+
+    /// The text as plain lowercase Latin letters where it only looks different: fullwidth and maths letters folded (NFKC),
+    /// invisible format characters (zero-width spaces and joiners) taken out, case and accents dropped, and Cyrillic and
+    /// Greek letters that look like Latin ones swapped for them.
+    private static func canonical(_ text: String) -> String {
+        var visible = String.UnicodeScalarView()
+        for scalar in text.precomposedStringWithCompatibilityMapping.unicodeScalars where scalar.properties.generalCategory != .format {
+            visible.append(scalar)
+        }
+        let folded = String(visible).folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil).lowercased()
+        return String(String.UnicodeScalarView(folded.unicodeScalars.map { latinLookalikes[$0] ?? $0 }))
+    }
+    private static let latinLookalikes: [Unicode.Scalar: Unicode.Scalar] = [
+        // Cyrillic
+        "а": "a", "в": "b", "е": "e", "к": "k", "м": "m", "о": "o", "р": "p", "с": "c", "т": "t", "у": "y", "х": "x",
+        "і": "i", "ј": "j", "ѕ": "s", "ԁ": "d", "һ": "h", "ӏ": "l", "ԛ": "q", "ԝ": "w",
+        // Greek
+        "α": "a", "β": "b", "ε": "e", "η": "n", "ι": "i", "κ": "k", "ν": "v", "ο": "o", "ρ": "p", "τ": "t", "υ": "u", "χ": "x", "ϲ": "c",
+    ]
 
     /// "sh1t" as "shit". Plain numbers like "100" or "7" are left alone.
     private static func unmasked(_ token: String) -> String {
@@ -177,7 +196,16 @@ nonisolated enum ContentFilter {
         let tokens = raw.map(unmasked)
         let pairs = tokens.indices.dropLast().map { tokens[$0] + tokens[$0 + 1] }
         let triples = tokens.indices.dropLast(2).map { tokens[$0] + tokens[$0 + 1] + tokens[$0 + 2] }
-        if (tokens + pairs + triples).contains(where: { harmWords.contains($0) }) { return true }
+        // Spaced-out letters and short fragments ("p r o a n a", "th in sp o"), joined as `isAcceptable` joins "f u c k".
+        var runs: [(word: String, spelledOut: Bool)] = [], run: [String] = []
+        for token in tokens + [""] {
+            if !token.isEmpty, token.count <= 2 { run.append(token); continue }
+            if run.count >= 2 { runs.append((run.joined(), run.allSatisfy { $0.count == 1 })) }
+            run = []
+        }
+        if (tokens + pairs + triples + runs.map(\.word)).contains(where: { harmWords.contains($0) }) { return true }
+        // A nickname spelled out letter by letter ("a n a") is disguised, like "an4".
+        if runs.contains(where: { $0.spelledOut && nicknames.contains($0.word) }) { return true }
         return tokens.indices.contains { i in
             guard nicknames.contains(tokens[i]) else { return false }
             let before = i > 0 ? tokens[i - 1] : "", after = i + 1 < tokens.count ? tokens[i + 1] : ""

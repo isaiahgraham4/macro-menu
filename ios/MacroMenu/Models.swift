@@ -11,6 +11,13 @@ struct Chain: Codable, Identifiable, Sendable {
     /// Something to know about this chain's figures, shown once on this device before the first of its items is logged
     /// (Sushi Jiro: its macros are the middle of the ranges it publishes). See `LogNote`.
     var logNote: String?
+    /// The source page, when it's an http or https link with a host. Http stays as it is, since some sites (Menchie's
+    /// Canada) have no working https; any other scheme is refused.
+    var link: URL? {
+        guard let url = url.flatMap({ URL(string: $0) }), ["http", "https"].contains(url.scheme?.lowercased() ?? ""),
+              url.host?.isEmpty == false else { return nil }
+        return url
+    }
 }
 
 struct Modifier: Codable, Identifiable, Hashable, Sendable {
@@ -31,6 +38,11 @@ struct Modifier: Codable, Identifiable, Hashable, Sendable {
     var from: String?
     /// What a meal swap changes to, when its name isn't "Swap to …".
     var to: String?
+    /// Finite figures no bigger than `Food.maxFigure` either way (removals take energy off, so theirs are negative).
+    var isValid: Bool {
+        [kj, p, c, f, price].compactMap { $0 }.allSatisfy { $0.isFinite && abs($0) <= Food.maxFigure } &&
+        (nut ?? [:]).values.allSatisfy { $0.isFinite && abs($0) <= Food.maxFigure }
+    }
     var group: String? {
         guard kind == "r" || kind == "s" else { return nil }
         // Grill'd: one bun and one patty at a time.
@@ -91,18 +103,35 @@ struct Food: Codable, Identifiable, Hashable, Sendable {
         guard isSupermarket, let code = id.split(separator: ":").last else { return nil }
         return URL(string: "https://world.openfoodfacts.org/product/\(code)")
     }
-    var isValid: Bool {
-        !id.isEmpty && !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-        [kj, cal, p, c, f, price].compactMap { $0 }.allSatisfy { $0.isFinite && $0 >= 0 } &&
-        (nut ?? [:]).values.allSatisfy { $0.isFinite && $0 >= 0 } &&
-        (ingredients ?? []).allSatisfy(\.isValid) && (recipeYield.map { $0.isFinite && $0 > 0 } ?? true)
+    /// The most any figure on a food, modifier or target may be. Far above every real item (the largest bundled ones are a
+    /// 30,315 kJ cake and a 1,094,000 mg sodium listing) and far below where totals stop fitting in an `Int`.
+    static let maxFigure = 10_000_000.0
+    /// How many recipes deep an ingredient may sit. The recipe editor breaks recipes up, so real ones are one level deep.
+    static let maxNesting = 8
+    var isValid: Bool { isValid(depth: 0) }
+    func isValid(depth: Int) -> Bool {
+        guard depth <= Food.maxNesting else { return false }
+        let mods = modifiers ?? []
+        return !id.isEmpty && !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        [kj, cal, p, c, f, price].compactMap { $0 }.allSatisfy { $0.isFinite && $0 >= 0 && $0 <= Food.maxFigure } &&
+        (nut ?? [:]).values.allSatisfy { $0.isFinite && $0 >= 0 && $0 <= Food.maxFigure } &&
+        // Each modifier once per kind: custom orders look them up by key.
+        mods.allSatisfy(\.isValid) && Set(mods.map { [$0.kind, $0.key] }).count == mods.count &&
+        (ingredients ?? []).allSatisfy { $0.isValid(depth: depth + 1) } &&
+        (recipeYield.map { $0.isFinite && $0 > 0 && $0 <= 10000 } ?? true)
     }
     var mismatch: Bool {
         // Everyday foods are lab averages; beer and wine get most of their energy from alcohol, which isn't a macro.
         guard !isEveryday, let c, let f, cal > 40 else { return false }
         return abs(p * 4 + c * 4 + f * 9 - cal) > max(25, cal * 0.15)
     }
+    /// How much of a serving line is searched for its weight: more than the longest on any menu (a 365-character meal),
+    /// so a huge line from a file or a scan can't hold up the screen.
+    static let serveScanLimit = 400
+    /// The longest serving line a barcode lookup keeps.
+    static let serveImportLimit = 120
     var servingWeight: (Double, String)? {
+        let serve = String(self.serve.prefix(Food.serveScanLimit))
         guard let regex = try? NSRegularExpression(pattern: #"(\d+(?:\.\d+)?)\s*(ml|mL|kg|g|L|l)\b"#),
               let match = regex.matches(in: serve, range: NSRange(serve.startIndex..., in: serve)).last,
               let numberRange = Range(match.range(at: 1), in: serve),
@@ -199,7 +228,8 @@ struct Portion: Codable, Identifiable, Hashable, Sendable {
     var quantity: Double = 1
     /// Nil for a portion added straight from a list, or one saved before this was kept.
     var setup: PortionSetup?
-    var isValid: Bool { food.isValid && quantity.isFinite && quantity > 0 && quantity <= 10000 }
+    var isValid: Bool { isValid(depth: 0) }
+    func isValid(depth: Int) -> Bool { food.isValid(depth: depth) && quantity.isFinite && quantity > 0 && quantity <= 10000 }
 
     /// For a recipe, its ingredients scaled to this portion: half a serving of a recipe that makes two is a quarter of each.
     /// Nil for anything that isn't a recipe.
@@ -323,7 +353,10 @@ struct Goals: Codable, Identifiable, Equatable, Sendable {
     var minimums: Set<String> = ["p", "fibre"]
     var mealCal = 500.0
     var mealProtein = 40.0
-    var isValid: Bool { !name.isEmpty && values.values.allSatisfy { $0.isFinite && $0 > 0 } && mealCal.isFinite && mealCal > 0 && mealProtein.isFinite && mealProtein >= 0 }
+    var isValid: Bool {
+        !name.isEmpty && values.values.allSatisfy { $0.isFinite && $0 > 0 && $0 <= Food.maxFigure }
+            && mealCal.isFinite && mealCal > 0 && mealCal <= Food.maxFigure && mealProtein.isFinite && mealProtein >= 0 && mealProtein <= Food.maxFigure
+    }
     /// The name as shown: the two names Leanrrr gives a set itself are stored in English and shown in the app's language.
     var displayName: String {
         switch name {
@@ -393,6 +426,18 @@ struct AppData: Codable, Sendable {
         return contents && history && targets && body && ahead && unique
     }
 }
+extension AppData {
+    /// This data with weigh-ins dated outside `WeightEntry.dates` and calorie bank days opened too far ahead left out,
+    /// for saved data, backups and iCloud copies. One reading from a scale with a wrong clock is dropped on its own
+    /// rather than making the whole file unreadable.
+    func droppingOutOfRangeDates(now: Date = Date()) -> AppData {
+        var copy = self
+        let dates = WeightEntry.dates(now: now)
+        copy.weights = weights?.filter { dates.contains($0.date) }
+        copy.calorieBank = CalorieBank.withinLimits(calorieBank, now: now)
+        return copy
+    }
+}
 struct MenuCatalog: Codable, Sendable {
     /// Which layout this file uses, a fingerprint of its contents, and when it was published (ISO 8601).
     /// Optional so older menu files still load.
@@ -415,6 +460,12 @@ let nutrientNames: [(key: String, label: String, unit: String)] = [
 
 extension Double {
     var number: String { formatted(.number.precision(.fractionLength(0...1))) }
+    /// Rounded to a whole number, held within what an `Int` can store (0 for not-a-number), so a huge figure from a file
+    /// or a page can't stop the app when it's counted or shown.
+    var roundedInt: Int {
+        guard !isNaN else { return 0 }
+        return Int(Swift.min(Swift.max(rounded(), -9e18), 9e18))
+    }
     /// Rounded to one decimal place.
     var tenth: Double { (self * 10).rounded() / 10 }
     /// Rounded to two decimal places, for body weight from scales that read to 10 g.

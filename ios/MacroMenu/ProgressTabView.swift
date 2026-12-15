@@ -73,8 +73,8 @@ struct ProgressTabView: View {
         case .checkIn: Section { CheckInRow() }
         case .insights: insightsSection(breakdown.days)
         case .weight: weightSection(breakdown)
-        case .steps: StepsProgressSection(days: Dictionary(uniqueKeysWithValues: breakdown.points.map { ($0.key, $0.date) }))
-        case .activeEnergy: ActiveEnergyProgressSection(days: Dictionary(uniqueKeysWithValues: breakdown.points.map { ($0.key, $0.date) }))
+        case .steps: StepsProgressSection(days: Dictionary(breakdown.points.map { ($0.key, $0.date) }) { first, _ in first })
+        case .activeEnergy: ActiveEnergyProgressSection(days: Dictionary(breakdown.points.map { ($0.key, $0.date) }) { first, _ in first })
         case .body: BodySection()
         case .week: weekSection
         case .achievements: achievementsSection
@@ -281,7 +281,7 @@ struct ProgressTabView: View {
                     Circle().fill(MacroColours.colour(part.key, choices: choices)).frame(width: 10, height: 10)
                     Text(part.name)
                     Spacer()
-                    Text("\(Int((part.value * 100).rounded()))%").monospacedDigit().foregroundStyle(.secondary)
+                    Text("\((part.value * 100).roundedInt)%").monospacedDigit().foregroundStyle(.secondary)
                 }.accessibilityElement(children: .combine)
             }
         } header: { Text("Where the calories come from") } footer: {

@@ -105,14 +105,16 @@ struct FoodPhrase: Equatable, Sendable {
         "yellow", "dried", "frozen", "canned", "tinned", "natural", "greek", "baby", "free", "lean", "smoked", "toasted", "cooked", "boneless", "skinless",
     ]
 
+    /// The most of one thing a phrase counts ("10000 eggs"), the most a portion holds.
+    static let maxCount = 10000
     /// The phrase as something to look up, the way a photo's foods are: the name, then the name without size words.
     var seen: SeenFood {
         if brand == nil, let usual = Self.usualNames[name] {
-            return SeenFood(name: usual, alternatives: [name] + alternatives, brand: nil, count: unit == nil || unit == .each ? max(1, Int((amount ?? 1).rounded())) : 1)
+            return SeenFood(name: usual, alternatives: [name] + alternatives, brand: nil, count: unit == nil || unit == .each ? min(Self.maxCount, max(1, (amount ?? 1).roundedInt)) : 1)
         }
         let words = name.split(separator: " ").map(String.init)
         let plain = words.filter { !Self.sizes.contains($0) }.joined(separator: " ")
-        let count = unit == nil || unit == .each ? max(1, Int((amount ?? 1).rounded())) : 1
+        let count = unit == nil || unit == .each ? min(Self.maxCount, max(1, (amount ?? 1).roundedInt)) : 1
         // Last, the name without its first word: "light soy sauce" finds "Soy sauce". Only when what's left is still two
         // words or the first was just a description, so "baking soda" never becomes "soda".
         let rest = words.dropFirst()
