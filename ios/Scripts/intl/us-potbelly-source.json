@@ -4149,7 +4149,13 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "gluten",
+    "soy",
+    "wheat"
+   ]
   },
   {
    "name": "Oatmeal Chocolate Chip Cookie",

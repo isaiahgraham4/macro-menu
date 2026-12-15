@@ -371,6 +371,20 @@ def chain_rows(cid):
         ok = g and g * 9 >= cal and g < 2000          # more than 9 Cal a gram can't be right: the weight is a part's, not the item's
         return s + (f' ({round(g)} g)' if ok and 'g)' not in s and not re.search(r'oz', s) else '')
 
+    def picks_left_out(it):
+        """Allergen keys any option of a required pick could add, when the item has no default for that pick."""
+        t = templates.get(it.get('templateId'))
+        chosen = {d['id'] for d in it.get('defaultModifiers', []) if isinstance(d, dict)}
+        keys = set()
+        for tgr in (t['groups'] if t else []):
+            g = groups.get(tgr['id'])
+            if not g or g.get('multipleSelect') != 0 or any(e['id'] in chosen for e in g['modifiers']):
+                continue
+            for e in g['modifiers']:
+                al = (mods.get(e['id']) or {}).get('allergens') or {}
+                keys |= {ALLERGENS[k] for k in ALLERGENS if fields.get(k) and (al.get(k) or {}).get('presence', -1) != 0}
+        return keys
+
     # Chili's guide files its items under tags instead of categories.
     def fill(it, v, al):
         """Add a standard pick (scrambled eggs, bacon) for a choice the item's figures leave out, as the guide adds it when picked."""
@@ -415,6 +429,13 @@ def chain_rows(cid):
                 r = add(iname + (f" ({', '.join(label)})" if label else ''), sect, v, '1 serving' if label else serving(it), al, f'{iname} {parts}')
                 if r:
                     rowof.setdefault(iid, r)    # an item listed in a second section keeps its first row
+                    row = next(x for x in items if x['name'] == r)
+                    left = picks_left_out(it)
+                    if row['contains'] is not None and left:
+                        # A required pick (crust, cookie) the item's own figures leave out: its allergens are not stated, never absent.
+                        extra = sorted(left - set(row['contains']))
+                        if extra:
+                            row['unk'] = extra
                 continue
             if it.get('zeroNutrition') and not it.get('templateId') and category(sect, iname, 0) == 'drink':
                 r = add(iname, sect, {k: 0 for k in v}, serving(it), it.get('allergens'), iname)    # a diet drink or water on its own

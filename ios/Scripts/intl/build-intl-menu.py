@@ -1175,6 +1175,9 @@ def generic(chain):
         nut = {'sat': num(o.get('sat')), 'sugar': num(o.get('sugar')), 'fibre': num(o.get('fibre')),
                'sodium': sodium if sodium is not None else round(salt * 400) if salt is not None else None}
         unk = us.uncovered(covers, o.get('contains'), o.get('may')) if o.get('contains') is not None else None
+        if unk is not None and o.get('unk'):
+            # The item's own "unk": parts its figures leave out (a crust or cookie pick), so not stated rather than absent.
+            unk = sorted((set(unk) | set(o['unk'])) - set(o.get('contains') or []) - set(o.get('may') or [])) or None
         r = row(chain, name, cat, p, c, f, o.get('serve') or '', nut, o.get('contains'), o.get('may') or None,
                 cal=o.get('cal'), kj=o.get('kj'), vg=o.get('vg'), src='allergen table' if o.get('contains') is not None else 'name',
                 unk=unk)

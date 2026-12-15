@@ -845,6 +845,12 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "gluten",
+    "soy",
+    "wheat"
    ]
   },
   {
