@@ -9,6 +9,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.foundation.lazy.LazyListScope
 import com.isaiahgraham.leanrrr.data.Chain
+import com.isaiahgraham.leanrrr.data.WebLink
 import com.isaiahgraham.leanrrr.ui.components.ProteinScoreSourcesSection
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -234,7 +235,7 @@ fun SourcesScreen(onBack: () -> Unit) {
             item(key = "source:" + chain.id) {
                 LeanrSection(chain.name) {
                     SectionText(chain.src ?: "", style = LeanrType.subheadline, colour = c.text)
-                    chain.url?.let { url -> ActionRow("View source", divider = false) { runCatching { uri.openUri(url) } } }
+                    WebLink.safe(chain.url)?.let { url -> ActionRow("View source", divider = false) { runCatching { uri.openUri(url) } } }
                 }
             }
         }

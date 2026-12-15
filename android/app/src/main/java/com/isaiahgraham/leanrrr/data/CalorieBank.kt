@@ -104,9 +104,23 @@ object CalorieBank {
         return data.copy(calorieBank = settings.copy(opened = opened))
     }
 
-    fun isValid(data: AppData): Boolean {
+    /** The most days kept as opened: far more than [KEEP_DAYS], since a merge joins two copies' lists before either drops old ones. */
+    const val OPENED_LIMIT = 366
+    /** How far ahead of today a day may be opened: the bank only opens on today, and two days covers time zones apart. */
+    const val DAYS_AHEAD = 2L
+
+    fun isValid(data: AppData, today: LocalDate = LocalDate.now()): Boolean {
         val settings = data.calorieBank ?: return true
-        return settings.limit.isFinite() && settings.limit in LIMITS && settings.opened.all(::isDayKey)
+        val latest = dayKey(today.plusDays(DAYS_AHEAD))
+        return settings.limit.isFinite() && settings.limit in LIMITS && settings.opened.size <= OPENED_LIMIT &&
+            settings.opened.all { isDayKey(it) && it <= latest }
+    }
+
+    /** The settings with days opened too far ahead closed and only the latest [OPENED_LIMIT] kept, so saved data that was fine before these limits still loads. */
+    fun withinLimits(settings: Settings?, today: LocalDate = LocalDate.now()): Settings? {
+        settings ?: return null
+        val latest = dayKey(today.plusDays(DAYS_AHEAD))
+        return settings.copy(opened = settings.opened.filter { it <= latest }.sorted().takeLast(OPENED_LIMIT))
     }
 
     /** Both copies' open days, for a merge. A copy with the bank off takes the other's settings. */

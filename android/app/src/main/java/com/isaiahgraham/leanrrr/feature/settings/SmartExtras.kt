@@ -117,7 +117,9 @@ object SmartExtras {
         val store = AppServices.store
         if (!Premium.isUnlocked || !Prefs.bool(AdaptiveTargets.ON_KEY)) return
         if (!AdaptiveTargets.isDue(Prefs.long(AdaptiveTargets.LAST_CHECK_KEY), now.epochSecond)) return
-        val measured = WeightTrend.maintenance(store.data.logs, WeightTrend.points(store.data.weightLog), now = now) ?: return
+        // Marked as checked even when the maths fails on odd data, so one bad weigh-in can't fail on every return to the app.
+        val measured = runCatching { WeightTrend.maintenance(store.data.logs, WeightTrend.points(store.data.weightLog), now = now) }
+            .getOrElse { Prefs.set(AdaptiveTargets.LAST_CHECK_KEY, now.epochSecond); return } ?: return
         Prefs.set(AdaptiveTargets.LAST_CHECK_KEY, now.epochSecond)
         val values = store.goals.values
         val current = values["cal"] ?: return

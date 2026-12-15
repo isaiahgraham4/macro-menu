@@ -52,6 +52,8 @@ internal object TrendMath {
     data class Point(val day: LocalDate, val kg: Double, val trend: Double, val water: Double) { val adjusted: Double get() = kg - water }
     const val CALORIES_PER_KG = 7700.0
     private const val DAILY_WEIGHT = 0.2
+    /** As WeightTrend.LONGEST_GAP_DAYS: past this the trend has reached the later reading, so the loop stops there. */
+    private const val LONGEST_GAP_DAYS = 3650L
 
     fun points(entries: List<WeightEntry>, zone: ZoneId = ZoneId.systemDefault()): List<Point> {
         val byDay = entries.filter { it.isValid }.groupBy { it.date.atZone(zone).toLocalDate() }
@@ -61,7 +63,7 @@ internal object TrendMath {
             val water = entry.waterKG ?: 0.0; val adjusted = entry.adjustedKG
             val last = result.lastOrNull()
             if (last == null) { result += Point(day, entry.kg, adjusted, water); continue }
-            val gap = maxOf(1L, ChronoUnit.DAYS.between(last.day, day))
+            val gap = ChronoUnit.DAYS.between(last.day, day).coerceIn(1L, LONGEST_GAP_DAYS)
             var trend = last.trend
             for (step in 1..gap) {
                 val scale = last.adjusted + (adjusted - last.adjusted) * step / gap

@@ -17,6 +17,7 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
 import com.isaiahgraham.leanrrr.AppServices
+import com.isaiahgraham.leanrrr.data.WebLink
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -209,7 +210,7 @@ fun openChainApp(context: Context, chain: String) {
     val place = ChainPlace.all[chain] ?: return
     val pkg = place.playPackage
     if (pkg == null) {
-        (place.web ?: AppServices.store.chain(chain)?.url)?.let { openUrl(context, it) }
+        (place.web ?: WebLink.safe(AppServices.store.chain(chain)?.url))?.let { openUrl(context, it) }
         return
     }
     // Starting another app's launcher activity isn't limited by package visibility, so no installed-app list is needed.

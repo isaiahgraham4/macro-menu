@@ -1,6 +1,7 @@
 package com.isaiahgraham.leanrrr.today
 
 import com.isaiahgraham.leanrrr.data.AppData
+import com.isaiahgraham.leanrrr.data.AppStore
 import com.isaiahgraham.leanrrr.data.DietInfo
 import com.isaiahgraham.leanrrr.data.CalorieBank
 import com.isaiahgraham.leanrrr.data.Food
@@ -78,7 +79,7 @@ class CalorieBankTest {
         // Nothing is added until it's opened; then that day's target and what's left include the balance.
         assertEquals(0.0, CalorieBank.extra(data, goals, day(18)), 0.0)
         data = CalorieBank.setting(true, day(18), data)
-        assertTrue(CalorieBank.isOpen(data, dayKey(day(18))) && data.isValid)
+        assertTrue(CalorieBank.isOpen(data, dayKey(day(18))) && CalorieBank.isValid(data, today = day(18)) && data.copy(calorieBank = null).isValid)
         assertEquals(700.0, CalorieBank.extra(data, goals, day(18)), 0.0)
         assertEquals(700.0, CalorieBank.extra(data, goals, noon(18)), 0.0)
         assertEquals(0.0, CalorieBank.extra(data, goals, day(17)), 0.0)
@@ -165,5 +166,36 @@ class CalorieBankTest {
         // Another allergen not stated doesn't hide it from a peanut filter.
         assertTrue(noPeanuts.allows(item(DietInfo(meat = listOf("beef"), al = listOf("milk"), unk = listOf("sesame")))))
         assertFalse(noPeanuts.allows(item(DietInfo(meat = listOf("beef")))))
+    }
+
+    /** Even Leanrrr parity with iOS: a backup can't switch the bank on, or open days on it, without Premium. */
+    @Test fun backupCantUnlockTheBank() {
+        val current = eat(1700.0, 15, eat(1700.0, 14, AppData(goalSets = listOf(goals))))
+        val backup = current.copy(calorieBank = CalorieBank.Settings(limit = 1500.0, opened = listOf(dayKey(LocalDate.now()))))
+        assertTrue(backup.isValid)
+        val locked = AppStore.merged(current, AppStore.withoutLockedExtras(backup, unlocked = false))
+        assertNull(locked.calorieBank)
+        assertEquals(0.0, CalorieBank.extra(locked, goals, LocalDate.now()), 0.0)
+        // A bank already on here keeps its own days, and gets none from the file.
+        val on = current.copy(calorieBank = CalorieBank.Settings())
+        assertEquals(CalorieBank.Settings(), AppStore.merged(on, AppStore.withoutLockedExtras(backup, unlocked = false)).calorieBank)
+        // Unlocked, the file's open day comes across.
+        val unlocked = AppStore.merged(current, AppStore.withoutLockedExtras(backup, unlocked = true))
+        assertEquals(listOf(dayKey(LocalDate.now())), unlocked.calorieBank!!.opened)
+    }
+
+    /** Open days are bounded: none more than two days ahead, at most a year's worth, and older saved data is trimmed to fit. */
+    @Test fun openDaysAreBounded() {
+        val data = week()
+        val ahead = data.copy(calorieBank = CalorieBank.Settings(opened = listOf("2026-12-18", "2026-12-21")))
+        assertTrue(CalorieBank.isValid(ahead, today = day(19)))
+        assertFalse(CalorieBank.isValid(ahead, today = day(18)))
+        assertEquals(listOf("2026-12-18"), CalorieBank.withinLimits(ahead.calorieBank, today = day(18))!!.opened)
+        val many = (0..CalorieBank.OPENED_LIMIT).map { dayKey(LocalDate.of(2020, 1, 1).plusDays(it.toLong())) }
+        val tooMany = data.copy(calorieBank = CalorieBank.Settings(opened = many))
+        assertFalse(CalorieBank.isValid(tooMany, today = day(18)))
+        val trimmed = CalorieBank.withinLimits(tooMany.calorieBank, today = day(18))!!
+        assertEquals(many.drop(1), trimmed.opened)
+        assertNull(CalorieBank.withinLimits(null))
     }
 }

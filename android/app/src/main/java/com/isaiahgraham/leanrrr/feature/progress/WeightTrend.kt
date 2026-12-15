@@ -34,7 +34,8 @@ private val wholeNumber = DecimalFormat("#,##0", DecimalFormatSymbols(Locale.US)
 fun Double.wholeText(): String = wholeNumber.format(rounded())
 fun Int.grouped(): String = wholeNumber.format(this)
 
-internal fun daysBetween(a: LocalDate, b: LocalDate): Int = ChronoUnit.DAYS.between(a, b).toInt()
+internal fun daysBetween(a: LocalDate, b: LocalDate): Int =
+    ChronoUnit.DAYS.between(a, b).coerceIn(Int.MIN_VALUE.toLong(), Int.MAX_VALUE.toLong()).toInt()
 internal fun Instant.day(zone: ZoneId = ZoneId.systemDefault()): LocalDate = atZone(zone).toLocalDate()
 
 /** A smoothed weight trend that looks past day-to-day water swings, and what it says about maintenance calories. */
@@ -60,6 +61,11 @@ object WeightTrend {
     /** A trend that moves less than this per week is treated as flat. */
     const val FLAT_PACE = 0.05
     const val LONGEST_PROJECTION_DAYS = 5 * 365
+    /**
+     * The most days filled in between two weigh-ins. After this many the trend has long since reached the later reading,
+     * so a longer gap gives the same trend without a loop of one step per day.
+     */
+    const val LONGEST_GAP_DAYS = 3650
 
     /**
      * One point per day with a weigh-in (the day's last), smoothed so each day moves the trend a fifth of the way to the scale
@@ -73,7 +79,7 @@ object WeightTrend {
             val kg = entry.kg; val water = entry.waterKG ?: 0.0; val adjusted = entry.adjustedKG
             val last = result.lastOrNull()
             if (last == null) { result += Point(day, kg, adjusted, water); continue }
-            val gap = max(1, daysBetween(last.date, day))
+            val gap = daysBetween(last.date, day).coerceIn(1, LONGEST_GAP_DAYS)
             var trend = last.trend
             for (step in 1..gap) {
                 val scale = last.adjusted + (adjusted - last.adjusted) * step / gap

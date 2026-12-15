@@ -311,18 +311,21 @@ object HealthSync {
         fun milligrams(value: Double?) = value?.takeIf { it > 0 }?.let { Mass.milligrams(it) }
         val start = sampleTime(entry, day)
         val offset = ZoneId.systemDefault().rules.getOffset(start)
-        val record = NutritionRecord(
-            startTime = start, startZoneOffset = offset, endTime = start.plusSeconds(60), endZoneOffset = offset,
-            metadata = Metadata.manualEntry(clientRecordId = ENTRY + entry.id),
-            energy = total.cal.takeIf { it > 0 }?.let { Energy.kilocalories(it) },
-            protein = grams(total.p),
-            totalCarbohydrate = if (total.missingCarbs) null else grams(total.c),
-            totalFat = if (total.missingFat) null else grams(total.f),
-            saturatedFat = grams(nut("sat")), transFat = grams(nut("trans")), sugar = grams(nut("sugar")), dietaryFiber = grams(nut("fibre")),
-            sodium = milligrams(nut("sodium")), potassium = milligrams(nut("potassium")), calcium = milligrams(nut("calcium")),
-            iron = milligrams(nut("iron")), cholesterol = milligrams(nut("chol")), caffeine = milligrams(nut("caffeine")),
-            name = entry.name, mealType = mealType(entry.mealTime),
-        )
+        // Health Connect's constructor refuses figures past its limits (100,000 kcal, 100 kg of a macro); such a meal isn't written.
+        val record = runCatching {
+            NutritionRecord(
+                startTime = start, startZoneOffset = offset, endTime = start.plusSeconds(60), endZoneOffset = offset,
+                metadata = Metadata.manualEntry(clientRecordId = ENTRY + entry.id),
+                energy = total.cal.takeIf { it > 0 }?.let { Energy.kilocalories(it) },
+                protein = grams(total.p),
+                totalCarbohydrate = if (total.missingCarbs) null else grams(total.c),
+                totalFat = if (total.missingFat) null else grams(total.f),
+                saturatedFat = grams(nut("sat")), transFat = grams(nut("trans")), sugar = grams(nut("sugar")), dietaryFiber = grams(nut("fibre")),
+                sodium = milligrams(nut("sodium")), potassium = milligrams(nut("potassium")), calcium = milligrams(nut("calcium")),
+                iron = milligrams(nut("iron")), cholesterol = milligrams(nut("chol")), caffeine = milligrams(nut("caffeine")),
+                name = entry.name, mealType = mealType(entry.mealTime),
+            )
+        }.getOrNull() ?: return
         if (record.energy == null && record.protein == null && record.totalCarbohydrate == null && record.totalFat == null) return
         runCatching { client.insertRecords(listOf(record)) }
     }

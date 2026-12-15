@@ -162,9 +162,19 @@ object ContentFilter {
     fun flags(texts: List<String>): Boolean = !texts.all(::isAcceptable)
     fun flags(vararg texts: String): Boolean = flags(texts.toList())
 
-    /** Lowercased words without accents, keeping the symbols people swap in for letters. */
+    /** Cyrillic and Greek letters that look like Latin ones, as in "аna" with a Cyrillic а. */
+    private val scriptLookalikes: Map<Char, Char> = mapOf('а' to 'a', 'е' to 'e', 'о' to 'o', 'р' to 'p', 'с' to 'c', 'у' to 'y', 'х' to 'x',
+        'і' to 'i', 'ѕ' to 's', 'ο' to 'o', 'α' to 'a', 'ν' to 'v', 'ι' to 'i')
+
+    /**
+     * Lowercased words without accents, keeping the symbols people swap in for letters. Compatibility forms ("ｆｕｌｌｗｉｄｔｈ",
+     * ligatures) become plain letters, invisible format characters (zero-width joiners, U+FEFF) are dropped and Cyrillic or
+     * Greek lookalikes read as Latin, so none of them hides a word.
+     */
     private fun pieces(text: String): List<String> {
-        val folded = Normalizer.normalize(text, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase()
+        val compatible = Normalizer.normalize(text, Normalizer.Form.NFKC).filter { Character.getType(it) != Character.FORMAT.toInt() }
+        val folded = Normalizer.normalize(compatible, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase()
+            .map { scriptLookalikes[it] ?: it }.joinToString("")
             .replace("'", "").replace("’", "")
         val out = mutableListOf<String>()
         val current = StringBuilder()
@@ -225,15 +235,42 @@ object ContentFilter {
         "pro", "safe", "tip", "tips", "buddy", "buddies", "coach", "approved", "friendly", "inspo", "rules", "thin", "thinspo", "ed",
     )
 
+    /** A word as checked for harm: `disguised` when it had symbols for letters ("an4") or was spelled out ("a n a"). */
+    private class Word(val text: String, val disguised: Boolean)
+
+    /**
+     * The words with each run of two or more fragments of one or two characters joined into one, as isAcceptable joins spaced-out
+     * letters: "p r o a n a" is "proana", "th in sp o" is "thinspo". A single short word ("an", "de") stays as it is.
+     */
+    private fun joinedWords(raw: List<String>, tokens: List<String>): List<Word> {
+        val out = mutableListOf<Word>()
+        val run = mutableListOf<Int>()
+        fun flush() {
+            if (run.size >= 2) out += Word(run.joinToString("") { tokens[it] }, disguised = true)
+            else run.forEach { out += Word(tokens[it], raw[it] != tokens[it]) }
+            run.clear()
+        }
+        for (i in tokens.indices) {
+            if (tokens[i].length <= 2) { run += i; continue }
+            flush()
+            out += Word(tokens[i], raw[i] != tokens[i])
+        }
+        flush()
+        return out
+    }
+
     /** Whether a shared food's text promotes eating disorders, self-harm or dangerous dieting. */
     fun promotesHarm(text: String): Boolean {
         val raw = pieces(text)
         val tokens = raw.map(::unmasked)
-        val pairs = (0 until maxOf(tokens.size - 1, 0)).map { tokens[it] + tokens[it + 1] }
-        val triples = (0 until maxOf(tokens.size - 2, 0)).map { tokens[it] + tokens[it + 1] + tokens[it + 2] }
-        if ((tokens + pairs + triples).any { it in harmWords }) return true
-        return tokens.indices.any { i ->
-            tokens[i] in nicknames && (raw[i] != tokens[i] || tokens.getOrNull(i - 1) in nicknameContext || tokens.getOrNull(i + 1) in nicknameContext)
+        val asTyped = tokens.indices.map { Word(tokens[it], raw[it] != tokens[it]) }
+        return listOf(asTyped, joinedWords(raw, tokens)).any { words ->
+            val texts = words.map { it.text }
+            val pairs = (0 until maxOf(texts.size - 1, 0)).map { texts[it] + texts[it + 1] }
+            val triples = (0 until maxOf(texts.size - 2, 0)).map { texts[it] + texts[it + 1] + texts[it + 2] }
+            (texts + pairs + triples).any { it in harmWords } || words.indices.any { i ->
+                texts[i] in nicknames && (words[i].disguised || texts.getOrNull(i - 1) in nicknameContext || texts.getOrNull(i + 1) in nicknameContext)
+            }
         }
     }
 

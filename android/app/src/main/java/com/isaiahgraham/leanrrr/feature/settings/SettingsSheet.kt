@@ -47,6 +47,7 @@ import com.isaiahgraham.leanrrr.billing.Purchases
 import com.isaiahgraham.leanrrr.data.Goals
 import com.isaiahgraham.leanrrr.data.MenuRegion
 import com.isaiahgraham.leanrrr.data.Prefs
+import com.isaiahgraham.leanrrr.data.WebLink
 import com.isaiahgraham.leanrrr.data.rememberBoolPref
 import com.isaiahgraham.leanrrr.feature.health.HealthConnectSettings
 import com.isaiahgraham.leanrrr.feature.onboarding.OnboardingScreen
@@ -268,8 +269,9 @@ private fun SourcesScreen(onBack: () -> Unit) {
         (store.catalog.chains.filter { it.id != "mine" } + store.supermarketChains).forEach { chain ->
             item(key = chain.id) {
                 SettingsSection(chain.name) {
-                    NoteRow(chain.src ?: "", divider = chain.url != null)
-                    chain.url?.let { url -> ButtonRow("View source", divider = false) { openUrl(context, url) } }
+                    val link = WebLink.safe(chain.url)
+                    NoteRow(chain.src ?: "", divider = link != null)
+                    link?.let { url -> ButtonRow("View source", divider = false) { openUrl(context, url) } }
                 }
             }
         }

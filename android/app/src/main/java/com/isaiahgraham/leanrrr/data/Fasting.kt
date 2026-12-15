@@ -23,8 +23,8 @@ data class Fast(
     val goalHours: Double,
 ) {
     val isValid: Boolean
-        get() = goalHours.isFinite() && goalHours in Fasting.GOAL_RANGE &&
-            (end?.let { it > start && Duration.between(start, it).seconds <= Fasting.LONGEST_FAST } ?: true)
+        get() = goalHours.isFinite() && goalHours in Fasting.GOAL_RANGE && DateLimits.isSane(start) &&
+            (end?.let { it > start && Duration.between(start, it).seconds <= Fasting.LONGEST_FAST && DateLimits.isSane(it) } ?: true)
 
     /** How long it has gone on, or went on once ended, in seconds. */
     fun length(now: Instant): Double = max(0.0, seconds(start, end ?: now))

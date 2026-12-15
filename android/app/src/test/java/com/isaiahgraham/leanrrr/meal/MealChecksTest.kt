@@ -7,6 +7,7 @@ import com.isaiahgraham.leanrrr.feature.meal.PhotoLayout
 import com.isaiahgraham.leanrrr.feature.meal.ShareDesign
 import com.isaiahgraham.leanrrr.feature.meal.SharingRules
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -29,6 +30,23 @@ class MealChecksTest {
         }
         // Private food names aren't checked for these words, only shared ones.
         assertTrue(ContentFilter.isAcceptable("Ana safe snack"))
+        // Spelled-out or broken-up words are read as one; a spelled-out nickname counts as disguised.
+        for (bad in listOf("p r o a n a bar", "t h i n s p o shake", "s t a r v e soup", "a n a tips", "th in sp o shake", "a n a", "m i a",
+            "pro a n a", "k m s")) {
+            assertTrue(bad, ContentFilter.promotesHarm(bad))
+        }
+        // Invisible characters, full-width letters and Cyrillic or Greek lookalikes don't hide a word.
+        for (bad in listOf("thin\u200Dspo shake", "pro\uFEFFana bar", "ｔｈｉｎｓｐｏ", "\u0430na tips", "pr\u043E\u0430n\u0430",
+            "th\u0456n\u0455p\u03BF", "\u0455t\u0430rv\u0435 soup", "\u03B1n\u03B1 safe", "Th\u0130nspo")) {
+            assertTrue(bad, ContentFilter.promotesHarm(bad))
+        }
+        assertFalse(ContentFilter.isAcceptable("f\u200Bu\u200Bc\u200Bk"))
+        assertFalse(ContentFilter.isAcceptable("sh\u0456t"))
+        for (fine in listOf("Banana", "Diana's chicken", "Santa Ana tacos", "Kemia plate", "Half an apple", "Tacos de Ana", "Pizza Mia",
+            "Pad see ew", "Ma po tofu", "Pack of 2 x 50 g", "Crème brûlée")) {
+            assertFalse(fine, ContentFilter.promotesHarm(fine))
+            assertTrue(fine, ContentFilter.isAcceptable(fine))
+        }
     }
 
     @Test fun photoLayoutStaysOnTheStory() {

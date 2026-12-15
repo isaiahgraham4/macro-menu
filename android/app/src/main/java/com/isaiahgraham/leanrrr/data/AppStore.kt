@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.isaiahgraham.leanrrr.billing.Premium
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -80,7 +81,8 @@ class AppStore(private val context: Context) {
     init {
         try {
             if (file.exists()) {
-                val loaded = LeanrJson.decodeFromString<AppData>(file.readText())
+                // Records dated outside their limits are left out, so data saved before those limits still loads.
+                val loaded = LeanrJson.decodeFromString<AppData>(file.readText()).droppingOutOfRangeDates()
                 if (!loaded.isValid) throw IllegalStateException("The saved file didn't pass its checks.")
                 data = loaded
             }
@@ -471,14 +473,16 @@ class AppStore(private val context: Context) {
 
     /** Reads a backup: one from this app or the iOS app (same format). */
     fun decodeBackup(text: String): AppData {
-        val current = LeanrJson.decodeFromString<AppData>(text)
+        val current = LeanrJson.decodeFromString<AppData>(text).droppingOutOfRangeDates()
         require(current.isValid) { "This backup is invalid." }
         return current
     }
 
-    fun merge(backup: AppData): Boolean {
+    fun merge(incoming: AppData): Boolean {
+        val backup = incoming.droppingOutOfRangeDates()
         if (!backup.isValid) { errorMessage = "This backup is invalid."; return false }
-        return change { state -> merged(state, withoutNewSharing(backup, state)) }
+        val unlocked = Premium.isUnlocked
+        return change { state -> merged(state, withoutLockedExtras(withoutNewSharing(backup, state), unlocked)) }
     }
 
     companion object {
@@ -492,6 +496,12 @@ class AppStore(private val context: Context) {
             val sharedHere = current.foods.filter { it.shared == true }.map { it.id }.toSet()
             return backup.copy(foods = backup.foods.map { if (it.shared == true && it.id !in sharedHere) it.copy(shared = null) else it })
         }
+
+        /**
+         * The calorie bank comes with Even Leanrrr: without it an imported file can't switch the bank on or open days on it.
+         * A bank already on here stays as it is.
+         */
+        fun withoutLockedExtras(backup: AppData, unlocked: Boolean): AppData = if (unlocked) backup else backup.copy(calorieBank = null)
 
         private fun <T> mergeById(current: List<T>, incoming: List<T>, id: (T) -> String): List<T> {
             val out = current.toMutableList()

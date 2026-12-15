@@ -50,6 +50,14 @@ private class BadBackup : Exception("The file is damaged or isn’t a Leanrrr ba
 
 /** Backups from the Macro Menu web app (WebBackup.swift): foods, recipes, saved meals and target sets, without daily history. */
 object WebBackup {
+    /** The most items one saved meal can list. */
+    const val MAX_MEAL_ITEMS = 200
+    /**
+     * The most foods saved meals can hold between them, counting each recipe's ingredients. Meal items name a food by ID and
+     * each one is saved as a full copy, so a small file could otherwise name one large recipe thousands of times.
+     */
+    const val MAX_MEAL_FOODS = 10_000
+
     /** A stable ID made from text, so importing the same web backup twice updates rather than duplicates. */
     fun identifier(text: String): String {
         val bytes = MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).take(16)
@@ -66,7 +74,9 @@ object WebBackup {
         if (root.text("app") != "macro-menu" || (root["v"] as? JsonPrimitive)?.intOrNull != 1) throw BadBackup()
         val foods = root.objects("foods") ?: throw BadBackup()
 
-        fun food(row: JsonObject): Food {
+        fun food(row: JsonObject, depth: Int = 0): Food {
+            // Refused before going deeper, so a deeply nested recipe is never built or saved.
+            if (depth > Food.MAX_RECIPE_DEPTH) throw BadBackup()
             val name = row.text("name") ?: throw BadBackup()
             val cal = row.number("cal") ?: throw BadBackup()
             val protein = row.number("p") ?: throw BadBackup()
@@ -83,7 +93,7 @@ object WebBackup {
             }
             result = result.copy(nut = extras)
             row.objects("ingredients")?.let { ingredients ->
-                result = result.copy(ingredients = ingredients.map { Portion(food = food(it)) }, recipeYield = row.number("servings") ?: 1.0)
+                result = result.copy(ingredients = ingredients.map { Portion(food = food(it, depth + 1)) }, recipeYield = row.number("servings") ?: 1.0)
             }
             if (row.text("kind") == "order") result = result.copy(note = "Imported custom order. Nutrition is the saved snapshot from your web backup.")
             if (!result.isValid) throw BadBackup()
@@ -93,11 +103,16 @@ object WebBackup {
         val imported = foods.map(::food)
         var goalSets = listOf(Goals(id = identifier("web-default-targets"), name = "Imported targets"))
         val all = catalog.foods + imported
+        val sizes = HashMap<String, Int>()
+        var mealFoods = 0
         val meals = (root.objects("meals") ?: emptyList()).map { row ->
             val name = row.text("name") ?: throw BadBackup()
             val items = row.objects("items") ?: throw BadBackup()
+            if (items.size > MAX_MEAL_ITEMS) throw BadBackup()
             val portions = items.map { item ->
                 val value = all.firstOrNull { it.id == item.text("id") } ?: throw BadBackup()
+                mealFoods += sizes.getOrPut(value.id) { foodCount(value) }
+                if (mealFoods > MAX_MEAL_FOODS) throw BadBackup()
                 Portion(food = value, quantity = item.number("qty") ?: 1.0)
             }
             SavedMeal(id = identifier(row.text("id") ?: name), name = name, items = portions)
@@ -119,6 +134,9 @@ object WebBackup {
         return result
     }
 }
+
+/** A food and every ingredient inside it, however deep. */
+private fun foodCount(food: Food): Int = 1 + (food.ingredients ?: emptyList()).sumOf { foodCount(it.food) }
 
 /** The very first Leanrrr backup format (FoodBackup in FoodStore.swift): a version and a list of saved foods. */
 private object LegacyBackup {

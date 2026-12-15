@@ -3,6 +3,7 @@ package com.isaiahgraham.leanrrr.data
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
@@ -47,6 +48,10 @@ data class Modifier(
     /** What a meal swap changes to, when its name isn't "Swap to …". */
     val to: String? = null,
 ) {
+    /** Finite figures no bigger than [Food.MAX_FIGURE] either way (removals take energy off, so theirs are negative). */
+    val isValid: Boolean
+        get() = (listOfNotNull(kj, p, c, f, price) + (nut ?: emptyMap()).values).all { it.isFinite() && abs(it) <= Food.MAX_FIGURE }
+
     val group: String?
         get() {
             if (kind != "r" && kind != "s") return null
@@ -112,12 +117,23 @@ data class Food(
     val productSource: String?
         get() = if (isSupermarket) id.split(":").lastOrNull()?.let { "https://world.openfoodfacts.org/product/$it" } else null
 
-    val isValid: Boolean
-        get() = id.isNotEmpty() && name.isNotBlank() &&
-            listOfNotNull(kj, cal, p, c, f, price).all { it.isFinite() && it >= 0 } &&
-            (nut ?: emptyMap()).values.all { it.isFinite() && it >= 0 } &&
-            (ingredients ?: emptyList()).all { it.isValid } &&
-            (recipeYield?.let { it.isFinite() && it > 0 } ?: true)
+    val isValid: Boolean get() = isValid(depth = 0)
+
+    /**
+     * `depth` is how many recipes this food sits inside. As Food.isValid in Models.swift: figures up to [MAX_FIGURE], each
+     * modifier once per kind (custom orders look them up by key), and recipes at most [MAX_RECIPE_DEPTH] deep, so saved
+     * data always reads back in.
+     */
+    internal fun isValid(depth: Int): Boolean {
+        if (depth > MAX_RECIPE_DEPTH) return false
+        val mods = modifiers ?: emptyList()
+        return id.isNotEmpty() && name.isNotBlank() &&
+            listOfNotNull(kj, cal, p, c, f, price).all { it.isFinite() && it in 0.0..MAX_FIGURE } &&
+            (nut ?: emptyMap()).values.all { it.isFinite() && it in 0.0..MAX_FIGURE } &&
+            mods.all { it.isValid } && mods.map { it.kind to it.key }.toSet().size == mods.size &&
+            (ingredients ?: emptyList()).all { it.isValid(depth + 1) } &&
+            (recipeYield?.let { it.isFinite() && it > 0 && it <= 10000 } ?: true)
+    }
 
     /** Published energy more than 15% off 4/4/9 of the macros. */
     val mismatch: Boolean
@@ -202,6 +218,14 @@ data class Food(
         val SUPERMARKETS: Set<String> by lazy { MenuRegion.entries.flatMap { it.supermarketIDs }.toSet() }
         /** Foods other Leanrrr users shared. */
         const val COMMUNITY = "community"
+        /**
+         * The most any figure on a food, modifier or target may be (Food.maxFigure on iOS). Far above every real item (the
+         * largest bundled ones are a 30,315 kJ cake and a 1,094,000 mg sodium listing, and a menu file is refused whole when
+         * one food fails) and far below where totals stop fitting in a Long.
+         */
+        const val MAX_FIGURE = 10_000_000.0
+        /** How deep recipes can sit inside recipes. The saved-data reader stops at 400 levels of JSON, three per recipe. */
+        const val MAX_RECIPE_DEPTH = 8
     }
 }
 
@@ -226,7 +250,8 @@ data class Portion(
     /** Null for a portion added straight from a list, or one saved before this was kept. */
     val setup: PortionSetup? = null,
 ) {
-    val isValid: Boolean get() = food.isValid && quantity.isFinite() && quantity > 0 && quantity <= 10000
+    val isValid: Boolean get() = isValid(depth = 0)
+    internal fun isValid(depth: Int): Boolean = food.isValid(depth) && quantity.isFinite() && quantity > 0 && quantity <= 10000
 
     /** For a recipe, its ingredients scaled to this portion. Null for anything that isn't a recipe. */
     val ingredientPortions: List<Portion>?
@@ -339,7 +364,7 @@ data class LogEntry(
     // Optional keeps logs and backups created before meal times readable.
     val mealTime: MealTime? = null,
 ) {
-    val isValid: Boolean get() = name.isNotEmpty() && items.isNotEmpty() && items.all { it.isValid }
+    val isValid: Boolean get() = name.isNotEmpty() && items.isNotEmpty() && items.all { it.isValid } && DateLimits.isSane(time)
 }
 
 @Serializable
@@ -352,8 +377,8 @@ data class Goals(
     val mealProtein: Double = 40.0,
 ) {
     val isValid: Boolean
-        get() = name.isNotEmpty() && values.values.all { it.isFinite() && it > 0 } && mealCal.isFinite() && mealCal > 0 &&
-            mealProtein.isFinite() && mealProtein >= 0
+        get() = name.isNotEmpty() && values.values.all { it.isFinite() && it > 0 && it <= Food.MAX_FIGURE } && mealCal.isFinite() &&
+            mealCal > 0 && mealCal <= Food.MAX_FIGURE && mealProtein.isFinite() && mealProtein >= 0 && mealProtein <= Food.MAX_FIGURE
     /**
      * The name as shown. On iOS the two names Leanrrr gives a set itself ("Every day", "New targets") are translated here; the
      * Android app is English only, so it's the stored name until its strings are localised.
@@ -372,7 +397,17 @@ data class WeightEntry(
     val waterKG: Double? = null,
 ) {
     val adjustedKG: Double get() = kg - (waterKG ?: 0.0)
-    val isValid: Boolean get() = kg.isFinite() && kg in 20.0..400.0 && (waterKG?.let { it.isFinite() && it in 0.0..5.0 } ?: true)
+    val isValid: Boolean
+        get() = kg.isFinite() && kg in 20.0..400.0 && (waterKG?.let { it.isFinite() && it in 0.0..5.0 } ?: true) && date in dates()
+
+    companion object {
+        /**
+         * When a weigh-in can be dated (WeightEntry.dates on iOS): from 1 Jan 2000 to a day from now. A reading outside that
+         * (a scale with a wrong clock, say) is left out rather than stretching the trend across decades.
+         */
+        val EARLIEST: Instant = Instant.parse("2000-01-01T00:00:00Z")
+        fun dates(now: Instant = Instant.now()): ClosedRange<Instant> = EARLIEST..now.plusSeconds(24 * 3600)
+    }
 }
 
 @Serializable
@@ -384,7 +419,8 @@ data class WeightGoal(
     /** When a weigh-in first took the trend here, so reaching it is only celebrated once. */
     val reached: AppleInstant? = null,
 ) {
-    val isValid: Boolean get() = kg in 20.0..400.0 && startKg in 20.0..400.0
+    val isValid: Boolean
+        get() = kg in 20.0..400.0 && startKg in 20.0..400.0 && DateLimits.isSane(set) && (reached?.let(DateLimits::isSane) ?: true)
 }
 
 @Serializable
@@ -393,7 +429,7 @@ data class BodyMeasurement(
     val date: AppleInstant,
     val values: Map<String, Double>,
 ) {
-    val isValid: Boolean get() = values.isNotEmpty() && values.values.all { it.isFinite() && it in 5.0..300.0 }
+    val isValid: Boolean get() = values.isNotEmpty() && values.values.all { it.isFinite() && it in 5.0..300.0 } && DateLimits.isSane(date)
 }
 
 @Serializable
@@ -402,7 +438,7 @@ data class WaterSip(
     val time: AppleInstant,
     val millilitres: Double,
 ) {
-    val isValid: Boolean get() = millilitres.isFinite() && millilitres > 0 && millilitres <= WaterLimits.DAY_LIMIT
+    val isValid: Boolean get() = millilitres.isFinite() && millilitres > 0 && millilitres <= WaterLimits.DAY_LIMIT && DateLimits.isSane(time)
 }
 
 @Serializable
@@ -422,7 +458,8 @@ data class CheckInRecord(
 ) {
     val isValid: Boolean
         get() = listOf(maintenance, pace, calories).all { it.isFinite() } && (weeklyChange?.isFinite() ?: true) &&
-            (previousCalories?.isFinite() ?: true) && pace in CheckInLimits.PACE_RANGE && calories in CheckInLimits.CALORIE_RANGE
+            (previousCalories?.isFinite() ?: true) && pace in CheckInLimits.PACE_RANGE && calories in CheckInLimits.CALORIE_RANGE &&
+            DateLimits.isSane(date)
 }
 
 object WaterLimits {
@@ -440,8 +477,20 @@ object CheckInLimits {
     val CALORIE_RANGE = 1200.0..6000.0
 }
 
+/**
+ * The dates other saved records (meals logged, water, measurements, check-ins, fasts) can hold, so the day maths never meets
+ * a date `LocalDate` can't hold. Fixed rather than "now", so a phone clock set back can't make a change fail to save.
+ */
+object DateLimits {
+    val EARLIEST: Instant = Instant.parse("1970-01-01T00:00:00Z")
+    val LATEST: Instant = Instant.parse("2200-01-01T00:00:00Z")
+    fun isSane(date: Instant): Boolean = date >= EARLIEST && date < LATEST
+}
+
 private val DAY_KEY = Regex("""^\d{4}-\d{2}-\d{2}$""")
-fun isDayKey(key: String): Boolean = DAY_KEY.matches(key)
+/** "2026-12-18": a real date between [DateLimits.EARLIEST] and [DateLimits.LATEST]. */
+fun isDayKey(key: String): Boolean = DAY_KEY.matches(key) &&
+    runCatching { LocalDate.parse(key).year in 1970..2199 }.getOrDefault(false)
 
 @Serializable
 data class AppData(
@@ -507,6 +556,29 @@ data class AppData(
                 goalSets.map { it.id }.toSet().size == goalSets.size && measurementLog.map { it.id }.toSet().size == measurementLog.size
             return contents && history && targets && body && checkInsOk && plansOk && CalorieBank.isValid(this) && Fasting.isValid(this) && unique
         }
+}
+
+/**
+ * This data with records dated outside their limits ([WeightEntry.dates], [DateLimits], real day keys) and calorie bank days
+ * past [CalorieBank.withinLimits] left out, for saved data and backups (droppingOutOfRangeDates on iOS). One reading from a
+ * scale with a wrong clock is dropped on its own rather than making the whole file unreadable.
+ */
+fun AppData.droppingOutOfRangeDates(now: Instant = Instant.now()): AppData {
+    val weighIns = WeightEntry.dates(now)
+    fun entries(days: Map<String, List<LogEntry>>) = days.filterKeys(::isDayKey).mapValues { (_, list) -> list.filter { DateLimits.isSane(it.time) } }
+    return copy(
+        logs = entries(logs),
+        plans = plans?.let(::entries),
+        dayGoals = dayGoals.filterKeys(::isDayKey),
+        water = water?.filterKeys(::isDayKey),
+        weights = weights?.filter { it.date in weighIns },
+        weightGoal = weightGoal?.takeIf { goal -> DateLimits.isSane(goal.set) && (goal.reached?.let(DateLimits::isSane) ?: true) },
+        measurements = measurements?.filter { DateLimits.isSane(it.date) },
+        waterSips = waterSips?.filter { DateLimits.isSane(it.time) },
+        checkIns = checkIns?.filter { DateLimits.isSane(it.date) },
+        fasts = fasts?.filter { DateLimits.isSane(it.start) && (it.end?.let(DateLimits::isSane) ?: true) },
+        calorieBank = CalorieBank.withinLimits(calorieBank, now.atZone(ZoneId.systemDefault()).toLocalDate()),
+    )
 }
 
 @Serializable

@@ -43,6 +43,7 @@ import com.isaiahgraham.leanrrr.AppServices
 import com.isaiahgraham.leanrrr.data.Food
 import com.isaiahgraham.leanrrr.data.Nutrition
 import com.isaiahgraham.leanrrr.data.Portion
+import com.isaiahgraham.leanrrr.data.WebLink
 import com.isaiahgraham.leanrrr.data.newId
 import com.isaiahgraham.leanrrr.data.number
 import com.isaiahgraham.leanrrr.data.recipesBrokenUp
@@ -297,7 +298,7 @@ fun RecipeImportScreen(onClose: () -> Unit) {
             LeanrSection("Recipe") {
                 LeanrRow(current.name)
                 key(current) { NumberField("Serves", servings, { servings = it }) }
-                current.source?.let { source ->
+                WebLink.safe(current.source)?.let { source ->
                     LinkRow(current.host ?: "Open the page", Icons.Filled.Public) {
                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(source))) }
                     }

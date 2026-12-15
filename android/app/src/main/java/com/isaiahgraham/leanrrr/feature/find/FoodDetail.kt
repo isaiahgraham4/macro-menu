@@ -56,6 +56,7 @@ import com.isaiahgraham.leanrrr.AppServices
 import com.isaiahgraham.leanrrr.billing.Premium
 import com.isaiahgraham.leanrrr.data.Chain
 import com.isaiahgraham.leanrrr.data.LogNote
+import com.isaiahgraham.leanrrr.data.WebLink
 import com.isaiahgraham.leanrrr.data.comboSlots
 import com.isaiahgraham.leanrrr.data.logNote
 import com.isaiahgraham.leanrrr.data.markLogNoteSeen
@@ -474,7 +475,7 @@ fun IngredientRows(ingredients: List<Portion>) {
 fun EverydaySourceSection(food: Food) {
     val uri = LocalUriHandler.current
     LeanrSection("Source", footer = "Average figures for this kind of food from the U.S. Department of Agriculture (public domain). Brands, varieties and cooking change them, so use the label when there is one.") {
-        val url = food.everydaySource
+        val url = WebLink.safe(food.everydaySource)
         ValueRow("From", "USDA FoodData Central", divider = url != null)
         if (url != null) ActionRow("View this food at FoodData Central", divider = false) { runCatching { uri.openUri(url) } }
     }
@@ -485,7 +486,7 @@ fun EverydaySourceSection(food: Food) {
 fun SupermarketSourceSection(food: Food) {
     val uri = LocalUriHandler.current
     LeanrSection("Source", footer = "Label figures entered by Open Food Facts volunteers, available under the Open Database License (ODbL). Recipes change and stores vary, so check the pack. Leanrrr isn't affiliated with Coles or Woolworths.") {
-        val url = food.productSource
+        val url = WebLink.safe(food.productSource)
         ValueRow("From", "Open Food Facts", divider = url != null)
         if (url != null) ActionRow("View this product at Open Food Facts", divider = false) { runCatching { uri.openUri(url) } }
     }
@@ -500,13 +501,14 @@ fun FoodSourceSection(chain: Chain) {
     val store = AppServices.store
     val c = Leanr.colours
     val uri = LocalUriHandler.current
+    val link = WebLink.safe(chain.url)
     LeanrSection("Source", footer = "Figures are ${chain.name.possessive} own published information, as at the snapshot date. Leanrrr isn't affiliated with ${chain.name}. Spot something wrong? Let me know through $CONTACT_TEXT.") {
         chain.how?.let { ValueRow("From", it) }
         chain.src?.let { Text(it, style = LeanrType.caption, color = c.secondaryText, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
         store.menuDate?.let { date ->
-            ValueRow("Menu snapshot", date.atZone(ZoneId.systemDefault()).toLocalDate().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), divider = chain.url != null)
+            ValueRow("Menu snapshot", date.atZone(ZoneId.systemDefault()).toLocalDate().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), divider = link != null)
         }
-        chain.url?.let { url -> ActionRow("View ${chain.name.possessive} nutrition information", divider = false) { runCatching { uri.openUri(url) } } }
+        link?.let { url -> ActionRow("View ${chain.name.possessive} nutrition information", divider = false) { runCatching { uri.openUri(url) } } }
     }
 }
 
