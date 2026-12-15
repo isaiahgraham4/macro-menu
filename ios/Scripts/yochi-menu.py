@@ -14,7 +14,8 @@ so the words are read by where they sit on the page.
   carbs and fat and left blank for the rest.
 - Rows whose energy is more than a third (and over 25 Cal) away from their macros are left out (Fresh Figs: 338 kJ for
   7 g of carbs).
-- Allergens: Y means contains or may contain. Coconut milk has no key in the app and is dropped. Wheat counts as gluten.
+- Allergens: Y means contains or may contain. Yo-Chi says every item may come into contact with wheat, gluten, eggs, soy,
+  sesame, tree nuts, peanuts and milk, so those are "may contain" wherever the row doesn't already say contains. Coconut milk has no key in the app and is dropped. Wheat counts as gluten.
   An item without the gluten friendly tick and without wheat has gluten as not stated, as does sesame for the yogurts and
   tubs (their table has no sesame column). Vegan comes from the vegan friendly tick, except where the same row says dairy
   (Kataifi Pastry, Edible Spoons), and only vegan items are marked meat-free. Fresh fruit isn't in the allergen guide, so
@@ -36,6 +37,11 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTM
 
 COLUMNS = {"PEANUTS": "peanut", "TREE": "treenut", "SOY": "soy", "DAIRY": "milk", "WHEAT": "wheat", "EGGS": "egg",
            "SESAME": "sesame", "COCONUT": None}
+# The app's allergen keys the guide has no column for at all: "not stated" on every item, never "doesn't contain".
+NO_COLUMN = ["fish", "shellfish", "lupin", "sulphites"]
+# Yo-Chi says any item may come into contact with these (the guide's own cross-contact note), so each is "may contain"
+# on every item that doesn't already list it.
+CROSS_CONTACT = ["wheat", "gluten", "egg", "soy", "sesame", "treenut", "peanut", "milk"]
 # Nutrition sheet name -> allergen guide name, where they differ.
 ALLERGEN_NAMES = {
     "Beechworth Honey": "HONEY", "Boys, BC & Apple Compote": "BOYSENBERRY + BC COMPOTE", "Buenazzo (Warm)": "BUENAZZO SAUCE",
@@ -189,7 +195,11 @@ def build():
             unk.append("gluten")
         if kind != "topping":
             unk.append("sesame")
+        may = sorted(set(CROSS_CONTACT) - set(al))
+        unk = sorted(set(unk + NO_COLUMN) - set(al) - set(may))
         info = {"al": al}
+        if may:
+            info["may"] = may
         if unk:
             info["unk"] = unk
         if label.get("VEGAN") == "✓" and label.get("DAIRY") != "Y" and label.get("EGGS") != "Y":

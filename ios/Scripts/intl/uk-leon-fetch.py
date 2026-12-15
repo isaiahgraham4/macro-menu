@@ -50,6 +50,10 @@ def menu_items(s):
 
 
 def allergens(o):
+    """The item's allergen keys, or None when LEON gives it no allergen list (missing, null or empty): that's
+    "not stated", not "contains none" (SOURCE-FORMAT.md)."""
+    if not o.get("allergens"):
+        return None
     out = set()
     for a in o.get("allergens") or []:
         slug = a.get("slug", "")
@@ -150,6 +154,7 @@ def main():
         "checked": today,
         "energy": "cal",
         "halal": False,
+        "empty_is_none": True,      # contains [] in this file is the chain's own "none"; no record is null
         "items": unique,
     }
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")

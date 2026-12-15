@@ -172,7 +172,9 @@ def align(chart, names):
             if r > score:
                 best, score = j, r
         if best is not None and score >= 0.8:
-            out[i] = chart[best][1]
+            # Only a chart row with the item's own name counts: a near name may be a heading or the next dish, so a
+            # fuzzy match keeps the walk in step but leaves the item's allergens not stated (None).
+            out[i] = chart[best][1] if score == 1.0 else None
             pos = best + 1
     return out
 
@@ -203,7 +205,8 @@ def allergen_chart(doc):
                     col = min(cols, key=lambda c: abs(c[0] - dx))
                     if abs(col[0] - dx) < 15:
                         got.update(col[1])
-            out.append((n["t"], [k for k in ORDER if k in got]))
+            # No dot found isn't "contains none": it may be a heading, a note or dots the reader missed. Not stated (None).
+            out.append((n["t"], [k for k in ORDER if k in got] or None))
     return out
 
 
@@ -332,6 +335,7 @@ def main():
         "src": src.strip(), "checked": datetime.date.today().isoformat(), "energy": "cal", "halal": False,
         "appStoreID": 0, "appName": None,
         "covers": ["wheat", "milk", "egg", "soy", "sesame", "peanut", "treenut", "fish", "shellfish", "sulphites"],
+        "empty_is_none": True,     # no [] is written: a chart row without dots, or a fuzzy match, is null
         "items": items,
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")

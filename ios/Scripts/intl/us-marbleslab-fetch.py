@@ -32,17 +32,19 @@ import os
 import pathlib
 import re
 import tempfile
-import urllib.parse
 import urllib.request
 from datetime import date
 
 import pymupdf
+import safe_fetch  # https on HOSTS only, redirects too (beside this file)
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / 'us-marbleslab-source.json'
 # The PDF is a download, kept out of the repo: $PDF_DIR, or the system temp folder
 PDF_DIR = pathlib.Path(os.environ.get('PDF_DIR') or tempfile.gettempdir()) / 'us-marbleslab'
 PAGE = 'https://www.marbleslab.com/nutritionals/'
+# Links on these pages are only followed to these https hosts (a leading dot: any subdomain), redirects included.
+HOSTS = {'www.marbleslab.com', 'marbleslab.com'}
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36'
 COLS = {'oz': 222, 'g': 244, 'serv': 268, 'floz': 290, 'cal': 313, 'calfat': 336, 'f': 360, 'sat': 383, 'trans': 406,
         'chol': 429, 'sodium': 452, 'c': 475, 'fibre': 499, 'sugar': 522, 'p': 546}
@@ -61,19 +63,20 @@ FILLER = {'CHUNKS', 'CHUNK', 'TOPPING', 'IQF', 'FRESH', 'FLAKES', 'CAKE', 'SHAKE
 
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9'})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with safe_fetch.urlopen(req, HOSTS, timeout=60) as r:
         return r.read()
 
 
 def download():
     html = get(PAGE).decode('utf-8', 'replace')
-    links = re.findall(r'https?://[^"\'\s>]*MSC_Allergen_Ingred_Nutri_[^"\'\s>]*\.pdf', html)
+    links = re.findall(r'https://[^"\'\s>]*MSC_Allergen_Ingred_Nutri_[^"\'\s>]*\.pdf', html)
+    links = [u for u in links if safe_fetch.allowed(u, HOSTS)]    # the chain's own host only, so a foreign link can't win the date sort
     if not links:
         raise SystemExit(f'No MSC_Allergen_Ingred_Nutri PDF linked from {PAGE}')
     url = sorted(set(links), key=lambda u: re.findall(r'/(\d{4})/(\d{2})/', u) or [('0', '0')])[-1]
     PDF_DIR.mkdir(parents=True, exist_ok=True)
-    path = PDF_DIR / urllib.parse.unquote(url.rsplit('/', 1)[1])
-    path.write_bytes(get(url))
+    path = safe_fetch.pdf_path(PDF_DIR, url)      # one plain .pdf name inside PDF_DIR, never a decoded path
+    path.write_bytes(get(url))                    # get() opens https on HOSTS only
     return url, path
 
 

@@ -34,12 +34,15 @@ import urllib.request
 from datetime import date, datetime
 
 import pymupdf
+import safe_fetch  # https on HOSTS only, redirects too (beside this file)
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / 'us-krispykreme-source.json'
 # The PDFs are downloads, kept out of the repo: $PDF_DIR, or the system temp folder
 PDF_DIR = pathlib.Path(os.environ.get('PDF_DIR') or tempfile.gettempdir()) / 'us-krispykreme'
 SITE = 'https://www.krispykreme.com'
+# Links on these pages are only followed to these https hosts (a leading dot: any subdomain), redirects included.
+HOSTS = {'www.krispykreme.com', 'krispykreme.com', 'kktestkitchen.com', '.kktestkitchen.com'}
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36'
 MENUS = [('doughnuts', 'sweet'), ('coffee-and-drinks', 'drink')]
 ROWS = [('cal', r'^Calories$'), ('f', r'^Total Fat'), ('sat', r'^Saturated'), ('trans', r'^Trans'), ('chol', r'^Cholesterol'),
@@ -53,7 +56,7 @@ KEY_WORDS = ['latte', 'coffee', 'iced', 'frozen', 'mocha', 'caramel', 'vanilla',
 
 def get(url):
     req = urllib.request.Request(url.replace(' ', '%20'), headers={'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9'})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with safe_fetch.urlopen(req, HOSTS, timeout=60) as r:
         return r.read()
 
 

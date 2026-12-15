@@ -83,16 +83,24 @@ def meat_of(d):
 
 
 def allergens(d):
+    """(contains, may) from the item's allergenN/sesameN table, or (None, None) when it has no table or every cell is
+    blank: "not stated", never "contains none" (SOURCE-FORMAT.md)."""
+    if 'allergen1' not in d and 'sesame1' not in d:
+        return None, None
     contains, may = set(), set()
+    stated = False
     n = 1
     while f'allergen{n}' in d or f'sesame{n}' in d:
         for k, keys in ALLERGENS.items():
             v = (d.get(f'{k}{n}') or '').strip().upper()
+            stated = stated or bool(v)
             if v == 'P':
                 contains.update(keys)
             elif v == 'M':
                 may.update(keys)
         n += 1
+    if not stated:
+        return None, None
     return [a for a in ORDER if a in contains], [a for a in ORDER if a in may and a not in contains]
 
 
@@ -155,7 +163,8 @@ def main():
            f'Left out: {len(dropped)} rows with no nutrition figures (plush toys, table spreads) or whose energy does not add up'
            + (f' ({"; ".join(dropped)})' if dropped else '') + '. Allergens from A&W\'s per-ingredient allergen table.')
     out = {'chain': 'ca-aw', 'name': 'A&W', 'how': 'Official menu nutrition feed', 'url': 'https://web.aw.ca/en/our-menu',
-           'src': src, 'checked': date.today().isoformat(), 'energy': 'cal', 'halal': False, 'items': items}
+           'src': src, 'checked': date.today().isoformat(), 'energy': 'cal', 'halal': False,
+           'empty_is_none': True, 'items': items}     # contains [] here is A&W's own "none"; no table is null
     (HERE / 'ca-aw-source.json').write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(f'ca-aw: {len(items)} items, dropped {len(dropped)}: {dropped}')
 

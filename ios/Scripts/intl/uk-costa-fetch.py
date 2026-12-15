@@ -66,6 +66,10 @@ def catalogue(page):
 
 
 def allergens(a):
+    """(contains, may) from Costa's allergen record, or (None, None) when the item has no record or the record states
+    nothing: "not stated", never "contains none" (SOURCE-FORMAT.md)."""
+    if not a or not any(v for k, v in a.items() if k != "cereals") and not any((a.get("cereals") or {}).values()):
+        return None, None
     yes, may = set(), set()
 
     def put(state, keys):
@@ -179,7 +183,7 @@ def main():
                     "p": num(prot), "c": num(carb), "f": num(fat),
                     "sat": num(n.get("saturates")), "sugar": num(n.get("sugars")), "fibre": num(n.get("fibre")),
                     "sodium": None, "salt": num(n.get("salt")),
-                    "contains": contains if contains is not None else [], "may": may if may is not None else [],
+                    "contains": contains, "may": may,
                     "vg": "vegan" if dc.get("suitableForVegans") == "Yes" else ("vegetarian" if dc.get("suitableForVegetarians") == "Yes" else None),
                     "meat": None,
                 })
@@ -203,7 +207,7 @@ def main():
             if name.lower() in seen:
                 continue
             seen.add(name.lower())
-            contains, may = allergens(r.get("allergens") or {})
+            contains, may = allergens(r.get("allergens") or {})     # (None, None) when the item has no record
             dc = r.get("dietaryChoices") or {}
             w = n.get("portionWeight")
             items.append({
@@ -231,6 +235,7 @@ def main():
         "checked": today,
         "energy": "cal",
         "halal": False,
+        "empty_is_none": True,      # contains [] in this file is the chain's own "none"; no record is null
         "items": items,
     }
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")

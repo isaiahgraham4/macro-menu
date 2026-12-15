@@ -331,6 +331,8 @@ if (!SHOW_PRICES) {
   data.chains = meals.chains;
   data.foods = meals.foods;
 }
+// Only web chain links (https, or http for a site with no working https) ship; any other scheme is dropped.
+for (const chain of data.chains) if (chain.url !== undefined && !/^https?:\/\/[^\/\s]+/.test(String(chain.url))) delete chain.url;
 const crypto = require('crypto');
 const bundledPath = path.join(root, 'ios/MacroMenu/MenuData.json');
 const revision = crypto.createHash('sha256').update(JSON.stringify({chains: data.chains, foods: data.foods})).digest('hex').slice(0, 16);

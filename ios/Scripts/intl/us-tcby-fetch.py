@@ -27,10 +27,13 @@ import time
 import urllib.error
 import urllib.request
 from datetime import date
+import safe_fetch  # https on HOSTS only, redirects too (beside this file)
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / 'us-tcby-source.json'
 SITE = 'https://www.tcby.com'
+# Links on these pages are only followed to these https hosts (a leading dot: any subdomain), redirects included.
+HOSTS = {'www.tcby.com', 'tcby.com'}
 SECTIONS = [('soft-serve', 'sweet'), ('hand-scooped', 'sweet'), ('toppings', 'extra')]
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36'
 LABELS = {'cal': 'Calories', 'f': 'Total Fat (g)', 'sat': 'Saturated Fat (g)', 'sodium': 'Sodium (mg)', 'c': 'Total Carbohydrate (g)',
@@ -44,7 +47,7 @@ def get(url):
         time.sleep(wait or 2)
         req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9'})
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with safe_fetch.urlopen(req, HOSTS, timeout=60) as r:
                 return r.read().decode('utf-8', 'replace')
         except urllib.error.HTTPError as e:
             if e.code != 429:

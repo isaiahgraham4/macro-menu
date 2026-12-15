@@ -46,16 +46,30 @@ def chain_line(cid, data):
     if data.get("checked"):
         day = datetime.date.fromisoformat(data["checked"])
         src = src.rstrip(". ") + f" (read {day.day} {day:%b %Y})"
-    parts = [f"id:{js(cid)}", f"how:{js(data['how'])}", f"name:{js(data['name'])}", f"url:{js(data['url'])}", f"src:{js(src)}"]
+    # Only a web link (https, or http for a chain whose site has no working https) is shipped; any other scheme is left out.
+    url = [f"url:{js(data['url'])}"] if re.match(r"https?://[^/\s]+", str(data.get("url") or "")) else []
+    parts = [f"id:{js(cid)}", f"how:{js(data['how'])}", f"name:{js(data['name'])}"] + url + [f"src:{js(src)}"]
     note = data.get("logNote") or LOG_NOTES.get(cid)
     if note:
         parts.append(f"logNote:{js(note)}")
     return "  {" + ", ".join(parts) + "},\n"
 
 
+# Source files saved before 15 Dec 2026 (no "allergens_v2" key) claimed keys their guide doesn't settle; read them
+# conservatively until each fetcher is run again:
+# - Cold Rock: "tree nuts (processing)" (may contain) was dropped without a trace, so treenut is "not stated".
+# - Pancake Parlour: its table has a crustaceans column only, which doesn't rule out molluscs (shellfish).
+# - Any: "gluten" may not have named a cereal, so wheat is "not stated" where gluten is listed without it (below).
+OLD_COVERS = {"coldrock": lambda covers: [k for k in covers if k != "treenut"],
+              "pancakeparlour": lambda covers: [k for k in covers if k != "shellfish"]}
+
+
 def rows_and_diet(cid, data):
     rows, diet, dropped, seen = [], {}, [], set()
     covers = data.get("covers")
+    old = not data.get("allergens_v2")
+    if old and covers is not None and cid in OLD_COVERS:
+        covers = OLD_COVERS[cid](covers)
     for o in data["items"]:
         p, c, f = num(o.get("p")), num(o.get("c")), num(o.get("f"))
         kj = num(o.get("kj"))
@@ -82,11 +96,15 @@ def rows_and_diet(cid, data):
             row.append(nut)
         rows.append(row)
         info = {}
-        if o.get("contains") is not None and covers:
+        if o.get("contains") is not None and covers is not None:
             info["al"] = sorted(set(o["contains"]))
             if o.get("may"):
                 info["may"] = sorted(set(o["may"]) - set(o["contains"]))
-            unk = [k for k in ALL12 if (k not in covers or k in (o.get("unk") or [])) and k not in o["contains"] and k not in (o.get("may") or [])]
+            stated = set(o["contains"]) | set(o.get("may") or [])
+            item_unk = set(o.get("unk") or [])
+            if old and "gluten" in stated and "wheat" not in stated:
+                item_unk.add("wheat")      # an old file doesn't say whether "gluten" named a cereal: wheat not stated
+            unk = [k for k in ALL12 if (k not in covers or k in item_unk) and k not in stated]
             if unk:
                 info["unk"] = unk
         if o.get("vg"):

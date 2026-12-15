@@ -26,8 +26,11 @@ import re
 import time
 import urllib.request
 from pathlib import Path
+import safe_fetch  # https on HOSTS only, redirects too (beside this file)
 
 BASE = "https://www.auntieannes.co.uk"
+# Links on these pages are only followed to these https hosts (a leading dot: any subdomain), redirects included.
+HOSTS = {"www.auntieannes.co.uk", "auntieannes.co.uk"}
 URL = BASE + "/menu/"
 OUT = Path(__file__).with_name("uk-auntieannes-source.json")
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
@@ -50,7 +53,7 @@ def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*;q=0.8", "Accept-Language": "en-GB,en;q=0.9"})
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with safe_fetch.urlopen(req, HOSTS, timeout=60) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             if e.code == 404:

@@ -50,11 +50,11 @@ _meals_spec.loader.exec_module(meals)
 us.MEATS[:] = [
     ('chicken', r'chicken|chook|nugget|mcnuggets|selects|mccrispy|mcchicken|tender|wings?\b|crispy chicken|junior chicken|mcspicy|katsu|tikka|tandoori|butter chicken|bites'),
     ('beef', r'beef|burger|big mac|quarter pounder|mcdouble|whopper|steak|big king|angus|mcroyale|bacon king|roadhouse king|quarter pound|meatlovers|meats\b|the lot|godfather|supreme|chili|mince|cheeseburger|hamburger|big tasty|double cheese'),
-    ('pork', r'bacon|sausage|\bham\b|pepperoni|salami|chorizo|pork|belt\b|meatlovers|meats\b|the lot|godfather|supreme|hawaiian'),
+    ('pork', r'bacon|sausage|\bham\b|\bblt\b|pepperoni|salami|chorizo|pork|belt\b|meatlovers|meats\b|the lot|godfather|supreme|hawaiian'),
     ('fish', r'fish'),
     ('seafood', r'prawn|shrimp|shellfish'),
 ]
-us.NO_MEAT = r'no meat|no chicken|vegan|plant[- ]based|vegetarian|veggie|vege\b|impossible|pork-free|beyond|meat[- ]free|paneer|margherita'
+us.NO_MEAT = r'no meat|vegan|plant[- ]based|vegetarian|veggie|vege\b|impossible|pork-free|beyond|meat[- ]free|paneer|margherita'
 # Words that make "chicken" and "beef" wrong: "Vegan Sausage Roll", "Chicken Supreme" has chicken but no beef.
 NOT_BEEF = r'chicken supreme|chicken|vegan'
 
@@ -670,8 +670,8 @@ def mcd_za():
         elif o['allergens']:
             spaced = [re.sub(r'(?<=[a-z)])(?=[A-Z])', ' ', a) for a in o['allergens']]         # "WheatSoya", "Cow's MilkEggWheat (Gluten)Soy"
             contains = ' '.join(a for a in spaced if not re.search(r'may contain|ingredients:', a, re.I))
-            al = menu_feeds.allergen_mentions(contains.replace('\xa0', ' ').replace('Nuts', 'tree nuts'))
-            may = menu_feeds.allergen_mentions(' '.join(a for a in o['allergens'] if re.search(r'may contain', a, re.I)).replace('nuts', 'tree nuts')) or None
+            al = menu_feeds.allergen_mentions(contains.replace('\xa0', ' '))           # a bare "Nuts" is peanut and tree nut (menu_feeds)
+            may = menu_feeds.allergen_mentions(' '.join(a for a in o['allergens'] if re.search(r'may contain', a, re.I))) or None
         sized_rows = [(s['label'].replace('Meduim', 'Medium'), {'cal': s['product_cals'], 'fat': s['product_fats'], 'carbs': s['product_carbs'],
                                                                 'protein': s['product_protein'], 'sat': s.get('table_satfat'), 'sodium': s.get('table_sodium'),
                                                                 'fibre': s.get('table_fiber'), 'sugar': s.get('table_sugars')}) for s in o['sizes']]
@@ -854,7 +854,8 @@ def wimpy():
             cat = 'drink'
         al = sorted({k for a, yes in o['allergens'].items() if yes == 'y' for k in WIMPY_AL[a]}) if o['allergens'] else None
         nut = {'sat': fnum(n.get('SAT FAT (g)')), 'sugar': fnum(n.get('SUGAR (g)')), 'fibre': fnum(n.get('DIETARY FIBRE (g)')), 'sodium': fnum(n.get('TOTAL SODIUM (mg)'))}
-        rows.append(row('za-wimpy', name, cat, p, fnum(n.get('CARB (g)')), fnum(n.get('TOTAL FAT (g)')), '', nut, al, kj=kj, src='allergen table'))
+        unk = us.uncovered(COVERS['za-wimpy'], al) if al is not None else None
+        rows.append(row('za-wimpy', name, cat, p, fnum(n.get('CARB (g)')), fnum(n.get('TOTAL FAT (g)')), '', nut, al, kj=kj, src='allergen table', unk=unk))
     return dedupe(rows)
 
 
@@ -892,6 +893,7 @@ def debonairs():
             continue
         found = allergens.get(raw.upper(), set())
         al = sorted(next(iter(found))) if len(found) == 1 and next(iter(found)) else None    # a row with nothing ticked isn't "no allergens" for a pizza
+        unk = us.uncovered(COVERS['za-debonairs'], al) if al is not None else None   # no wheat column: gluten ticked leaves wheat not stated
         for z in sizes:
             n, label = z['n'], z['label'].lower()
             kj, p = fnum(n.get('Energy (kJ)')), fnum(n.get('Protein (g)'))
@@ -907,7 +909,7 @@ def debonairs():
             nut = {k: v for k, v in nut.items() if v is not None and v >= 0}     # the guide lists minus fibre for two rows
             vg = 'vegetarian' if re.search(r'veggie|margherita', name, re.I) else None
             rows.append(row('za-debonairs', full, cat, num(round(p, 1)), num(round(fnum(n.get('Carbohydrates (g)')) or 0, 1)), num(round(fnum(n.get('Fat (g)')) or 0, 1)),
-                            serve, nut, al, kj=kj, vg=vg, src='allergen table'))
+                            serve, nut, al, kj=kj, vg=vg, src='allergen table', unk=unk))
     return dedupe(rows)
 
 
@@ -936,7 +938,7 @@ def mcd_in():
             cat = 'drink' if 'cappuccino' in low else 'breakfast'
         else:
             cat = 'main'
-        text = re.sub(r'(?i)cereal containing\s*(gluten)?', 'gluten ', (o['allergens'] or '')).replace('Nuts', 'tree nuts')   # "Cereal containinggluten", "Cereal containing Milk"
+        text = re.sub(r'(?i)cereal containing\s*(gluten)?', 'gluten ', (o['allergens'] or ''))   # "Nuts" alone is peanut and tree nut; "Cereal containinggluten", "Cereal containing Milk"
         al = [] if re.search(r'no allergens', text, re.I) else menu_feeds.allergen_mentions(text) if text.strip() else None
         nut = {'sat': n.get('sat'), 'sugar': n.get('sugar'), 'sodium': n.get('sodium')}
         rows.append(row('in-mcd', name, cat, n['protein'], n['carbs'], n['fat'], '', nut, al, cal=n['cal'], src='allergen list'))
@@ -1127,6 +1129,9 @@ COVERS = {
     'us-arbys': US9, 'us-carlsjr': US9, 'us-epl': US9, 'us-fiveguys': US9, 'us-hardees': US9, 'us-jitb': US9,
     'us-deltaco': US9 + ['gluten'], 'us-jimmyjohns': US9 + ['gluten'],
     'za-simplyasia': [k for k in ALL12 if k != 'lupin'],
+    # Per-chain builders above: Wimpy's seven columns, Debonairs's six (no wheat, sesame, fish, shellfish or lupin). NUT/Nuts is both nut keys.
+    'za-wimpy': ['gluten', 'wheat', 'milk', 'soy', 'egg', 'peanut', 'treenut', 'sulphites'],
+    'za-debonairs': ['gluten', 'milk', 'soy', 'egg', 'peanut', 'treenut', 'sulphites'],
 }
 
 def auntie_anne_uk(items):
@@ -1134,6 +1139,11 @@ def auntie_anne_uk(items):
     to the decimal: copies of another item, so they're left out (as with other chains' copied rows)."""
     return [o for o in items if not o['name'].startswith(('Mocha', 'The Big Bun'))]
 
+
+# Fetchers that once saved an item with no allergen record as contains [] (SOURCE-FORMAT.md). A source file they write now
+# carries "empty_is_none": true; an older one's [] rows are read as not stated.
+# Cora (ca-cora-fetch.py) likewise saved chart rows with no dots found, and headings matched to a dish, as [].
+EMPTY_WAS_NO_RECORD = {'uk-leon', 'uk-costa', 'ca-aw', 'ca-cora'}
 
 PREPARE = {'uk-auntieannes': auntie_anne_uk, 'uk-fiveguys': five_guys_uk, 'uk-sub': subway_uk, 'sg-saladstop': toppings_as_extras, 'sg-dailycut': toppings_as_extras, 'sg-bk': no_per_100}
 
@@ -1147,6 +1157,8 @@ def generic(chain):
         raise SystemExit(f"{chain}: add the allergen keys its table covers to COVERS (or 'covers' in the source file)")
     rows = []
     for o in PREPARE.get(chain, lambda items: items)(data['items']):
+        if chain in EMPTY_WAS_NO_RECORD and not data.get('empty_is_none') and o.get('contains') == []:
+            o = dict(o, contains=None, may=None)     # saved before the fetcher told "no record" from "none": not stated
         p, c, f = num(o.get('p')), num(o.get('c')), num(o.get('f'))
         if p is None or c is None or f is None or (o.get('cal') is None and o.get('kj') is None):
             continue
@@ -1174,7 +1186,11 @@ def generic(chain):
                 r['diet']['meat'] = sorted(set(r['diet'].get('meat') or []) | set(more))
         meat = r.get('diet', {}).get('meat')
         if o.get('meat') and not o.get('vg'):
-            r.setdefault('diet', {'src': 'name'})['meat'] = sorted(set(o['meat']) & MEAT_KEYS)
+            # The source's list, plus any meat the name states outright ("BLT", "Bacon"): a name-only list isn't complete.
+            plain = re.sub(r'\b(turkey|beef|chicken|veggie|vegan|plant[- ]based)( \w+)? (bacon|sausage|ham|pepperoni)\b', ' ', low)
+            plain = re.sub(us.DESC_MEATS['pork'], ' ', plain) if 'halal' in low else plain      # halal: no pork, whatever the name says
+            named = [m for m, pat in us.DESC_MEATS.items() if re.search(pat, plain)] if not re.search(us.NO_MEAT, low) else []
+            r.setdefault('diet', {'src': 'name'})['meat'] = sorted((set(o['meat']) | set(named)) & MEAT_KEYS)
         elif data.get('halal') and meat and 'pork' in meat:
             # Halal chains: bacon, ham and sausage are chicken or beef.
             meat.remove('pork')
@@ -1187,8 +1203,10 @@ def generic(chain):
 def generic_chain(chain):
     """The chain's entry for COUNTRIES, from its source file's own name, link and description."""
     data = json.loads((HERE / f'{chain}-source.json').read_text())
-    return ({'id': chain, 'name': data['name'], 'how': data['how'], 'url': data['url'], 'src': data['src'].replace('{', '(').replace('}', ')') + ' ({checked})'},
-            lambda: generic(chain))
+    meta = {'id': chain, 'name': data['name'], 'how': data['how'], 'url': data['url'], 'src': data['src'].replace('{', '(').replace('}', ')') + ' ({checked})'}
+    if not re.match(r'https?://[^/\s]+', str(data.get('url') or '')):
+        del meta['url']                                   # only a web link ships (http for a site with no working https)
+    return meta, lambda: generic(chain)
 
 
 COUNTRIES = {

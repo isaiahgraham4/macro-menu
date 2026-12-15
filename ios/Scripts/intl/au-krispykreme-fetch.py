@@ -225,6 +225,10 @@ def main():
             after = ' '.join(pnl['after'])
             if contains is not None and may is not None:
                 may = [k for k in may if k not in contains]
+            # "Gluten" with no cereal named doesn't say whether it's wheat (diet-info.py, nz-krispykreme-fetch.py): not stated.
+            stated = set(contains or []) | set(may or [])
+            unk = ['wheat'] if 'gluten' in stated and 'wheat' not in stated and \
+                not re.search(r'barley|\brye\b|\boats?\b|spelt', after, re.I) else []
             vg = 'vegan' if vegan else 'vegetarian' if re.search(r'(?<!NON )OVO-LACTO- ?VEGETARIAN SUITABLE', after) and \
                 not re.search(r'\bNON\s*OVO', after) else None
             names.add(rname)
@@ -232,6 +236,7 @@ def main():
                 'name': rname, 'cat': cat, 'serve': serve, 'cal': None, 'kj': v['kj'], 'p': v['p'], 'c': v['c'],
                 'f': v['f'], 'sat': v.get('sat'), 'sugar': v.get('sugar'), 'fibre': None, 'sodium': v.get('sodium'),
                 'salt': None, 'contains': contains, 'may': may if contains is not None else None, 'vg': vg, 'meat': None,
+                **({'unk': unk} if unk and contains is not None else {}),
             })
     if not items:
         raise SystemExit('Krispy Kreme AU: no panels read')
@@ -248,6 +253,7 @@ def main():
     out = {
         'chain': 'au-krispykreme', 'name': 'Krispy Kreme', 'how': 'Official product pages', 'url': SITE + '/products',
         'src': src + '.', 'checked': date.today().isoformat(), 'energy': 'kj', 'halal': False, 'covers': KEYS,
+        'allergens_v2': True,        # bare "gluten" leaves wheat in unk (au-chains.py reads older files conservatively)
         'appStoreID': 0, 'appName': None, 'items': items,
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1))

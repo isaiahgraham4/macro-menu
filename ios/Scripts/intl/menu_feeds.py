@@ -25,6 +25,8 @@ WORDS = {
     'lupin': 'lupin', 'lupine': 'lupin',
     'sulphites': 'sulphites', 'sulphite': 'sulphites', 'sulfites': 'sulphites', 'sulphur dioxide': 'sulphites', 'sulphur dioxide/sulphites': 'sulphites',
 }
+# A bare "Nut"/"Nuts" doesn't say which: it counts as both peanut and tree nut (as Wimpy's and Debonairs's tables are read).
+PLAIN_NUTS = {'nut', 'nuts'}
 # Allergens the app has no filter for, and words that aren't allergens. Mustard and celery are EU/UK/Canadian allergens.
 IGNORE = {'mustard', 'celery', 'caffeine', 'phenylalanine', 'msg', 'none', 'and', ''}
 
@@ -36,6 +38,9 @@ def allergen_words(text, where):
     for w in re.split(r'[,.;()/]|\band\b', text):
         w = re.sub(r'\s+', ' ', w).strip().lower()
         if w in IGNORE:
+            continue
+        if w in PLAIN_NUTS:
+            out |= {'peanut', 'treenut'}
             continue
         key = WORDS.get(w)
         if not key:
@@ -51,6 +56,9 @@ def allergen_mentions(text):
     equipment as Egg or products containing Gluten, Wheat, Milk, Soy.")."""
     low = (text or '').lower()
     out = {WORDS[w] for w in sorted(WORDS, key=len, reverse=True) if re.search(r'\b' + re.escape(w) + r'\b', low)}
+    named = re.sub(r'\b(?:' + '|'.join(re.escape(w) for w in WORDS if ' ' in w and 'nut' in w) + r')\b', ' ', low)
+    if re.search(r'\bnuts?\b', named):              # "Nuts" on its own, not "tree nuts" or "pine nut"
+        out |= {'peanut', 'treenut'}
     if 'wheat' in out:
         out.add('gluten')
     return sorted(out)

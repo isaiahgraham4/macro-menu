@@ -22,8 +22,11 @@ import sys
 import time
 import urllib.request
 from pathlib import Path
+import safe_fetch  # https on HOSTS only, redirects too (beside this file)
 
 BASE = "https://www.krispykreme.co.nz"
+# Links on these pages are only followed to these https hosts (a leading dot: any subdomain), redirects included.
+HOSTS = {"www.krispykreme.co.nz", "krispykreme.co.nz"}
 LIST = BASE + "/products"
 OUT = Path(__file__).with_name("nz-krispykreme-source.json")
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
@@ -48,7 +51,7 @@ def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-NZ,en;q=0.9",
                                                "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with safe_fetch.urlopen(req, HOSTS, timeout=60) as r:
             return r.read().decode("utf-8", "replace")
     finally:
         _last[0] = time.time()

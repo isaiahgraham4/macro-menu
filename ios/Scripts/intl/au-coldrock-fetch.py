@@ -16,8 +16,9 @@ flavour doesn't appear twice with two sets of figures.
 
 Allergens: each flavour's statement follows the Australian labelling list (gluten cereals named, peanuts, tree nuts, milk,
 egg, soy, sesame, fish, crustacea, lupin, sulphites), so contains covers all twelve keys. "Tree nuts (processing)" means
-shared processing, not an ingredient, so it isn't put in contains; the PDF has no per-flavour may-contain list (only a
-blanket note that small amounts of allergens may be present in any flavour), so may is null.
+shared processing, so it's may contain (treenut), not contains. The PDF has no per-flavour may-contain list (only a
+generic note that small amounts of allergens may be present in any flavour, naming none; the app shows its own shared-
+kitchen warning). "Gluten" with no cereal named leaves wheat not stated (unk).
 Left out: rows whose kJ is more than a third away from 4p + 4c + 9f (counted in `src`).
 
 Run: python3 ios/Scripts/intl/au-coldrock-fetch.py   (the PDF is saved under $PDF_DIR or the system temp folder)
@@ -31,11 +32,14 @@ import urllib.request
 from datetime import date
 
 import pymupdf
+import safe_fetch  # https on HOSTS only, redirects too (beside this file)
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / 'au-coldrock-source.json'
 PDF_DIR = pathlib.Path(os.environ.get('PDF_DIR') or tempfile.gettempdir()) / 'au-coldrock'
 SITE = 'https://coldrock.com.au/'
+# Links on these pages are only followed to these https hosts (a leading dot: any subdomain), redirects included.
+HOSTS = {'coldrock.com.au', 'www.coldrock.com.au'}
 FALLBACK_PDF = SITE + 'wp-content/uploads/2023/02/Updated-2023-nutritional-info.pdf'
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36'
 COLS = ['kj', 'p', 'f', 'sat', 'c', 'sugar', 'sodium']    # table order after the flavour name
@@ -50,7 +54,7 @@ KEYS = ['gluten', 'wheat', 'milk', 'egg', 'soy', 'sesame', 'peanut', 'treenut', 
 
 def get(url):
     req = urllib.request.Request(url.replace(' ', '%20'), headers={'User-Agent': UA, 'Accept-Language': 'en-AU,en;q=0.9'})
-    with urllib.request.urlopen(req, timeout=90) as r:
+    with safe_fetch.urlopen(req, HOSTS, timeout=90) as r:
         return r.read()
 
 
@@ -79,20 +83,28 @@ def name_of(cell):
     return small_words(f'{n.replace(" And ", " & ")} Ice Cream')
 
 
-def allergens(cell):
-    m = re.search(r'ALLERGENS?:\s*(.*)$', re.sub(r'\s+', ' ', cell), re.I)
-    if not m:
-        return None
-    text = m.group(1)
-    text = re.sub(r'(?i)(other )?tree nuts \(processing\)', '', text)     # shared processing, not an ingredient
-    text = re.sub(r'(?i)contains \d[\d.]*\s*ml alcohol.*', '', text)
-    if re.fullmatch(r'(?i)\s*nil\.?\s*', text):
-        return []
+def keys_in(text):
     found = set()
     for pat, keys in ALLERGENS:
         if re.search(pat, text, re.I):
             found.update(keys)
     return [k for k in KEYS if k in found]
+
+
+def allergens(cell):
+    """(contains, may, unk) from a flavour's ALLERGENS statement; (None, None, None) when it has none."""
+    m = re.search(r'ALLERGENS?:\s*(.*)$', re.sub(r'\s+', ' ', cell), re.I)
+    if not m:
+        return None, None, None
+    text = m.group(1)
+    processing = re.search(r'(?i)tree nuts \(processing\)', text)
+    text = re.sub(r'(?i)(other )?tree nuts \(processing\)', '', text)     # shared processing: may contain, below
+    text = re.sub(r'(?i)contains \d[\d.]*\s*ml alcohol.*', '', text)
+    contains = [] if re.fullmatch(r'(?i)\s*nil\.?\s*', text) else keys_in(text)
+    may = ['treenut'] if processing and 'treenut' not in contains else []
+    unk = ['wheat'] if 'gluten' in contains and 'wheat' not in contains and \
+        not re.search(r'barley|\brye\b|\boats?\b|spelt', text, re.I) else []     # which cereal isn't said
+    return contains, may, unk
 
 
 def main():
@@ -129,11 +141,12 @@ def main():
                     dropped.append(name)
                     continue
                 names.add(name)
+                contains, may, unk = allergens(r[8] or '')
                 items.append({
                     'name': name, 'cat': 'sweet', 'serve': "100 g · Cold Rock publishes per 100 g only",
                     'cal': None, 'kj': v['kj'], 'p': v['p'], 'c': v['c'], 'f': v['f'], 'sat': v['sat'], 'sugar': v['sugar'],
-                    'fibre': None, 'sodium': v['sodium'], 'salt': None, 'contains': allergens(r[8] or ''), 'may': None,
-                    'vg': None, 'meat': None,
+                    'fibre': None, 'sodium': v['sodium'], 'salt': None, 'contains': contains, 'may': may or None,
+                    'vg': None, 'meat': None, **({'unk': unk} if unk else {}),
                 })
     if not items:
         raise SystemExit('Cold Rock: no rows read from the nutrition PDF')
@@ -142,13 +155,14 @@ def main():
     src = (f"Cold Rock nutritional information PDF linked from coldrock.com.au (Franchise Operations Manual nutrition panels, "
            f"{ed}, uploaded Feb 2023), per 100 g of ice cream or sorbet; no scoop/cup/cone weights or mix-in figures are "
            f"published. Bulla-base panels (full range) used; the 13-flavour Everest-base panels in the same PDF left out. "
-           f"Allergens from each flavour's ALLERGENS statement; 'tree nuts (processing)' not counted as contains, and the PDF "
-           f"has only a blanket may-contain note")
+           f"Allergens from each flavour's ALLERGENS statement; 'tree nuts (processing)' is may contain, and the PDF "
+           f"has only a generic may-contain note naming no allergen")
     if dropped:
         src += f"; {len(dropped)} row(s) whose kJ is more than a third away from their macros ({', '.join(dropped)})"
     out = {
         'chain': 'au-coldrock', 'name': 'Cold Rock', 'how': 'Official nutrition PDF', 'url': pdf_url, 'src': src + '.',
         'checked': date.today().isoformat(), 'energy': 'kj', 'halal': False, 'covers': KEYS,
+        'allergens_v2': True,       # processing tree nuts as may, bare gluten leaves wheat unk (au-chains.py reads older files conservatively)
         'appStoreID': 1529234494, 'appName': 'Cold Rock Ice Creamery', 'items': items,
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1))

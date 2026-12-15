@@ -30,10 +30,13 @@ import urllib.request
 from pathlib import Path
 
 import pymupdf
+import safe_fetch  # https on HOSTS only, redirects too (beside this file)
 
 HERE = Path(__file__).parent
 OUT = HERE / "uk-wimpy-source.json"
 PAGE = "https://wimpy.uk.com/"
+# Links on these pages are only followed to these https hosts (a leading dot: any subdomain), redirects included.
+HOSTS = {"wimpy.uk.com", "www.wimpy.uk.com", "wimpy-uk.s3-eu-west-2.amazonaws.com"}
 FALLBACK_PDF = "https://wimpy-uk.s3-eu-west-2.amazonaws.com/static/Nutrition%20Guide.pdf"
 PDF = Path(os.environ.get("PDF_DIR", tempfile.gettempdir())) / "uk-wimpy-nutrition-guide.pdf"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
@@ -65,7 +68,7 @@ def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*", "Accept-Language": "en-GB,en;q=0.9"})
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with safe_fetch.urlopen(req, HOSTS, timeout=90) as r:
                 return r.read()
         except Exception:
             if attempt == 2:

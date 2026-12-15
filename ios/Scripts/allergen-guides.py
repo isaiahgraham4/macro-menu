@@ -23,7 +23,7 @@ Usage:
     python3 ios/Scripts/allergen-guides.py fetch   # downloads and reads the guides into allergen-source.json (about 12 requests)
     python3 ios/Scripts/allergen-guides.py build   # matches them to the exported menu, into allergen-items.json (diet-info.py reads it)
 """
-import collections, html, json, re, subprocess, sys, tempfile, time
+import collections, html, json, re, subprocess, sys, tempfile, time, urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -76,8 +76,28 @@ def canonical(got, where):
     return out
 
 
+# Guide links come from the chains' own pages, so curl only opens https addresses on these chains' sites (and their
+# subdomains), never another scheme, and redirects stay on https. A guide that moves to another host stops the fetch here.
+GUIDE_HOSTS = ("dominos.com.au", "boostjuice.com.au", "spudbar.com.au", "schnitz.com.au", "zambrero.com.au", "guzmanygomez.com.au",
+               "subway.com", "hungryjacks.com.au", "oporto.com.au", "redrooster.com.au")
+CURL = ["curl", "--proto", "=https", "--proto-redir", "=https", "--max-redirs", "10"]
+
+
+def checked(url):
+    u = urllib.parse.urlsplit(url)
+    host = (u.hostname or "").lower()
+    try:
+        port = u.port
+    except ValueError:
+        port = -1
+    if u.scheme != "https" or u.username is not None or u.password is not None or port not in (None, 443) \
+            or not any(host == h or host.endswith("." + h) for h in GUIDE_HOSTS):
+        raise SystemExit(f"Not fetching {url!r}: only https addresses on {', '.join(GUIDE_HOSTS)} (GUIDE_HOSTS)")
+    return url
+
+
 def get(url, binary=False):
-    out = subprocess.run(["curl", "-sfL", "-A", UA, "-m", "90", url], capture_output=True, check=True).stdout
+    out = subprocess.run(CURL + ["-sfL", "-A", UA, "-m", "90", "--", checked(url)], capture_output=True, check=True).stdout
     return out if binary else out.decode("utf-8", "replace")
 
 
@@ -93,7 +113,7 @@ def link(page_url, pattern):
 
 def get_http1(url, binary=False):
     """For sites whose servers drop HTTP/2 requests from curl."""
-    out = subprocess.run(["curl", "-sfL", "--http1.1", "-m", "120", url], capture_output=True, check=True).stdout
+    out = subprocess.run(CURL + ["-sfL", "--http1.1", "-m", "120", "--", checked(url)], capture_output=True, check=True).stdout
     return out if binary else out.decode("utf-8", "replace")
 
 

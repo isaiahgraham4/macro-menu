@@ -21,11 +21,14 @@ import urllib.request
 from datetime import date
 
 import pymupdf
+import safe_fetch  # https on HOSTS only, redirects too (beside this file)
 
 HERE = pathlib.Path(__file__).parent
 PDFS = pathlib.Path(os.environ.get('PDF_DIR', tempfile.gettempdir())) / 'mbca'
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15'
 MENU = 'https://marybrowns.com/menu/'
+# Links on these pages are only followed to these https hosts (a leading dot: any subdomain), redirects included.
+HOSTS = {'marybrowns.com', 'www.marybrowns.com'}
 NUM = re.compile(r'^\d+(\.\d+)?$')
 SECTIONS = {'SIDES': 'side', 'CHICKEN': 'main', 'SANDWICHES & EXTRAS': 'main', 'SNACK MENU': 'main', 'SAUCES': 'extra', 'DESSERTS': 'sweet'}
 
@@ -33,7 +36,7 @@ SECTIONS = {'SIDES': 'side', 'CHICKEN': 'main', 'SANDWICHES & EXTRAS': 'main', '
 def fetch(url):
     time.sleep(0.3)
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': '*/*', 'Accept-Language': 'en-CA,en;q=0.9'})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with safe_fetch.urlopen(req, HOSTS, timeout=60) as r:
         return r.read()
 
 

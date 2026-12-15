@@ -18,11 +18,14 @@ import urllib.request
 from datetime import date
 
 import pymupdf
+import safe_fetch  # https on HOSTS only, redirects too (beside this file)
 
 HERE = pathlib.Path(__file__).parent
 PDFS = pathlib.Path(os.environ.get('PDF_DIR', tempfile.gettempdir())) / 'bknz'
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15'
 SANITY = 'https://czqk28jt.apicdn.sanity.io/v1/graphql/prod_bk_nz/default'
+# Links on these pages are only followed to these https hosts (a leading dot: any subdomain), redirects included.
+HOSTS = {'czqk28jt.apicdn.sanity.io', 'cdn.sanity.io', 'www.burgerking.co.nz'}
 PAGE_ID = 'b5d7457f-821d-4bcd-b145-2f21e70cc19f'   # the static page at burgerking.co.nz/nutrition
 
 CAT = {'Core Beef': 'main', 'Core Chicken': 'main', 'Plant-Based': 'main', 'Core Sides': 'side', 'Desserts': 'sweet',
@@ -41,7 +44,7 @@ STATEMENT = re.compile(r'(?i)^(may contain|contains:? ?(none|gluten|wheat|milk|e
 def fetch(url, data=None, headers=None):
     time.sleep(0.3)
     req = urllib.request.Request(url, data=data, headers={'User-Agent': UA, **(headers or {})})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with safe_fetch.urlopen(req, HOSTS, timeout=60) as r:
         return r.read()
 
 

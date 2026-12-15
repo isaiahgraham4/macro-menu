@@ -20,10 +20,13 @@ import pathlib
 import re
 import urllib.request
 from datetime import date
+import safe_fetch  # https on HOSTS only, redirects too (beside this file)
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / 'us-jacks-source.json'
 SITE = 'https://www.eatatjacks.com'
+# Links on these pages are only followed to these https hosts (a leading dot: any subdomain), redirects included.
+HOSTS = {'www.eatatjacks.com', 'eatatjacks.com'}
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36'
 CATS = {22: 'breakfast', 23: 'main', 24: 'sweet', 25: 'drink', 27: 'main', 28: 'main', 29: 'main', 30: 'side', 43: 'main'}
 SKIP = re.compile(r'(?i)meal|combo|box\b|bundle|deal|dinner|snack|family|bottled water|\s&\s.*(drink|fries|coffee)|, drink')
@@ -35,7 +38,7 @@ MEATS = [(r'chicken', 'chicken'), (r'burger|big jack|bigger jack|steak|big bacon
 
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9'})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with safe_fetch.urlopen(req, HOSTS, timeout=60) as r:
         return r.read().decode('utf-8', 'replace')
 
 

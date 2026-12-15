@@ -57,6 +57,9 @@ WORDS = {'milk': 'milk', 'dairy / milk': 'milk', 'dairy': 'milk', 'egg': 'egg', 
 def allergen_keys(words, where):
     out = set()
     for w in words:
+        if w.strip().lower() in ('nut', 'nuts'):     # a bare "Nuts" doesn't say which: both nut keys (as menu_feeds)
+            out |= {'peanut', 'treenut'}
+            continue
         key = WORDS.get(w.strip().lower())
         if not key:
             raise SystemExit(f'{where}: allergen "{w}" is not one of the app\'s keys; add it to WORDS')
@@ -70,20 +73,20 @@ def allergen_keys(words, where):
 MEATS = [
     ('chicken', r'chicken|nugget|nuggs|mccrispy|mcchicken|tender|chick-n|filet(?!-o)|strips?\b|deluxe sandwich|cool wrap|asiago ranch club|royal crispy|wings?\b|^leg\b|^thigh\b|^breast\b'),
     ('beef', r'beef|burger|big mac|quarter pounder|mcdouble|daily double|steak|dave|^(son of )?baconator$|double stack|big bacon classic|chili|whopper|bacon king|rodeo burger'),
-    ('pork', r'bacon|sausage|\bham\b'),
+    ('pork', r'bacon|sausage|\bham\b|\bblt\b'),
     ('fish', r'fish'),
     ('seafood', r'shrimp|prawn'),
 ]
-NO_MEAT = r'no meat|no chicken|impossible|plant[- ]based|veggie'
+NO_MEAT = r'no meat|impossible|plant[- ]based|veggie'     # not "no chicken": a salad without its chicken can still have bacon
 
 
 # Meats a restaurant's own description names outright. Narrower than the name patterns: a description is prose, so only the plain words count.
-DESC_MEATS = {'chicken': r'\bchicken\b', 'beef': r'\bbeef\b', 'pork': r'\bbacon\b|\bsausage\b|\bham\b|\bpork\b|\bpepperoni\b',
+DESC_MEATS = {'chicken': r'\bchicken\b', 'beef': r'\bbeef\b', 'pork': r'\bbacon\b|\bsausage\b|\bham\b|\bpork\b|\bpepperoni\b|\bblt\b',
               'fish': r'\bfish\b', 'seafood': r'\bshrimp\b|\bprawns?\b'}
 
 
 def meats(name, desc=None):
-    n = name.lower()
+    n = re.sub(r'\b(with )?no chicken\b', ' ', name.lower())   # "Cobb Salad with No Chicken": only the chicken is left off
     if re.search(NO_MEAT, n):
         return []
     d = (desc or '').lower()

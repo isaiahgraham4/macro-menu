@@ -31,11 +31,14 @@ import urllib.request
 from datetime import date
 
 import pymupdf
+import safe_fetch  # https on HOSTS only, redirects too (beside this file)
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / 'us-bahamabucks-source.json'
 PDF_DIR = pathlib.Path(os.environ.get('PDF_DIR') or tempfile.gettempdir()) / 'us-bahamabucks'
 MENU = 'https://bahamabucks.com/menu/'
+# Links on these pages are only followed to these https hosts (a leading dot: any subdomain), redirects included.
+HOSTS = {'bahamabucks.com', 'www.bahamabucks.com'}
 FALLBACK = 'https://bahamabucks.com/wp-content/uploads/2024/03/2024_FullNuritionGuide.pdf'
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36'
 NUM = re.compile(r'^\d+(\.\d+)?$')
@@ -49,7 +52,7 @@ SKIP = {'Strawberry Bliss'}
 
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9'})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with safe_fetch.urlopen(req, HOSTS, timeout=60) as r:
         return r.read()
 
 

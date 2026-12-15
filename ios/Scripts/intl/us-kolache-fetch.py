@@ -25,10 +25,13 @@ import pathlib
 import re
 import urllib.request
 from datetime import date
+import safe_fetch  # https on HOSTS only, redirects too (beside this file)
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / 'us-kolache-source.json'
 PAGE = 'https://www.kolachefactory.com/nutrition'
+# Links on these pages are only followed to these https hosts (a leading dot: any subdomain), redirects included.
+HOSTS = {'www.kolachefactory.com', 'kolachefactory.com', 'docs.google.com', '.googleusercontent.com'}
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36'
 CROISSANTS = {'chicken-florentine', 'ham-egg-cheese-croissant', 'korean-beef', 'the-texas-apple'}
 SWEET_KOLACHE = re.compile(r'^(apple|apricot|blueberry|caramel apple|cherry|chocolate cream cheese|cream cheese|heavenly walnut|lemon|peach|'
@@ -41,7 +44,7 @@ SKIP = {'chorizo-egg-cheese'}
 
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9'})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with safe_fetch.urlopen(req, HOSTS, timeout=60) as r:
         return r.read().decode('utf-8')
 
 

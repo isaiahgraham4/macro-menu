@@ -75,7 +75,8 @@ ALLERGEN_ROWS = {   # guide name -> (the table's section, its row)
 }
 COLUMNS = {'DAIRY': 'milk', 'GLUTEN': 'gluten', 'PEANUTS': 'peanut', 'TREE': 'treenut', 'SOY': 'soy', 'FISH': 'fish',
            'CRUSTACEANS': 'shellfish', 'EGG': 'egg', 'SULPHITES': 'sulphites', 'SESAME': 'sesame', 'LUPIN': 'lupin'}
-COVERS = sorted(set(COLUMNS.values()) | {'wheat'})
+# Crustaceans only: the app's shellfish key also means molluscs, which the table doesn't state, so shellfish isn't covered.
+COVERS = sorted((set(COLUMNS.values()) | {'wheat'}) - {'shellfish'})
 
 
 def download(url=PDF, name='healthy-choices-guide.pdf'):
@@ -199,7 +200,7 @@ def main():
                 "row's) and the Blueberries pancakes (no longer on the menu). The sweet pancakes come with cream or ice cream, and the "
                 "guide doesn't say which its figures include. Allergens are from its allergen table (November 2026), where CCR "
                 "(cross-contamination risk) is shown as may contain; it has one gluten column, so wheat isn't stated"),
-        'checked': date.today().isoformat(), 'energy': 'cal', 'halal': False, 'covers': COVERS,
+        'checked': date.today().isoformat(), 'energy': 'cal', 'halal': False, 'covers': COVERS, 'allergens_v2': True,
         'appStoreID': 1352143185, 'appName': 'The Pancake Parlour', 'items': rows,
     }
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n')
