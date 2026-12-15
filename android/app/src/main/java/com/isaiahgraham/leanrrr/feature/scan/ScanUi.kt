@@ -171,7 +171,8 @@ internal fun caloriesLeft(): Double? {
     val key = com.isaiahgraham.leanrrr.data.dayKey(java.time.LocalDate.now())
     val eaten = com.isaiahgraham.leanrrr.data.Nutrition((store.data.logs[key] ?: emptyList()).flatMap { it.items })
     val target = store.data.dayGoals[key] ?: store.goals
-    return target.values["cal"]?.let { it - eaten.cal }
+    val banked = com.isaiahgraham.leanrrr.data.CalorieBank.extra(store.data, store.goals, java.time.LocalDate.now())
+    return target.values["cal"]?.let { it + banked - eaten.cal }
 }
 
 /** "120 g protein · 640 Cal" left today (Assistant.leftText), or null when nothing's left. */
@@ -182,6 +183,7 @@ internal fun leftText(): String? {
     val target = store.data.dayGoals[key] ?: store.goals
     val parts = mutableListOf<String>()
     target.values["p"]?.let { it - eaten.p }?.takeIf { it > 0 }?.let { parts += "${it.roundedAway().number} g protein" }
-    target.values["cal"]?.let { it - eaten.cal }?.takeIf { it > 0 }?.let { parts += "${it.roundedAway().number} Cal" }
+    val banked = com.isaiahgraham.leanrrr.data.CalorieBank.extra(store.data, store.goals, java.time.LocalDate.now())
+    target.values["cal"]?.let { it + banked - eaten.cal }?.takeIf { it > 0 }?.let { parts += "${it.roundedAway().number} Cal" }
     return if (parts.isEmpty()) null else parts.joinToString(" · ")
 }

@@ -10,5 +10,6 @@ object Startup {
         com.isaiahgraham.leanrrr.feature.progress.ProgressFeature.install()
         com.isaiahgraham.leanrrr.feature.today.TodayStartup.install()
         com.isaiahgraham.leanrrr.feature.widgets.PlatformHooks.install()
+        com.isaiahgraham.leanrrr.feature.settings.SmartExtras.install()
     }
 }

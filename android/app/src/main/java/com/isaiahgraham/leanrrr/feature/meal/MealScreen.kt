@@ -60,9 +60,11 @@ import com.isaiahgraham.leanrrr.data.isToday
 import com.isaiahgraham.leanrrr.data.mealText
 import com.isaiahgraham.leanrrr.data.newId
 import com.isaiahgraham.leanrrr.data.number
+import com.isaiahgraham.leanrrr.feature.find.BrowseScreen
 import com.isaiahgraham.leanrrr.feature.find.FoodDetailScreen
 import com.isaiahgraham.leanrrr.feature.find.baseFood
 import com.isaiahgraham.leanrrr.feature.scan.BarcodeScanScreen
+import com.isaiahgraham.leanrrr.feature.settings.restaurant
 import com.isaiahgraham.leanrrr.ui.components.ActionTile
 import com.isaiahgraham.leanrrr.ui.components.LeanrRow
 import com.isaiahgraham.leanrrr.ui.components.LeanrScreen
@@ -104,7 +106,12 @@ fun MealScreen() {
 
     when (val r = route) {
         MealRoute.MyFoods -> { MyFoodsScreen(onBack = { route = null }); return }
-        MealRoute.Picking -> { FoodPickerScreen("Add to meal", onPick = { store.add(listOf(it)); route = null }, onDone = { route = null }); return }
+        // Choose a food opens on the restaurant of the newest item in the meal.
+        MealRoute.Picking -> {
+            BrowseScreen(pick = { store.add(listOf(it)); route = null }, pickTitle = "Add to meal", quickAddLabel = "Add", startChain = store.restaurant(tray),
+                onBack = { route = null })
+            return
+        }
         // A packet's barcode goes straight into the meal; the editor is there if the serving needs changing.
         MealRoute.Scanning -> {
             BarcodeScanScreen(onFound = { route = MealRoute.ScannedEditor(it) }, onDismiss = { route = null }); return
@@ -291,13 +298,14 @@ fun SavedMealEditor(meal: SavedMeal, onClose: () -> Unit) {
     val changed = draft != original
 
     if (picking) {
-        FoodPickerScreen("Add to ${trimmedName.ifEmpty { "meal" }}", onPick = { portion ->
+        BrowseScreen(pickTitle = if (trimmedName.isEmpty()) "Add to meal" else "Add to $trimmedName", quickAddLabel = "Add",
+            startChain = store.restaurant(draft.items), onBack = { picking = false }, pick = { portion ->
             val fresh = portion.copy(id = newId())
             val i = draft.items.indexOfFirst { it.food == fresh.food }
             val items = if (i >= 0) draft.items.mapIndexed { j, it -> if (j == i) it.copy(quantity = it.quantity + fresh.quantity) else it } else draft.items + fresh
             draft = draft.copy(items = combined(items))
             picking = false
-        }, onDone = { picking = false })
+        })
         return
     }
     editingItem?.let { item ->

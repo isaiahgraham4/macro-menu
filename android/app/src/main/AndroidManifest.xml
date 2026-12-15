@@ -264,6 +264,9 @@
             </intent-filter>
         </receiver>
 
+        <!-- The day 5 free trial reminder (Even Leanrrr). -->
+        <receiver android:name=".billing.TrialReminderReceiver" android:exported="false" />
+
         <!-- Share cards (Meal) -->
         <provider
             android:name="androidx.core.content.FileProvider"

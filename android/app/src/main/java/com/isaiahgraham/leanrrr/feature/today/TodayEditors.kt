@@ -180,6 +180,8 @@ fun LogEditorScreen(entry: LogEntry, day: String, onBack: () -> Unit) {
     var sharingImage by remember { mutableStateOf(false) }
     /** Goes up when amounts change from outside the fields, so the fields show the new figure. */
     var revision by remember { mutableIntStateOf(0) }
+    /** Which amounts are shown in grams or mL rather than servings, by portion. Only how they're shown: the log keeps servings. */
+    var byWeight by remember(entry.id) { mutableStateOf(PortionAmount.startsByWeight(original)) }
     val newDay = dayKey(date)
     val changed = edited != original || newDay != day
     val canSave = changed && edited.isValid && edited.name.isNotBlank() && !ContentFilter.flags(edited.name)
@@ -237,7 +239,8 @@ fun LogEditorScreen(entry: LogEntry, day: String, onBack: () -> Unit) {
                                     Icon(Icons.Outlined.RemoveCircleOutline, "Take out ${item.food.name}", tint = c.over)
                                 }
                             })
-                            NumberField("Servings", item.quantity, { q -> updateItem(item.id) { it.copy(quantity = q) } })
+                            PortionAmountField(item.quantity, item.food.servingWeight, byWeight[item.id] ?: false, { byWeight = byWeight + (item.id to it) },
+                                spokenTitle = "Amount of ${item.food.name}") { q -> updateItem(item.id) { it.copy(quantity = q) } }
                         }
                     }
                 }
@@ -249,7 +252,6 @@ fun LogEditorScreen(entry: LogEntry, day: String, onBack: () -> Unit) {
             item(key = "in-${item.id}") {
                 LeanrSection("In ${item.food.name}", footer = "Change an amount or take one out for this meal only. Your saved recipe stays as it is.") {
                     ingredients.forEachIndexed { j, ingredient ->
-                        val weight = ingredient.food.servingWeight
                         key(ingredient.id, revision) {
                             LeanrRow(ingredient.food.name, "${(ingredient.food.cal * ingredient.quantity).whole.number} Cal · ${(ingredient.food.p * ingredient.quantity).number} g protein",
                                 divider = false, trailing = {
@@ -258,15 +260,18 @@ fun LogEditorScreen(entry: LogEntry, day: String, onBack: () -> Unit) {
                                         if (list.isNotEmpty()) updateItem(item.id) { it.copy(food = it.food.withIngredients(list)) }
                                     }) { Icon(Icons.Outlined.RemoveCircleOutline, "Take out ${ingredient.food.name}", tint = c.over) }
                                 })
-                            val unit = weight?.first ?: 1.0
-                            NumberField(weight?.let { if (it.second == "g") "Grams" else "mL" } ?: "Servings", unit * ingredient.quantity, { value ->
+                            // How many servings of the ingredient are in this logged portion. Setting it changes the recipe for this
+                            // meal only and works its figures out again.
+                            PortionAmountField(ingredient.quantity, ingredient.food.servingWeight, byWeight[ingredient.id] ?: false,
+                                { byWeight = byWeight + (ingredient.id to it) }, spokenTitle = "Amount of ${ingredient.food.name}") { value ->
+                                // Only an actual change: tapping into the field mustn't rework the figures and turn on Save.
+                                if (abs(ingredient.quantity - value) < 0.000001) return@PortionAmountField
+                                val list = (item.food.ingredients ?: return@PortionAmountField).toMutableList()
+                                if (j !in list.indices) return@PortionAmountField
                                 // Back from this portion to the whole recipe, which the saved figures are worked out from.
-                                if (!value.isFinite() || value <= 0 || abs(ingredient.quantity * unit - value) < 0.0001) return@NumberField
-                                val list = (item.food.ingredients ?: return@NumberField).toMutableList()
-                                if (j !in list.indices) return@NumberField
-                                list[j] = list[j].copy(quantity = value / unit * (item.food.recipeYield ?: 1.0) / max(item.quantity, 0.001))
+                                list[j] = list[j].copy(quantity = value * (item.food.recipeYield ?: 1.0) / max(item.quantity, 0.001))
                                 updateItem(item.id) { it.copy(food = it.food.withIngredients(list)) }
-                            })
+                            }
                         }
                     }
                 }
@@ -393,7 +398,9 @@ private fun TargetCalculatorScreen(onCancel: () -> Unit, apply: (Map<String, Dou
     val equation = bmr * activity
     /** Measured from your log and weight trend when there's enough data, otherwise the equation's estimate. */
     val maintenance = if (useMeasured) measured?.calories ?: equation else equation
-    val calories = maintenance + adjustment
+    /** Never below 1,200 Cal, however fast the chosen pace (see CalorieFloor). */
+    val calories = com.isaiahgraham.leanrrr.feature.settings.CalorieFloor.target(maintenance, adjustment)
+    val floorHolds = com.isaiahgraham.leanrrr.feature.settings.CalorieFloor.holds(maintenance, adjustment)
     val protein = weight * proteinPerKG
     val fat = calories * fatPercent / 100 / 9
     val carbs = max(0.0, (calories - protein * 4 - fat * 9) / 4)
@@ -433,6 +440,8 @@ private fun TargetCalculatorScreen(onCancel: () -> Unit, apply: (Map<String, Dou
                     if (valid) {
                         LabeledValue(if (useMeasured && measured != null) "Measured maintenance" else "Estimated maintenance", maintenance.whole.number + " Cals/day")
                         LabeledValue("Daily calorie target", calories.number + " Cals")
+                        if (floorHolds) Text("Held at ${com.isaiahgraham.leanrrr.feature.settings.CalorieFloor.VALUE.number} Cals, the lowest Leanrrr sets, so this pace will be slower than it says.",
+                            style = LeanrType.caption, color = c.over)
                         LabeledValue("Protein", protein.number + " g")
                         LabeledValue("Carbs", carbs.number + " g")
                         LabeledValue("Fat", fat.number + " g")
@@ -449,4 +458,5 @@ private fun TargetCalculatorScreen(onCancel: () -> Unit, apply: (Map<String, Dou
 }
 
 private val ACTIVITY = listOf(1.2 to "Mostly sitting", 1.375 to "Light · 1–3 days/week", 1.55 to "Moderate · 3–5 days/week", 1.725 to "Hard · 6–7 days/week", 1.9 to "Very hard / physical job")
-private val GOAL = listOf(0.0 to "Maintain", -275.0 to "Lose ~0.25 kg/week", -550.0 to "Lose ~0.5 kg/week", 275.0 to "Gain ~0.25 kg/week")
+private val GOAL = listOf(0.0 to "Maintain", -275.0 to "Lose ~0.25 kg/week", -550.0 to "Lose ~0.5 kg/week", -825.0 to "Lose ~0.75 kg/week",
+    -1100.0 to "Lose ~1 kg/week", 275.0 to "Gain ~0.25 kg/week", 550.0 to "Gain ~0.5 kg/week", 825.0 to "Gain ~0.75 kg/week", 1100.0 to "Gain ~1 kg/week")

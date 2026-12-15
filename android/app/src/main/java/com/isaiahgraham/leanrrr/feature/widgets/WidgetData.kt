@@ -3,6 +3,7 @@ package com.isaiahgraham.leanrrr.feature.widgets
 import com.isaiahgraham.leanrrr.AppServices
 import com.isaiahgraham.leanrrr.billing.Premium
 import com.isaiahgraham.leanrrr.data.AppStore
+import com.isaiahgraham.leanrrr.data.CalorieBank
 import com.isaiahgraham.leanrrr.data.LogEntry
 import com.isaiahgraham.leanrrr.data.MealTime
 import com.isaiahgraham.leanrrr.data.Nutrition
@@ -111,8 +112,10 @@ data class WidgetCalories(
                 total.isPartial(k) || (k !in setOf("p", "c", "f") && total.nut[k] == null)
             }.toSet()
             val unlocked = Premium.isUnlocked
+            // Today's calorie target, with anything opened from the calorie bank today.
+            val target = goal?.values?.get("cal")?.let { cal -> cal + CalorieBank.extra(data, goal, today) }
             return WidgetCalories(
-                date = today, readable = store.loadError == null, target = goal?.values?.get("cal"), eaten = total.cal,
+                date = today, readable = store.loadError == null, target = target, eaten = total.cal,
                 nutrientTargets = targets, nutrients = keys.associateWith { total.value(it) }, partial = partial,
                 trackedDays = data.logs.filter { (_, list) -> list.any { it.items.isNotEmpty() } }.keys,
                 premiumUnlocked = unlocked,

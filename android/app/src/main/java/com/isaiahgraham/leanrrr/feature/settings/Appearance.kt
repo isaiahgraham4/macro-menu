@@ -55,6 +55,14 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.ColorLens
+import androidx.compose.ui.platform.LocalContext
+import com.isaiahgraham.leanrrr.AppServices
+import com.isaiahgraham.leanrrr.billing.PartnerPacks
+import com.isaiahgraham.leanrrr.ui.components.LeanrRow
+import com.isaiahgraham.leanrrr.ui.theme.AppAppearance
 import com.isaiahgraham.leanrrr.R
 import com.isaiahgraham.leanrrr.billing.Premium
 import com.isaiahgraham.leanrrr.data.Prefs
@@ -294,24 +302,190 @@ private fun ColourPickerDialog(title: String, start: Color, onDismiss: () -> Uni
     )
 }
 
-/** Separate colours for protein, carbs and fat in Leanrrr and its widgets (MacroColourSettings). */
-@Composable
-internal fun MacroColourScreen(onBack: () -> Unit) {
-    var protein by rememberStringPref(MacroColours.PROTEIN_KEY, "blue")
-    var carbs by rememberStringPref(MacroColours.CARBS_KEY, "orange")
-    var fat by rememberStringPref(MacroColours.FAT_KEY, "red")
-    val unlocked = Premium.isUnlocked
-    SettingsPage("Target colours", onBack) {
-        if (!unlocked) item { SettingsSection { PremiumPromptRow("Separate macro colours come with Even Leanrrr.") } }
-        item { MacroSwatches("Protein", "p", protein, { protein = it }, unlocked) }
-        item { MacroSwatches("Carbs", "c", carbs, { carbs = it }, unlocked) }
-        item { MacroSwatches("Fat", "f", fat, { fat = it }, unlocked) }
-        item {
+/** The protein, carbs and fat colours, as sections of the Appearance page (MacroColourSections in SettingsView.swift). */
+internal fun LazyListScope.macroColourSections() {
+    item(key = "macroColours") {
+        var protein by rememberStringPref(MacroColours.PROTEIN_KEY, "blue")
+        var carbs by rememberStringPref(MacroColours.CARBS_KEY, "orange")
+        var fat by rememberStringPref(MacroColours.FAT_KEY, "red")
+        val unlocked = Premium.isUnlocked
+        Column {
+            if (!unlocked) SettingsSection { PremiumPromptRow("Separate macro colours come with Even Leanrrr.") }
+            MacroSwatches("Protein", "p", protein, { protein = it }, unlocked)
+            MacroSwatches("Carbs", "c", carbs, { carbs = it }, unlocked)
+            MacroSwatches("Fat", "f", fat, { fat = it }, unlocked)
             SettingsSection(footerText = "Choose separate colours for your macros in Leanrrr and its widgets.") {
                 ButtonRow("Reset to default colours", divider = false, enabled = unlocked) { protein = "blue"; carbs = "orange"; fat = "red" }
             }
         }
     }
+}
+
+/** Sets the app icon, app colour, macro colours and background to a pack's. The icon only changes when it differs. */
+internal fun applyColourPack(context: Context, pack: ColourPack) {
+    Prefs.set(AppAccent.STORAGE_KEY, pack.accent.raw)
+    Prefs.set(MacroColours.PROTEIN_KEY, pack.protein.raw)
+    Prefs.set(MacroColours.CARBS_KEY, pack.carbs.raw)
+    Prefs.set(MacroColours.FAT_KEY, pack.fat.raw)
+    Prefs.set(PaperTint.STORAGE_KEY, pack.paper.raw)
+    if (AppIconTheme.fromRaw(Prefs.string(AppIconTheme.STORAGE_KEY)) != pack.icon) AppIcons.select(context, pack.icon)
+    else Prefs.set(AppIconTheme.STORAGE_KEY, pack.icon.raw)
+    AppServices.store.refreshWidgets()
+}
+
+/** The pack the current colours match, if any. A background never chosen doesn't count against a pack. */
+@Composable
+internal fun rememberCurrentPack(): ColourPack? {
+    val accentRaw by rememberStringPref(AppAccent.STORAGE_KEY, AppAccent.standard.raw)
+    val iconRaw by rememberStringPref(AppIconTheme.STORAGE_KEY, AppIconTheme.STANDARD.raw)
+    val proteinRaw by rememberStringPref(MacroColours.PROTEIN_KEY, "blue")
+    val carbsRaw by rememberStringPref(MacroColours.CARBS_KEY, "orange")
+    val fatRaw by rememberStringPref(MacroColours.FAT_KEY, "red")
+    val paperRaw by rememberStringPref(PaperTint.STORAGE_KEY, PaperTint.CREAM.raw)
+    return ColourPack.matching(accentRaw, proteinRaw, carbsRaw, fatRaw, iconRaw, if (Prefs.string(PaperTint.STORAGE_KEY) != null) paperRaw else null)
+}
+
+/** A locked swatch or pack: a partner pack's own screen, Even Leanrrr for everything else. */
+@Composable
+private fun rememberOpenLocked(openPremium: () -> Unit): Pair<(String?) -> Unit, @Composable () -> Unit> {
+    val context = LocalContext.current
+    var partnerSheet by remember { mutableStateOf<PartnerPacks.Partner?>(null) }
+    val open: (String?) -> Unit = { pack -> PartnerPacks.partner(pack)?.let { partnerSheet = it } ?: openPremium() }
+    val sheet: @Composable () -> Unit = {
+        partnerSheet?.let { partner ->
+            PartnerPackSheet(partner, onDismiss = { partnerSheet = null }, onUnlocked = {
+                ColourPack.all.firstOrNull { it.id == partner.pack }?.let { applyColourPack(context, it) }
+            })
+        }
+    }
+    return open to sheet
+}
+
+/**
+ * Every way to change how Leanrrr looks, on one page (appearancePage in SettingsView.swift): theme, a row that opens the colour
+ * packs, app colour, background, app icon and the macro colours.
+ */
+@Composable
+internal fun AppearanceScreen(onBack: () -> Unit, openPacks: () -> Unit, openPremium: () -> Unit) {
+    val store = AppServices.store
+    val c = Leanr.colours
+    val context = LocalContext.current
+    val unlocked = Premium.isUnlocked
+    var appearance by rememberStringPref(AppAppearance.STORAGE_KEY, AppAppearance.SYSTEM.raw)
+    var accentRaw by rememberStringPref(AppAccent.STORAGE_KEY, AppAccent.standard.raw)
+    val iconRaw by rememberStringPref(AppIconTheme.STORAGE_KEY, AppIconTheme.STANDARD.raw)
+    var paperRaw by rememberStringPref(PaperTint.STORAGE_KEY, PaperTint.CREAM.raw)
+    val current = AppAccent.resolved(accentRaw)
+    val isCustomAccent = unlocked && ThemeColour.isCustom(accentRaw)
+    val currentIcon = AppIconTheme.fromRaw(iconRaw)
+    val currentPaper = PaperTint.resolved(paperRaw)
+    val currentPack = rememberCurrentPack()
+    val (openLocked, partnerSheet) = rememberOpenLocked(openPremium)
+
+    SettingsPage("Appearance", onBack) {
+        item {
+            SettingsSection {
+                MenuPickerRow("Theme", AppAppearance.entries, AppAppearance.fromRaw(appearance), { it.title }, { appearance = it.raw })
+                NoteRow("System follows your device’s appearance and changes automatically with it.")
+            }
+        }
+        item {
+            SettingsSection(footerText = "Sets the app icon, app colour, macro colours and background together.") {
+                // A partner pack owned without Even Leanrrr is usable, so it shows by name rather than a lock.
+                val name = currentPack?.takeIf { !it.isLocked }?.name ?: if (unlocked) "Your own mix" else null
+                LeanrRow("Colour packs", divider = false,
+                    leading = { Icon(Icons.Outlined.ColorLens, null, tint = c.accent, modifier = Modifier.size(24.dp)) },
+                    trailing = {
+                        if (name != null) Text(name, style = LeanrType.subheadline, color = c.secondaryText)
+                        else Icon(Icons.Filled.Lock, "Locked", tint = c.secondaryText, modifier = Modifier.size(13.dp))
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = c.tertiaryText)
+                    }, onClick = openPacks)
+            }
+        }
+        item {
+            SettingsSection("App colour", footer = {
+                if (unlocked) Text("${if (isCustomAccent) "Custom" else current.title} · Changes buttons, tabs, links and progress bars." + (lightWarning(accentRaw)?.let { " $it" } ?: ""),
+                    style = LeanrType.footnote, color = c.secondaryText, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp))
+                else LockedFooter("More colours come with Even Leanrrr.")
+            }) {
+                val accents = AppAccent.entries.filter { Premium.shows(it.partnerPack) }
+                SwatchGrid(count = accents.size) { i ->
+                    val accent = accents[i]
+                    val locked = accent != AppAccent.standard && !Premium.allows(accent.partnerPack)
+                    // A locked colour opens Even Leanrrr (or its partner pack) instead of doing nothing.
+                    AccentSwatch(accent.color(c.dark), chosen = !isCustomAccent && accent == current, locked = locked,
+                        label = if (locked) "${accent.title}, ${lockReason(accent.partnerPack)}" else accent.title) {
+                        if (locked) openLocked(accent.partnerPack) else { accentRaw = accent.raw; store.refreshWidgets() }
+                    }
+                }
+                CustomColourRow("Custom colour", accentRaw, { accentRaw = it; store.refreshWidgets() }, AppAccent.standard, onLocked = openPremium)
+            }
+        }
+        item {
+            SettingsSection("Background", footer = {
+                if (unlocked) Text("${currentPaper.title} · A faint tint behind every screen, in light and dark mode.", style = LeanrType.footnote,
+                    color = c.secondaryText, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp))
+                else LockedFooter("Tinted backgrounds come with Even Leanrrr.")
+            }) {
+                val tints = PaperTint.entries.filter { Premium.shows(it.partnerPack) }
+                SwatchGrid(columns = 3, count = tints.size) { i ->
+                    val tint = tints[i]
+                    val locked = tint != PaperTint.CREAM && !Premium.allows(tint.partnerPack)
+                    ChoiceTile(tint.title, tint == currentPaper, locked, 80.dp, 58.dp, 10.dp,
+                        if (locked) "${tint.title} background, ${lockReason(tint.partnerPack)}" else "${tint.title} background",
+                        onClick = { if (locked) openLocked(tint.partnerPack) else paperRaw = tint.raw }) { m -> PaperSwatch(tint, m) }
+                }
+            }
+        }
+        item {
+            SettingsSection("App icon", footerText = if (unlocked) currentIcon.title else "${currentIcon.title} · More icon packs come with Even Leanrrr.") {
+                val icons = AppIconTheme.entries.filter { Premium.shows(it.partnerPack) }
+                SwatchGrid(columns = 3, count = icons.size) { i ->
+                    val icon = icons[i]
+                    val locked = icon != AppIconTheme.STANDARD && !Premium.allows(icon.partnerPack)
+                    ChoiceTile(icon.title, icon == currentIcon, locked, 72.dp, 72.dp, 15.dp,
+                        if (locked) "${icon.title} app icon, ${lockReason(icon.partnerPack)}" else "${icon.title} app icon",
+                        onClick = { if (locked) openLocked(icon.partnerPack) else AppIcons.select(context, icon) }) { m ->
+                        Image(painterResource(AppIcons.preview(icon)), null, contentScale = ContentScale.Crop, modifier = m.clip(RoundedCornerShape(15.dp)))
+                    }
+                }
+            }
+        }
+        macroColourSections()
+    }
+    partnerSheet()
+}
+
+/** Every colour pack, opened from its row on the Appearance page so the list doesn't fill the page. */
+@Composable
+internal fun ColourPacksScreen(onBack: () -> Unit, openPremium: () -> Unit) {
+    val c = Leanr.colours
+    val context = LocalContext.current
+    val unlocked = Premium.isUnlocked
+    val currentPack = rememberCurrentPack()
+    val (openLocked, partnerSheet) = rememberOpenLocked(openPremium)
+    SettingsPage("Colour packs", onBack) {
+        item {
+            SettingsSection(footer = {
+                if (unlocked) Text("${currentPack?.name ?: "Your own mix"} · Sets the app icon, app colour, macro colours and background together. You can still change any of them in Settings.",
+                    style = LeanrType.footnote, color = c.secondaryText, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp))
+                else LockedFooter("Colour packs come with Even Leanrrr.")
+            }) {
+                // Partner packs stay out of sight until their code is redeemed (or the pack is bought): Redeem a code, at the bottom of Settings, is the way in.
+                val packs = ColourPack.all.filter { it.isShown }
+                packs.forEachIndexed { i, pack ->
+                    val locked = pack.isLocked
+                    // A pack still saved from before (a partner pack, or Even Leanrrr that has ended) isn't what's drawn, so no tick.
+                    val chosen = !locked && pack == currentPack
+                    ColourPackRow(pack, selected = chosen, locked = locked, divider = i < packs.lastIndex,
+                        note = if (locked) pack.partner?.let { "Free with ${it.aCode}" } else null, lockReason = lockReason(pack.partner?.pack)) {
+                        if (locked) openLocked(pack.partner?.pack) else applyColourPack(context, pack)
+                    }
+                }
+            }
+        }
+    }
+    partnerSheet()
 }
 
 /** Real colour swatches, like App colour. */

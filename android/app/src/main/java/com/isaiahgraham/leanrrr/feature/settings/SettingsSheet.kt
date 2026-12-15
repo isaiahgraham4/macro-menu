@@ -1,20 +1,20 @@
 package com.isaiahgraham.leanrrr.feature.settings
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.ConfirmationNumber
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.FormatListNumbered
 import androidx.compose.material.icons.automirrored.outlined.DirectionsWalk
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.MonitorHeart
 import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.TipsAndUpdates
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Notifications
@@ -36,11 +36,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.draw.clip
 import com.isaiahgraham.leanrrr.AppServices
 import com.isaiahgraham.leanrrr.BuildConfig
 import com.isaiahgraham.leanrrr.billing.PartnerPacks
@@ -51,19 +48,11 @@ import com.isaiahgraham.leanrrr.data.Goals
 import com.isaiahgraham.leanrrr.data.MenuRegion
 import com.isaiahgraham.leanrrr.data.Prefs
 import com.isaiahgraham.leanrrr.data.rememberBoolPref
-import com.isaiahgraham.leanrrr.data.rememberStringPref
 import com.isaiahgraham.leanrrr.feature.health.HealthConnectSettings
 import com.isaiahgraham.leanrrr.feature.onboarding.OnboardingScreen
 import com.isaiahgraham.leanrrr.ui.components.LeanrScreen
-import com.isaiahgraham.leanrrr.ui.theme.AppAccent
-import com.isaiahgraham.leanrrr.ui.theme.AppAppearance
-import com.isaiahgraham.leanrrr.ui.theme.AppIconTheme
-import com.isaiahgraham.leanrrr.ui.theme.ColourPack
 import com.isaiahgraham.leanrrr.ui.theme.Leanr
 import com.isaiahgraham.leanrrr.ui.theme.LeanrType
-import com.isaiahgraham.leanrrr.ui.theme.MacroColours
-import com.isaiahgraham.leanrrr.ui.theme.PaperTint
-import com.isaiahgraham.leanrrr.ui.theme.ThemeColour
 import kotlinx.coroutines.launch
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -76,13 +65,16 @@ private sealed interface Route {
     data object Calculator : Route
     data object Water : Route
     data object Steps : Route
-    data object MacroColours : Route
+    data object Appearance : Route
+    data object ColourPacks : Route
+    data object Fasting : Route
     data object Reminders : Route
     data object Sources : Route
     data class Legal(val document: LegalDocument) : Route
     data object Acknowledgements : Route
     data object Suggestions : Route
     data object Delete : Route
+    data object RestaurantOrder : Route
 }
 
 /** Settings (SettingsView.swift), a sheet over the tabs with its own stack of pages. */
@@ -105,13 +97,16 @@ fun SettingsSheet(onDismiss: () -> Unit) {
             }
             Route.Water -> WaterSettingsScreen(::pop)
             Route.Steps -> StepsSettingsScreen(::pop)
-            Route.MacroColours -> MacroColourScreen(::pop)
+            Route.Appearance -> AppearanceScreen(::pop, openPacks = { push(Route.ColourPacks) }, openPremium = { showPremium = true })
+            Route.ColourPacks -> ColourPacksScreen(::pop, openPremium = { showPremium = true })
+            Route.Fasting -> FastingScreen(::pop)
             Route.Reminders -> ReminderSettingsScreen(::pop)
             Route.Sources -> SourcesScreen(::pop)
             is Route.Legal -> LegalDocumentScreen(route.document, ::pop)
             Route.Acknowledgements -> AcknowledgementsScreen(::pop)
             Route.Suggestions -> SuggestionsScreen(::pop)
             Route.Delete -> DeleteDataScreen(::pop, onDeleted = { stack.clear(); onDismiss() })
+            Route.RestaurantOrder -> RestaurantOrderScreen(::pop)
         }
     }
     if (showPremium) PremiumSheet(onDismiss = { showPremium = false })
@@ -131,38 +126,13 @@ private fun SettingsHome(onDismiss: () -> Unit, push: (Route) -> Unit, openPremi
     val scope = rememberCoroutineScope()
     val unlocked = Premium.isUnlocked
 
-    var appearance by rememberStringPref(AppAppearance.STORAGE_KEY, AppAppearance.SYSTEM.raw)
-    var accentRaw by rememberStringPref(AppAccent.STORAGE_KEY, AppAccent.standard.raw)
-    var iconRaw by rememberStringPref(AppIconTheme.STORAGE_KEY, AppIconTheme.STANDARD.raw)
-    var proteinRaw by rememberStringPref(MacroColours.PROTEIN_KEY, "blue")
-    var carbsRaw by rememberStringPref(MacroColours.CARBS_KEY, "orange")
-    var fatRaw by rememberStringPref(MacroColours.FAT_KEY, "red")
-    var paperRaw by rememberStringPref(PaperTint.STORAGE_KEY, PaperTint.CREAM.raw)
     var suggestFoods by rememberBoolPref("today.suggestions", true)
     var liveDay by rememberBoolPref("liveDay", false)
     var featureTips by rememberBoolPref(FeatureTips.ENABLED_KEY, true)
     var countryFailed by remember { mutableStateOf(false) }
     var checking by remember { mutableStateOf(false) }
-    /** A partner pack opened from a locked swatch: its code or its own purchase unlocks it. */
-    var partnerSheet by remember { mutableStateOf<PartnerPacks.Partner?>(null) }
 
-    val current = AppAccent.resolved(accentRaw)
-    val isCustomAccent = unlocked && ThemeColour.isCustom(accentRaw)
-    val currentIcon = AppIconTheme.fromRaw(iconRaw)
-    val currentPaper = PaperTint.resolved(paperRaw)
-    val currentPack = ColourPack.matching(accentRaw, proteinRaw, carbsRaw, fatRaw, iconRaw, if (Prefs.string(PaperTint.STORAGE_KEY) != null) paperRaw else null)
-
-    fun applyPack(pack: ColourPack) {
-        accentRaw = pack.accent.raw; proteinRaw = pack.protein.raw; carbsRaw = pack.carbs.raw; fatRaw = pack.fat.raw; paperRaw = pack.paper.raw
-        if (currentIcon != pack.icon) AppIcons.select(context, pack.icon) else iconRaw = pack.icon.raw
-        store.refreshWidgets()
-    }
-
-    /** A locked swatch or pack: a partner pack's own screen, Even Leanrrr for everything else. */
-    fun openLocked(partnerPack: String?) {
-        val partner = PartnerPacks.partner(partnerPack)
-        if (partner != null) partnerSheet = partner else openPremium()
-    }
+    val currentPack = rememberCurrentPack()
 
     LeanrScreen("Settings", showSettings = false, actions = { TextButton(onClick = onDismiss) { Text("Done", style = LeanrType.headline, color = c.accent) } }) {
         if (Premium.SUBSCRIPTIONS_ENABLED) item {
@@ -173,86 +143,20 @@ private fun SettingsHome(onDismiss: () -> Unit, push: (Route) -> Unit, openPremi
             }
         }
         item {
-            SettingsSection("Appearance") {
-                MenuPickerRow("Theme", AppAppearance.entries, AppAppearance.fromRaw(appearance), { it.title }, { appearance = it.raw })
-                NoteRow("System follows your device’s appearance and changes automatically with it.")
+            // Every colour setting is on one Appearance page; the row names the colour pack in use.
+            SettingsSection(footerText = "Theme, colour packs, app colour, background, app icon and macro colours.") {
+                LinkRow("Appearance", Icons.Outlined.Palette, divider = false,
+                    trailingText = currentPack?.takeIf { !it.isLocked }?.name ?: "Your own mix") { push(Route.Appearance) }
             }
         }
         item {
-            SettingsSection("Colour packs", footer = {
-                if (unlocked) Text("${currentPack?.name ?: "Your own mix"} · Sets the app icon, app colour, macro colours and background together. You can still change any of them below.",
-                    style = LeanrType.footnote, color = c.secondaryText, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp))
-                else LockedFooter("Colour packs come with Even Leanrrr.")
-            }) {
-                // Partner packs stay out of sight until their code is redeemed (or the pack is bought): Redeem a code, at the bottom, is the way in.
-                val packs = ColourPack.all.filter { it.isShown }
-                packs.forEachIndexed { i, pack ->
-                    val locked = pack.isLocked
-                    // A pack still saved from before (a partner pack, or Even Leanrrr that has ended) isn't what's drawn, so no tick.
-                    val chosen = !locked && pack == currentPack
-                    ColourPackRow(pack, selected = chosen, locked = locked, divider = i < packs.lastIndex,
-                        note = if (locked) pack.partner?.let { "Free with ${it.aCode}" } else null, lockReason = lockReason(pack.partner?.pack)) {
-                        if (locked) openLocked(pack.partner?.pack) else applyPack(pack)
-                    }
-                }
-            }
-        }
-        item {
-            SettingsSection("App colour", footer = {
-                if (unlocked) Text("${if (isCustomAccent) "Custom" else current.title} · Changes buttons, tabs, links and progress bars." + (lightWarning(accentRaw)?.let { " $it" } ?: ""),
-                    style = LeanrType.footnote, color = c.secondaryText, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp))
-                else LockedFooter("More colours come with Even Leanrrr.")
-            }) {
-                val accents = AppAccent.entries.filter { Premium.shows(it.partnerPack) }
-                SwatchGrid(count = accents.size) { i ->
-                    val accent = accents[i]
-                    val locked = accent != AppAccent.standard && !Premium.allows(accent.partnerPack)
-                    // A locked colour opens Even Leanrrr (or its partner pack) instead of doing nothing.
-                    AccentSwatch(accent.color(c.dark), chosen = !isCustomAccent && accent == current, locked = locked,
-                        label = if (locked) "${accent.title}, ${lockReason(accent.partnerPack)}" else accent.title) {
-                        if (locked) openLocked(accent.partnerPack) else { accentRaw = accent.raw; store.refreshWidgets() }
-                    }
-                }
-                CustomColourRow("Custom colour", accentRaw, { accentRaw = it; store.refreshWidgets() }, AppAccent.standard, onLocked = openPremium)
-            }
-        }
-        item {
-            SettingsSection("Background", footer = {
-                if (unlocked) Text("${currentPaper.title} · A faint tint behind every screen, in light and dark mode.", style = LeanrType.footnote,
-                    color = c.secondaryText, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp))
-                else LockedFooter("Tinted backgrounds come with Even Leanrrr.")
-            }) {
-                val tints = PaperTint.entries.filter { Premium.shows(it.partnerPack) }
-                SwatchGrid(columns = 3, count = tints.size) { i ->
-                    val tint = tints[i]
-                    val locked = tint != PaperTint.CREAM && !Premium.allows(tint.partnerPack)
-                    ChoiceTile(tint.title, tint == currentPaper, locked, 80.dp, 58.dp, 10.dp,
-                        if (locked) "${tint.title} background, ${lockReason(tint.partnerPack)}" else "${tint.title} background",
-                        onClick = { if (locked) openLocked(tint.partnerPack) else paperRaw = tint.raw }) { m -> PaperSwatch(tint, m) }
-                }
-            }
-        }
-        item {
-            SettingsSection("App icon", footerText = if (unlocked) currentIcon.title else "${currentIcon.title} · More icon packs come with Even Leanrrr.") {
-                val icons = AppIconTheme.entries.filter { Premium.shows(it.partnerPack) }
-                SwatchGrid(columns = 3, count = icons.size) { i ->
-                    val icon = icons[i]
-                    val locked = icon != AppIconTheme.STANDARD && !Premium.allows(icon.partnerPack)
-                    ChoiceTile(icon.title, icon == currentIcon, locked, 72.dp, 72.dp, 15.dp,
-                        if (locked) "${icon.title} app icon, ${lockReason(icon.partnerPack)}" else "${icon.title} app icon",
-                        onClick = { if (locked) openLocked(icon.partnerPack) else AppIcons.select(context, icon) }) { m ->
-                        Image(painterResource(AppIcons.preview(icon)), null, contentScale = ContentScale.Crop, modifier = m.clip(RoundedCornerShape(15.dp)))
-                    }
-                }
-            }
-        }
-        item {
-            SettingsSection("Restaurant menus", footerText = "Changes which restaurants Leanrrr shows. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia.") {
+            SettingsSection("Restaurant menus", footerText = "Country changes which restaurants Leanrrr shows. Restaurant order puts the ones you use most first. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia.") {
                 MenuPickerRow("Country", MenuRegion.entries, store.region, { it.title }, { region ->
                     if (region != store.region) scope.launch {
                         if (store.useRegion(region)) runCatching { store.checkForUpdates() } else countryFailed = true
                     }
-                }, icon = Icons.Outlined.Language, divider = false)
+                }, icon = Icons.Outlined.Language)
+                LinkRow("Restaurant order", Icons.Outlined.FormatListNumbered, divider = false) { push(Route.RestaurantOrder) }
             }
         }
         item {
@@ -261,12 +165,15 @@ private fun SettingsHome(onDismiss: () -> Unit, push: (Route) -> Unit, openPremi
                 LinkRow("Calculate my macros", Icons.Outlined.Calculate, chevron = false) { push(Route.Calculator) }
                 LinkRow("Water target", Icons.Outlined.WaterDrop) { push(Route.Water) }
                 LinkRow("Steps", Icons.AutoMirrored.Outlined.DirectionsWalk) { push(Route.Steps) }
+                LinkRow("Fasting", Icons.Outlined.Timer) { push(Route.Fasting) }
                 SwitchRow("Suggest foods for what's left", suggestFoods, { suggestFoods = it }, icon = Icons.Outlined.Lightbulb)
                 SwitchRow("Show tips for features I haven't tried", featureTips, { featureTips = it }, icon = Icons.Outlined.AutoAwesome)
-                LinkRow("Target colours", Icons.Outlined.Palette) { push(Route.MacroColours) }
                 LinkRow("Reminders", Icons.Outlined.Notifications, divider = false) { push(Route.Reminders) }
             }
         }
+        item(key = "smart-extras") { SmartExtrasSection() }
+        // Its own section under Smart extras, like iOS.
+        item(key = "calorie-bank") { CalorieBankSection() }
         item {
             SettingsSection(footerText = "Shows the calories you have left in an ongoing notification, so you can see them from the lock screen and the notification shade. It updates as you log.") {
                 SwitchRow("Calories in an ongoing notification", liveDay, { liveDay = it; store.refreshWidgets() }, icon = Icons.Outlined.NotificationsActive, divider = false)
@@ -341,11 +248,6 @@ private fun SettingsHome(onDismiss: () -> Unit, push: (Route) -> Unit, openPremi
         }
     }
     if (countryFailed) MessageAlert("Couldn’t load that menu", "Your restaurant menus haven’t changed.") { countryFailed = false }
-    partnerSheet?.let { partner ->
-        PartnerPackSheet(partner, onDismiss = { partnerSheet = null }, onUnlocked = {
-            ColourPack.all.firstOrNull { it.id == partner.pack }?.let { applyPack(it) }
-        })
-    }
 }
 
 /** Why a swatch is locked, for its spoken label: "needs a Sunshine Fitness code" or "needs Even Leanrrr". */

@@ -42,6 +42,9 @@ import com.isaiahgraham.leanrrr.data.rememberBoolPref
 import com.isaiahgraham.leanrrr.feature.find.FindScreen
 import com.isaiahgraham.leanrrr.feature.map.MapScreen
 import com.isaiahgraham.leanrrr.feature.meal.MealScreen
+import com.isaiahgraham.leanrrr.billing.Premium
+import com.isaiahgraham.leanrrr.feature.onboarding.FirstRun
+import com.isaiahgraham.leanrrr.feature.onboarding.OnboardingRevamp
 import com.isaiahgraham.leanrrr.feature.onboarding.OnboardingScreen
 import com.isaiahgraham.leanrrr.feature.progress.ProgressScreen
 import com.isaiahgraham.leanrrr.feature.settings.SettingsSheet
@@ -84,6 +87,8 @@ class Navigator {
             "scan" -> { settingsOpen = false; tab = AppTab.TODAY; scanRequested = true }
             "find" -> { settingsOpen = false; tab = AppTab.FIND }
             "meal" -> { settingsOpen = false; tab = AppTab.MEAL }
+            // The trial reminder: Settings holds the Even Leanrrr row, which leads to Manage subscription.
+            "settings" -> { tab = AppTab.TODAY; settingsOpen = true }
         }
     }
 }
@@ -105,7 +110,13 @@ fun AppShell() {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { AppLifecycle.resumed() }
 
     if (!onboardingCompleted) {
-        LeanrBackground { OnboardingScreen(finished = { onboardingCompleted = true }) }
+        LeanrBackground {
+            // New installs go through the first run that ends on the Even Leanrrr paywall (skipping it keeps the free tier).
+            // The older onboarding is only left for when subscriptions are switched off.
+            if (FirstRun.flow(onboardingCompleted, Premium.SUBSCRIPTIONS_ENABLED) == FirstRun.Flow.REVAMP) {
+                OnboardingRevamp(complete = { onboardingCompleted = true })
+            } else OnboardingScreen(finished = { onboardingCompleted = true })
+        }
         return
     }
 
@@ -150,6 +161,7 @@ fun AppShell() {
         }
         MomentsOverlay()
         com.isaiahgraham.leanrrr.feature.settings.SettingsOverlays()
+        com.isaiahgraham.leanrrr.feature.settings.SmartExtrasOverlay()
     }
     if (nav.settingsOpen) SettingsSheet(onDismiss = { nav.settingsOpen = false })
 }

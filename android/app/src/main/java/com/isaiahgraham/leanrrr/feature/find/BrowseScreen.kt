@@ -54,6 +54,7 @@ import com.isaiahgraham.leanrrr.data.MealTime
 import com.isaiahgraham.leanrrr.data.Portion
 import com.isaiahgraham.leanrrr.data.QuickLog
 import com.isaiahgraham.leanrrr.data.rememberStringPref
+import com.isaiahgraham.leanrrr.feature.settings.RestaurantOrder
 import com.isaiahgraham.leanrrr.ui.components.Chip
 import com.isaiahgraham.leanrrr.ui.components.ChipRow
 import com.isaiahgraham.leanrrr.ui.components.FoodRow
@@ -93,16 +94,21 @@ fun BrowseScreen(
     startSearching: Boolean = false,
     /** Words to search for straight away, such as a food seen in a photo. */
     initialSearch: String = "",
+    /** A restaurant to open on, such as the one the meal being built comes from. */
+    startChain: String? = null,
     onBack: (() -> Unit)? = null,
 ) {
     val store = AppServices.store
     val c = Leanr.colours
     var search by remember { mutableStateOf(initialSearch) }
-    var chain by remember { mutableStateOf("all") }
+    // Opened on a restaurant only the first time, so tapping All and coming back from a food keeps All.
+    var chain by remember { mutableStateOf(startChain ?: "all") }
     var category by remember { mutableStateOf("all") }
     var sort by remember { mutableStateOf("density") }
     var recent by rememberStringPref(RecentSearches.STORAGE_KEY, "")
     val dietRaw by rememberStringPref(DietFilter.STORAGE_KEY, "")
+    val restaurantOrder by rememberStringPref(RestaurantOrder.STORAGE_KEY, "")
+    val notes = rememberLogNoteGate()
     var yesterday by remember { mutableStateOf(false) }
     var meal by remember { mutableStateOf(MealTime.suggested()) }
     var rows by remember { mutableStateOf(emptyList<Food>()) }
@@ -140,7 +146,9 @@ fun BrowseScreen(
     /** One serving, without opening the food: handed to whoever is choosing, or logged to today. */
     fun quickAdd(food: Food) {
         noteSearch()
-        if (pick != null) pick(Portion(food = food)) else store.logNow(listOf(Portion(food = food)), food.name, meal, yesterday)
+        notes.check(listOf(Portion(food = food))) {
+            if (pick != null) pick(Portion(food = food)) else store.logNow(listOf(Portion(food = food)), food.name, meal, yesterday)
+        }
     }
 
     detail?.let { food ->
@@ -187,11 +195,19 @@ fun BrowseScreen(
             }
         }
         item {
+            // Opened on a restaurant: its chip leads the row, so it's clear why the list is narrowed.
+            val places = store.supermarketChains + store.catalog.chains
+            val lead = places.firstOrNull { it.id == startChain }
+            // Then the restaurants you put first in Settings, ahead of everything else.
+            val favourites = RestaurantOrder.favourites(store.catalog.chains, restaurantOrder).filter { it.id != lead?.id }
+            val rest = places.filter { place -> place.id != lead?.id && favourites.none { it.id == place.id } }
             ChipRow {
+                if (lead != null) Chip(lead.name, chain == lead.id) { chain = if (chain == lead.id) "all" else lead.id }
                 Chip("All", chain == "all") { chain = "all" }
+                favourites.forEach { item -> Chip(item.name, chain == item.id) { chain = if (chain == item.id) "all" else item.id } }
                 Chip("Everyday foods", chain == Food.EVERYDAY) { chain = if (chain == Food.EVERYDAY) "all" else Food.EVERYDAY }
                 if (store.community.isNotEmpty()) Chip("Community", chain == Food.COMMUNITY) { chain = if (chain == Food.COMMUNITY) "all" else Food.COMMUNITY }
-                (store.supermarketChains + store.catalog.chains).forEach { item -> Chip(item.name, chain == item.id) { chain = if (chain == item.id) "all" else item.id } }
+                rest.forEach { item -> Chip(item.name, chain == item.id) { chain = if (chain == item.id) "all" else item.id } }
             }
             ChipRow(Modifier.padding(bottom = 16.dp)) {
                 browseCategories.forEach { (tag, label) -> Chip(label, category == tag) { category = tag } }
@@ -241,6 +257,7 @@ fun BrowseScreen(
             }
         }
     }
+    LogNoteAlert(notes)
 }
 
 @Composable

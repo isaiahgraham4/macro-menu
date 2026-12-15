@@ -38,6 +38,23 @@ object SharingRules {
         return reporters.filterValues { it.size >= REPORTS_TO_HIDE }.keys
     }
 
+    /**
+     * The 27 EU member states, where Community foods is switched off: hosting foods that people there share would make Leanrrr
+     * a hosting service under the EU Digital Services Act, which needs a legal representative in the EU.
+     * App Store storefronts use three-letter codes, the phone's region and SIM two.
+     */
+    val euStorefronts: Set<String> = setOf("AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL",
+        "ITA", "LVA", "LTU", "LUX", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE")
+    val euRegions: Set<String> = setOf("AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
+        "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE")
+
+    /** Whether Community foods runs: decided by the store country, or by the phone's country when that isn't known. */
+    fun communityAllowed(storefront: String?, region: String?): Boolean {
+        if (!storefront.isNullOrEmpty()) return storefront.uppercase() !in euStorefronts
+        if (!region.isNullOrEmpty()) return region.uppercase() !in euRegions
+        return true
+    }
+
     /** The most one serving could plausibly have of each extra nutrient: grams for the fats, sugars and fibre, milligrams for the rest. */
     val nutrientLimits: Map<String, Double> = mapOf(
         "sat" to 300.0, "trans" to 100.0, "sugar" to 500.0, "fibre" to 200.0, "sodium" to 20_000.0, "potassium" to 10_000.0,

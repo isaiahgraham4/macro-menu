@@ -50,6 +50,8 @@ object SettingsInstall {
             store.saved = { previous?.invoke(); MealReminders.rebook() }
         }
         MealReminders.rebook(force = true)
+        // The fasting goal alert follows the running fast wherever it changes: Settings → Fasting, Undo, a restore or Delete all my data.
+        FastingAlert.install()
         AppLifecycle.onResume {
             if (Premium.SUBSCRIPTIONS_ENABLED) scope.launch { Purchases.refresh() }
             MealReminders.rebook()

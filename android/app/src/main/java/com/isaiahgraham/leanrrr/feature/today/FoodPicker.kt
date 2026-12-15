@@ -21,6 +21,8 @@ import com.isaiahgraham.leanrrr.data.Portion
 import com.isaiahgraham.leanrrr.data.QuickLog
 import com.isaiahgraham.leanrrr.feature.find.FoodDetailScreen
 import com.isaiahgraham.leanrrr.feature.find.FoodSearch
+import com.isaiahgraham.leanrrr.feature.find.LogNoteAlert
+import com.isaiahgraham.leanrrr.feature.find.rememberLogNoteGate
 import com.isaiahgraham.leanrrr.ui.components.FoodRow
 import com.isaiahgraham.leanrrr.ui.components.LeanrScreen
 import com.isaiahgraham.leanrrr.ui.components.LeanrSection
@@ -51,6 +53,7 @@ internal fun FoodPickerScreen(
     var results by remember { mutableStateOf(emptyList<Food>()) }
     var asking by remember { mutableStateOf<Food?>(null) }
     var details by remember { mutableStateOf<Food?>(null) }
+    val notes = rememberLogNoteGate()
 
     LaunchedEffect(query, store.foodsLoaded, store.communityRevision) {
         if (query.isBlank()) { results = emptyList(); return@LaunchedEffect }
@@ -67,7 +70,9 @@ internal fun FoodPickerScreen(
     }
     BackTo(onBack = onBack)
 
-    fun quick(food: Food) = onPick(Portion(food = food, quantity = QuickLog.lastQuantity(food.id, store.data.logs) ?: 1.0))
+    /** Hands a portion back, after a chain's one-time note (LogNote) when it has one. */
+    fun choose(portion: Portion) = notes.check(listOf(portion)) { onPick(portion) }
+    fun quick(food: Food) = choose(Portion(food = food, quantity = QuickLog.lastQuantity(food.id, store.data.logs) ?: 1.0))
 
     LeanrScreen(title, onBack = onBack) {
         item { SearchField(query, { query = it }, "Search foods and restaurants", Modifier.padding(bottom = 16.dp)) }
@@ -100,8 +105,9 @@ internal fun FoodPickerScreen(
     }
 
     asking?.let { food ->
-        ServingsDialog(food, pickTitle, onDetails = { details = food; asking = null }, onDismiss = { asking = null }) { onPick(it) }
+        ServingsDialog(food, pickTitle, onDetails = { details = food; asking = null }, onDismiss = { asking = null }) { choose(it) }
     }
+    LogNoteAlert(notes)
 }
 
 /** How many servings of a food, with its figures, before logging, planning or adding it. */

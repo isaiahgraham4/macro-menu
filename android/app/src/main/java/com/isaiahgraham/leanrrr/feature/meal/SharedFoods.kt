@@ -1,12 +1,16 @@
 package com.isaiahgraham.leanrrr.feature.meal
 
+import android.content.Context
+import android.telephony.TelephonyManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.isaiahgraham.leanrrr.AppServices
+import com.isaiahgraham.leanrrr.BuildConfig
 import com.isaiahgraham.leanrrr.data.AppData
 import com.isaiahgraham.leanrrr.data.Food
 import com.isaiahgraham.leanrrr.data.Prefs
+import java.util.Locale
 
 // A port of SharedFoods.swift. On iOS, foods people choose to share go to a public CloudKit database and everyone else sees
 // them in search and barcode scans as "Community" foods. Android has no CloudKit and no backend exists yet, so:
@@ -65,6 +69,7 @@ object CommunityFoods {
     private const val BLOCKED_KEY = "community.blocked"
     private const val REPORTED_KEY = "community.reported"
     const val UNAVAILABLE = "Sharing isn't available on Android yet."
+    const val UNAVAILABLE_HERE = "Sharing foods isn't available in your country."
 
     var backend: SharedFoodBackend = NoSharedFoods
 
@@ -72,6 +77,35 @@ object CommunityFoods {
     private var reports: List<SharedFoodReport> = emptyList()
     private var removed: Set<String> = emptySet()
     var problem by mutableStateOf<String?>(null); private set
+
+    /**
+     * False where the country is in the EU (see `SharingRules.communityAllowed`): nothing is downloaded, shown or shared there,
+     * and the sharing switch is hidden. iOS goes by the App Store country; Android doesn't read the Google Play country, so
+     * it goes by the SIM, then the mobile network, then the phone's region. Looked at again on each refresh.
+     */
+    var available by mutableStateOf(allowedHere()); private set
+
+    /** Debug builds only: a three-letter store country saved under this key (e.g. "DEU") tries Leanrrr as if in that country, as on iOS. */
+    private const val STOREFRONT_OVERRIDE_KEY = "community.storefrontOverride"
+
+    /** Two-letter country codes to go by, best first: the SIM's, the mobile network's, then the phone's region. */
+    fun countryCandidates(context: Context): List<String> {
+        val phone = context.getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
+        return listOfNotNull(runCatching { phone?.simCountryIso }.getOrNull(), runCatching { phone?.networkCountryIso }.getOrNull(), Locale.getDefault().country)
+            .map { it.trim().uppercase() }.filter { it.length == 2 }
+    }
+
+    private fun allowedHere(): Boolean {
+        val override = if (BuildConfig.DEBUG) runCatching { Prefs.string(STOREFRONT_OVERRIDE_KEY) }.getOrNull() else null
+        val country = runCatching { countryCandidates(AppServices.app).firstOrNull() }.getOrNull() ?: Locale.getDefault().country
+        return SharingRules.communityAllowed(storefront = override, region = country)
+    }
+
+    /** Looks at the country again; someone can travel or change SIM while Leanrrr is installed. */
+    fun checkCountry() {
+        val allowed = allowedHere()
+        if (allowed != available) { available = allowed; publish() }
+    }
 
     /** Show other people's foods in search and barcode scans. */
     var show: Boolean
@@ -89,7 +123,7 @@ object CommunityFoods {
     /** Foods others shared that you can see: not removed, not reported by several people or by you, not from someone you've hidden, not your own. */
     val visible: List<SharedFood>
         get() {
-            if (!show) return emptyList()
+            if (!available || !show) return emptyList()
             val hidden = SharingRules.hiddenByReports(reports.map { it.recordName to it.reporter })
             val mine = AppServices.store.data.foods.map { sharedRecordName(it.id) }.toSet()
             return cache.filter { item ->
@@ -102,6 +136,8 @@ object CommunityFoods {
 
     /** Fetches the shared list. A no-op until a backend exists. */
     suspend fun refresh() {
+        checkCountry()
+        if (!available) return
         try {
             val (foods, r, gone) = backend.everything()
             cache = foods; reports = r; removed = gone
@@ -110,7 +146,7 @@ object CommunityFoods {
     }
 
     /** Checked before the first share, so the switch can say why it can't turn on. */
-    suspend fun canShare(): String? = backend.canShare()
+    suspend fun canShare(): String? = if (!available) UNAVAILABLE_HERE else backend.canShare()
 
     suspend fun report(food: Food, reason: ShareReportReason): Boolean {
         val name = recordName(food) ?: return false

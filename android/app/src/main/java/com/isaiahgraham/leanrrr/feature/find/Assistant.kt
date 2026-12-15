@@ -1,6 +1,7 @@
 package com.isaiahgraham.leanrrr.feature.find
 
 import com.isaiahgraham.leanrrr.data.AppData
+import com.isaiahgraham.leanrrr.data.CalorieBank
 import com.isaiahgraham.leanrrr.data.Food
 import com.isaiahgraham.leanrrr.data.Goals
 import com.isaiahgraham.leanrrr.data.LogEntry
@@ -29,7 +30,8 @@ object Assistant {
         val key = dayKey(now)
         val eaten = Nutrition((data.logs[key] ?: emptyList()).flatMap { it.items })
         val target = data.dayGoals[key] ?: goals
-        return Remaining(target.values["cal"]?.let { it - eaten.cal }, target.values["p"]?.let { it - eaten.p })
+        val banked = CalorieBank.extra(data, goals, now)
+        return Remaining(target.values["cal"]?.let { it + banked - eaten.cal }, target.values["p"]?.let { it - eaten.p })
     }
 
     private fun hour(now: Instant): Int = now.atZone(ZoneId.systemDefault()).hour

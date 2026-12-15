@@ -65,6 +65,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.isaiahgraham.leanrrr.AppServices
 import com.isaiahgraham.leanrrr.billing.Premium
+import com.isaiahgraham.leanrrr.data.CalorieBank
 import com.isaiahgraham.leanrrr.data.Food
 import com.isaiahgraham.leanrrr.data.LogEntry
 import com.isaiahgraham.leanrrr.data.MealTime
@@ -256,7 +257,12 @@ fun TodayScreen() {
                 }
             }
         }
-        item(key = "targets") { TargetsCard(goals, shown, total, entries, gained, onEdit = { push(TodayRoute.Targets) }, onOpen = { push(TodayRoute.Breakdown) }) }
+        item(key = "targets") {
+            // What the calorie bank adds to this day's target (only on a day it was opened).
+            val bankExtra = CalorieBank.extra(store.data, goals, date)
+            TargetsCard(goals, shown, total, entries, gained, onEdit = { push(TodayRoute.Targets) }, onOpen = { push(TodayRoute.Breakdown) }, bankExtra = bankExtra)
+        }
+        if (isToday && CalorieBank.isOn(store.data)) item(key = "calorie-bank") { CalorieBankRow(date, onCheckDay = ::setDate, onPremium = { showPremium = true }) }
         item(key = "log") {
             LeanrSection("Log food") {
                 MealTimeRow("Log to", mealTime) { mealTime = it }
@@ -348,7 +354,7 @@ fun TodayScreen() {
 @Composable
 private fun TargetsCard(
     goals: com.isaiahgraham.leanrrr.data.Goals, shown: Nutrition, total: Nutrition, entries: List<LogEntry>, gained: Pair<String, Double>?,
-    onEdit: () -> Unit, onOpen: () -> Unit,
+    onEdit: () -> Unit, onOpen: () -> Unit, bankExtra: Double = 0.0,
 ) {
     val c = Leanr.colours
     val macroKeys = listOf("p", "c", "f").filter { goals.values[it] != null }
@@ -356,7 +362,7 @@ private fun TargetsCard(
     val partialNames = if (entries.isEmpty()) emptyList() else nutrientNames.filter { n ->
         goals.values[n.key] != null && (total.isPartial(n.key) || (n.key !in listOf("cal", "p", "c", "f") && total.nut[n.key] == null))
     }.map { it.label }
-    val cal = goals.values["cal"]
+    val cal = goals.values["cal"]?.let { it + bankExtra }
     /** The link fills the space under the bars beside the ring, unless more rows follow below the ring. */
     val linkBesideRing = cal != null && otherKeys.isEmpty() && partialNames.isEmpty()
     val name = goals.name.trim()

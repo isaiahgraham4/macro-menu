@@ -72,6 +72,8 @@ class AppStore(private val context: Context) {
     var saved: (() -> Unit)? = null
     /** Called whenever widgets should be brought up to date. */
     var widgetsRefreshed: (() -> Unit)? = null
+    /** Called with the old and new foods just before a downloaded update replaces a dataset (menu change alerts). */
+    var foodsUpdating: ((old: MenuCatalog, new: MenuCatalog) -> Unit)? = null
 
     var region by mutableStateOf(MenuRegion.saved); private set
 
@@ -177,7 +179,10 @@ class AppStore(private val context: Context) {
     suspend fun checkForUpdates(force: Boolean = false) {
         for (dataset in onlineDatasets) {
             val current = foodsInUse(dataset) ?: continue
-            MenuUpdates.check(context, dataset, current, force)?.let { useFoods(it, dataset) }
+            MenuUpdates.check(context, dataset, current, force)?.let { newer ->
+                foodsInUse(dataset)?.let { latest -> foodsUpdating?.invoke(latest, newer) }
+                useFoods(newer, dataset)
+            }
         }
     }
 
@@ -531,6 +536,7 @@ class AppStore(private val context: Context) {
                 waterGlass = state.waterGlass ?: backup.waterGlass,
                 stepGoal = state.stepGoal ?: backup.stepGoal,
                 checkInPace = state.checkInPace ?: backup.checkInPace,
+                calorieBank = CalorieBank.merged(state.calorieBank, backup.calorieBank),
             )
             backup.checkIns?.let { incoming ->
                 val records = (state.checkIns ?: emptyList()).toMutableList()

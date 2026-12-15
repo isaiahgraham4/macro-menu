@@ -21,9 +21,13 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.Autorenew
+import androidx.compose.material.icons.outlined.Flight
+import androidx.compose.material.icons.outlined.NotificationImportant
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.ColorLens
 import androidx.compose.material.icons.outlined.EditCalendar
+import androidx.compose.material.icons.outlined.FormatListNumbered
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.NotificationsActive
@@ -70,6 +74,10 @@ internal fun featureIcon(key: String): ImageVector = when (key) {
     "icons" -> Icons.Outlined.Apps
     "macros" -> Icons.Outlined.BarChart
     "widgets" -> Icons.Outlined.Widgets
+    "adaptive" -> Icons.Outlined.Autorenew
+    "menuAlerts" -> Icons.Outlined.NotificationImportant
+    "travel" -> Icons.Outlined.Flight
+    "order" -> Icons.Outlined.FormatListNumbered
     else -> Icons.Outlined.NotificationsActive
 }
 

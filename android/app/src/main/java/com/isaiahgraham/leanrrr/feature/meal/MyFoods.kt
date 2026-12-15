@@ -452,7 +452,8 @@ fun FoodEditorScreen(
         }
         item { LeanrSection("Per-serving preview") { NutritionView(Nutrition(listOf(Portion(food = result)))) } }
         if (savePortion == null) {
-            item {
+            // Hidden where Community foods is off (the EU).
+            if (CommunityFoods.available) item {
                 LeanrSection("Sharing", footer = "Others find shared foods in search and when they scan the barcode. Your name isn't shown. Turn this off or delete the food to take it down.") {
                     ToggleRow("Share with other Leanrrr users", draft.shared == true, { on ->
                         if (on) scope.launch {

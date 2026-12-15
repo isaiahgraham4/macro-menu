@@ -132,6 +132,7 @@ object PremiumAccess {
         if (entitlement?.productID == LIFETIME) return "Lifetime"
         if (entitlement == null) return "Active"
         val expires = entitlement.expires?.let { Instant.ofEpochSecond(it).atZone(ZoneId.systemDefault()).format(dateFormat) }
+        if (expires != null && entitlement.trial == true) return if (entitlement.renews != false) "Free trial ends $expires, then renews" else "Free trial ends $expires"
         if (expires != null) return if (entitlement.renews != false) "Renews $expires" else "Ends $expires"
         return when (entitlement.renews) {
             true -> "Renews automatically"
@@ -155,5 +156,44 @@ object PremiumFeatures {
         Feature("macros", "Macro colours", "Pick any colour for protein, carbs and fat, in the app and widgets."),
         Feature("widgets", "Two more widgets", "Calories & macros, and All targets."),
         Feature("reminders", "Meal and water reminders", "Choose which meals remind you, and when, pick when your weekly review arrives, and get nudged to drink water."),
+        Feature("adaptive", "Adaptive targets", "Your calorie target moves each week to keep you on pace, from your log and weigh-ins."),
+        Feature("menuAlerts", "Menu change alerts", "Hear when a food you've pinned or saved changes or leaves the menu."),
+        Feature("travel", "Travel mode", "Switch to local menus when you're overseas, and back again when you're home."),
+        Feature("order", "Restaurant order", "Put the restaurants you use most first when you filter and choose foods."),
     )
+}
+
+/**
+ * The reminder that a free trial is about to turn into a paid plan, sent on day 5 of the week-long trial: two days before it
+ * ends, so there's still time to cancel in Google Play without being charged. The paywall promises it. Kept free of Play
+ * Billing and notifications so the timing and wording can be checked on their own (TrialReminder in PremiumAccess.swift).
+ */
+object TrialReminder {
+    /** One booked at a time; booking again replaces it. Outside MealReminders' "reminder." prefix, which clears its own. */
+    const val ID = "trial.ending"
+    const val DAYS_BEFORE = 2L
+    /** Morning, not the middle of the night when the trial happened to start late. */
+    const val HOUR = 10
+
+    /**
+     * When to send it, or null when there's nothing to remind about: not in a trial, already set not to renew, Lifetime, or
+     * too late to be useful.
+     */
+    fun fireDate(entitlement: PremiumAccess.Entitlement?, now: Instant, zone: ZoneId = ZoneId.systemDefault()): Instant? {
+        if (entitlement == null || entitlement.trial != true || entitlement.renews == false || entitlement.productID == PremiumAccess.LIFETIME) return null
+        val ends = Instant.ofEpochSecond(entitlement.expires ?: return null)
+        val fire = ends.atZone(zone).minusDays(DAYS_BEFORE).toLocalDate().atTime(HOUR, 0).atZone(zone).toInstant()
+        return if (fire > now && fire < ends) fire else null
+    }
+
+    const val TITLE = "Your free week ends in 2 days"
+
+    private val dayFormat = DateTimeFormatter.ofPattern("d MMM", Locale.forLanguageTag("en-AU"))
+
+    /** "Even Leanrrr renews at A$34.99 a year on 10 Dec. …". The price is left out when Google Play didn't answer. */
+    fun body(price: String?, ends: Instant, zone: ZoneId = ZoneId.systemDefault()): String {
+        val date = ends.atZone(zone).format(dayFormat)
+        val renews = if (price != null) "Even Leanrrr renews at $price on $date." else "Even Leanrrr renews on $date."
+        return "$renews To stop it, cancel in Google Play › Payments & subscriptions › Subscriptions before then."
+    }
 }

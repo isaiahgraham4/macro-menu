@@ -44,6 +44,7 @@ import com.isaiahgraham.leanrrr.AppServices
 import com.isaiahgraham.leanrrr.data.Nutrition
 import com.isaiahgraham.leanrrr.data.dayKey
 import com.isaiahgraham.leanrrr.data.rememberStringPref
+import com.isaiahgraham.leanrrr.feature.settings.RestaurantOrder
 import com.isaiahgraham.leanrrr.ui.components.ActionPill
 import com.isaiahgraham.leanrrr.ui.components.Chip
 import com.isaiahgraham.leanrrr.ui.components.ChipRow
@@ -87,6 +88,7 @@ fun FindScreen() {
     var moreOpen by remember { mutableStateOf(false) }
     var region by remember { mutableStateOf(store.region) }
     val dietRaw by rememberStringPref(DietFilter.STORAGE_KEY, "")
+    val restaurantOrder by rememberStringPref(RestaurantOrder.STORAGE_KEY, "")
 
     LaunchedEffect(dietRaw) { query = query.copy(diet = DietFilter.fromRaw(dietRaw)) }
     // A restaurant opened from elsewhere (the Map, a shortcut). An empty one just returns to the main screen.
@@ -213,7 +215,7 @@ fun FindScreen() {
             Text((if (query.supermarket) "Supermarkets" else "Restaurants").uppercase(), style = LeanrType.footnote, color = c.secondaryText, modifier = Modifier.padding(start = 16.dp, bottom = 2.dp))
             ChipRow(Modifier.padding(bottom = 16.dp)) {
                 Chip("All", query.chains.isEmpty()) { query = query.copy(chains = emptySet()) }
-                (if (query.supermarket) store.supermarketChains else store.catalog.chains).forEach { chain ->
+                (if (query.supermarket) store.supermarketChains else RestaurantOrder.sorted(store.catalog.chains, restaurantOrder)).forEach { chain ->
                     Chip(chain.name, chain.id in query.chains) {
                         query = query.copy(chains = if (chain.id in query.chains) query.chains - chain.id else query.chains + chain.id)
                     }

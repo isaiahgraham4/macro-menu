@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -54,6 +55,10 @@ import androidx.compose.ui.unit.dp
 import com.isaiahgraham.leanrrr.AppServices
 import com.isaiahgraham.leanrrr.billing.Premium
 import com.isaiahgraham.leanrrr.data.Chain
+import com.isaiahgraham.leanrrr.data.LogNote
+import com.isaiahgraham.leanrrr.data.comboSlots
+import com.isaiahgraham.leanrrr.data.logNote
+import com.isaiahgraham.leanrrr.data.markLogNoteSeen
 import com.isaiahgraham.leanrrr.data.Food
 import com.isaiahgraham.leanrrr.data.MealTime
 import com.isaiahgraham.leanrrr.data.Modifier as FoodModifier
@@ -129,6 +134,9 @@ fun FoodDetailScreen(
     var moreMenu by remember { mutableStateOf(false) }
     var shareMenu by remember { mutableStateOf(false) }
     val open = remember { mutableStateOf(emptySet<String>()) }
+    /** The meal part whose choices are open (a slot's id). */
+    var slotOpen by remember { mutableStateOf<String?>(null) }
+    val notes = rememberLogNoteGate()
 
     val adjusted = current.customised(changes, ownAdjustment, subtract, customName)
     val amount = if (useWeight) weight / (current.servingWeight?.first ?: 100.0) else quantity
@@ -155,11 +163,11 @@ fun FoodDetailScreen(
     }
     fun addPortion() {
         val v = value()
-        if (pick != null) pick(v) else { store.add(listOf(v)); onBack() }
+        notes.check(listOf(v)) { if (pick != null) pick(v) else { store.add(listOf(v)); onBack() } }
     }
     fun logPortion(meal: MealTime, yesterday: Boolean) {
         val v = value()
-        if (store.logNow(listOf(v), v.food.name, meal, yesterday)) onBack()
+        notes.check(listOf(v)) { if (store.logNow(listOf(v), v.food.name, meal, yesterday)) onBack() }
     }
     fun planPortion(meal: MealTime) {
         // Plan ahead is part of Even Leanrrr.
@@ -188,6 +196,9 @@ fun FoodDetailScreen(
         return
     }
     copycat?.let { CopycatRecipeScreen(it, onBack = { copycat = null }); return }
+    current.comboSlots.firstOrNull { it.id == slotOpen }?.let { slot ->
+        ComboSlotPicker(slot, changes, { changes = it }, onBack = { slotOpen = null }); return
+    }
     BackHandler(onBack = onBack)
 
     LeanrScreen("Food details", onBack = onBack, actions = {
@@ -242,7 +253,7 @@ fun FoodDetailScreen(
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(current.name, style = LeanrType.title2Display, color = c.text)
                     val chain = store.chainName(current.chain)
-                    Text(if (current.serve.isEmpty()) chain else "$chain · ${current.serve}", style = LeanrType.body, color = c.secondaryText)
+                    Text(if (adjusted.serve.isEmpty()) chain else "$chain · ${adjusted.serve}", style = LeanrType.body, color = c.secondaryText)
                     current.note?.let { Text(it, style = LeanrType.caption, color = c.text, modifier = Modifier.padding(top = 4.dp)) }
                     if (current.mismatch) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
                         Icon(Icons.Filled.Warning, null, tint = Leanr.orange, modifier = Modifier.size(14.dp))
@@ -301,7 +312,7 @@ fun FoodDetailScreen(
                     if (serving != null && useWeight) NumberField("Amount (${serving.second})", weight, { weight = it })
                     else NumberField("Servings", quantity, { quantity = it })
                 }
-                Text("${amount.number} × ${current.serve}", style = LeanrType.caption, color = c.secondaryText, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+                Text("${amount.number} × ${adjusted.serve}", style = LeanrType.caption, color = c.secondaryText, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
             }
         }
         if (current.chain != "mine" && !current.isEveryday && !current.isCommunity) {
@@ -323,6 +334,15 @@ fun FoodDetailScreen(
                 }
             }
             val additions = mods.filter { it.kind == "f" || it.kind == "a" }
+            val slots = current.comboSlots
+            val slotted = slots.map { it.id }.toSet()
+            if (slots.isNotEmpty()) {
+                item {
+                    LeanrSection("What's in your meal", footer = "Tap a part to swap it. Each choice shows how much it changes the meal.") {
+                        ComboSlotRows(slots, changes) { slotOpen = it.id }
+                    }
+                }
+            }
             item {
                 val footer = when {
                     additions.any { it.est == true } -> "Extras use $owner energy for that ingredient. For parts it doesn't sell on their own, protein, carbs and fat are estimated from the ingredient type."
@@ -334,7 +354,8 @@ fun FoodDetailScreen(
                 }
                 LeanrSection("Customise your order", footer = footer) {
                     for ((kind, label) in listOf("f" to "Extra filling", "a" to "Extras", "s" to "Swaps")) {
-                        val group = mods.filter { it.kind == kind }
+                        // A meal's drink and sides have their own rows above.
+                        val group = mods.filter { it.kind == kind && it.id !in slotted }
                         if (group.isEmpty()) continue
                         val expanded = kind in open.value
                         DisclosureRow(label, expanded, { open.value = if (expanded) open.value - kind else open.value + kind })
@@ -399,6 +420,36 @@ fun FoodDetailScreen(
         }
     }
     if (premium) PremiumSheet(onDismiss = { premium = false })
+    LogNoteAlert(notes)
+}
+
+/** Holds a chain's `LogNote` while it waits to be read before logging or adding (the `logNote` state in FoodDetailView.swift). */
+class LogNoteGate {
+    var pending by mutableStateOf<LogNote?>(null)
+
+    /** Runs `proceed` now, or once the note is read when one of these items' chains has one this phone hasn't shown. */
+    fun check(items: List<Portion>, proceed: () -> Unit) {
+        val note = AppServices.store.logNote(items, proceed)
+        if (note != null) pending = note else proceed()
+    }
+}
+
+@Composable
+fun rememberLogNoteGate(): LogNoteGate = remember { LogNoteGate() }
+
+/** Shows a waiting `LogNote` once: OK logs as asked, Cancel doesn't, and either way it won't be shown again (logNoteAlert). */
+@Composable
+fun LogNoteAlert(gate: LogNoteGate) {
+    val note = gate.pending ?: return
+    val store = AppServices.store
+    fun close() { store.markLogNoteSeen(note.chain); gate.pending = null }
+    AlertDialog(
+        onDismissRequest = ::close,
+        title = { Text(note.title, style = LeanrType.headline) },
+        text = { Text(note.message, style = LeanrType.subheadline) },
+        confirmButton = { TextButton(onClick = { close(); note.proceed() }) { Text("OK") } },
+        dismissButton = { TextButton(onClick = ::close) { Text("Cancel") } },
+    )
 }
 
 /** A recipe's ingredients as rows: what it is, how much, and its calories and protein (IngredientRows). */

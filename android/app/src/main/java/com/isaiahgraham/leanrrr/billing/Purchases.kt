@@ -123,7 +123,10 @@ object Purchases {
                         // app which offer a subscription was bought with, so (unlike iOS) only the pack's own product counts here.
                         purchase.products.forEach { id -> PartnerPacks.pack(id, offer = null)?.let { owned += it } }
                         val ours = purchase.products.firstOrNull { it in PremiumAccess.productIDs } ?: continue
+                        // While it's a free trial started here, the trial's end, so Settings can say so and the day 5 reminder can be booked.
+                        val trialEnds = if (type == BillingClient.ProductType.SUBS) trialEnd(purchase, ours) else null
                         active += PremiumAccess.Entitlement(productID = ours, renews = if (ours == PremiumAccess.LIFETIME) null else purchase.isAutoRenewing,
+                            expires = trialEnds?.epochSecond, trial = if (trialEnds != null) true else null,
                             checked = Instant.now().epochSecond)
                     }
                     // Only Even Leanrrr counts: [pending] is what the Even Leanrrr screen says is on its way, and a pack isn't it.
@@ -133,6 +136,19 @@ object Purchases {
         }
         pending = anyPending && active.isEmpty()
         apply(PremiumAccess.best(active), owned)
+    }
+
+    /** When a free trial bought on this phone ends, while it hasn't yet. Play doesn't say, so it's worked out from the offer bought. */
+    private fun trialEnd(purchase: Purchase, productID: String, now: Instant = Instant.now()): Instant? {
+        var trial = TrialReminderBooking.loadTrial() ?: return null
+        if (trial.productID != productID) return null
+        if (trial.token == null) {
+            // The first time Play reports the purchase started from the paywall (allowing for clocks a minute apart).
+            if (purchase.purchaseTime < (trial.asked - 60) * 1000) return null
+            trial = trial.copy(token = purchase.purchaseToken)
+            TrialReminderBooking.saveTrial(trial)
+        } else if (trial.token != purchase.purchaseToken) return null
+        return TrialReminderBooking.trialEnd(purchase.purchaseTime, trial.period)?.takeIf { it > now }
     }
 
     private suspend fun acknowledge(purchase: Purchase) {
@@ -150,6 +166,8 @@ object Purchases {
         Premium.ownedPacks = packs
         PremiumAccess.save(best)
         PartnerPacks.save(packs)
+        // Every answer from Google Play rebooks (or clears) the trial reminder.
+        scope.launch { TrialReminderBooking.sync(appContext, best) }
         if (wasUnlocked != Premium.unlockedState || hadPacks != packs) onChange?.invoke()
     }
 
@@ -183,6 +201,10 @@ object Purchases {
             val offer = details.subscriptionOfferDetails?.let { offers -> offers.firstOrNull { it.offerId != null } ?: offers.firstOrNull() }
                 ?: run { problem = "That plan isn’t available right now."; return }
             params.setOfferToken(offer.offerToken)
+            // Remembered so the trial's end can be worked out once Play reports the purchase (Play only offers a free phase to
+            // accounts still eligible for it).
+            val free = offer.pricingPhases.pricingPhaseList.firstOrNull { it.priceAmountMicros == 0L }
+            TrialReminderBooking.saveTrial(free?.let { TrialReminderBooking.TrialStart(productID, it.billingPeriod, Instant.now().epochSecond) })
         } else {
             details.oneTimePurchaseOfferDetailsList?.firstOrNull()?.offerToken?.let { params.setOfferToken(it) }
         }

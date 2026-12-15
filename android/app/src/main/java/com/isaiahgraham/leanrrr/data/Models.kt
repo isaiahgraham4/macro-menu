@@ -20,6 +20,11 @@ data class Chain(
     val psrc: String? = null,
     /** How the nutrition figures were collected, e.g. "Official nutrition guide". */
     val how: String? = null,
+    /**
+     * Something to know about this chain's figures, shown once on this phone before the first of its items is logged
+     * (Sushi Jiro: its macros are the middle of the ranges it publishes). See `LogNote`.
+     */
+    val logNote: String? = null,
 )
 
 @Serializable
@@ -36,6 +41,11 @@ data class Modifier(
     val price: Double? = null,
     /** True when protein, carbs and fat are estimated (McDonald's publishes only each ingredient's energy). */
     val est: Boolean? = null,
+    /** Meal swaps (see `ComboSlot`): the first swap of each slot names it ("Side 1") and what comes in the meal ("Chips (regular)"). */
+    val slot: String? = null,
+    val from: String? = null,
+    /** What a meal swap changes to, when its name isn't "Swap to …". */
+    val to: String? = null,
 ) {
     val group: String?
         get() {
@@ -134,6 +144,7 @@ data class Food(
      */
     fun customised(changes: Map<String, Double>, adding: Food? = null, subtract: Boolean = false, name: String = ""): Food {
         var kj = this.kj; var p = this.p; var c = this.c; var f = this.f; var price = this.price
+        var serve = this.serve
         val nut = this.nut?.toMutableMap()
         val names = mutableListOf<String>()
         for (mod in (modifiers ?: emptyList()).filter { (changes[it.key] ?: 0.0) > 0 }) {
@@ -149,6 +160,10 @@ data class Food(
             }
             price = if (price != null && mod.price != null) max(0.0, price + mod.price * q) else null
             names += (if (q > 1) q.number + " × " else "") + mod.name
+            // A meal swap also changes the parts line: "… + Coleslaw (regular) + …" instead of the chips.
+            if (mod.kind == "s" && mod.id.startsWith("meal-")) {
+                modifiers?.firstOrNull { it.id == mod.id && it.from != null }?.from?.let { serve = Food.swappingPart(serve, it, mod.choiceName) }
+            }
         }
         if (adding != null) {
             val sign = if (subtract) -1.0 else 1.0
@@ -167,7 +182,7 @@ data class Food(
         return copy(
             kj = finalKj, cal = (finalKj / 4.184).roundToLong().toDouble(), p = max(0.0, p),
             c = c?.let { max(0.0, it) }, f = f?.let { max(0.0, it) },
-            nut = nut?.mapValues { max(0.0, it.value) }, price = price,
+            nut = nut?.mapValues { max(0.0, it.value) }, price = price, serve = serve,
             name = name.ifEmpty { this.name + " · " + names.joinToString(", ") },
             note = "Based on ${this.name}. " + names.joinToString(", "),
             modifiers = null,
@@ -457,6 +472,18 @@ data class AppData(
     val pinned: List<Food>? = null,
     /** Milestones already marked, and targets marked today. */
     val celebrated: Set<String>? = null,
+    /**
+     * Fasts and the fasting goal in hours (see `Fasting`). Optional so saved data and backups from before fasting still load.
+     * `fastingOn` was the iOS switch that put fasting on Today (Builds 189-190); fasting now lives only in Settings, so it's
+     * kept only so that data still decodes and goes back out unchanged.
+     */
+    val fasts: List<Fast>? = null,
+    val fastGoal: Double? = null,
+    val fastingOn: Boolean? = null,
+    /** When the daily fast is planned to start, in minutes after midnight (see `Fasting.startMinute`). */
+    val fastFrom: Int? = null,
+    /** The calorie bank's weekly limit and the days it was opened (see `CalorieBank`). Null while it's off, and in saved data and backups from before it existed. */
+    val calorieBank: CalorieBank.Settings? = null,
 ) {
     val weightLog: List<WeightEntry> get() = weights ?: emptyList()
     val measurementLog: List<BodyMeasurement> get() = measurements ?: emptyList()
@@ -478,7 +505,7 @@ data class AppData(
             val plansOk = plans?.let { p -> p.keys.all(::isDayKey) && p.values.all { day -> day.all { it.isValid } } } ?: true
             val unique = foods.map { it.id }.toSet().size == foods.size && meals.map { it.id }.toSet().size == meals.size &&
                 goalSets.map { it.id }.toSet().size == goalSets.size && measurementLog.map { it.id }.toSet().size == measurementLog.size
-            return contents && history && targets && body && checkInsOk && plansOk && unique
+            return contents && history && targets && body && checkInsOk && plansOk && CalorieBank.isValid(this) && Fasting.isValid(this) && unique
         }
 }
 

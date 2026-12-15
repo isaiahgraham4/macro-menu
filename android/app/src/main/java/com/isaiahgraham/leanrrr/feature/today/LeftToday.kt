@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.isaiahgraham.leanrrr.AppServices
 import com.isaiahgraham.leanrrr.data.AppData
 import com.isaiahgraham.leanrrr.data.AppStore
+import com.isaiahgraham.leanrrr.data.CalorieBank
 import com.isaiahgraham.leanrrr.data.Food
 import com.isaiahgraham.leanrrr.data.Goals
 import com.isaiahgraham.leanrrr.data.LogEntry
@@ -72,7 +73,8 @@ object LeftToday {
         val key = dayKey(now)
         val eaten = Nutrition((data.logs[key] ?: emptyList()).flatMap { it.items })
         val target = data.dayGoals[key] ?: goals
-        return Pair(target.values["cal"]?.let { it - eaten.cal }, target.values["p"]?.let { it - eaten.p })
+        val banked = CalorieBank.extra(data, goals, now)
+        return Pair(target.values["cal"]?.let { it + banked - eaten.cal }, target.values["p"]?.let { it - eaten.p })
     }
 
     /** What's left to fill today, in words: "62 g protein · 630 Cal". Null when there's nothing left or no target. */

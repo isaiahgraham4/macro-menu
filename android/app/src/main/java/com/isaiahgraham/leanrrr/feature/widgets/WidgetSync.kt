@@ -141,11 +141,7 @@ class ShortcutActivity : Activity() {
         finish()
     }
 
-    private fun remainingCalories(): Double? {
-        val store = AppServices.store
-        val key = com.isaiahgraham.leanrrr.data.dayKey(Instant.now())
-        val eaten = Nutrition((store.data.logs[key] ?: emptyList()).flatMap { it.items })
-        val target = store.data.dayGoals[key] ?: store.goals
-        return target.values["cal"]?.let { it - eaten.cal }
-    }
+    /** Calories left today, with anything opened from the calorie bank (Assistant.remaining). */
+    private fun remainingCalories(): Double? =
+        com.isaiahgraham.leanrrr.feature.find.Assistant.remaining(AppServices.store.data, AppServices.store.goals).calories
 }

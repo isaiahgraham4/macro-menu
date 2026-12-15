@@ -146,7 +146,8 @@ private fun remaining(data: AppData, goals: Goals): Pair<Double?, Double?> {
     val key = dayKey(java.time.Instant.now())
     val eaten = Nutrition((data.logs[key] ?: emptyList()).flatMap { it.items })
     val target = data.dayGoals[key] ?: goals
-    return Pair(target.values["cal"]?.let { it - eaten.cal }, target.values["p"]?.let { it - eaten.p })
+    val banked = com.isaiahgraham.leanrrr.data.CalorieBank.extra(data, goals, java.time.Instant.now())
+    return Pair(target.values["cal"]?.let { it + banked - eaten.cal }, target.values["p"]?.let { it - eaten.p })
 }
 
 /**

@@ -16,6 +16,7 @@ import androidx.core.content.ContextCompat
 import com.isaiahgraham.leanrrr.AppServices
 import com.isaiahgraham.leanrrr.MainActivity
 import com.isaiahgraham.leanrrr.R
+import com.isaiahgraham.leanrrr.data.CalorieBank
 import com.isaiahgraham.leanrrr.data.Nutrition
 import com.isaiahgraham.leanrrr.data.Prefs
 import com.isaiahgraham.leanrrr.data.dayKey
@@ -53,10 +54,11 @@ object LiveDay {
     fun refresh(context: Context = AppServices.app) {
         val manager = NotificationManagerCompat.from(context)
         val store = AppServices.store
-        val target = store.goals.values["cal"]
+        val today = LocalDate.now()
+        // With anything opened from the calorie bank today.
+        val target = store.goals.values["cal"]?.let { it + CalorieBank.extra(store.data, store.goals, today) }
         if (!Prefs.bool(STORAGE_KEY) || target == null || !allowed(context)) { manager.cancel(ID); return }
         ensureChannel(context)
-        val today = LocalDate.now()
         val total = Nutrition((store.data.logs[dayKey(today)] ?: emptyList()).flatMap { it.items })
         val left = target - total.cal
         val title = if (left >= 0) "${left.whole.number} Cal left" else "${abs(left).whole.number} Cal over"

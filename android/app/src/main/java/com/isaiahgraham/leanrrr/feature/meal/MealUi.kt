@@ -62,6 +62,8 @@ import com.isaiahgraham.leanrrr.data.Portion
 import com.isaiahgraham.leanrrr.data.QuickLog
 import com.isaiahgraham.leanrrr.data.number
 import com.isaiahgraham.leanrrr.feature.find.FoodSearch
+import com.isaiahgraham.leanrrr.feature.find.LogNoteAlert
+import com.isaiahgraham.leanrrr.feature.find.rememberLogNoteGate
 import com.isaiahgraham.leanrrr.ui.components.FoodRow
 import com.isaiahgraham.leanrrr.ui.components.LeanrRow
 import com.isaiahgraham.leanrrr.ui.components.LeanrScreen
@@ -237,6 +239,9 @@ fun FoodPickerScreen(title: String, onPick: (Portion) -> Unit, onDone: () -> Uni
     val c = Leanr.colours
     var query by remember { mutableStateOf("") }
     var choosing by remember { mutableStateOf<Food?>(null) }
+    val notes = rememberLogNoteGate()
+    /** Hands a portion back, after a chain's one-time note (LogNote) when it has one. */
+    fun choose(portion: Portion) = notes.check(listOf(portion)) { onPick(portion) }
     BackHandler(onBack = onDone)
     val results = remember(query, store.foodsLoaded, store.data.foods, store.communityRevision) {
         if (query.isBlank()) emptyList() else FoodSearch.search(query, store.searchFoods, store.searchChainNames)
@@ -249,7 +254,7 @@ fun FoodPickerScreen(title: String, onPick: (Portion) -> Unit, onDone: () -> Uni
             item(key = "h-$header") { Text(header.uppercase(), style = LeanrType.footnote, color = c.secondaryText, modifier = Modifier.padding(start = 16.dp, bottom = 6.dp)) }
             items(foods, key = { "$header-${it.chain}-${it.id}" }) { food ->
                 Box(Modifier.background(c.card)) {
-                    FoodRow(food, quickAddLabel = quickAddLabel, onQuickAdd = { onPick(Portion(food = food.copy(modifiers = null))) }, onClick = { choosing = food })
+                    FoodRow(food, quickAddLabel = quickAddLabel, onQuickAdd = { choose(Portion(food = food.copy(modifiers = null))) }, onClick = { choosing = food })
                 }
             }
             item(key = "s-$header") { Spacer(Modifier.padding(bottom = 20.dp)) }
@@ -275,9 +280,10 @@ fun FoodPickerScreen(title: String, onPick: (Portion) -> Unit, onDone: () -> Uni
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { onPick(Portion(food = food.copy(modifiers = null), quantity = servings)); choosing = null }) { Text(quickAddLabel) } },
+            confirmButton = { TextButton(onClick = { choosing = null; choose(Portion(food = food.copy(modifiers = null), quantity = servings)) }) { Text(quickAddLabel) } },
             dismissButton = { TextButton(onClick = { choosing = null }) { Text("Cancel") } })
     }
+    LogNoteAlert(notes)
 }
 
 /** A plain clickable caption row used for links. */

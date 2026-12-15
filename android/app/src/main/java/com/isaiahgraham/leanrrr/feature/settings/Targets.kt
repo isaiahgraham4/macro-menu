@@ -213,7 +213,9 @@ internal fun TargetCalculatorScreen(onCancel: () -> Unit, apply: (Map<String, Do
     val equation = bmr * activity
     val usingMeasured = useMeasured && measured != null
     val maintenance = if (usingMeasured) measured.calories else equation
-    val calories = maintenance + adjustment
+    /** Never below 1,200 Cal, however fast the chosen pace (see [CalorieFloor]). */
+    val calories = CalorieFloor.target(maintenance, adjustment)
+    val floorHolds = CalorieFloor.holds(maintenance, adjustment)
     val protein = weight * proteinPerKG
     val fat = calories * fatPercent / 100 / 9
     val carbs = maxOf(0.0, (calories - protein * 4 - fat * 9) / 4)
@@ -250,7 +252,9 @@ internal fun TargetCalculatorScreen(onCancel: () -> Unit, apply: (Map<String, Do
                 val activities = listOf(1.2 to "Mostly sitting", 1.375 to "Light · 1–3 days/week", 1.55 to "Moderate · 3–5 days/week",
                     1.725 to "Hard · 6–7 days/week", 1.9 to "Very hard / physical job")
                 MenuPickerRow("Activity", activities.map { it.first }, activity, { a -> activities.firstOrNull { it.first == a }?.second ?: a.number }, { activity = it })
-                val goals = listOf(0.0 to "Maintain", -275.0 to "Lose ~0.25 kg/week", -550.0 to "Lose ~0.5 kg/week", 275.0 to "Gain ~0.25 kg/week")
+                val goals = listOf(0.0 to "Maintain", -275.0 to "Lose ~0.25 kg/week", -550.0 to "Lose ~0.5 kg/week", -825.0 to "Lose ~0.75 kg/week",
+                    -1100.0 to "Lose ~1 kg/week", 275.0 to "Gain ~0.25 kg/week", 550.0 to "Gain ~0.5 kg/week", 825.0 to "Gain ~0.75 kg/week",
+                    1100.0 to "Gain ~1 kg/week")
                 MenuPickerRow("Goal", goals.map { it.first }, adjustment, { a -> goals.firstOrNull { it.first == a }?.second ?: a.number }, { adjustment = it })
                 NumberField("Protein (g/kg)", proteinPerKG, { proteinPerKG = it })
                 NumberField("Fat share (%)", fatPercent, { fatPercent = it }, divider = false)
@@ -261,6 +265,8 @@ internal fun TargetCalculatorScreen(onCancel: () -> Unit, apply: (Map<String, Do
                 if (valid) {
                     ValueRow(if (usingMeasured) "Measured maintenance" else "Estimated maintenance", maintenance.rounded().number + " Cals/day")
                     ValueRow("Daily calorie target", calories.number + " Cals")
+                    if (floorHolds) NoteRow("Held at ${CalorieFloor.VALUE.number} Cals, the lowest Leanrrr sets, so this pace will be slower than it says.",
+                        divider = true, colour = c.over)
                     ValueRow("Protein", protein.number + " g")
                     ValueRow("Carbs", carbs.number + " g")
                     ValueRow("Fat", fat.number + " g")
