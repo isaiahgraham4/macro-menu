@@ -9,6 +9,8 @@ nonisolated enum AgeCategory: String, Codable, Sendable, CaseIterable {
 
     /// The age gates to ask for, so the answer lands in exactly one category.
     static let gates = (13, 16, 18)
+    /// Where the App Store's answer is kept on this device (`AgeCheck.categoryKey`).
+    static let storageKey = "age.category"
     /// Leanrrr's minimum age, from the terms of use.
     static let minimumAge = 13
 

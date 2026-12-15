@@ -44,6 +44,8 @@ struct ContentView: View {
     @State private var cloud = AppServices.cloud
     @State private var settings = false
     @State private var reminderPrompt = false
+    /// Settings → Fasting on its own, for the Fasting widget.
+    @State private var fasting = false
     @AppStorage("leanr.onboarding.completed") private var onboardingCompleted = false
     @AppStorage(TabTour.seenKey) private var tourSeen = false
     /// Travel mode just switched to this country's menus; the alert offers to keep the old ones.
@@ -108,6 +110,7 @@ struct ContentView: View {
             // After the launch animation, so last week's card isn't shown underneath it.
             // A cold launch reports no scene phase change, so the Lock Screen calories are brought back here.
             LiveDay.refresh(store)
+            LiveFast.refresh(store)
             try? await Task.sleep(for: .seconds(2.5))
             store.launchSettled = true
             if onboardingCompleted && !revampDemo { store.offerReviews() }
@@ -165,6 +168,8 @@ struct ContentView: View {
                 settings = false; nav.todayStack = UUID(); nav.tab = .today
             } else if url.scheme == "leanr", url.host == "progress" {
                 settings = false; nav.tab = .progress
+            } else if url.scheme == "leanr", url.host == "fasting" {
+                nav.opened = nil; settings = false; fasting = true
             } else if url.scheme == "leanr", url.host == "scan" {
                 nav.opened = nil; nav.tab = .today; nav.scanRequested = true
             }
@@ -211,6 +216,11 @@ struct ContentView: View {
             NavigationStack {
                 WeeklyReviewView().toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { nav.showWeeklyReview = false } } }
             }.tint(accent).font(.roboto()).environment(store).preferredColorScheme(appearance.colorScheme)
+        }
+        .sheet(isPresented: $fasting) {
+            NavigationStack {
+                FastingView().toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { fasting = false } } }
+            }.tint(accent).font(.roboto()).environment(store).environment(nav).preferredColorScheme(appearance.colorScheme)
         }
         .sheet(isPresented: $settings) {
             NavigationStack { SettingsView() }.tint(accent).font(.roboto()).environment(store).environment(location).environment(nav)

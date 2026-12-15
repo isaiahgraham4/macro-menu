@@ -2754,6 +2754,37 @@ import UniformTypeIdentifiers
             assert(watchStore.data.logs[dayKey(now)]?.count == before + 1 && watchStore.plannedOptions(now: now).map(\.name) == ["Bar for dinner"])
             assert(!watchStore.logAgain(plannedNow[0].id, at: now) && !watchStore.logAgain("plan:not-an-id", at: now))
             assert(WatchRequest(message: ["water": 99999.0]) == nil && WatchRequest(message: ["log": ""]) == nil && WatchRequest(message: [:]) == nil)
+            // The Fasting widget: start and end buttons, shown on the widget at once and logged by Leanrrr from the queue.
+            assert(WidgetCalories.fastStartTime(WidgetCalories.fastStartOption(), tappedAt: now) == now)
+            let planned = now.addingTimeInterval(-3600)
+            assert(abs(WidgetCalories.fastStartTime(WidgetCalories.fastStartOption(from: planned), tappedAt: now)!.timeIntervalSince(planned)) < 1)
+            assert(WidgetCalories.fastStartTime(WidgetCalories.fastStartOption(from: now.addingTimeInterval(60)), tappedAt: now) == nil)
+            assert(WidgetCalories.fastStartTime(WidgetCalories.fastStartOption(from: now.addingTimeInterval(-3 * 86400)), tappedAt: now) == nil)
+            assert(WidgetCalories.fastStartTime("water:250", tappedAt: now) == nil && WidgetCalories.waterAmount("fast:start") == nil)
+            var fastSnapshot = watchStore.data.widgetCalories
+            fastSnapshot.fastGoal = 14; fastSnapshot.fastFrom = 20 * 60
+            let fasting = fastSnapshot.applying("fast:start", at: now)!
+            assert(fasting.fastStart == now && fasting.fastGoalHours == 14 && fasting.fastPlanName == "14:10")
+            assert(fasting.fastGoalTime == now.addingTimeInterval(14 * 3600) && fasting.fastDue(at: now) == nil)
+            assert(fasting.applying("fast:start", at: now) == nil && fastSnapshot.applying("fast:end", at: now) == nil)
+            assert(fasting.kindsChanged(from: fastSnapshot) == [WidgetCalories.fastingKind])
+            let ended = fasting.applying("fast:end", at: now.addingTimeInterval(3600))!
+            assert(ended.fastStart == nil && ended.fastGoalHours == nil && ended.fastLastEnd == now.addingTimeInterval(3600))
+            assert(fasting.applying("fast:end", at: now.addingTimeInterval(30))?.fastLastEnd == nil)   // a mis-tap isn't a fast
+            fastSnapshot.fastingAllowed = false
+            assert(fastSnapshot.applying("fast:start", at: now) == nil)
+            // Between fasts, the planned start is offered until the planned fast would be over.
+            fastSnapshot.fastingAllowed = nil
+            let eightPM = Calendar.current.startOfDay(for: now).addingTimeInterval(20 * 3600)
+            assert(fastSnapshot.fastDue(at: eightPM.addingTimeInterval(1800)) == eightPM)
+            assert(fastSnapshot.fastDue(at: eightPM.addingTimeInterval(-1800)) == nil)
+            assert(fastSnapshot.fastDue(at: eightPM.addingTimeInterval(15 * 3600)) == nil)
+            assert(fastSnapshot.fastChanges(after: eightPM.addingTimeInterval(-1800)).first == eightPM.addingTimeInterval(60))
+            if Fasting.current(watchStore.data) == nil {
+                assert(watchStore.logAgain(WidgetCalories.fastStartOption(from: planned), at: now) && Fasting.current(watchStore.data)?.start == Date(timeIntervalSince1970: planned.timeIntervalSince1970.rounded(.down)))
+                assert(!watchStore.logAgain("fast:start", at: now) && watchStore.logAgain("fast:end", at: now) && Fasting.current(watchStore.data) == nil)
+                assert(!watchStore.logAgain("fast:end", at: now))
+            }
             // The Water widget's button adds a glass to the day it's tapped; odd amounts are refused.
             assert(WidgetCalories.waterOption(250) == "water:250" && WidgetCalories.waterAmount("water:250") == 250)
             assert(WidgetCalories.waterAmount("water:0") == nil && WidgetCalories.waterAmount("water:5000") == nil && WidgetCalories.waterAmount("pin:x") == nil)

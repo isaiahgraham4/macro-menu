@@ -39,6 +39,10 @@ enum Fasting {
     static let minutesInDay = 24 * 60
 
     static func goal(_ data: AppData) -> Double { data.fastGoal ?? defaultGoal }
+    /// The tracker is for adults only: false once the age check says the person is under 18.
+    static var allowed: Bool {
+        UserDefaults.standard.string(forKey: AgeCategory.storageKey).flatMap(AgeCategory.init(rawValue:)).map { $0 == .adult } ?? true
+    }
     /// When the daily fast is planned to start, in minutes after midnight.
     static func startMinute(_ data: AppData) -> Int { data.fastFrom ?? defaultStart }
     /// When the planned fast ends and eating starts, in minutes after midnight.

@@ -41,3 +41,9 @@ so it also works from a cold start. `leanr://scan` does the same.
 ## Lock Screen calories
 
 A Live Activity (`LeanrDayActivity`, drawn from `LeanrDayAttributes`) shows calories left and protein on the Lock Screen and in the Dynamic Island. It's off until turned on in Settings. Leanrrr updates it on every change and starts it again when opened, because iOS ends one after about 8 hours and only a running app can start one.
+
+# Fasting widget
+
+`LeanrFastingWidget` (kind `LeanrFasting`, free) shows the running fast from Settings → Fasting: a live timer, progress to the goal and when it's reached, with an End fast button. Between fasts it shows the plan (such as 16:8 from 8 pm) and Start fast; once the planned start has passed with no fast started, the medium size also offers "From <planned start>". Families: small, medium, Lock Screen circular, rectangular and inline. Tapping it opens `leanr://fasting`, the fasting page in its own sheet.
+
+The buttons use `LogAgainIntent` like the Water widget: `fast:start`, `fast:start:<seconds since 1970>` and `fast:end` are queued, shown on the widget straight away (`WidgetCalories.applying`) and applied by Leanrrr with `startFast` / `endFast` next time it runs. A fast started from the widget books the goal alert at once when notifications are already allowed and the alert is on. The tracker is for adults only: when the age check says under 18 the widget shows a note and no buttons, and Leanrrr refuses a queued start.

@@ -112,6 +112,13 @@ extension AppStore {
         if let amount = WidgetCalories.waterAmount(option) {
             return addWater(amount, on: date, at: date)
         }
+        // The Fasting widget's buttons. Starting needs no fast going, and ending needs one, so a double tap does nothing.
+        if let start = WidgetCalories.fastStartTime(option, tappedAt: date) {
+            return Fasting.allowed && startFast(at: start)
+        }
+        if option == WidgetCalories.fastEndOption {
+            return endFast(at: date)
+        }
         if option.hasPrefix("pin:"), let food = pinnedFoods.first(where: { "pin:\($0.id)" == option }) {
             guard !justLogged(food.name) else { return false }
             return log([Portion(food: food)], name: food.name, date: date, mealTime: .suggested(at: date), time: date)
@@ -155,6 +162,14 @@ extension AppStore {
             let week = (0..<7).compactMap { Calendar.current.date(byAdding: .day, value: -$0, to: Date()) }.map(dayKey)
             snapshot.water = Dictionary(uniqueKeysWithValues: week.compactMap { day in data.water?[day].map { (day, $0) } })
             snapshot.waterTarget = Water.target(data)
+            let fast = Fasting.current(data)
+            snapshot.fastStart = fast?.start
+            snapshot.fastGoalHours = fast?.goalHours
+            snapshot.fastGoal = Fasting.goal(data)
+            snapshot.fastFrom = Fasting.startMinute(data)
+            snapshot.fastLastEnd = Fasting.finished(data).compactMap(\.end).max()
+            snapshot.fastingAllowed = Fasting.allowed
+            snapshot.fastAlert = FastingAlert.isOn
             snapshot.macroColours = Premium.macroChoices(
                 UserDefaults.standard.string(forKey: MacroColours.proteinKey) ?? "blue",
                 UserDefaults.standard.string(forKey: MacroColours.carbsKey) ?? "orange",

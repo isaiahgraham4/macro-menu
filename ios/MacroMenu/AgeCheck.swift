@@ -11,7 +11,7 @@ import SwiftUI
 /// Leanrrr's age rating must not change while this is all there is: Texas treats a new age rating as a significant change
 /// that needs a parent's consent through PermissionKit's `SignificantAppUpdateTopic`, which isn't built (see AppStore/README.md).
 enum AgeCheck {
-    static let categoryKey = "age.category"
+    static let categoryKey = AgeCategory.storageKey
     static let checkedKey = "age.checked"
 
     static var saved: AgeCategory? { UserDefaults.standard.string(forKey: categoryKey).flatMap(AgeCategory.init(rawValue:)) }

@@ -32,7 +32,7 @@ import UserNotifications
         // Meals, targets and weigh-ins from another device change what's reminded, too.
         store.synced = { rebookReminders() }
         // Apple Watch shows today's totals and logs with a tap, so it hears about every change.
-        store.widgetsRefreshed = { WatchLink.shared.send(); LiveDay.refresh(store) }
+        store.widgetsRefreshed = { WatchLink.shared.send(); LiveDay.refresh(store); LiveFast.refresh(store) }
         WatchLink.shared.start(store)
         rebookReminders()
         logQueued()
@@ -72,8 +72,19 @@ import UserNotifications
     /// The Log again widget's button: logs the option now, then waits for Apple Health so it isn't cut off if Leanr goes back to sleep.
     static func logAgain(_ option: String) async {
         start()
-        if store.logAgain(option) { store.notice = WidgetCalories.waterAmount(option) != nil ? String(localized: "Added water from your widget") : String(localized: "Logged from your widget") }
+        let fasting = option == WidgetCalories.fastEndOption || WidgetCalories.fastStartTime(option, tappedAt: Date()) != nil
+        if store.logAgain(option) {
+            store.notice = fasting ? String(localized: "Updated your fast from your widget")
+                : WidgetCalories.waterAmount(option) != nil ? String(localized: "Added water from your widget") : String(localized: "Logged from your widget")
+        }
         await health.finishPending()
+    }
+
+    /// The fasting Live Activity's End fast button. Ending the fast refreshes the widgets, which ends the Live Activity.
+    static func endFastFromActivity() async {
+        start()
+        if store.endFast() { store.notice = String(localized: "Updated your fast from your widget") }
+        LiveFast.refresh(store)
     }
 
     /// Logs anything the widget had to queue while Leanr couldn't run it.
@@ -82,7 +93,10 @@ import UserNotifications
         guard store.loadError == nil else { return }
         let requests = QuickLogQueue.take()
         guard !requests.isEmpty else { return }
-        if store.applyQueuedQuickLogs(requests) > 0 { store.notice = String(localized: "Logged from your widget") }
+        let fasting = requests.allSatisfy { $0.option == WidgetCalories.fastEndOption || WidgetCalories.fastStartTime($0.option, tappedAt: $0.date) != nil }
+        if store.applyQueuedQuickLogs(requests) > 0 {
+            store.notice = fasting ? String(localized: "Updated your fast from your widget") : String(localized: "Logged from your widget")
+        }
     }
 
     /// Looks for newer food data online; runs at most every few hours unless forced. Overlapping calls share one check.

@@ -14,6 +14,8 @@ struct LeanrWidgetBundle: WidgetBundle {
         LeanrCaloriesBurntWidget()
         LeanrPlannedWidget()
         LeanrWaterWidget()
+        LeanrFastingWidget()
+        LeanrFastActivity()
         LeanrScanControl()
         LeanrDayActivity()
     }

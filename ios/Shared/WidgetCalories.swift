@@ -38,6 +38,17 @@ struct WidgetCalories: Codable, Equatable, Sendable {
     var waterTarget: Double? = nil
     /// Calories added to a day's target by opening the calorie bank, by day. Only today's is sent.
     var bankExtra: [String: Double]? = nil
+    /// The Fasting widget: when the running fast started and the hours it aims for (both nil between fasts), the goal a
+    /// new fast gets, when the daily fast is planned to start (minutes after midnight) and when the last fast ended.
+    var fastStart: Date? = nil
+    var fastGoalHours: Double? = nil
+    var fastGoal: Double? = nil
+    var fastFrom: Int? = nil
+    var fastLastEnd: Date? = nil
+    /// False once the age check says the person is under 18, since the tracker is for adults only.
+    var fastingAllowed: Bool? = nil
+    /// Whether to send the goal alert, so a fast started from the widget books it before Leanrrr runs.
+    var fastAlert: Bool? = nil
     func waterDrunk(on date: Date) -> Double { water?[WidgetCalories.dayKey(date)] ?? 0 }
     /// The planned meals still to log on `date`; none once the day they were for has passed.
     func plannedMeals(on date: Date) -> [WidgetQuickLog] {
@@ -256,6 +267,7 @@ extension WidgetCalories {
     static let logAgainKind = "LeanrLogAgain"
     static let plannedKind = "LeanrPlanned"
     static let waterKind = "LeanrWater"
+    static let fastingKind = "LeanrFasting"
     /// The Water widget's button: "water:250" adds 250 mL to the day it's tapped.
     static func waterOption(_ millilitres: Double) -> String { "water:\(Int(millilitres.rounded()))" }
     static func waterAmount(_ option: String) -> Double? {
@@ -272,7 +284,7 @@ extension WidgetCalories {
 }
 
 extension WidgetCalories {
-    static let allKinds = [waterKind, plannedKind, logAgainKind, stepsKind, burntKind, kind, premiumKind, macrosKind, macroSummaryKind, streakKind]
+    static let allKinds = [waterKind, fastingKind, plannedKind, logAgainKind, stepsKind, burntKind, kind, premiumKind, macrosKind, macroSummaryKind, streakKind]
 
     /// The widgets that a change from `old` to this affects, with the ones people tap first at the front: a tap on a widget shows its
     /// result as soon as that widget reloads, so water or a planned meal doesn't wait behind the calorie widgets.
@@ -283,6 +295,8 @@ extension WidgetCalories {
         var kinds: [String] = []
         func add(_ new: [String]) { for k in new where !kinds.contains(k) { kinds.append(k) } }
         if water != old.water || waterTarget != old.waterTarget { add([Self.waterKind]) }
+        if fastStart != old.fastStart || fastGoalHours != old.fastGoalHours || fastGoal != old.fastGoal || fastFrom != old.fastFrom
+            || fastLastEnd != old.fastLastEnd || fastingAllowed != old.fastingAllowed { add([Self.fastingKind]) }
         if planned != old.planned || plannedDay != old.plannedDay || plannedNext != old.plannedNext || plannedNextDay != old.plannedNextDay { add([Self.plannedKind]) }
         if quickLogOptions != old.quickLogOptions { add([Self.logAgainKind]) }
         if steps != old.steps || stepGoal != old.stepGoal { add([Self.stepsKind]) }
@@ -345,6 +359,20 @@ extension WidgetCalories {
                 snapshot.dailyNutrients?[day, default: [:]][key, default: 0] += value
             }
         }
+        if let start = WidgetCalories.fastStartTime(option, tappedAt: date) {
+            guard snapshot.fastStart == nil, snapshot.fastingAllowed != false else { return nil }
+            snapshot.fastStart = start
+            snapshot.fastGoalHours = snapshot.fastGoal ?? WidgetCalories.defaultFastGoal
+            return snapshot
+        }
+        if option == WidgetCalories.fastEndOption {
+            guard let start = snapshot.fastStart else { return nil }
+            // As in Leanrrr, a fast ended within a minute of starting was a mis-tap, so it isn't counted as a fast.
+            if date.timeIntervalSince(start) >= 60 { snapshot.fastLastEnd = date }
+            snapshot.fastStart = nil
+            snapshot.fastGoalHours = nil
+            return snapshot
+        }
         if let amount = WidgetCalories.waterAmount(option) {
             var water = snapshot.water ?? [:]
             water[day, default: 0] += amount
@@ -365,5 +393,62 @@ extension WidgetCalories {
         }
         snapshot.trackedDays = Array(Set((snapshot.trackedDays ?? []) + [day])).sorted()
         return snapshot
+    }
+}
+
+extension WidgetCalories {
+    static let defaultFastGoal = 16.0
+    /// The daily fast starts at 8 pm unless planned otherwise, as in Settings → Fasting.
+    static let defaultFastFrom = 20 * 60
+    /// The Fasting widget's buttons: "fast:start" starts a fast when it's tapped, "fast:start:<seconds since 1970>" from an
+    /// earlier time (the planned start), and "fast:end" ends the running fast.
+    static let fastEndOption = "fast:end"
+    static func fastStartOption(from start: Date? = nil) -> String {
+        start.map { "fast:start:\(Int($0.timeIntervalSince1970))" } ?? "fast:start"
+    }
+    /// When a start button's fast begins, or nil when the option isn't one. A start more than two days back is refused.
+    static func fastStartTime(_ option: String, tappedAt date: Date) -> Date? {
+        if option == "fast:start" { return date }
+        guard option.hasPrefix("fast:start:"), let seconds = Double(option.dropFirst(11)), seconds.isFinite else { return nil }
+        let start = Date(timeIntervalSince1970: seconds)
+        guard start <= date, date.timeIntervalSince(start) <= 48 * 3600 else { return nil }
+        return start
+    }
+
+    /// When the running fast reaches its goal.
+    var fastGoalTime: Date? { fastStart.map { $0.addingTimeInterval((fastGoalHours ?? Self.defaultFastGoal) * 3600) } }
+    /// "16:8" for the goal the next fast gets, or "24 h" for a whole day.
+    var fastPlanName: String {
+        let hours = Int((fastGoalHours ?? fastGoal ?? Self.defaultFastGoal).rounded())
+        return hours >= 24 ? "24 h" : "\(hours):\(24 - hours)"
+    }
+    /// The planned start as a time today, such as 8 pm.
+    func plannedFastStart(on date: Date, calendar: Calendar = .current) -> Date {
+        calendar.startOfDay(for: date).addingTimeInterval(TimeInterval((fastFrom ?? Self.defaultFastFrom) * 60))
+    }
+    /// The planned start, when it has passed with no fast started and the planned fast isn't over yet, so the widget can
+    /// offer to start from then. Matches what Today offered in Leanrrr.
+    func fastDue(at date: Date, calendar: Calendar = .current) -> Date? {
+        guard fastStart == nil else { return nil }
+        let today = plannedFastStart(on: date, calendar: calendar)
+        let start = today <= date ? today : (calendar.date(byAdding: .day, value: -1, to: today) ?? today)
+        let since = date.timeIntervalSince(start)
+        guard since >= 60, since < (fastGoal ?? Self.defaultFastGoal) * 3600, (fastLastEnd ?? .distantPast) <= start else { return nil }
+        return start
+    }
+    /// The times in the next day when what the Fasting widget shows changes on its own: the goal being reached, the
+    /// planned start passing and the planned fast's time running out.
+    func fastChanges(after date: Date, calendar: Calendar = .current) -> [Date] {
+        var times: [Date] = []
+        if let goal = fastGoalTime { times.append(goal) }
+        if fastStart == nil {
+            let goal = (fastGoal ?? Self.defaultFastGoal) * 3600
+            for day in -1...1 {
+                guard let shifted = calendar.date(byAdding: .day, value: day, to: date) else { continue }
+                let start = plannedFastStart(on: shifted, calendar: calendar)
+                times += [start.addingTimeInterval(60), start.addingTimeInterval(goal)]
+            }
+        }
+        return times.filter { $0 > date && $0.timeIntervalSince(date) <= 24 * 3600 }.sorted()
     }
 }

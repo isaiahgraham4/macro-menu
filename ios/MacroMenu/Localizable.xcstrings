@@ -11641,6 +11641,7 @@
       }
     },
     "Adaptive targets moves your calorie target once a week toward what your log and weigh-ins say you burn, plus the pace you chose in Calculate my macros (or, if you set your target yourself, the gap it already has), by up to 150 Cal at a time, and never below 1,200 Cal. It starts once there are 10 logged days and two weeks of weigh-ins. Menu change alerts tell you when a pinned food or an item in a saved meal changes or leaves the menu. Travel mode switches to the menus of the country you’re in, using your location while Leanrrr is open, and switches back when you’re home." : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -11666,8 +11667,7 @@
             "value" : "自适应目标每周一次，把你的热量目标调向记录和称重显示的实际消耗，再加上你在“计算我的宏量营养素”中选择的节奏（如果目标是你自己设定的，则保持它现有的差距），每次最多 150 千卡，且绝不低于 1,200 千卡。记录满 10 天并有两周称重数据后开始。菜单变动提醒会在置顶的食物或已保存餐食中的项目有变化或下架时通知你。旅行模式会在 Leanrrr 打开时使用你的位置，切换到你所在国家的菜单，回家后再切换回来。"
           }
         }
-      },
-      "extractionState" : "stale"
+      }
     },
     "Add" : {
       "localizations" : {
@@ -22052,6 +22052,7 @@
       }
     },
     "Country changes which restaurants Leanrrr shows. Restaurant order puts the ones you use most first. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -22083,8 +22084,7 @@
             "value" : "“国家/地区”决定 Leanrrr 显示哪些餐厅。“餐厅顺序”让你最常用的餐厅排在最前。已记录或已保存的食物数据不变。超市即食餐和零食覆盖澳大利亚、新西兰、美国、加拿大、英国和南非。复刻厨房仅在澳大利亚提供。"
           }
         }
-      },
-      "extractionState" : "stale"
+      }
     },
     "Counts only days where every food you logged lists the nutrient (fibre on %lld of %lld logged days, sodium on %lld). A guide isn't a diagnosis: if you have a medical reason to watch either, follow your doctor or dietitian." : {
       "localizations" : {
@@ -25736,6 +25736,34 @@
         }
       }
     },
+    "End Fast" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminar ayuno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finir le jeûne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट खत्म करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "结束断食"
+          }
+        }
+      }
+    },
     "End at %@" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -25958,6 +25986,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@到期"
+          }
+        }
+      }
+    },
+    "Ends the fast you're on." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termina el ayuno que estás haciendo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termine votre jeûne en cours."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका चल रहा फ़ास्ट खत्म करता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "结束你正在进行的断食。"
           }
         }
       }
@@ -56337,6 +56393,34 @@
         }
       }
     },
+    "Show on the Lock Screen" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar en la pantalla bloqueada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher sur l’écran verrouillé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लॉक स्क्रीन पर दिखाएं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在锁定屏幕上显示"
+          }
+        }
+      }
+    },
     "Show steps from" : {
       "localizations" : {
         "es" : {
@@ -61882,6 +61966,34 @@
         }
       }
     },
+    "The Lock Screen and Dynamic Island show the timer while you fast. iOS ends it after about 8 hours, and it comes back when you next open Leanrrr. Fasts never change your calories or targets." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La pantalla bloqueada y la Dynamic Island muestran el cronómetro mientras ayunas. iOS lo cierra después de unas 8 horas, y vuelve la próxima vez que abras Leanrrr. Los ayunos nunca cambian tus calorías ni tus metas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’écran verrouillé et la Dynamic Island affichent le minuteur pendant votre jeûne. iOS l’arrête après environ 8 heures, et il revient la prochaine fois que vous ouvrez Leanrrr. Les jeûnes ne changent jamais vos calories ni vos objectifs."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ास्ट के दौरान लॉक स्क्रीन और डायनैमिक आइलैंड पर टाइमर दिखता है। iOS इसे लगभग 8 घंटे बाद बंद कर देता है, और अगली बार Leanrrr खोलने पर यह वापस आ जाता है। फ़ास्ट आपकी कैलोरी या लक्ष्य कभी नहीं बदलते।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断食期间，锁定屏幕和灵动岛会显示计时。iOS 大约8小时后会将其结束，下次打开 Leanrrr 时会重新出现。断食不会改变你的热量或目标。"
+          }
+        }
+      }
+    },
     "The barcode should be 6 to 14 digits." : {
       "localizations" : {
         "es" : {
@@ -65806,6 +65918,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已更新"
+          }
+        }
+      }
+    },
+    "Updated your fast from your widget" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizaste tu ayuno desde tu widget"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeûne mis à jour depuis votre widget"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके विजेट से फ़ास्ट अपडेट किया गया"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已通过小组件更新断食"
           }
         }
       }

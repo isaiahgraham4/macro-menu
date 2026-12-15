@@ -10,6 +10,7 @@ private let fastTint = Color.indigo
 struct FastingView: View {
     @Environment(AppStore.self) private var store
     @AppStorage(FastingAlert.onKey) private var alert = true
+    @AppStorage(LiveFast.storageKey) private var liveFast = true
     @AppStorage(AgeCheck.categoryKey) private var age = ""
     @State private var editing: Fast?
     @State private var adding = false
@@ -24,7 +25,11 @@ struct FastingView: View {
                 Section {
                     Toggle("Tell me when I reach my goal", isOn: $alert)
                         .onChange(of: alert) { FastingAlert.refresh(store.data) }
-                } footer: { Text("Fasts never change your calories or targets.") }
+                    Toggle("Show on the Lock Screen", isOn: $liveFast)
+                        .onChange(of: liveFast) { LiveFast.refresh(store) }
+                } footer: {
+                    Text("The Lock Screen and Dynamic Island show the timer while you fast. iOS ends it after about 8 hours, and it comes back when you next open Leanrrr. Fasts never change your calories or targets.")
+                }
                 stages
                 week
                 history
@@ -504,9 +509,7 @@ private struct SummaryLabelStyle: LabelStyle {
     static let id = "fasting.goal"
     static var isOn: Bool { UserDefaults.standard.object(forKey: onKey) as? Bool ?? true }
     /// The tracker is for adults only, so no alert once the age check says otherwise.
-    private static var adult: Bool {
-        UserDefaults.standard.string(forKey: AgeCheck.categoryKey).flatMap(AgeCategory.init(rawValue:)).map { $0 == .adult } ?? true
-    }
+    private static var adult: Bool { Fasting.allowed }
 
     static func refresh(_ data: AppData) {
         let center = UNUserNotificationCenter.current()
