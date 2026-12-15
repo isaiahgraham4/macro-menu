@@ -11612,6 +11612,34 @@
         }
       }
     },
+    "Adaptive targets moves your calorie target once a week toward what your log and weigh-ins say you burn, plus the pace you chose in Calculate my macros (or, if you set your target yourself, the gap it already has), by up to 150 Cal at a time, and never below 1,200 Cal. It starts once there are 10 logged days and two weeks of weigh-ins." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metas adaptativas acerca tu meta de calorías, una vez a la semana, a lo que tu registro y tus pesajes dicen que quemas, más el ritmo que elegiste en Calcular mis macros (o, si fijaste tu meta tú mismo, la diferencia que ya tiene), hasta 150 Cal a la vez y nunca por debajo de 1,200 Cal. Empieza cuando hay 10 días registrados y dos semanas de pesajes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objectifs adaptatifs rapproche votre objectif calorique, une fois par semaine, de ce que votre journal et vos pesées indiquent que vous brûlez, plus le rythme choisi dans Calculer mes macros (ou, si vous avez fixé votre objectif vous-même, l’écart qu’il a déjà), de 150 Cal au plus à la fois, et jamais sous 1 200 Cal. Il démarre après 10 jours consignés et deux semaines de pesées."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अडैप्टिव टारगेट हफ़्ते में एक बार आपके कैलोरी टारगेट को उस ओर ले जाता है जितना आपका लॉग और वज़न बताते हैं कि आप बर्न करते हैं, साथ में मेरे मैक्रोज़ कैलकुलेट करें में चुनी गई रफ़्तार (या, अगर आपने टारगेट ख़ुद सेट किया है, तो उसमें पहले से जो अंतर है), एक बार में ज़्यादा से ज़्यादा 150 कैलोरी और कभी 1,200 कैलोरी से कम नहीं। यह 10 लॉग किए गए दिनों और दो हफ़्ते के वज़न के बाद शुरू होता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自适应目标每周一次，把你的热量目标调向记录和称重显示的实际消耗，再加上你在“计算我的宏量营养素”中选择的节奏（如果目标是你自己设定的，则保持它现有的差距），每次最多 150 千卡，且绝不低于 1,200 千卡。记录满 10 天并有两周称重数据后开始。"
+          }
+        }
+      }
+    },
     "Adaptive targets moves your calorie target once a week toward what your log and weigh-ins say you burn, plus the pace you chose in Calculate my macros (or, if you set your target yourself, the gap it already has), by up to 150 Cal at a time, and never below 1,200 Cal. It starts once there are 10 logged days and two weeks of weigh-ins. Menu change alerts tell you when a pinned food or an item in a saved meal changes or leaves the menu. Travel mode switches to the menus of the country you’re in, using your location while Leanrrr is open, and switches back when you’re home." : {
       "localizations" : {
         "es" : {
@@ -11638,7 +11666,8 @@
             "value" : "自适应目标每周一次，把你的热量目标调向记录和称重显示的实际消耗，再加上你在“计算我的宏量营养素”中选择的节奏（如果目标是你自己设定的，则保持它现有的差距），每次最多 150 千卡，且绝不低于 1,200 千卡。记录满 10 天并有两周称重数据后开始。菜单变动提醒会在置顶的食物或已保存餐食中的项目有变化或下架时通知你。旅行模式会在 Leanrrr 打开时使用你的位置，切换到你所在国家的菜单，回家后再切换回来。"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Add" : {
       "localizations" : {
@@ -21988,6 +22017,40 @@
         }
       }
     },
+    "Country changes which restaurants Leanrrr shows. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia." : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Country changes which restaurants Leanrrr shows. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "País cambia qué restaurantes muestra Leanrrr. Los alimentos que registraste o guardaste conservan sus números. Las comidas preparadas y snacks de supermercado están en Australia, Nueva Zelanda, EE. UU., Canadá, el Reino Unido y Sudáfrica. Comida rápida casera solo está disponible en Australia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pays change les restaurants affichés par Leanrrr. Les aliments consignés ou enregistrés gardent leurs valeurs. Les plats préparés et collations d’épicerie sont offerts en Australie, en Nouvelle-Zélande, aux États-Unis, au Canada, au Royaume-Uni et en Afrique du Sud. La Cuisine façon resto n’est offerte qu’en Australie."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "देश से तय होता है कि Leanrrr कौन-से रेस्टोरेंट दिखाए। आपके लॉग या सेव किए खानों के आँकड़े वही रहते हैं। सुपरमार्केट के रेडी मील और स्नैक्स ऑस्ट्रेलिया, न्यूज़ीलैंड, अमेरिका, कनाडा, यूनाइटेड किंगडम और दक्षिण अफ़्रीका में हैं। कॉपीकैट किचन सिर्फ़ ऑस्ट्रेलिया में है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“国家/地区”决定 Leanrrr 显示哪些餐厅。已记录或已保存的食物数据不变。超市即食餐和零食覆盖澳大利亚、新西兰、美国、加拿大、英国和南非。复刻厨房仅在澳大利亚提供。"
+          }
+        }
+      }
+    },
     "Country changes which restaurants Leanrrr shows. Restaurant order puts the ones you use most first. Foods you’ve logged or saved keep their numbers. Supermarket ready meals and snacks are in Australia, New Zealand, the US, Canada, the UK and South Africa. Copycat Kitchen is only in Australia." : {
       "localizations" : {
         "en-US" : {
@@ -22020,7 +22083,8 @@
             "value" : "“国家/地区”决定 Leanrrr 显示哪些餐厅。“餐厅顺序”让你最常用的餐厅排在最前。已记录或已保存的食物数据不变。超市即食餐和零食覆盖澳大利亚、新西兰、美国、加拿大、英国和南非。复刻厨房仅在澳大利亚提供。"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Counts only days where every food you logged lists the nutrient (fibre on %lld of %lld logged days, sodium on %lld). A guide isn't a diagnosis: if you have a medical reason to watch either, follow your doctor or dietitian." : {
       "localizations" : {
@@ -41001,6 +41065,34 @@
         }
       }
     },
+    "Menu change alerts tell you when a pinned food or an item in a saved meal changes or leaves the menu." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las alertas de cambios en el menú te avisan cuando un alimento fijado o un platillo de una comida guardada cambia o sale del menú."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les alertes de changement de menu vous préviennent quand un aliment épinglé ou un article d’un repas enregistré change ou quitte le menu."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेन्यू बदलाव अलर्ट बताते हैं कि कब कोई पिन किया खाना या सेव किए मील का कोई आइटम बदला या मेन्यू से हटा।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "菜单变动提醒会在置顶的食物或已保存餐食中的项目有变化或下架时通知你。"
+          }
+        }
+      }
+    },
     "Menu page %lld" : {
       "localizations" : {
         "es" : {
@@ -46022,6 +46114,34 @@
         }
       }
     },
+    "Off" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactivé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बंद"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关"
+          }
+        }
+      }
+    },
     "Offensive or abusive" : {
       "localizations" : {
         "es" : {
@@ -46075,6 +46195,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "官方数据"
+          }
+        }
+      }
+    },
+    "On" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चालू"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开"
           }
         }
       }
@@ -64034,6 +64182,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "旅行模式"
+          }
+        }
+      }
+    },
+    "Travel mode switches to the menus of the country you’re in, using your location while Leanrrr is open, and switches back when you’re home." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modo viaje cambia a los menús del país donde estás, usando tu ubicación mientras Leanrrr está abierta, y regresa cuando vuelves a casa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le mode voyage passe aux menus du pays où vous êtes, avec votre position pendant que Leanrrr est ouvert, et revient en arrière à votre retour."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ट्रैवल मोड, Leanrrr खुले रहने पर आपकी लोकेशन से, आप जिस देश में हैं वहाँ के मेन्यू पर जाता है, और घर लौटने पर वापस आ जाता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旅行模式会在 Leanrrr 打开时使用你的位置，切换到你所在国家的菜单，回家后再切换回来。"
           }
         }
       }

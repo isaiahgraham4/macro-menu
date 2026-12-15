@@ -66,6 +66,7 @@ struct SuggestionsView: View {
                     .onChange(of: text) { if text.count > Suggestions.limit { text = String(text.prefix(Suggestions.limit)) } }
             } header: { Text("Your suggestion") } footer: {
                 if text.count > Suggestions.limit - 100 { Text("\(Suggestions.limit - text.count) characters left") }
+                else { Text("A restaurant you'd like added, a feature idea or a food that looks wrong.") }
             }
             Section {
                 Button { Task { await send() } } label: {
