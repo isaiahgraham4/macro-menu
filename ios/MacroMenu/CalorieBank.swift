@@ -7,8 +7,9 @@ import Foundation
 /// - Each day before today that has something logged adds what was left under its calorie target, at most `daySave`,
 ///   so one barely-logged day can't fill the bank. A day over its target takes the difference back out.
 /// - The bank never holds more than the weekly limit, or less than nothing.
-/// - Nothing is spent until you open the bank on a day: that day's target becomes target + balance. What you don't eat
-///   of it stays banked; what you go over comes off the next day's balance, like any other day.
+/// - Nothing is spent until the bank is used on a day: that day's target becomes target + balance. It's used when you open
+///   it ("Use today"), or by itself as soon as the day goes over its own target. What you don't eat of it stays banked;
+///   what you go over comes off the next day's balance, like any other day.
 /// - Days without anything logged don't count either way, and nor do days logged under `fullDay` of their target: those
 ///   are far more likely a forgotten meal than eating that little, so forgetting to log doesn't bank calories.
 /// - A day that saved `checkAbove` or more is named on Today, so a meal missed there can be logged.
@@ -93,9 +94,22 @@ enum CalorieBank {
 
     static func isOpen(_ data: AppData, on day: String) -> Bool { data.calorieBank?.opened.contains(day) == true }
 
-    /// The calories the bank adds to `date`'s target: its balance when the bank is open that day, otherwise nothing.
+    /// Whether `date` went over its own calorie target (`goals`, the targets for that day) with the bank on, which uses
+    /// the bank without opening it.
+    static func isOver(_ data: AppData, goals: Goals, on date: Date, calendar: Calendar = .current) -> Bool {
+        guard isOn(data), let target = goals.values["cal"] else { return false }
+        let items = (data.logs[key(date, calendar: calendar)] ?? []).flatMap(\.items)
+        return !items.isEmpty && Nutrition(items).cal > target
+    }
+
+    /// Whether the bank adds to `date`'s target: it was opened that day, or the day went over its own target.
+    static func isUsed(_ data: AppData, goals: Goals, on date: Date, calendar: Calendar = .current) -> Bool {
+        isOpen(data, on: key(date, calendar: calendar)) || isOver(data, goals: goals, on: date, calendar: calendar)
+    }
+
+    /// The calories the bank adds to `date`'s target: its balance when the bank is used that day, otherwise nothing.
     static func extra(_ data: AppData, goals: Goals, on date: Date, calendar: Calendar = .current) -> Double {
-        guard isOpen(data, on: key(date, calendar: calendar)) else { return 0 }
+        guard isUsed(data, goals: goals, on: date, calendar: calendar) else { return 0 }
         return balance(data, goals: goals, before: date, calendar: calendar)
     }
 

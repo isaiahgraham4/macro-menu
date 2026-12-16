@@ -42,7 +42,7 @@ struct TodayView: View {
     private struct DayFigure: Equatable { var day: String; var calories: Double }
     var goals: Goals { key == dayKey(now) ? store.goals : store.data.dayGoals[key] ?? store.goals }
     var isToday: Bool { key == dayKey(now) }
-    /// What the calorie bank adds to this day's target (only on a day it was opened), and what it holds going into today.
+    /// What the calorie bank adds to this day's target (on a day it was opened or went over), and what it holds going into today.
     var bankExtra: Double { CalorieBank.extra(store.data, goals: goals, on: date) }
     var bankBalance: Double { CalorieBank.balance(store.data, goals: store.goals, before: date) }
     var calorieTarget: Double? { goals.values["cal"].map { $0 + bankExtra } }
@@ -411,7 +411,9 @@ struct TodayView: View {
     /// The calorie bank under the ring: what's saved this week, and a button to add it to today's target or take it off again.
     /// A day that saved a lot is named, since a big saving is often a meal that wasn't logged. The X hides it until tomorrow.
     private var bankRow: some View {
-        let open = CalorieBank.isOpen(store.data, on: key)
+        // Going over today's target uses the bank by itself, so there's nothing to put back.
+        let opened = CalorieBank.isOpen(store.data, on: key)
+        let open = bankExtra > 0 || opened
         let check = open ? nil : CalorieBank.dayToCheck(store.data, goals: store.goals, before: date)
         return HStack(alignment: .top, spacing: 12) {
             Image(systemName: "banknote").foregroundStyle(.tint).padding(.top, 2).accessibilityHidden(true)
@@ -420,7 +422,10 @@ struct TodayView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         if open {
                             Text("\(bankExtra.rounded().number) Cal from your bank").font(.roboto(.subheadline, weight: .medium))
-                            Text("Added to today's target").font(.roboto(.caption)).foregroundStyle(.secondary)
+                            Group {
+                                if opened { Text("Added to today's target") } else { Text("Added because you went over today's target") }
+                            }
+                            .font(.roboto(.caption)).foregroundStyle(.secondary)
                         } else if bankBalance > 0 {
                             Text("\(bankBalance.rounded().number) Cal banked this week").font(.roboto(.subheadline, weight: .medium))
                             Text("Save it for a bigger meal out, or use it today").font(.roboto(.caption)).foregroundStyle(.secondary)
@@ -430,10 +435,10 @@ struct TodayView: View {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    if open {
+                    if opened {
                         Button("Put back") { store.openCalorieBank(false) }
                             .buttonStyle(.bordered).font(.roboto(.subheadline, weight: .medium))
-                    } else if bankBalance > 0 {
+                    } else if !open, bankBalance > 0 {
                         Button("Use today") {
                             if Premium.isUnlocked {
                                 if store.openCalorieBank(true) { store.notice = String(localized: "Added \(bankBalance.rounded().number) Cal to today") }

@@ -12621,6 +12621,34 @@
         }
       }
     },
+    "Added because you went over today's target" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sumadas porque te pasaste del objetivo de hoy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutées car vous avez dépassé l’objectif d’aujourd’hui"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जोड़ी गईं क्योंकि आप आज के लक्ष्य से ऊपर चले गए"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "因为今天超出了目标，已自动加上"
+          }
+        }
+      }
+    },
     "Added to today's target" : {
       "localizations" : {
         "es" : {

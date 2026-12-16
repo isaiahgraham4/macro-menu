@@ -357,7 +357,9 @@ import UniformTypeIdentifiers
         CalorieBank.setting(open: true, on: day(18), in: &data, calendar: calendar)
         assert(CalorieBank.isOpen(data, on: dayKey(day(18))) && CalorieBank.isValid(data, now: day(18), calendar: calendar))
         assert(CalorieBank.extra(data, goals: goals, on: day(18), calendar: calendar) == 700)
-        assert(CalorieBank.extra(data, goals: goals, on: day(17), calendar: calendar) == 0)
+        // Thursday wasn't opened but went 100 over, so the bank was used by itself; it still left 700 for Friday.
+        assert(CalorieBank.extra(data, goals: goals, on: day(17), calendar: calendar) == 800)
+        assert(CalorieBank.extra(data, goals: goals, on: day(16), calendar: calendar) == 0, "nothing logged, nothing used")
         assert(Assistant.remaining(data, goals: goals, now: day(18)).calories == 2700)
         eat(2500, on: 18, in: &data)
         assert(Assistant.remaining(data, goals: goals, now: day(18)).calories == 200)
@@ -371,7 +373,19 @@ import UniformTypeIdentifiers
         // Putting it back, and old open days are dropped.
         var closed = data
         CalorieBank.setting(open: false, on: day(18), in: &closed, calendar: calendar)
-        assert(!CalorieBank.isOpen(closed, on: dayKey(day(18))) && CalorieBank.extra(closed, goals: goals, on: day(18), calendar: calendar) == 0)
+        assert(!CalorieBank.isOpen(closed, on: dayKey(day(18))))
+        // Going over the day's own target uses the bank by itself, opened or not: Friday's 2,500 is over 2,000.
+        assert(CalorieBank.isOver(closed, goals: goals, on: day(18), calendar: calendar) && CalorieBank.extra(closed, goals: goals, on: day(18), calendar: calendar) == 700)
+        assert(Assistant.remaining(closed, goals: goals, now: day(18)).calories == 200)
+        // Under the target and not opened, nothing is added; one Cal over and it is.
+        var under = AppData(); under.goalSets = [goals]; under.calorieBank = CalorieBank.Settings()
+        eat(1700, on: 14, in: &under); eat(2000, on: 15, in: &under)
+        assert(CalorieBank.extra(under, goals: goals, on: day(15), calendar: calendar) == 0)
+        eat(1, on: 15, in: &under)
+        assert(CalorieBank.extra(under, goals: goals, on: day(15), calendar: calendar) == 300)
+        // With the bank off, going over adds nothing.
+        under.calorieBank = nil
+        assert(!CalorieBank.isOver(under, goals: goals, on: day(15), calendar: calendar) && CalorieBank.extra(under, goals: goals, on: day(15), calendar: calendar) == 0)
         var old = data; old.calorieBank?.opened = ["2026-10-01"]
         CalorieBank.setting(open: true, on: day(18), in: &old, calendar: calendar)
         assert(old.calorieBank?.opened == [dayKey(day(18))])
