@@ -4,7 +4,7 @@
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://www.nutritionix.com/kfc/portal",
  "src": "KFC nutrition guide (US), KFC US's Nutritionix-hosted nutrition calculator (which refers to kfc.com), menu last updated 2026-11-30. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items.",
- "checked": "2026-12-10",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
  "covers": [
@@ -1615,6 +1615,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "soy"
    ]
   },
   {
@@ -1641,6 +1644,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "soy"
    ]
   },
   {

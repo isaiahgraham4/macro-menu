@@ -3,8 +3,8 @@
  "name": "IHOP",
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://www.nutritionix.com/ihop/portal",
- "src": "IHOP nutrition guide (US), IHOP's Nutritionix-hosted nutrition guide (where a breakfast's eggs or meat are a choice the guide leaves out, the row adds scrambled eggs or bacon and says so; sides, dressings and drinks you choose are not included), menu last updated 2026-09-15. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items, 1 build-your-own item(s) the guide gives only as parts (World Famous Pancake Flight).",
- "checked": "2026-12-10",
+ "src": "IHOP nutrition guide (US), IHOP's Nutritionix-hosted nutrition guide (where a breakfast's eggs or meat are a choice the guide leaves out, the row adds scrambled eggs or bacon and says so; sides, dressings and drinks you choose are not included), menu last updated 2026-12-11. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items, 1 build-your-own item(s) the guide gives only as parts (World Famous Pancake Flight).",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
  "covers": [
@@ -1223,6 +1223,9 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -1250,6 +1253,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -1277,6 +1283,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -1304,6 +1313,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -1331,6 +1343,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -1359,6 +1374,9 @@
    "meat": [
     "pork",
     "beef"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -1411,7 +1429,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "Spicy Poblano Omelette",
@@ -1438,6 +1459,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -1463,7 +1487,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "Veggie Egg White Omelette",
@@ -1485,7 +1512,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "milk"
+   ]
   },
   {
    "name": "Big Breakfast Burrito",
@@ -1989,7 +2019,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "gluten",
+    "wheat"
+   ]
   },
   {
    "name": "Sirloin Steak & Eggs (scrambled eggs)",
@@ -2506,6 +2540,9 @@
    "meat": [
     "pork",
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -2648,6 +2685,9 @@
    "meat": [
     "pork",
     "chicken"
+   ],
+   "unk": [
+    "soy"
    ]
   },
   {
@@ -2702,6 +2742,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -2726,6 +2769,12 @@
    "meat": [
     "pork",
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "gluten",
+    "soy",
+    "wheat"
    ]
   },
   {
@@ -2747,7 +2796,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg"
+   ]
   },
   {
    "name": "Tomato Basil Soup",
@@ -2794,6 +2846,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "soy"
    ]
   },
   {
@@ -2820,6 +2875,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "soy"
    ]
   },
   {
@@ -2845,6 +2903,10 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "egg",
+    "milk"
    ]
   },
   {
@@ -2895,6 +2957,12 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "gluten",
+    "milk",
+    "wheat"
    ]
   },
   {
@@ -2919,6 +2987,11 @@
    "vg": null,
    "meat": [
     "fish"
+   ],
+   "unk": [
+    "gluten",
+    "milk",
+    "wheat"
    ]
   },
   {
@@ -2972,6 +3045,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -3022,6 +3098,12 @@
    "vg": null,
    "meat": [
     "fish"
+   ],
+   "unk": [
+    "egg",
+    "gluten",
+    "milk",
+    "wheat"
    ]
   },
   {
@@ -3045,6 +3127,12 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "egg",
+    "gluten",
+    "milk",
+    "wheat"
    ]
   },
   {
@@ -3072,6 +3160,10 @@
    "meat": [
     "beef",
     "seafood"
+   ],
+   "unk": [
+    "egg",
+    "milk"
    ]
   },
   {
@@ -3095,6 +3187,12 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "gluten",
+    "milk",
+    "wheat"
    ]
   },
   {
@@ -3119,6 +3217,11 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "egg",
+    "gluten",
+    "wheat"
    ]
   },
   {
@@ -3359,6 +3462,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -3384,7 +3490,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "Kids Happy Face Pancake with Buttermilk Pancake",
@@ -3409,7 +3518,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "Kids Happy Face Pancake with Chocolate Pancake",
@@ -3434,7 +3546,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "Jr. Chicken Strips",
@@ -3460,6 +3575,10 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "sesame",
+    "soy"
    ]
   },
   {
@@ -3485,7 +3604,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "Jr. Protein Pancake",
@@ -3510,7 +3632,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "Jr. Waffle",
@@ -3535,7 +3660,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "Kids Macaroni & Cheese",
@@ -3558,7 +3686,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "Kids Silver 5",
@@ -3583,7 +3716,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "Buttered English Muffin",
@@ -3912,7 +4048,10 @@
    "contains": [],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "milk"
+   ]
   },
   {
    "name": "Hash Browns",
@@ -4122,6 +4261,10 @@
    "vg": null,
    "meat": [
     "fish"
+   ],
+   "unk": [
+    "milk",
+    "soy"
    ]
   },
   {
@@ -4149,6 +4292,9 @@
    "vg": null,
    "meat": [
     "seafood"
+   ],
+   "unk": [
+    "milk"
    ]
   },
   {

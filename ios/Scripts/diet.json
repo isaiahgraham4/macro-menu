@@ -24717,6 +24717,10 @@
    "meat": null,
    "src": null
   },
+  "donutking:flake-cone": {
+   "meat": null,
+   "src": null
+  },
   "michels:apple-cinnamon-muffin": {
    "meat": null,
    "src": null
@@ -25274,6 +25278,10 @@
    "src": null
   },
   "brumbys:apple-custard-glen": {
+   "meat": null,
+   "src": null
+  },
+  "brumbys:apple-crumble-custard-donut": {
    "meat": null,
    "src": null
   },

@@ -4,7 +4,7 @@
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://www.nutritionix.com/potbelly/portal",
  "src": "Potbelly nutrition guide (US), Potbelly's Nutritionix-hosted nutrition guide, menu last updated 2026-11-11. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items; 1 row(s) whose calories don't match their macros.",
- "checked": "2026-12-10",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
  "covers": [
@@ -46,6 +46,9 @@
     "pork",
     "turkey",
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -72,6 +75,9 @@
    "vg": null,
    "meat": [
     "turkey"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -153,6 +159,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "milk"
    ]
   },
   {
@@ -180,6 +190,9 @@
    "meat": [
     "pork",
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -389,6 +402,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -416,6 +432,9 @@
    "meat": [
     "pork",
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -469,6 +488,9 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -497,6 +519,9 @@
     "pork",
     "turkey",
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -551,6 +576,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -578,6 +606,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -659,6 +690,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -740,6 +774,9 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -820,6 +857,9 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -874,6 +914,9 @@
    "vg": null,
    "meat": [
     "turkey"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -898,7 +941,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg"
+   ]
   },
   {
    "name": "Wrecking Ball, Originals",
@@ -955,6 +1001,9 @@
     "pork",
     "turkey",
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -981,6 +1030,9 @@
    "vg": null,
    "meat": [
     "turkey"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1062,6 +1114,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "milk"
    ]
   },
   {
@@ -1089,6 +1145,9 @@
    "meat": [
     "pork",
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1298,6 +1357,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1325,6 +1387,9 @@
    "meat": [
     "pork",
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1378,6 +1443,9 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1406,6 +1474,9 @@
     "pork",
     "turkey",
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1460,6 +1531,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1487,6 +1561,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1568,6 +1645,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1649,6 +1729,9 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1729,6 +1812,9 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1783,6 +1869,9 @@
    "vg": null,
    "meat": [
     "turkey"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1807,7 +1896,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg"
+   ]
   },
   {
    "name": "Wrecking Ball, BIGS",
@@ -1864,6 +1956,10 @@
     "pork",
     "turkey",
     "beef"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -1890,6 +1986,10 @@
    "vg": null,
    "meat": [
     "turkey"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -1946,6 +2046,9 @@
     "pork",
     "turkey",
     "beef"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -1971,6 +2074,11 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "milk",
+    "sesame"
    ]
   },
   {
@@ -1998,6 +2106,10 @@
    "meat": [
     "pork",
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -2025,6 +2137,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -2053,6 +2168,9 @@
    "meat": [
     "pork",
     "turkey"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -2079,6 +2197,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -2130,6 +2252,10 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -2157,6 +2283,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -2181,7 +2310,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame"
+   ]
   },
   {
    "name": "Grilled Chicken & Cheddar, Skinny",
@@ -2207,6 +2340,10 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -2234,6 +2371,10 @@
    "meat": [
     "pork",
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -2287,6 +2428,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -2315,6 +2460,10 @@
     "pork",
     "turkey",
     "beef"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -2342,6 +2491,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -2369,6 +2521,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -2396,6 +2551,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -2451,6 +2609,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -2477,6 +2638,10 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -2558,6 +2723,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -2585,6 +2754,9 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -2638,6 +2810,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -2666,6 +2842,9 @@
    "vg": null,
    "meat": [
     "fish"
+   ],
+   "unk": [
+    "sesame"
    ]
   },
   {
@@ -2692,6 +2871,10 @@
    "vg": null,
    "meat": [
     "turkey"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -2716,7 +2899,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame"
+   ]
   },
   {
    "name": "Wrecking Ball, Skinny",
@@ -2868,6 +3055,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "milk"
    ]
   },
   {
@@ -2991,6 +3181,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "milk"
    ]
   },
   {
@@ -3935,7 +4128,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "gluten",
+    "soy",
+    "wheat"
+   ]
   },
   {
    "name": "Chocolate Brownie Cookie",
@@ -4128,7 +4326,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "gluten",
+    "soy",
+    "wheat"
+   ]
   },
   {
    "name": "Ice Cream Sandwich",
@@ -5234,6 +5437,9 @@
     "pork",
     "turkey",
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -5261,6 +5467,9 @@
    "vg": null,
    "meat": [
     "turkey"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -5346,6 +5555,9 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -5403,6 +5615,9 @@
    "meat": [
     "pork",
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -5620,6 +5835,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -5648,6 +5866,9 @@
    "meat": [
     "pork",
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -5703,6 +5924,9 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -5732,6 +5956,9 @@
     "pork",
     "turkey",
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -5787,6 +6014,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -5814,6 +6044,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -5898,6 +6131,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -5982,6 +6218,9 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -6093,6 +6332,9 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -6149,6 +6391,9 @@
    "vg": null,
    "meat": [
     "turkey"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -6174,7 +6419,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg"
+   ]
   },
   {
    "name": "Wrecking Ball Wrap",

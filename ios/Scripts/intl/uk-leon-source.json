@@ -3,10 +3,11 @@
  "name": "LEON",
  "how": "Official online menu",
  "url": "https://leon.co/menu/",
- "src": "leon.co menu item nutrition and allergens (2026-11-29), per item as served; LEON publishes kcal only. Left out 12: 9 with no nutrition (crisps, snacks, teas, retail coffee), the Kids Pick and Mix meal, and 2 of 60 kcal or more whose kcal is over a third away from their macros (Mushroom Magic Romesco, White Chocolate & Cranberry Matcha). LEON gives no may-contain list.",
- "checked": "2026-11-29",
+ "src": "leon.co menu item nutrition and allergens (2026-12-16), per item as served; LEON publishes kcal only. Left out 12: 9 with no nutrition (crisps, snacks, teas, retail coffee), the Kids Pick and Mix meal, and 2 of 60 kcal or more whose kcal is over a third away from their macros (Mushroom Magic Romesco, White Chocolate & Cranberry Matcha). LEON gives no may-contain list.",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
+ "empty_is_none": true,
  "items": [
   {
    "name": "Bacon & Egg Muffin",
@@ -268,7 +269,7 @@
    "fibre": 2.5,
    "sodium": null,
    "salt": 0.6,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegan",
    "meat": null
@@ -921,7 +922,7 @@
    "fibre": 5.3,
    "sodium": null,
    "salt": 0.52,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -1143,7 +1144,7 @@
    "fibre": 7,
    "sodium": null,
    "salt": 1.82,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -1519,7 +1520,7 @@
    "fibre": 8.7,
    "sodium": null,
    "salt": 3.2,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegan",
    "meat": null
@@ -1830,7 +1831,7 @@
    "fibre": 3.4,
    "sodium": null,
    "salt": 1.1,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegan",
    "meat": null
@@ -1849,7 +1850,7 @@
    "fibre": 5.6,
    "sodium": null,
    "salt": 1.22,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegan",
    "meat": null
@@ -1889,7 +1890,7 @@
    "fibre": 1,
    "sodium": null,
    "salt": 0.86,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegan",
    "meat": null
@@ -1908,7 +1909,7 @@
    "fibre": 2.4,
    "sodium": null,
    "salt": 1.7,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -1927,7 +1928,7 @@
    "fibre": 4.8,
    "sodium": null,
    "salt": 3.3,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -1946,7 +1947,7 @@
    "fibre": 0.3,
    "sodium": null,
    "salt": 0.92,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -2007,7 +2008,7 @@
    "fibre": 2.7,
    "sodium": null,
    "salt": 0.43,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegan",
    "meat": null
@@ -2399,7 +2400,7 @@
    "fibre": 5.9,
    "sodium": null,
    "salt": 0.27,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegan",
    "meat": null
@@ -2463,7 +2464,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -2482,7 +2483,7 @@
    "fibre": 0.6,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -2565,7 +2566,7 @@
    "fibre": 3.2,
    "sodium": null,
    "salt": 0.02,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegetarian",
    "meat": null
@@ -2584,7 +2585,7 @@
    "fibre": 0.1,
    "sodium": null,
    "salt": 0.1,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -2603,7 +2604,7 @@
    "fibre": 0.3,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -2622,7 +2623,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -2662,7 +2663,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -2724,7 +2725,7 @@
    "fibre": 0.6,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -2785,7 +2786,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -2804,7 +2805,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegetarian",
    "meat": null
@@ -2823,7 +2824,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegetarian",
    "meat": null
@@ -2842,7 +2843,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegetarian",
    "meat": null
@@ -2882,7 +2883,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -2901,7 +2902,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -2941,7 +2942,7 @@
    "fibre": 1.2,
    "sodium": null,
    "salt": 0.02,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegetarian",
    "meat": null
@@ -2982,7 +2983,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegan",
    "meat": null
@@ -3108,7 +3109,7 @@
    "fibre": 0.5,
    "sodium": null,
    "salt": 0.02,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -3127,7 +3128,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0.01,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -3146,7 +3147,7 @@
    "fibre": 0.2,
    "sodium": null,
    "salt": 0.01,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -3165,7 +3166,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -3184,7 +3185,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -3203,7 +3204,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegetarian",
    "meat": null
@@ -3222,7 +3223,7 @@
    "fibre": 0.5,
    "sodium": null,
    "salt": 0.1,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": "vegan",
    "meat": null
@@ -3241,7 +3242,7 @@
    "fibre": 0,
    "sodium": null,
    "salt": 0,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null
@@ -3386,7 +3387,7 @@
    "fibre": 0.5,
    "sodium": null,
    "salt": 0.01,
-   "contains": [],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": null

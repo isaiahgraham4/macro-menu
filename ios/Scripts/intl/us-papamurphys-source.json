@@ -3,8 +3,8 @@
  "name": "Papa Murphy's",
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://www.nutritionix.com/papa-murphys/portal",
- "src": "Papa Murphy's nutrition guide (US), Papa Murphy's Nutritionix-hosted nutrition guide (figures are for the pizza once baked), menu last updated 2026-11-02. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items.",
- "checked": "2026-12-10",
+ "src": "Papa Murphy's nutrition guide (US), Papa Murphy's Nutritionix-hosted nutrition guide (figures are for the pizza once baked), menu last updated 2026-12-12. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items.",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
  "covers": [
@@ -42,7 +42,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "fish"
+   ]
   },
   {
    "name": "C.Y.O. Single Topping Pizza (large, 1 slice)",
@@ -66,7 +69,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "fish"
+   ]
   },
   {
    "name": "C.Y.O. Single Topping Pizza (medium, 1 slice)",
@@ -90,7 +96,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "fish"
+   ]
   },
   {
    "name": "C.Y.O. Single Topping Pizza (thin Family, 1 slice)",
@@ -114,7 +123,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "fish"
+   ]
   },
   {
    "name": "C.Y.O. Single Topping Pizza (thin Large, 1 slice)",
@@ -138,7 +150,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "fish"
+   ]
   },
   {
    "name": "C.Y.O. Single Topping Cheesy Stuffed Crust Pizza (large, 1 slice)",
@@ -162,7 +177,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "fish"
+   ]
   },
   {
    "name": "C.Y.O. Single Topping Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
@@ -186,7 +204,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "fish"
+   ]
   },
   {
    "name": "C.Y.O. Multi Topping Pizza (family, 1 slice)",
@@ -426,7 +447,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "fish"
+   ]
   },
   {
    "name": "Cheese Garlic Cheesy Stuffed Crust Pizza (large, 1 slice)",
@@ -450,7 +474,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "fish"
+   ]
   },
   {
    "name": "Thai Chicken - Crustless Pizza",
@@ -4080,6 +4107,12 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "gluten",
+    "sesame",
+    "wheat"
    ]
   },
   {
@@ -4106,6 +4139,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -4132,6 +4169,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -4158,6 +4199,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -4184,6 +4229,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {
@@ -4210,6 +4259,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "sesame"
    ]
   },
   {

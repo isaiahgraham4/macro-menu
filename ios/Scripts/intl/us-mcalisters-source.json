@@ -4,7 +4,7 @@
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://www.nutritionix.com/mcalisters-deli/menu/premium",
  "src": "McAlister's Deli nutrition guide (US), the Nutritionix-hosted nutrition menu mcalistersdeli.com links, menu last updated 2026-06-18. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items, 1 build-your-own item(s) the guide gives only as parts (Sides).",
- "checked": "2026-12-10",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
  "covers": [
@@ -4240,7 +4240,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "soy"
+   ]
   },
   {
    "name": "Kids Ham & Cheese Toastie",
@@ -4316,7 +4319,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame"
+   ]
   },
   {
    "name": "Kids Pretzel Dogs - 5 Piece",
@@ -4361,7 +4368,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "soy"
+   ]
   },
   {
    "name": "Kids Toasted Cheese Sandwich",
@@ -4436,7 +4446,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "milk",
+    "soy"
+   ]
   },
   {
    "name": "1% Milk",

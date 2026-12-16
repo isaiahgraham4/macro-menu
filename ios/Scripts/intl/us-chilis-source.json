@@ -3,8 +3,8 @@
  "name": "Chili's",
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://www.nutritionix.com/chilis/portal",
- "src": "Chili's nutrition guide (US), Chili's Nutritionix-hosted nutrition guide (burgers, sandwiches, steaks and combos exclude their sides; fajitas exclude tortillas, rice and beans), menu last updated 2026-08-11. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items.",
- "checked": "2026-12-10",
+ "src": "Chili's nutrition guide (US), Chili's Nutritionix-hosted nutrition guide (burgers, sandwiches, steaks and combos exclude their sides; fajitas exclude tortillas, rice and beans), menu last updated 2026-12-15. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items.",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
  "covers": [

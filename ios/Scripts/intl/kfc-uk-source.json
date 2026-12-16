@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-01",
+"checked": "2026-12-16",
 "url": "https://www.kfc.co.uk/nutrition-allergens",
 "allergens": [
 "Spelt Gluten",
@@ -4545,7 +4545,7 @@
 "salt": "0.70"
 },
 "vegan": false,
-"vegetarian": true
+"vegetarian": false
 },
 {
 "name": "Dirty Millionaire Shake",

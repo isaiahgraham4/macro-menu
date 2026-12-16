@@ -4,7 +4,7 @@
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://www.nutritionix.com/marcos-pizza/portal",
  "src": "Marco's Pizza nutrition guide (US), the Nutritionix portal marcos.com links, menu last updated 2026-10-28. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items; 13 row(s) whose calories don't match their macros.",
- "checked": "2026-12-10",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
  "covers": [
@@ -847,8 +847,6 @@
     "pork"
    ],
    "unk": [
-    "egg",
-    "gluten",
     "soy",
     "wheat"
    ]
@@ -3678,6 +3676,10 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "milk"
    ]
   },
   {

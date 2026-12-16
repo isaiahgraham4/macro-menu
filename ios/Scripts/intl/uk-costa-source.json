@@ -3,10 +3,11 @@
  "name": "Costa Coffee",
  "how": "Official online menu",
  "url": "https://www.costa.co.uk/menu",
- "src": "costa.co.uk menu nutrition and allergens (2026-11-22). Drinks are takeaway, one row per size, with Costa's default milk (semi-skimmed for most), blend and topping, as named in each serve. Left out 6: Ferrero Rocher - 3 Pieces (no figures); Popchips Barbeque (no figures); Bounce Peanut Protein Ball (no figures); Tyrrells Lightly Sea Salted (no figures); Tyrrells Mature Cheddar & Chive (no figures); Tyrrells Sea Salt & Cider Vinegar (no figures). 'May' is Costa's cross-contamination risk.",
- "checked": "2026-11-22",
+ "src": "costa.co.uk menu nutrition and allergens (2026-12-16). Drinks are takeaway, one row per size, with Costa's default milk (semi-skimmed for most), blend and topping, as named in each serve. Left out 6: Ferrero Rocher - 3 Pieces (no figures); Popchips Barbeque (no figures); Bounce Peanut Protein Ball (no figures); Tyrrells Lightly Sea Salted (no figures); Tyrrells Mature Cheddar & Chive (no figures); Tyrrells Sea Salt & Cider Vinegar (no figures). 'May' is Costa's cross-contamination risk.",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
+ "empty_is_none": true,
  "items": [
   {
    "name": "Caramel Nutcracker Latte (small)",

@@ -3,8 +3,8 @@
  "name": "Sheetz",
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://www.nutritionix.com/sheetz/nutrition-calculator/premium",
- "src": "Sheetz nutrition guide (US), the Nutritionix nutrition calculator sheetz.com links, menu last updated 2026-12-01. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items, 26 build-your-own item(s) the guide gives only as parts (App Sampler, Breakfast Subz, Cappuccino - Large, Cappuccino - Medium, Fish & Chicken Platters (one item), Hot Latte - Large…).",
- "checked": "2026-12-10",
+ "src": "Sheetz nutrition guide (US), the Nutritionix nutrition calculator sheetz.com links, menu last updated 2026-12-10. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items, 26 build-your-own item(s) the guide gives only as parts (App Sampler, Breakfast Subz, Cappuccino - Large, Cappuccino - Medium, Fish & Chicken Platters (one item), Hot Latte - Large…).",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
  "covers": [

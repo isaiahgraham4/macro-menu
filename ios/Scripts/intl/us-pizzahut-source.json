@@ -4,7 +4,7 @@
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://www.nutritionix.com/pizza-hut/portal",
  "src": "Pizza Hut nutrition guide (US), Pizza Hut US's Nutritionix-hosted nutrition guide, menu last updated 2026-12-08. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items, 1 build-your-own item(s) the guide gives only as parts (Dipping Sauce).",
- "checked": "2026-12-10",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
  "covers": [
@@ -40,7 +40,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "3+ Topping Pizza (caulicrust, 1 slice)",
@@ -62,7 +66,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "Backyard BBQ Chicken Pizza (caulicrust, 1 slice)",
@@ -491,7 +499,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "3+ Topping Pizza (personal Pan Pizza, 1 slice)",
@@ -514,7 +527,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "Backyard BBQ Chicken Pizza (personal Pan Pizza, 1 slice)",
@@ -565,6 +583,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -734,7 +755,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "3+ Topping Pizza (small Hand Tossed, 1 slice)",
@@ -757,7 +783,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "Backyard BBQ Chicken Pizza (small Hand Tossed, 1 slice)",
@@ -808,6 +839,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -977,7 +1011,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "3+ Topping Pizza (small Thin 'N Crispy, 1 slice)",
@@ -1000,7 +1039,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "Backyard BBQ Chicken Pizza (small Thin 'N Crispy, 1 slice)",
@@ -1051,6 +1095,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1220,7 +1267,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "3+ Topping Pizza (medium Original Pan, 1 slice)",
@@ -1243,7 +1295,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "Backyard BBQ Chicken Pizza (medium Original Pan, 1 slice)",
@@ -1294,6 +1351,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1463,7 +1523,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "3+ Topping Pizza (medium Hand Tossed, 1 slice)",
@@ -1486,7 +1551,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "Backyard BBQ Chicken Pizza (medium Hand Tossed, 1 slice)",
@@ -1537,6 +1607,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1706,7 +1779,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "3+ Topping Pizza (medium Thin 'N Crispy, 1 slice)",
@@ -1729,7 +1807,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "Backyard BBQ Chicken Pizza (medium Thin 'N Crispy, 1 slice)",
@@ -1780,6 +1863,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -1949,7 +2035,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "3+ Topping Pizza (medium Chicago Tavern-Style, 1 slice)",
@@ -1972,7 +2061,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "Double Pepperoni Pizza (medium Chicago Tavern-Style, 1 slice)",
@@ -2094,7 +2186,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "3+ Topping Pizza (large Original Pan, 1 slice)",
@@ -2117,7 +2214,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "Backyard BBQ Chicken Pizza (large Original Pan, 1 slice)",
@@ -2168,6 +2270,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -2337,7 +2442,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "3+ Topping Pizza (large Hand Tossed, 1 slice)",
@@ -2360,7 +2470,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "Backyard BBQ Chicken Pizza (large Hand Tossed, 1 slice)",
@@ -2411,6 +2526,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -2580,7 +2698,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "3+ Topping Pizza (large Thin 'N Crispy, 1 slice)",
@@ -2603,7 +2726,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "Backyard BBQ Chicken Pizza (large Thin 'N Crispy, 1 slice)",
@@ -2654,6 +2782,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -2823,7 +2954,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "3+ Topping Pizza (large Original Stuffed Crust, 1 slice)",
@@ -2846,7 +2982,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "Backyard BBQ Chicken Pizza (large Original Stuffed Crust, 1 slice)",
@@ -2897,6 +3038,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -3066,7 +3210,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "3+ Topping Pizza (large Chicago Tavern-Style, 1 slice)",
@@ -3089,7 +3236,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "sesame"
+   ]
   },
   {
    "name": "Double Pepperoni Pizza (large Chicago Tavern-Style, 1 slice)",
@@ -3212,7 +3362,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame"
+   ]
   },
   {
    "name": "3+ Topping Pizza (rectangle, 1 slice)",
@@ -3236,7 +3390,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame"
+   ]
   },
   {
    "name": "Backyard BBQ Chicken Pizza (rectangle, 1 slice)",
@@ -3289,6 +3447,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg"
    ]
   },
   {
@@ -4680,6 +4841,11 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "fish",
+    "soy"
    ]
   },
   {
@@ -4705,6 +4871,11 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "fish",
+    "soy"
    ]
   },
   {
@@ -4728,7 +4899,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "fish",
+    "soy"
+   ]
   },
   {
    "name": "Caesar Side Salad with Chicken",
@@ -4753,6 +4929,11 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "fish",
+    "soy"
    ]
   },
   {
@@ -4778,6 +4959,11 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "fish",
+    "soy"
    ]
   },
   {
@@ -4803,6 +4989,11 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "fish",
+    "soy"
    ]
   },
   {
@@ -4829,6 +5020,10 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "fish",
+    "soy"
    ]
   },
   {
@@ -4852,7 +5047,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "fish",
+    "soy"
+   ]
   },
   {
    "name": "Garden Side Salad with Chicken",
@@ -4877,6 +5077,11 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "fish",
+    "soy"
    ]
   },
   {
@@ -4902,6 +5107,11 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "fish",
+    "soy"
    ]
   },
   {
@@ -4927,6 +5137,11 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "fish",
+    "soy"
    ]
   },
   {

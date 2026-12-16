@@ -3,8 +3,8 @@
  "name": "Cold Rock",
  "how": "Official nutrition PDF",
  "url": "https://coldrock.com.au/wp-content/uploads/2023/02/Updated-2023-nutritional-info.pdf",
- "src": "Cold Rock nutritional information PDF linked from coldrock.com.au (Franchise Operations Manual nutrition panels, November 2022, uploaded Feb 2023), per 100 g of ice cream or sorbet; no scoop/cup/cone weights or mix-in figures are published. Bulla-base panels (full range) used; the 13-flavour Everest-base panels in the same PDF left out. Allergens from each flavour's ALLERGENS statement; 'tree nuts (processing)' not counted as contains, and the PDF has only a blanket may-contain note.",
- "checked": "2026-12-14",
+ "src": "Cold Rock nutritional information PDF linked from coldrock.com.au (Franchise Operations Manual nutrition panels, November 2022, uploaded Feb 2023), per 100 g of ice cream or sorbet; no scoop/cup/cone weights or mix-in figures are published. Bulla-base panels (full range) used; the 13-flavour Everest-base panels in the same PDF left out. Allergens from each flavour's ALLERGENS statement; 'tree nuts (processing)' is may contain, and the PDF has only a generic may-contain note naming no allergen.",
+ "checked": "2026-12-16",
  "energy": "kj",
  "halal": false,
  "covers": [
@@ -21,6 +21,7 @@
   "lupin",
   "sulphites"
  ],
+ "allergens_v2": true,
  "appStoreID": 1529234494,
  "appName": "Cold Rock Ice Creamery",
  "items": [
@@ -770,7 +771,9 @@
     "milk",
     "peanut"
    ],
-   "may": null,
+   "may": [
+    "treenut"
+   ],
    "vg": null,
    "meat": null
   },

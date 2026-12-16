@@ -4,7 +4,7 @@
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://tacojohns.com/nutrition",
  "src": "Taco John's nutrition guide (US), the Nutritionix interactive menu on tacojohns.com/nutrition, menu last updated 2026-11-06. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items.",
- "checked": "2026-12-10",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
  "covers": [
@@ -232,6 +232,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "soy"
    ]
   },
   {
@@ -255,7 +258,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "soy"
+   ]
   },
   {
    "name": "Combination Burrito",
@@ -307,6 +313,9 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "soy"
    ]
   },
   {
@@ -946,6 +955,9 @@
    "meat": [
     "beef",
     "chicken"
+   ],
+   "unk": [
+    "soy"
    ]
   },
   {
@@ -1193,7 +1205,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "soy"
+   ]
   },
   {
    "name": "Meat & Potato Breakfast Burrito",
@@ -1217,7 +1232,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "soy"
+   ]
   },
   {
    "name": "Potato Olés Scrambler",
@@ -1239,7 +1257,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "gluten",
+    "soy",
+    "wheat"
+   ]
   },
   {
    "name": "Scrambler Breakfast Burrito",
@@ -1263,7 +1286,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "soy"
+   ]
   },
   {
    "name": "Spicy Chorizo Breakfast Burrito",

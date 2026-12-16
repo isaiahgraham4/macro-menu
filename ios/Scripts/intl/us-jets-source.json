@@ -4,7 +4,7 @@
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://www.nutritionix.com/jets-pizza/menu/premium/",
  "src": "Jet's Pizza nutrition guide (US), the Nutritionix-hosted nutrition menu jetspizza.com links, menu last updated 2026-11-09. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items.",
- "checked": "2026-12-10",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
  "covers": [
@@ -4324,6 +4324,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "soy"
    ]
   },
   {
@@ -4345,7 +4349,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "soy"
+   ]
   },
   {
    "name": "Medium Greek Salad",
@@ -4366,7 +4374,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "soy"
+   ]
   },
   {
    "name": "Party Size Antipasto Salad",
@@ -4389,6 +4401,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "soy"
    ]
   },
   {
@@ -4410,7 +4426,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "soy"
+   ]
   },
   {
    "name": "Party Size Greek Salad",
@@ -4431,7 +4451,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "soy"
+   ]
   },
   {
    "name": "Small Antipasto Salad",
@@ -4454,6 +4478,10 @@
    "vg": null,
    "meat": [
     "pork"
+   ],
+   "unk": [
+    "egg",
+    "soy"
    ]
   },
   {
@@ -4475,7 +4503,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "soy"
+   ]
   },
   {
    "name": "Small Greek Salad",
@@ -4496,7 +4528,11 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "soy"
+   ]
   },
   {
    "name": "Boneless Wings",
@@ -4521,6 +4557,10 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "milk",
+    "sulphites"
    ]
   },
   {
@@ -4611,6 +4651,13 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "gluten",
+    "milk",
+    "soy",
+    "sulphites",
+    "wheat"
    ]
   },
   {

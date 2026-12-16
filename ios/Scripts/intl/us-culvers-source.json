@@ -4,7 +4,7 @@
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://www.culvers.com/nutrition-and-allergen-guide",
  "src": "Culver's nutrition guide (US), the Nutritionix-hosted interactive menu behind culvers.com's Nutrition & Allergen Guide (it links Culver's own guide PDF), menu last updated 2026-11-30. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items, 2 build-your-own item(s) the guide gives only as parts (Coffee, Decaf Coffee).",
- "checked": "2026-12-10",
+ "checked": "2026-12-16",
  "energy": "cal",
  "halal": false,
  "covers": [
@@ -369,6 +369,9 @@
    "meat": [
     "pork",
     "beef"
+   ],
+   "unk": [
+    "soy"
    ]
   },
   {
@@ -797,6 +800,9 @@
    "vg": null,
    "meat": [
     "beef"
+   ],
+   "unk": [
+    "milk"
    ]
   },
   {
@@ -969,7 +975,13 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "fish",
+    "sesame",
+    "shellfish"
+   ]
   },
   {
    "name": "Grilled Chicken Sandwich",
@@ -1254,6 +1266,9 @@
    "vg": null,
    "meat": [
     "seafood"
+   ],
+   "unk": [
+    "soy"
    ]
   },
   {
@@ -1282,6 +1297,9 @@
    "vg": null,
    "meat": [
     "seafood"
+   ],
+   "unk": [
+    "soy"
    ]
   },
   {
@@ -1307,6 +1325,11 @@
    "vg": null,
    "meat": [
     "seafood"
+   ],
+   "unk": [
+    "egg",
+    "milk",
+    "soy"
    ]
   },
   {
@@ -1332,6 +1355,11 @@
    "vg": null,
    "meat": [
     "seafood"
+   ],
+   "unk": [
+    "egg",
+    "milk",
+    "soy"
    ]
   },
   {
@@ -1357,6 +1385,11 @@
    "vg": null,
    "meat": [
     "seafood"
+   ],
+   "unk": [
+    "egg",
+    "milk",
+    "soy"
    ]
   },
   {
@@ -1381,6 +1414,11 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
    ]
   },
   {
@@ -1432,6 +1470,11 @@
    "meat": [
     "pork",
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
    ]
   },
   {
@@ -1457,6 +1500,11 @@
    "vg": null,
    "meat": [
     "chicken"
+   ],
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
    ]
   },
   {
@@ -1963,7 +2011,12 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "egg",
+    "sesame",
+    "soy"
+   ]
   },
   {
    "name": "George's Chili Supreme, Large",
@@ -3985,7 +4038,14 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "gluten",
+    "peanut",
+    "soy",
+    "treenut",
+    "wheat"
+   ]
   },
   {
    "name": "Concrete Mixer, Small",
@@ -7137,7 +7197,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "peanut"
+   ]
   },
   {
    "name": "Malt, Medium",
@@ -7161,7 +7224,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "peanut"
+   ]
   },
   {
    "name": "Malt, Small",
@@ -7185,7 +7251,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "peanut"
+   ]
   },
   {
    "name": "Shake, Large",
@@ -7207,7 +7276,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "peanut"
+   ]
   },
   {
    "name": "Shake, Medium",
@@ -7229,7 +7301,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "peanut"
+   ]
   },
   {
    "name": "Shake, Small",
@@ -7251,7 +7326,10 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": null,
+   "unk": [
+    "peanut"
+   ]
   },
   {
    "name": "Sugar Cookie Concrete Mixer, Large",
