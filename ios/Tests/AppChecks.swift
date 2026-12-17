@@ -357,8 +357,8 @@ import UniformTypeIdentifiers
         CalorieBank.setting(open: true, on: day(18), in: &data, calendar: calendar)
         assert(CalorieBank.isOpen(data, on: dayKey(day(18))) && CalorieBank.isValid(data, now: day(18), calendar: calendar))
         assert(CalorieBank.extra(data, goals: goals, on: day(18), calendar: calendar) == 700)
-        // Thursday wasn't opened but went 100 over, so the bank was used by itself; it still left 700 for Friday.
-        assert(CalorieBank.extra(data, goals: goals, on: day(17), calendar: calendar) == 800)
+        // Thursday wasn't opened but went 100 over, so the bank covered that 100 by itself (not all 800); 700 was left for Friday.
+        assert(CalorieBank.extra(data, goals: goals, on: day(17), calendar: calendar) == 100)
         assert(CalorieBank.extra(data, goals: goals, on: day(16), calendar: calendar) == 0, "nothing logged, nothing used")
         assert(Assistant.remaining(data, goals: goals, now: day(18)).calories == 2700)
         eat(2500, on: 18, in: &data)
@@ -374,15 +374,19 @@ import UniformTypeIdentifiers
         var closed = data
         CalorieBank.setting(open: false, on: day(18), in: &closed, calendar: calendar)
         assert(!CalorieBank.isOpen(closed, on: dayKey(day(18))))
-        // Going over the day's own target uses the bank by itself, opened or not: Friday's 2,500 is over 2,000.
-        assert(CalorieBank.isOver(closed, goals: goals, on: day(18), calendar: calendar) && CalorieBank.extra(closed, goals: goals, on: day(18), calendar: calendar) == 700)
-        assert(Assistant.remaining(closed, goals: goals, now: day(18)).calories == 200)
+        // Going over the day's own target uses the bank by itself, but only by what it went over: Friday's 2,500 is 500
+        // over 2,000, so 500 of the 700 is used, the target is 2,500 (not 2,700) and nothing is left to eat.
+        assert(CalorieBank.isOver(closed, goals: goals, on: day(18), calendar: calendar) && CalorieBank.extra(closed, goals: goals, on: day(18), calendar: calendar) == 500)
+        assert(Assistant.remaining(closed, goals: goals, now: day(18)).calories == 0)
+        // Going over by more than the bank holds uses all of it.
+        var wayOver = closed; eat(1000, on: 18, in: &wayOver)
+        assert(CalorieBank.extra(wayOver, goals: goals, on: day(18), calendar: calendar) == 700 && Assistant.remaining(wayOver, goals: goals, now: day(18)).calories == -800)
         // Under the target and not opened, nothing is added; one Cal over and it is.
         var under = AppData(); under.goalSets = [goals]; under.calorieBank = CalorieBank.Settings()
         eat(1700, on: 14, in: &under); eat(2000, on: 15, in: &under)
         assert(CalorieBank.extra(under, goals: goals, on: day(15), calendar: calendar) == 0)
         eat(1, on: 15, in: &under)
-        assert(CalorieBank.extra(under, goals: goals, on: day(15), calendar: calendar) == 300)
+        assert(CalorieBank.extra(under, goals: goals, on: day(15), calendar: calendar) == 1)
         // With the bank off, going over adds nothing.
         under.calorieBank = nil
         assert(!CalorieBank.isOver(under, goals: goals, on: day(15), calendar: calendar) && CalorieBank.extra(under, goals: goals, on: day(15), calendar: calendar) == 0)

@@ -411,7 +411,7 @@ struct TodayView: View {
     /// The calorie bank under the ring: what's saved this week, and a button to add it to today's target or take it off again.
     /// A day that saved a lot is named, since a big saving is often a meal that wasn't logged. The X hides it until tomorrow.
     private var bankRow: some View {
-        // Going over today's target uses the bank by itself, so there's nothing to put back.
+        // Going over today's target uses the bank by itself, only by what it went over, so there's nothing to put back.
         let opened = CalorieBank.isOpen(store.data, on: key)
         let open = bankExtra > 0 || opened
         let check = open ? nil : CalorieBank.dayToCheck(store.data, goals: store.goals, before: date)
@@ -423,7 +423,9 @@ struct TodayView: View {
                         if open {
                             Text("\(bankExtra.rounded().number) Cal from your bank").font(.roboto(.subheadline, weight: .medium))
                             Group {
-                                if opened { Text("Added to today's target") } else { Text("Added because you went over today's target") }
+                                if opened { Text("Added to today's target") }
+                                else if bankBalance > bankExtra { Text("Covers what you went over. \((bankBalance - bankExtra).rounded().number) Cal still banked") }
+                                else { Text("Covers what you went over") }
                             }
                             .font(.roboto(.caption)).foregroundStyle(.secondary)
                         } else if bankBalance > 0 {
@@ -438,7 +440,7 @@ struct TodayView: View {
                     if opened {
                         Button("Put back") { store.openCalorieBank(false) }
                             .buttonStyle(.bordered).font(.roboto(.subheadline, weight: .medium))
-                    } else if !open, bankBalance > 0 {
+                    } else if !opened, bankBalance > bankExtra {
                         Button("Use today") {
                             if Premium.isUnlocked {
                                 if store.openCalorieBank(true) { store.notice = String(localized: "Added \(bankBalance.rounded().number) Cal to today") }

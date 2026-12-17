@@ -12621,34 +12621,6 @@
         }
       }
     },
-    "Added because you went over today's target" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sumadas porque te pasaste del objetivo de hoy"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajoutées car vous avez dépassé l’objectif d’aujourd’hui"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "जोड़ी गईं क्योंकि आप आज के लक्ष्य से ऊपर चले गए"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "因为今天超出了目标，已自动加上"
-          }
-        }
-      }
-    },
     "Added to today's target" : {
       "localizations" : {
         "es" : {
@@ -22184,6 +22156,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "包含已记录的%@千卡和计划中的%@千卡。"
+          }
+        }
+      }
+    },
+    "Covers what you went over" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cubre lo que te pasaste"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couvre votre dépassement"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जितना ऊपर गए, उतना पूरा करती है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "抵掉了超出的部分"
+          }
+        }
+      }
+    },
+    "Covers what you went over. %@ Cal still banked" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cubre lo que te pasaste. Aún tienes %@ Cal guardadas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couvre votre dépassement. Encore %@ Cal en réserve"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जितना ऊपर गए, उतना पूरा करती है। %@ Cal अभी भी जमा हैं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "抵掉了超出的部分。还存着 %@ 卡"
           }
         }
       }
