@@ -12460,6 +12460,25 @@
    ],
    "src": "guide"
   },
+  "schnitz:schnuggets-12-pack": {
+   "al": [
+    "egg",
+    "gluten",
+    "sulphites",
+    "wheat"
+   ],
+   "may": [
+    "fish",
+    "lupin",
+    "milk",
+    "peanut",
+    "sesame",
+    "shellfish",
+    "soy",
+    "treenut"
+   ],
+   "src": "guide"
+  },
   "schnitz:schnuggets-18-pack": {
    "al": [
     "egg",

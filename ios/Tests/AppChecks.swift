@@ -621,7 +621,7 @@ import UniformTypeIdentifiers
         defer { try? FileManager.default.removeItem(at: root) }
         let catalogURL = URL(fileURLWithPath: CommandLine.arguments[1])
         let catalog = try JSONDecoder().decode(MenuCatalog.self,from: Data(contentsOf: catalogURL))
-        assert(catalog.foods.count == 4608)
+        assert(catalog.foods.count == 4609)
         // Sushi Jiro publishes calories per 100 g and a range for each macro; the app uses the middle of each range.
         let lionKing = catalog.foods.first { $0.id == "jiro:lion-king-roll" }!
         assert(lionKing.cal == 180 && lionKing.p == 5 && lionKing.c == 22.5 && lionKing.f == 5 && lionKing.servingWeight?.0 == 100)
@@ -943,7 +943,7 @@ import UniformTypeIdentifiers
         assert(AskLeanr.parse("under 700 at guzman", chainNames: chainNames, defaults: FindQuery()).query.calories == 700)
         // Schnitz: official panels only, so every item has protein, carbs and fat, and an order can be found there.
         let schnitz = catalog.foods.filter { $0.chain == "schnitz" }
-        assert(schnitz.count == 104 && schnitz.allSatisfy { $0.c != nil && $0.f != nil && !$0.mismatch })
+        assert(schnitz.count == 105 && schnitz.allSatisfy { $0.c != nil && $0.f != nil && !$0.mismatch })
         let schnitzOrder = MealFinder.find(catalog.foods, query: FindQuery(chains: ["schnitz"], calories: 900, protein: 45, maxItems: 2))
         assert(!schnitzOrder.isEmpty && schnitzOrder.allSatisfy { $0.items.allSatisfy { $0.food.chain == "schnitz" } && $0.total.cal <= 900 })
         assert(MealPhoto.chain(for: "Schnitz", chainNames: Dictionary(uniqueKeysWithValues: catalog.chains.map { ($0.id, $0.name) })) == "schnitz")

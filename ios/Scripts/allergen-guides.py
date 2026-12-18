@@ -728,6 +728,7 @@ def match_schnitz(name, source):
     aliases = {"3 Pack Tenders": "Signature Tender Pack - 3pk, 5pk, 10pk", "5 Pack Tenders": "Signature Tender Pack - 3pk, 5pk, 10pk",
                "10 Pack Tenders": "Signature Tender Pack - 3pk, 5pk, 10pk", "Original Tender": "Original Chicken Tender",
                "Spicy Tender": "Spicy Chicken Tender", "Schnuggets 6 Pack": "Chicken Schnuggets - 6pk, 12pk, 18pk",
+               "Schnuggets 12 Pack": "Chicken Schnuggets - 6pk, 12pk, 18pk",
                "Schnuggets 18 Pack": "Chicken Schnuggets - 6pk, 12pk, 18pk", "Chick'n'Gravy Loaded Chips": "Chick 'N' Gravy Loaded Chips",
                "Tender Box #2": "Tender Box #2, #3, #5", "Tender Box #3": "Tender Box #2, #3, #5", "Tender Box #5": "Tender Box #2, #3, #5"}
     return lookup(parts, aliases.get(name, name))

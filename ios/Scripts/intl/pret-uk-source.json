@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-02",
+"checked": "2026-12-18",
 "url": "https://www.pret.co.uk/en-GB/products/categories",
 "products": [
 {
@@ -869,7 +869,7 @@
 "weight": 400,
 "type": "barista_beverage",
 "bottled": false,
-"variants": false,
+"variants": true,
 "nutrition": {
 "Energy (KJ)": "683",
 "Energy (KCal)": "162",
@@ -1151,7 +1151,7 @@
 "weight": 492,
 "type": "barista_beverage",
 "bottled": false,
-"variants": false,
+"variants": true,
 "nutrition": {
 "Energy (KJ)": "1803",
 "Energy (KCal)": "431",
@@ -1199,7 +1199,7 @@
 "weight": 450,
 "type": "barista_beverage",
 "bottled": false,
-"variants": false,
+"variants": true,
 "nutrition": {
 "Energy (KJ)": "849",
 "Energy (KCal)": "200",
@@ -1295,7 +1295,7 @@
 "weight": 450,
 "type": "barista_beverage",
 "bottled": false,
-"variants": false,
+"variants": true,
 "nutrition": {
 "Energy (KJ)": "807",
 "Energy (KCal)": "190",
@@ -2417,7 +2417,7 @@
 "weight": 336,
 "type": "barista_beverage",
 "bottled": false,
-"variants": false,
+"variants": true,
 "nutrition": {
 "Energy (KJ)": "874",
 "Energy (KCal)": "207",
@@ -5292,35 +5292,6 @@
 "Dietary Fibre": "3.1",
 "Protein": "3.1",
 "Salt": "0.32"
-}
-},
-{
-"sku": "UK004206",
-"name": "Chocolate Brownie Bar",
-"category": "Sweet and savoury snacks",
-"subcategory": "Bars and bites",
-"allergens": [
-"Wheat",
-"Egg",
-"Milk",
-"Soya"
-],
-"vegetarian": true,
-"vegan": false,
-"weight": 65,
-"type": "food",
-"bottled": false,
-"variants": false,
-"nutrition": {
-"Energy (KJ)": "1336",
-"Energy (KCal)": "321",
-"Fat": "19.9",
-"Saturates": "12.4",
-"Carbohydrates": "30",
-"Sugars": "25.3",
-"Dietary Fibre": "2.8",
-"Protein": "4",
-"Salt": "0.1"
 }
 },
 {

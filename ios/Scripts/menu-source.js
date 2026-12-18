@@ -1566,6 +1566,7 @@ const MENU = {
     ["Mini Status Quo Wrap", "main", 1870, 25.4, 35.8, 21.8, "1 serving", {"sat": 6, "sugar": 5.4, "sodium": 698}],
     ["Nosh Box", "main", 1590, 10.5, 41.1, 19.3, "1 serving", {"sat": 1.7, "sugar": 1.7, "sodium": 842}],
     ["Schnuggets 6 Pack", "main", 1690, 20.6, 25.1, 24.7, "1 serving", {"sat": 2.4, "sugar": 2.5, "sodium": 1060}],
+    ["Schnuggets 12 Pack", "main", 3370, 41.3, 50.2, 49.3, "1 serving", {"sat": 4.8, "sugar": 5, "sodium": 2120}],
     ["Schnuggets 18 Pack", "main", 5000, 61.5, 72.7, 73.9, "1 serving", {"sat": 7.2, "sugar": 6.8, "sodium": 2520}],
     ["Teeny-Weeny Pack Slider", "main", 2960, 31, 85.1, 26.5, "1 serving", {"sat": 6.8, "sugar": 20, "sodium": 1270}],
     ["Teeny-Weeny Pack Wrap", "main", 3100, 31.9, 85.8, 29.5, "1 serving", {"sat": 8.2, "sugar": 19.5, "sodium": 1530}],
