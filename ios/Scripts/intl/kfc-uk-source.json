@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-16",
+"checked": "2026-12-20",
 "url": "https://www.kfc.co.uk/nutrition-allergens",
 "allergens": [
 "Spelt Gluten",
@@ -12522,7 +12522,7 @@
 ],
 "allergens": {
 "Spelt Gluten": {
-"type": false
+"type": "secondary"
 },
 "Crustaceans": {
 "type": false
@@ -12618,7 +12618,7 @@
 ],
 "allergens": {
 "Spelt Gluten": {
-"type": false
+"type": "secondary"
 },
 "Crustaceans": {
 "type": false
@@ -12645,7 +12645,7 @@
 "type": false
 },
 "Milk": {
-"type": "primary"
+"type": false
 },
 "Molluscs": {
 "type": false
@@ -12704,7 +12704,7 @@
 "protein": "2.40",
 "salt": "0.24"
 },
-"vegan": false,
+"vegan": true,
 "vegetarian": true
 },
 {
@@ -12810,7 +12810,7 @@
 ],
 "allergens": {
 "Spelt Gluten": {
-"type": false
+"type": "secondary"
 },
 "Crustaceans": {
 "type": false

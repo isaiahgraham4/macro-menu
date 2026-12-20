@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-18",
+ "checked": "2026-12-20",
  "items": [
   {
    "code": "30179",
@@ -3493,6 +3493,45 @@
    "allergens": {}
   },
   {
+   "code": "22749",
+   "name": "Mexican Pizza Sauce (2 oz)",
+   "category": "snacks-sweets",
+   "type": "Standard",
+   "url": "/food/sauces/mexican-pizza-sauce",
+   "size": null,
+   "variant": "Mexican Pizza Sauce",
+   "label_url": "https://www.nutritionix.com/label/popup/item/10197/627382",
+   "unit": "oz",
+   "values": {
+    "ServingPerContainer": 0.0,
+    "ServingUnitQuantity": 2.0,
+    "Calories": 16.6185,
+    "FatCalories": 0.0,
+    "TotalFat": 0.0,
+    "SatFat": 0.0,
+    "TransFat": 0.0,
+    "PolyFat": 0.0,
+    "MonoFat": 0.0,
+    "Cholesterol": 0.0,
+    "Sodium": 212.7912,
+    "TotalCarb": 3.2545,
+    "Fibers": 0.6577,
+    "Sugars": 1.3551,
+    "SugarAlcohol": 0.0,
+    "Proteins": 0.9015,
+    "VitaminA": 0.0,
+    "VitaminC": 0.0,
+    "Calcium": 19.7029,
+    "Iron": 0.2892,
+    "Potassium_2018": 89.9586,
+    "Caffeine": 0.0,
+    "VitaminD": 0.0,
+    "AddedSugars": 0.8562,
+    "ServingWeightGrams": 56.699
+   },
+   "allergens": {}
+  },
+  {
    "code": "2307Main",
    "name": "Strawberry Horchata Refresca (20 oz)",
    "category": "drinks",
@@ -3773,14 +3812,6 @@
     "ServingWeightGrams": 592.6
    },
    "allergens": {}
-  },
-  {
-   "code": "2426Main",
-   "name": "Pineapple Freeze",
-   "category": "drinks",
-   "type": "Drink",
-   "url": "/food/drinks/pineapple-freeze",
-   "err": "no nutrition label"
   },
   {
    "code": "2077Main",

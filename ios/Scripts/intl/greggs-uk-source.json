@@ -2900,27 +2900,27 @@
     "nutritionalValues": [
       {
         "name": "Calories",
-        "value": 420,
+        "value": 426,
         "unitOfMeasure": "kcal",
         "percentageOfDailyIntake": 21,
         "detailedPercentageOfDailyIntake": 21,
-        "valuePerHundredArticleSizeUnit": 279
+        "valuePerHundredArticleSizeUnit": 283
       },
       {
         "name": "Carbohydrates",
-        "value": 30,
+        "value": 32,
         "unitOfMeasure": "g",
         "percentageOfDailyIntake": 12,
         "detailedPercentageOfDailyIntake": 12,
-        "valuePerHundredArticleSizeUnit": 20
+        "valuePerHundredArticleSizeUnit": 21
       },
       {
         "name": "EnergyKj",
-        "value": 1751,
+        "value": 1773,
         "unitOfMeasure": "kJ",
         "percentageOfDailyIntake": 0,
         "detailedPercentageOfDailyIntake": 0,
-        "valuePerHundredArticleSizeUnit": 1164
+        "valuePerHundredArticleSizeUnit": 1179
       },
       {
         "name": "Fat",
@@ -2936,7 +2936,7 @@
         "unitOfMeasure": "g",
         "percentageOfDailyIntake": 26,
         "detailedPercentageOfDailyIntake": 26,
-        "valuePerHundredArticleSizeUnit": 8.8
+        "valuePerHundredArticleSizeUnit": 8.7
       },
       {
         "name": "Salt",
@@ -3148,27 +3148,27 @@
     "nutritionalValues": [
       {
         "name": "Calories",
-        "value": 450,
+        "value": 454,
         "unitOfMeasure": "kcal",
         "percentageOfDailyIntake": 23,
         "detailedPercentageOfDailyIntake": 23,
-        "valuePerHundredArticleSizeUnit": 296
+        "valuePerHundredArticleSizeUnit": 299
       },
       {
         "name": "Carbohydrates",
-        "value": 35,
+        "value": 38,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 13,
-        "detailedPercentageOfDailyIntake": 13,
-        "valuePerHundredArticleSizeUnit": 23
+        "percentageOfDailyIntake": 15,
+        "detailedPercentageOfDailyIntake": 15,
+        "valuePerHundredArticleSizeUnit": 25
       },
       {
         "name": "EnergyKj",
-        "value": 1879,
+        "value": 1894,
         "unitOfMeasure": "kJ",
         "percentageOfDailyIntake": 0,
         "detailedPercentageOfDailyIntake": 0,
-        "valuePerHundredArticleSizeUnit": 1236
+        "valuePerHundredArticleSizeUnit": 1246
       },
       {
         "name": "Fat",
@@ -3180,19 +3180,19 @@
       },
       {
         "name": "Protein",
-        "value": 15,
+        "value": 13,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 30,
-        "detailedPercentageOfDailyIntake": 30,
-        "valuePerHundredArticleSizeUnit": 9.8
+        "percentageOfDailyIntake": 26,
+        "detailedPercentageOfDailyIntake": 26,
+        "valuePerHundredArticleSizeUnit": 8.4
       },
       {
         "name": "Salt",
-        "value": 1.8,
+        "value": 1.7,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 30,
-        "detailedPercentageOfDailyIntake": 30,
-        "valuePerHundredArticleSizeUnit": 1.2
+        "percentageOfDailyIntake": 28,
+        "detailedPercentageOfDailyIntake": 28,
+        "valuePerHundredArticleSizeUnit": 1.1
       },
       {
         "name": "Saturates",
@@ -3200,15 +3200,15 @@
         "unitOfMeasure": "g",
         "percentageOfDailyIntake": 70,
         "detailedPercentageOfDailyIntake": 70,
-        "valuePerHundredArticleSizeUnit": 9.2
+        "valuePerHundredArticleSizeUnit": 9
       },
       {
         "name": "Sugar",
-        "value": 3.8,
+        "value": 4.3,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 4,
-        "detailedPercentageOfDailyIntake": 4,
-        "valuePerHundredArticleSizeUnit": 2.5
+        "percentageOfDailyIntake": 5,
+        "detailedPercentageOfDailyIntake": 5,
+        "valuePerHundredArticleSizeUnit": 2.8
       }
     ],
     "ingredients": [
@@ -3668,29 +3668,29 @@
     "articleKmsCategoryId": 3,
     "availableModificationCount": 0,
     "articleSize": {
-      "size": 221,
+      "size": 195,
       "unitOfMeasure": "g"
     },
     "nutritionalValues": [
       {
         "name": "Calories",
-        "value": 687,
+        "value": 606,
         "unitOfMeasure": "kcal",
-        "percentageOfDailyIntake": 34,
-        "detailedPercentageOfDailyIntake": 34,
+        "percentageOfDailyIntake": 30,
+        "detailedPercentageOfDailyIntake": 30,
         "valuePerHundredArticleSizeUnit": 311
       },
       {
         "name": "Carbohydrates",
-        "value": 73,
+        "value": 64,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 28,
-        "detailedPercentageOfDailyIntake": 28,
+        "percentageOfDailyIntake": 25,
+        "detailedPercentageOfDailyIntake": 25,
         "valuePerHundredArticleSizeUnit": 33
       },
       {
         "name": "EnergyKj",
-        "value": 2880,
+        "value": 2541,
         "unitOfMeasure": "kJ",
         "percentageOfDailyIntake": 0,
         "detailedPercentageOfDailyIntake": 0,
@@ -3698,42 +3698,42 @@
       },
       {
         "name": "Fat",
-        "value": 31,
+        "value": 27,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 44,
-        "detailedPercentageOfDailyIntake": 44,
+        "percentageOfDailyIntake": 39,
+        "detailedPercentageOfDailyIntake": 39,
         "valuePerHundredArticleSizeUnit": 14
       },
       {
         "name": "Protein",
-        "value": 27,
+        "value": 23,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 54,
-        "detailedPercentageOfDailyIntake": 54,
+        "percentageOfDailyIntake": 46,
+        "detailedPercentageOfDailyIntake": 46,
         "valuePerHundredArticleSizeUnit": 12
       },
       {
         "name": "Salt",
-        "value": 1.3,
+        "value": 1.2,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 22,
-        "detailedPercentageOfDailyIntake": 22,
+        "percentageOfDailyIntake": 20,
+        "detailedPercentageOfDailyIntake": 20,
         "valuePerHundredArticleSizeUnit": 0.6
       },
       {
         "name": "Saturates",
-        "value": 12,
+        "value": 10,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 60,
-        "detailedPercentageOfDailyIntake": 60,
+        "percentageOfDailyIntake": 50,
+        "detailedPercentageOfDailyIntake": 50,
         "valuePerHundredArticleSizeUnit": 5.3
       },
       {
         "name": "Sugar",
-        "value": 6.4,
+        "value": 5.7,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 7,
-        "detailedPercentageOfDailyIntake": 7,
+        "percentageOfDailyIntake": 6,
+        "detailedPercentageOfDailyIntake": 6,
         "valuePerHundredArticleSizeUnit": 2.9
       }
     ],
@@ -11303,139 +11303,6 @@
     "sortOrder": 175
   },
   {
-    "articleCode": "2001625",
-    "articleName": "Prawn Layered Pasta Salad",
-    "isPublished": true,
-    "isMealDeal": false,
-    "isCustomisation": false,
-    "isSourceOfProtein": true,
-    "isTaggedForProtein": false,
-    "dayParts": null,
-    "internalDescription": "Prawn Layered Pasta Salad",
-    "customerDescription": "This lunchtime’s finest catch may also be worthy of a frame on the mantlepiece.\n\nOne look at our Prawn Layered Pasta Salad and you’ll see exactly why. Cooked pasta in a Marie Rose sauce and vinaigrette dressing mixed with tomatoes and cucumber, layered with cos lettuce, grated carrot, prawns and smoked paprika.\n\nLayers and layers of flavour.",
-    "menuDescription": "Cooked pasta in a Marie Rose sauce and vinaigrette dressing mixed with tomatoes and cucumber, layered with cos lettuce, grated carrot, prawns and smoked paprika. Layers and layers of flavour.",
-    "articleCategoryId": 4,
-    "articleSubcategoryId": 0,
-    "articleKmsCategoryId": 6,
-    "availableModificationCount": 0,
-    "articleSize": {
-      "size": 290,
-      "unitOfMeasure": "g"
-    },
-    "nutritionalValues": [
-      {
-        "name": "Calories",
-        "value": 339,
-        "unitOfMeasure": "kcal",
-        "percentageOfDailyIntake": 17,
-        "detailedPercentageOfDailyIntake": 17,
-        "valuePerHundredArticleSizeUnit": 117
-      },
-      {
-        "name": "Carbohydrates",
-        "value": 44,
-        "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 17,
-        "detailedPercentageOfDailyIntake": 17,
-        "valuePerHundredArticleSizeUnit": 15
-      },
-      {
-        "name": "EnergyKj",
-        "value": 1424,
-        "unitOfMeasure": "kJ",
-        "percentageOfDailyIntake": 0,
-        "detailedPercentageOfDailyIntake": 0,
-        "valuePerHundredArticleSizeUnit": 491
-      },
-      {
-        "name": "Fat",
-        "value": 12,
-        "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 17,
-        "detailedPercentageOfDailyIntake": 17,
-        "valuePerHundredArticleSizeUnit": 4.2
-      },
-      {
-        "name": "Protein",
-        "value": 12,
-        "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 24,
-        "detailedPercentageOfDailyIntake": 24,
-        "valuePerHundredArticleSizeUnit": 4.2
-      },
-      {
-        "name": "Salt",
-        "value": 1,
-        "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 17,
-        "detailedPercentageOfDailyIntake": 17,
-        "valuePerHundredArticleSizeUnit": 0.35
-      },
-      {
-        "name": "Saturates",
-        "value": 1.5,
-        "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 8,
-        "detailedPercentageOfDailyIntake": 8,
-        "valuePerHundredArticleSizeUnit": 0.5
-      },
-      {
-        "name": "Sugar",
-        "value": 7.8,
-        "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 9,
-        "detailedPercentageOfDailyIntake": 9,
-        "valuePerHundredArticleSizeUnit": 2.7
-      }
-    ],
-    "ingredients": [
-      {
-        "name": "Eggs",
-        "percentageOfTotalMakeup": 0,
-        "isAllergen": true,
-        "constituentIngredients": []
-      },
-      {
-        "name": "Crustaceans",
-        "percentageOfTotalMakeup": 0,
-        "isAllergen": true,
-        "constituentIngredients": []
-      },
-      {
-        "name": "Mustard",
-        "percentageOfTotalMakeup": 0,
-        "isAllergen": true,
-        "constituentIngredients": []
-      },
-      {
-        "name": "Wheat",
-        "percentageOfTotalMakeup": 0,
-        "isAllergen": true,
-        "constituentIngredients": []
-      }
-    ],
-    "modificationGroups": [],
-    "fulfillmentService": "Self Service",
-    "multiPartQuantity": 0,
-    "makeupGuide": {
-      "steps": [],
-      "utensils": []
-    },
-    "decanterShelfLifeDays": 0,
-    "imageUri": "https://articles.greggs.co.uk/images/2001625.png?1782747758807",
-    "thumbnailUri": "https://articles.greggs.co.uk/images/2001625-thumb.png?1782747758807",
-    "finishedProductImageUri": null,
-    "secondaryImageUri": "https://articles.greggs.co.uk/images/2001625-secondary.png",
-    "gtinCode": null,
-    "relatedArticleCode": null,
-    "isBranded": false,
-    "isHiddenInMenu": false,
-    "labelRequired": false,
-    "numberOfShelfLifeDays": 0,
-    "numberOfServings": 0,
-    "sortOrder": 190
-  },
-  {
     "articleCode": "2001615",
     "articleName": "Tomato & Mozzarella Pasta ",
     "isPublished": true,
@@ -14778,11 +14645,11 @@
     "nutritionalValues": [
       {
         "name": "Calories",
-        "value": 294,
+        "value": 288,
         "unitOfMeasure": "kcal",
-        "percentageOfDailyIntake": 15,
-        "detailedPercentageOfDailyIntake": 15,
-        "valuePerHundredArticleSizeUnit": 474
+        "percentageOfDailyIntake": 14,
+        "detailedPercentageOfDailyIntake": 14,
+        "valuePerHundredArticleSizeUnit": 464
       },
       {
         "name": "Carbohydrates",
@@ -14794,27 +14661,27 @@
       },
       {
         "name": "EnergyKj",
-        "value": 1231,
+        "value": 1205,
         "unitOfMeasure": "kJ",
         "percentageOfDailyIntake": 0,
         "detailedPercentageOfDailyIntake": 0,
-        "valuePerHundredArticleSizeUnit": 1986
+        "valuePerHundredArticleSizeUnit": 1944
       },
       {
         "name": "Fat",
-        "value": 15,
+        "value": 14,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 21,
-        "detailedPercentageOfDailyIntake": 21,
-        "valuePerHundredArticleSizeUnit": 24
+        "percentageOfDailyIntake": 20,
+        "detailedPercentageOfDailyIntake": 20,
+        "valuePerHundredArticleSizeUnit": 23
       },
       {
         "name": "Protein",
-        "value": 3.7,
+        "value": 3.5,
         "unitOfMeasure": "g",
         "percentageOfDailyIntake": 7,
         "detailedPercentageOfDailyIntake": 7,
-        "valuePerHundredArticleSizeUnit": 6
+        "valuePerHundredArticleSizeUnit": 5.7
       },
       {
         "name": "Salt",
@@ -16832,67 +16699,67 @@
     "nutritionalValues": [
       {
         "name": "Calories",
-        "value": 279,
+        "value": 240,
         "unitOfMeasure": "kcal",
-        "percentageOfDailyIntake": 14,
-        "detailedPercentageOfDailyIntake": 14,
-        "valuePerHundredArticleSizeUnit": 186
+        "percentageOfDailyIntake": 12,
+        "detailedPercentageOfDailyIntake": 12,
+        "valuePerHundredArticleSizeUnit": 160
       },
       {
         "name": "Carbohydrates",
-        "value": 42,
+        "value": 38,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 16,
-        "detailedPercentageOfDailyIntake": 16,
-        "valuePerHundredArticleSizeUnit": 28
+        "percentageOfDailyIntake": 15,
+        "detailedPercentageOfDailyIntake": 15,
+        "valuePerHundredArticleSizeUnit": 25
       },
       {
         "name": "EnergyKj",
-        "value": 1170,
+        "value": 1011,
         "unitOfMeasure": "kJ",
         "percentageOfDailyIntake": 0,
         "detailedPercentageOfDailyIntake": 0,
-        "valuePerHundredArticleSizeUnit": 780
+        "valuePerHundredArticleSizeUnit": 674
       },
       {
         "name": "Fat",
-        "value": 9.6,
+        "value": 7.7,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 14,
-        "detailedPercentageOfDailyIntake": 14,
-        "valuePerHundredArticleSizeUnit": 6.4
+        "percentageOfDailyIntake": 11,
+        "detailedPercentageOfDailyIntake": 11,
+        "valuePerHundredArticleSizeUnit": 5.1
       },
       {
         "name": "Protein",
-        "value": 4.1,
+        "value": 3.6,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 8,
-        "detailedPercentageOfDailyIntake": 8,
-        "valuePerHundredArticleSizeUnit": 2.7
+        "percentageOfDailyIntake": 7,
+        "detailedPercentageOfDailyIntake": 7,
+        "valuePerHundredArticleSizeUnit": 2.4
       },
       {
         "name": "Salt",
-        "value": 1.2,
-        "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 20,
-        "detailedPercentageOfDailyIntake": 20,
-        "valuePerHundredArticleSizeUnit": 0.8
-      },
-      {
-        "name": "Saturates",
         "value": 0.9,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 5,
-        "detailedPercentageOfDailyIntake": 5,
+        "percentageOfDailyIntake": 15,
+        "detailedPercentageOfDailyIntake": 15,
         "valuePerHundredArticleSizeUnit": 0.6
       },
       {
-        "name": "Sugar",
-        "value": 1.8,
+        "name": "Saturates",
+        "value": 0.8,
         "unitOfMeasure": "g",
-        "percentageOfDailyIntake": 2,
-        "detailedPercentageOfDailyIntake": 2,
-        "valuePerHundredArticleSizeUnit": 1.2
+        "percentageOfDailyIntake": 4,
+        "detailedPercentageOfDailyIntake": 4,
+        "valuePerHundredArticleSizeUnit": 0.5
+      },
+      {
+        "name": "Sugar",
+        "value": 1.2,
+        "unitOfMeasure": "g",
+        "percentageOfDailyIntake": 1,
+        "detailedPercentageOfDailyIntake": 1,
+        "valuePerHundredArticleSizeUnit": 0.8
       }
     ],
     "ingredients": [

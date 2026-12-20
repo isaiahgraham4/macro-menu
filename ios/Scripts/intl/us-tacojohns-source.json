@@ -3,8 +3,8 @@
  "name": "Taco John's",
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://tacojohns.com/nutrition",
- "src": "Taco John's nutrition guide (US), the Nutritionix interactive menu on tacojohns.com/nutrition, menu last updated 2026-11-06. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items.",
- "checked": "2026-12-16",
+ "src": "Taco John's nutrition guide (US), the Nutritionix interactive menu on tacojohns.com/nutrition, menu last updated 2026-12-12. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items.",
+ "checked": "2026-12-20",
  "energy": "cal",
  "halal": false,
  "covers": [
@@ -22,26 +22,28 @@
  ],
  "items": [
   {
-   "name": "Apple Grande",
+   "name": "Alaska Pollock Fish Taco",
    "cat": "main",
-   "serve": "1 apple grande (81 g)",
-   "cal": 230,
+   "serve": "1 taco (148 g)",
+   "cal": 310,
    "kj": null,
-   "p": 4,
-   "c": 33,
-   "f": 9,
-   "sat": 2.5,
-   "sugar": 18,
-   "fibre": 1,
-   "sodium": 160,
+   "p": 10,
+   "c": 34,
+   "f": 14,
+   "sat": 3,
+   "sugar": 2,
+   "fibre": 3,
+   "sodium": 600,
    "salt": null,
    "contains": null,
    "may": null,
    "vg": null,
-   "meat": null
+   "meat": [
+    "fish"
+   ]
   },
   {
-   "name": "Fiesta Rice Bowl (at Select Locations)",
+   "name": "Chicken Fiesta Rice Bowl (at Select Locations)",
    "cat": "main",
    "serve": "1 bowl (454 g)",
    "cal": 630,
@@ -65,74 +67,25 @@
    ]
   },
   {
-   "name": "FRITOS Chili & Cheese Burrito (Limited Time)",
+   "name": "Fish & Olés (at Select Locations)",
    "cat": "main",
-   "serve": "1 burrito (239 g)",
-   "cal": 570,
+   "serve": "1 serving (123 g)",
+   "cal": 310,
    "kj": null,
-   "p": 22,
-   "c": 57,
-   "f": 28,
-   "sat": 10,
+   "p": 13,
+   "c": 28,
+   "f": 17,
+   "sat": 2.5,
    "sugar": 2,
-   "fibre": 5,
-   "sodium": 1100,
+   "fibre": 2,
+   "sodium": 690,
    "salt": null,
-   "contains": [
-    "gluten",
-    "milk",
-    "soy",
-    "wheat"
-   ],
+   "contains": null,
    "may": null,
    "vg": null,
    "meat": [
-    "beef"
+    "fish"
    ]
-  },
-  {
-   "name": "FRITOS Chili & Cheese Olés (Limited Time)",
-   "cat": "main",
-   "serve": "1 serving (464 g)",
-   "cal": 1190,
-   "kj": null,
-   "p": 26,
-   "c": 100,
-   "f": 76,
-   "sat": 17,
-   "sugar": 3,
-   "fibre": 17,
-   "sodium": 2800,
-   "salt": null,
-   "contains": [
-    "milk",
-    "soy"
-   ],
-   "may": null,
-   "vg": null,
-   "meat": null
-  },
-  {
-   "name": "FRITOS Loaded Cup of Chili (Limited Time)",
-   "cat": "main",
-   "serve": "1 chili (184 g)",
-   "cal": 340,
-   "kj": null,
-   "p": 16,
-   "c": 25,
-   "f": 20,
-   "sat": 8,
-   "sugar": 3,
-   "fibre": 5,
-   "sodium": 770,
-   "salt": null,
-   "contains": [
-    "milk",
-    "soy"
-   ],
-   "may": null,
-   "vg": null,
-   "meat": null
   },
   {
    "name": "Loaded Potato Olés Bowl (at Select Locations)",
@@ -159,33 +112,9 @@
    ]
   },
   {
-   "name": "Nachos Navidad",
-   "cat": "main",
-   "serve": "1 nachos navidad (340 g)",
-   "cal": 790,
-   "kj": null,
-   "p": 21,
-   "c": 78,
-   "f": 44,
-   "sat": 12,
-   "sugar": 3,
-   "fibre": 11,
-   "sodium": 1280,
-   "salt": null,
-   "contains": [
-    "milk",
-    "soy"
-   ],
-   "may": null,
-   "vg": null,
-   "meat": [
-    "beef"
-   ]
-  },
-  {
    "name": "Beef Burrito",
    "cat": "main",
-   "serve": "1 burrito (189 g)",
+   "serve": "1 burrito (193 g)",
    "cal": 460,
    "kj": null,
    "p": 21,
@@ -193,8 +122,8 @@
    "f": 22,
    "sat": 9,
    "sugar": 1,
-   "fibre": 2,
-   "sodium": 930,
+   "fibre": 3,
+   "sodium": 950,
    "salt": null,
    "contains": [
     "gluten",
@@ -232,9 +161,6 @@
    "vg": null,
    "meat": [
     "chicken"
-   ],
-   "unk": [
-    "soy"
    ]
   },
   {
@@ -258,10 +184,7 @@
    ],
    "may": null,
    "vg": null,
-   "meat": null,
-   "unk": [
-    "soy"
-   ]
+   "meat": null
   },
   {
    "name": "Combination Burrito",
@@ -313,9 +236,6 @@
    "vg": null,
    "meat": [
     "chicken"
-   ],
-   "unk": [
-    "soy"
    ]
   },
   {
@@ -449,7 +369,7 @@
   {
    "name": "Softshell Taco",
    "cat": "main",
-   "serve": "1 softshell taco (115 g)",
+   "serve": "1 softshell taco (119 g)",
    "cal": 230,
    "kj": null,
    "p": 11,
@@ -457,8 +377,8 @@
    "f": 11,
    "sat": 4.5,
    "sugar": 1,
-   "fibre": 1,
-   "sodium": 480,
+   "fibre": 2,
+   "sodium": 490,
    "salt": null,
    "contains": [
     "gluten",
@@ -551,16 +471,16 @@
   {
    "name": "Super Softshell Taco",
    "cat": "main",
-   "serve": "1 super softshell taco (143 g)",
+   "serve": "1 super softshell taco (147 g)",
    "cal": 250,
    "kj": null,
    "p": 11,
-   "c": 23,
+   "c": 24,
    "f": 12,
    "sat": 5,
    "sugar": 2,
    "fibre": 2,
-   "sodium": 500,
+   "sodium": 510,
    "salt": null,
    "contains": [
     "gluten",
@@ -1159,16 +1079,16 @@
   {
    "name": "Ranch Burrito",
    "cat": "main",
-   "serve": "1 ranch burrito (203 g)",
+   "serve": "1 ranch burrito (207 g)",
    "cal": 480,
    "kj": null,
    "p": 16,
    "c": 43,
    "f": 27,
    "sat": 8,
-   "sugar": 2,
-   "fibre": 2,
-   "sodium": 920,
+   "sugar": 3,
+   "fibre": 3,
+   "sodium": 930,
    "salt": null,
    "contains": [
     "egg",
@@ -1186,7 +1106,7 @@
   {
    "name": "Jr. Breakfast Burrito",
    "cat": "breakfast",
-   "serve": "1 jr. breakfast burrito (101 g)",
+   "serve": "1 jr. breakfast burrito (104 g)",
    "cal": 220,
    "kj": null,
    "p": 7,
@@ -1195,7 +1115,7 @@
    "sat": 2.5,
    "sugar": 0,
    "fibre": 1,
-   "sodium": 500,
+   "sodium": 520,
    "salt": null,
    "contains": [
     "egg",
@@ -1294,7 +1214,7 @@
   {
    "name": "Spicy Chorizo Breakfast Burrito",
    "cat": "breakfast",
-   "serve": "1 spicy chorizo breakfast burrito (233 g)",
+   "serve": "1 spicy chorizo breakfast burrito (239 g)",
    "cal": 490,
    "kj": null,
    "p": 19,
@@ -2665,6 +2585,27 @@
    "meat": null
   },
   {
+   "name": "Cream Cheese Icing",
+   "cat": "extra",
+   "serve": "1.5 fl oz",
+   "cal": 120,
+   "kj": null,
+   "p": 0,
+   "c": 25,
+   "f": 2.5,
+   "sat": 1.5,
+   "sugar": 23,
+   "fibre": 0,
+   "sodium": 65,
+   "salt": null,
+   "contains": [
+    "milk"
+   ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
    "name": "Creamy Italian Dressing",
    "cat": "extra",
    "serve": "1.5 fl oz",
@@ -2779,6 +2720,44 @@
    "contains": [
     "milk"
    ],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Original Taco Sauce, 1.5 oz",
+   "cat": "extra",
+   "serve": "1.5 fl oz",
+   "cal": 10,
+   "kj": null,
+   "p": 0,
+   "c": 2,
+   "f": 0,
+   "sat": 0,
+   "sugar": 1,
+   "fibre": 0,
+   "sodium": 170,
+   "salt": null,
+   "contains": [],
+   "may": null,
+   "vg": null,
+   "meat": null
+  },
+  {
+   "name": "Original Taco Sauce, 3 oz",
+   "cat": "extra",
+   "serve": "3 fl oz",
+   "cal": 20,
+   "kj": null,
+   "p": 1,
+   "c": 4,
+   "f": 0,
+   "sat": 0,
+   "sugar": 2,
+   "fibre": 1,
+   "sodium": 340,
+   "salt": null,
+   "contains": [],
    "may": null,
    "vg": null,
    "meat": null
@@ -2906,7 +2885,7 @@
    "meat": null
   },
   {
-   "name": "Super Hot Sauce",
+   "name": "Super Hot Sauce, 1.5 oz",
    "cat": "extra",
    "serve": "1 fl oz",
    "cal": 10,
@@ -2925,39 +2904,22 @@
    "meat": null
   },
   {
-   "name": "Taco Sauce, 1.5 fl oz",
+   "name": "Tartar Sauce Packet",
    "cat": "extra",
-   "serve": "1.5 fl oz",
-   "cal": 10,
+   "serve": "1 packet (12 g)",
+   "cal": 45,
    "kj": null,
    "p": 0,
-   "c": 2,
-   "f": 0,
-   "sat": 0,
+   "c": 1,
+   "f": 4.5,
+   "sat": 0.5,
    "sugar": 1,
    "fibre": 0,
-   "sodium": 170,
+   "sodium": 120,
    "salt": null,
-   "contains": [],
-   "may": null,
-   "vg": null,
-   "meat": null
-  },
-  {
-   "name": "Taco Sauce, 3 fl oz",
-   "cat": "extra",
-   "serve": "3 fl oz",
-   "cal": 20,
-   "kj": null,
-   "p": 1,
-   "c": 4,
-   "f": 0,
-   "sat": 0,
-   "sugar": 2,
-   "fibre": 1,
-   "sodium": 340,
-   "salt": null,
-   "contains": [],
+   "contains": [
+    "egg"
+   ],
    "may": null,
    "vg": null,
    "meat": null
