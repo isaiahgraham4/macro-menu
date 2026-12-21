@@ -1,10 +1,10 @@
 {
  "chain": "us-hardees",
  "name": "Hardee's",
- "how": "Official nutrition poster (image, read with OCR)",
+ "how": "Official nutrition table",
  "url": "https://www.hardees.com/nutritional-info",
- "src": "Hardee's Nutritional Information poster (U.S.), 2025 edition, read from the poster image with OCR. Allergens are the poster's letters (the nine US majors, sesame included); '+' (ice cream made where peanuts or tree nuts are present) is may-contain peanut and tree nut. Cells the OCR skipped (mostly zeros) are read glyph by glyph from character shapes learnt from the rest of the poster. Left out: kids' meals and bottled water; 1 row(s) whose calories don't match their macros (5-Piece Spicy Hand-Breaded Chicken Tenders).",
- "checked": "2026-11-26",
+ "src": "Hardee's nutrition table on hardees.com/nutritional-info (U.S.), updated December 4, 2026; it replaced the 2025 poster, whose OCR-read rows match the table. The table's Breakfast Bites / Breakfast Extras section is empty (0 items), so Hash Rounds, Grits, Plain Biscuit and Sausage Biscuit keep their 2025 poster figures. Allergens are the table's letters (the nine US majors, sesame included); '+' (ice cream made where peanuts or tree nuts are present) is may-contain peanut and tree nut. Left out: kids' meals and bottled water.",
+ "checked": "2026-12-21",
  "energy": "cal",
  "halal": false,
  "items": [
@@ -1373,6 +1373,32 @@
    "sugar": 0,
    "fibre": 2,
    "sodium": 810,
+   "salt": null,
+   "contains": [
+    "egg",
+    "gluten",
+    "milk",
+    "wheat"
+   ],
+   "may": [],
+   "vg": null,
+   "meat": [
+    "chicken"
+   ]
+  },
+  {
+   "name": "5-Piece Spicy Hand-Breaded Chicken Tenders",
+   "cat": "main",
+   "serve": "1 serving (216 g)",
+   "cal": 460,
+   "kj": null,
+   "p": 41,
+   "c": 23,
+   "f": 22,
+   "sat": 5,
+   "sugar": 1,
+   "fibre": 3,
+   "sodium": 1350,
    "salt": null,
    "contains": [
     "egg",

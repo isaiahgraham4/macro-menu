@@ -472,7 +472,7 @@ def bk_rows(chain, path):
     return rows
 
 
-BK_CHECKED = '2026-11-14'                                   # when bk-us-source.json was saved from the site
+BK_CHECKED = '2026-12-21'                                   # when bk-us-source.json was saved from the site
 
 
 def bk():

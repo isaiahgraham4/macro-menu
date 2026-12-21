@@ -1256,6 +1256,44 @@
       ],
       "desc": "The vanilla version of our signature frozen dessert. Cool and creamy don’t do it justice. This is the smooth, thick, sweet dessert masterpiece that goes with everything on our menu. You deserve a dessert this good, so go ahead."
     },
+    "peppermint-brownie-frosty-fusion-vanilla": {
+      "cat": "frosty",
+      "name": "Peppermint Brownie Frosty Fusion®, Vanilla",
+      "cal": 500,
+      "fat": 22,
+      "sat": 8,
+      "sodium": 200,
+      "carbs": 69,
+      "fibre": 1,
+      "sugar": 58,
+      "protein": 9,
+      "al": [
+        "Dairy / Milk",
+        "Egg",
+        "Soy",
+        "Wheat"
+      ],
+      "desc": "Our iconic vanilla Frosty® swirled with a refreshing peppermint sauce and mixed with rich brownie pieces. Holiday treat season has leveled up."
+    },
+    "peppermint-brownie-frosty-fusion-chocolate": {
+      "cat": "frosty",
+      "name": "Peppermint Brownie Frosty Fusion®, Chocolate",
+      "cal": 500,
+      "fat": 22,
+      "sat": 8,
+      "sodium": 200,
+      "carbs": 69,
+      "fibre": 1,
+      "sugar": 57,
+      "protein": 9,
+      "al": [
+        "Dairy / Milk",
+        "Egg",
+        "Soy",
+        "Wheat"
+      ],
+      "desc": "Our iconic chocolate Frosty® swirled with a refreshing peppermint sauce and mixed with rich brownie pieces. Holiday treat season has leveled up."
+    },
     "cookie-dough-frosty-fusion-vanilla": {
       "cat": "frosty",
       "name": "Cookie Dough Frosty Fusion®, Vanilla",
@@ -1327,6 +1365,40 @@
         "Wheat"
       ],
       "desc": "Your favorite Frosty® flavor, chocolate or vanilla, swirled with a sweet caramel sauce and mixed with crunchy toffee pieces. Creamy. Crunchy. Caramel-y."
+    },
+    "peppermint-frosty-swirl-vanilla": {
+      "cat": "frosty",
+      "name": "Peppermint Frosty Swirl®, Vanilla",
+      "cal": 450,
+      "fat": 20,
+      "sat": 7,
+      "sodium": 160,
+      "carbs": 60,
+      "fibre": 0,
+      "sugar": 52,
+      "protein": 8,
+      "al": [
+        "Dairy / Milk",
+        "Soy"
+      ],
+      "desc": "Our iconic vanilla Frosty® swirled and topped with a refreshing peppermint sauce. Your favorite holiday candy is now your favorite holiday Frosty."
+    },
+    "peppermint-frosty-swirl-chocolate": {
+      "cat": "frosty",
+      "name": "Peppermint Frosty Swirl®, Chocolate",
+      "cal": 450,
+      "fat": 20,
+      "sat": 7,
+      "sodium": 160,
+      "carbs": 60,
+      "fibre": 1,
+      "sugar": 52,
+      "protein": 8,
+      "al": [
+        "Dairy / Milk",
+        "Soy"
+      ],
+      "desc": "Our iconic chocolate Frosty® swirled and topped with a refreshing peppermint sauce. Your favorite holiday candy is now your favorite holiday Frosty."
     },
     "brownie-batter-vanilla-frosty-swirl-tm": {
       "cat": "frosty",
