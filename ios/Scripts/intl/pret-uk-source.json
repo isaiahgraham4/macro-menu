@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-18",
+"checked": "2026-12-22",
 "url": "https://www.pret.co.uk/en-GB/products/categories",
 "products": [
 {
@@ -1110,32 +1110,6 @@
 "Dietary Fibre": "3.1",
 "Protein": "15.3",
 "Salt": "0.19"
-}
-},
-{
-"sku": "UK000600",
-"name": "Vanilla Frappé",
-"category": "Cold drinks",
-"subcategory": "Iced coffee",
-"allergens": [
-"Milk"
-],
-"vegetarian": true,
-"vegan": false,
-"weight": 506,
-"type": "food",
-"bottled": false,
-"variants": false,
-"nutrition": {
-"Energy (KJ)": "1784",
-"Energy (KCal)": "426",
-"Fat": "21.7",
-"Saturates": "7.9",
-"Carbohydrates": "43.7",
-"Sugars": "34.3",
-"Dietary Fibre": "0.4",
-"Protein": "13.9",
-"Salt": "0.17"
 }
 },
 {
