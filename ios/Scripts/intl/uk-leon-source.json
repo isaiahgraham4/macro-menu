@@ -3,8 +3,8 @@
  "name": "LEON",
  "how": "Official online menu",
  "url": "https://leon.co/menu/",
- "src": "leon.co menu item nutrition and allergens (2026-12-16), per item as served; LEON publishes kcal only. Left out 12: 9 with no nutrition (crisps, snacks, teas, retail coffee), the Kids Pick and Mix meal, and 2 of 60 kcal or more whose kcal is over a third away from their macros (Mushroom Magic Romesco, White Chocolate & Cranberry Matcha). LEON gives no may-contain list.",
- "checked": "2026-12-16",
+ "src": "leon.co menu item nutrition and allergens (2026-12-23), per item as served; LEON publishes kcal only. Left out 11: 9 with no nutrition (crisps, snacks, teas, retail coffee), the Kids Pick and Mix meal, and 1 of 60 kcal or more whose kcal is over a third away from their macros (Mushroom Magic Romesco). LEON gives no may-contain list.",
+ "checked": "2026-12-23",
  "energy": "cal",
  "halal": false,
  "empty_is_none": true,
@@ -455,29 +455,6 @@
     "milk",
     "egg",
     "fish"
-   ],
-   "may": null,
-   "vg": null,
-   "meat": null
-  },
-  {
-   "name": "Sando Claus",
-   "cat": "breakfast",
-   "serve": "1 serving (270 g)",
-   "cal": 643,
-   "kj": null,
-   "p": 33,
-   "c": 40,
-   "f": 39,
-   "sat": 15,
-   "sugar": 3.9,
-   "fibre": 2.3,
-   "sodium": null,
-   "salt": 5.58,
-   "contains": [
-    "gluten",
-    "wheat",
-    "milk"
    ],
    "may": null,
    "vg": null,
@@ -1150,28 +1127,6 @@
    "meat": null
   },
   {
-   "name": "Christmas Party Curry",
-   "cat": "main",
-   "serve": "1 serving (407 g)",
-   "cal": 617,
-   "kj": null,
-   "p": 22,
-   "c": 82,
-   "f": 22,
-   "sat": 6.8,
-   "sugar": 4.8,
-   "fibre": 3.1,
-   "sodium": null,
-   "salt": 2.69,
-   "contains": [
-    "soy",
-    "fish"
-   ],
-   "may": null,
-   "vg": null,
-   "meat": null
-  },
-  {
    "name": "Classic Crispy GFC Burger",
    "cat": "main",
    "serve": "1 serving (212 g)",
@@ -1739,30 +1694,6 @@
    "fibre": 4,
    "sodium": null,
    "salt": 1.78,
-   "contains": [
-    "gluten",
-    "wheat",
-    "milk",
-    "egg"
-   ],
-   "may": null,
-   "vg": null,
-   "meat": null
-  },
-  {
-   "name": "The Christmas Wrap",
-   "cat": "main",
-   "serve": "1 serving (303 g)",
-   "cal": 483,
-   "kj": null,
-   "p": 34,
-   "c": 55,
-   "f": 15,
-   "sat": 2.9,
-   "sugar": 7.4,
-   "fibre": 3.8,
-   "sodium": null,
-   "salt": 2.1,
    "contains": [
     "gluten",
     "wheat",

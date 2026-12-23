@@ -185,7 +185,7 @@ def mcd(cc, chain):
 
 # ---------- Burger King Canada ----------
 def bk_ca():
-    CHECKED['ca-bk'] = '2026-11-14'                       # when bk-ca-source.json was saved from the site
+    CHECKED['ca-bk'] = '2026-12-23'                       # when bk-ca-source.json was saved from the site
     return dedupe(us.bk_rows('ca-bk', HERE / 'bk-ca-source.json'))
 
 

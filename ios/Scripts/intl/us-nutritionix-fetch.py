@@ -250,7 +250,7 @@ def category(sect, name, cal=0):
     if re.search(r'drink|beverage|coffee|\blattes?\b|\bteas?\b|lemonade|cooler|smoothie|cappuc|espresso|americano|red alert|refresher|recharger|\bchai\b|matcha|hot chocolate|milkshake', s) \
             or re.search(r'\b(coffee|latte|tea|lemonade|soda|water|juice|milk|shake|malt|smoothie|cooler|pepsi|coke|coca-cola|sprite|dr pepper|mountain dew|root beer|milkshake|hot chocolate)\b', n) and not re.search(r'cake|cookie|cone|sundae|concrete', n):
         return 'drink'
-    if re.search(r'\b(cookies?|brownies?|sundaes?|cones?|concrete mixers?|cakes?|(apple|cherry|pecan|pumpkin|key lime|cream) pies?|donuts?|cinnamon|desserts?|custard|ice cream)\b', n):
+    if re.search(r'\b(cookies?|brownies?|sundaes?|cones?|concrete mixers?|cakes?|(apple|cherry|pecan|pumpkin|key lime|cream) pies?|donuts?|beignets?|cinnamon|desserts?|custard|ice cream)\b', n):
         return 'sweet'
     if re.search(r'breakfast|brekkie', s):
         return 'breakfast'

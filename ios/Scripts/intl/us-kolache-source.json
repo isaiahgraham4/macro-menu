@@ -4,7 +4,7 @@
  "how": "Official nutrition table",
  "url": "https://www.kolachefactory.com/nutrition",
  "src": "Kolache Factory nutrition table (kolachefactory.com/nutrition), read from the Google Sheet the page loads; the page's nutrition-data.js v3 is dated 10 Sep 2026 and the sheet itself carries no date. Every row of the table is kept (some flavours are not on every store's menu). Left out: Chorizo, Egg & Cheese, whose figures are a copy of the Chocolate Cream Cheese row. No allergen list is given.",
- "checked": "2026-12-14",
+ "checked": "2026-12-23",
  "energy": "cal",
  "halal": false,
  "items": [
@@ -108,6 +108,25 @@
    "meat": [
     "beef"
    ]
+  },
+  {
+   "name": "Beef Birria Kolache",
+   "cat": "main",
+   "serve": "1 kolache",
+   "cal": 290,
+   "kj": null,
+   "p": 15.2,
+   "c": 39.5,
+   "f": 6.8,
+   "sat": 3.1,
+   "sugar": 5.6,
+   "fibre": 1.8,
+   "sodium": 404,
+   "salt": null,
+   "contains": null,
+   "may": null,
+   "vg": null,
+   "meat": null
   },
   {
    "name": "Beef Green Chili Kolache",
