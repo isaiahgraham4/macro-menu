@@ -488,6 +488,7 @@ const MENU = {
     ["Korean BBQ Saucy Jack's Fried Chicken", "main", 3006, 36.5, 63.7, 48.6, "", {"sat": 9.5, "sugar": 12.4, "sodium": 1503}],
     ["Aussie Whopper", "main", 3464, 47.2, 58.2, 60.9, "", {"sat": 21.0, "sugar": 19.1, "sodium": 1647}],
     ["Double Aussie Whopper", "main", 4563, 66.4, 58.2, 81.2, "", {"sat": 30.6, "sugar": 19.1, "sodium": 1700}],
+    ["Tropical Whopper", "main", 3175, 39.0, 63.6, 54.0, "", {"sat": 18.9, "sugar": 23.7, "sodium": 1382}],
     ["Double Tropical Whopper", "main", 4590, 62.9, 64.5, 81.0, "", {"sat": 32.5, "sugar": 24.4, "sodium": 1758}],
     ["Tropical Angus", "main", 3346, 46.0, 47.1, 57.0, "", {"sat": 23.9, "sugar": 18.7, "sodium": 1014}],
     ["Double Tropical Angus", "main", 5111, 79.4, 47.8, 89.3, "", {"sat": 40.3, "sugar": 19.0, "sodium": 1244}],
