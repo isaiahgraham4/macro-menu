@@ -1,6 +1,6 @@
 # Leanrrr privacy policy
 
-Effective 14 December 2026
+Effective 28 December 2026
 
 Leanrrr is made by Isaiah Graham, an independent developer in Victoria, Australia ("I", "me"). This policy explains what happens to your information when you use Leanrrr. You can reach me at {{CONTACT}}.
 
@@ -96,7 +96,7 @@ Leanrrr isn't designed for children under 13, and the target estimate is only fo
 
 ## Age range
 
-Where the law requires apps to check age, such as for new Apple Accounts in Texas, Leanrrr asks the App Store for your age range: under 13, 13 to 15, 16 to 17, or 18 and over. Apple decides what to share, and you can see it in your Apple Account settings. Leanrrr keeps the range only on this {{DEVICE}}, uses it only to apply its minimum age of 13, and never sends it anywhere. Nowhere else does Leanrrr ask.
+Where the law requires apps to check age, such as for new Apple Accounts in Texas, Leanrrr asks the App Store for your age range: under 13, 13 to 15, 16 to 17, or 18 and over. Apple decides what to share, and you can see it in your Apple Account settings. Leanrrr keeps the range only on this {{DEVICE}}. It uses it only to apply its minimum age of 13 and to keep the fasting tracker for adults, and never sends it anywhere. Nowhere else does Leanrrr ask.
 
 ## Deleting your data
 
