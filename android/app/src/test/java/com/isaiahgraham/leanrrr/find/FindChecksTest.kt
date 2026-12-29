@@ -171,6 +171,15 @@ class FindChecksTest {
         assertTrue(vegOrders.isNotEmpty() && vegOrders.all { m -> m.items.all { it.food.diet?.meat == emptyList<String>() } })
     }
 
+    /** Egypt has a restaurant called Calories, which is also what people count. */
+    @Test fun caloriesTheRestaurant() {
+        val egypt = mapOf("eg-kfc" to "KFC", "eg-mcd" to "McDonald's", "eg-calories" to "Calories")
+        val counted = AskLeanr.parse("40 g protein under 600 calories", egypt, FindQuery()).query
+        assertTrue(counted.chains.isEmpty() && counted.calories == 600.0)
+        assertEquals(setOf("eg-kfc"), AskLeanr.parse("under 600 calories at KFC", egypt, FindQuery()).query.chains)
+        assertEquals(setOf("eg-calories"), AskLeanr.parse("under 600 calories at Calories", egypt, FindQuery()).query.chains)
+    }
+
     @Test fun askLeanrrrRules() {
         val asked = AskLeanr.parse("40 g protein under 600 Cal at Nando's", chainNames, FindQuery())
         assertTrue(asked.query.protein == 40.0 && asked.query.calories == 600.0 && asked.query.chains == setOf("nandos") && asked.query.diet.isEmpty)

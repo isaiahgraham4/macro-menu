@@ -76,8 +76,9 @@ enum AskLeanr {
         for (id, name) in chainNames where id != "mine" && id != Food.everyday && id != Food.community {
             let plain = name.lowercased().replacingOccurrences(of: "’", with: "'").replacingOccurrences(of: "-", with: " ")
             let variants = [plain, plain.replacingOccurrences(of: "'", with: ""), plain.replacingOccurrences(of: " ", with: "")]
-            // Whole words, so "coleslaw" isn't Coles.
-            if variants.contains(where: { lower.range(of: #"\s"# + NSRegularExpression.escapedPattern(for: $0) + #"(?:'s)?\b"#, options: .regularExpression) != nil }) { query.chains.insert(id) }
+            // Whole words, so "coleslaw" isn't Coles. Egypt's Calories needs "at" or "from": "under 600 calories" isn't about it.
+            let lead = plain == "calories" ? #"\b(?:at|from)\s+"# : #"\s"#
+            if variants.contains(where: { lower.range(of: lead + NSRegularExpression.escapedPattern(for: $0) + #"(?:'s)?\b"#, options: .regularExpression) != nil }) { query.chains.insert(id) }
         }
         for (nickname, written) in Assistant.nicknames {
             guard let id = MenuRegion.chain(written, in: chainNames) else { continue }

@@ -132,17 +132,18 @@ import UniformTypeIdentifiers
         try? FileManager.default.removeItem(at: root)
     }
 
-    /// Canada, the UK, New Zealand, South Africa, India and Singapore: each its own file and chain prefix, with nicknames, quiz meals and store links that resolve.
+    /// Canada, the UK, New Zealand, South Africa, India, Singapore and Egypt: each its own file and chain prefix, with nicknames, quiz meals and store links that resolve.
     @MainActor static func intlMenuChecks(_ catalogURL: URL, australia: MenuCatalog) throws {
         let expected: [MenuRegion: Set<String>] = [.canada: ["mine", "ca-mcd", "ca-bk", "ca-tims", "ca-aw", "ca-popeyes", "ca-sub", "ca-marybrowns", "ca-cora", "ca-boosterjuice", "ca-menchies", "ca-baskinrobbins"], .unitedKingdom: ["mine", "uk-mcd", "uk-greggs", "uk-kfc", "uk-nandos", "uk-pret", "uk-sub", "uk-fiveguys", "uk-leon", "uk-costa", "uk-itsu", "uk-wimpy", "uk-benscookies", "uk-auntieannes"],
                                                    .newZealand: ["mine", "nz-mcd", "nz-dominos", "nz-sub", "nz-bk", "nz-burgerfuel", "nz-stpierres", "nz-muffinbreak", "nz-krispykreme"],
                                                    .southAfrica: ["mine", "za-mcd", "za-nandos", "za-wimpy", "za-debonairs", "za-kauai", "za-simplyasia", "za-cinnabon", "za-milkylane"],
                                                    .india: ["mine", "in-mcd", "in-kfc", "in-pizzahut", "in-bbqnation", "in-theobroma", "in-bwc", "in-naturals"],
-                                                   .singapore: ["mine", "sg-mcd", "sg-kfc", "sg-bk", "sg-saladstop", "sg-dailycut"]]
+                                                   .singapore: ["mine", "sg-mcd", "sg-kfc", "sg-bk", "sg-saladstop", "sg-dailycut"],
+                                                   .egypt: ["mine", "eg-kfc", "eg-mcd", "eg-calories"]]
         for (region, ids) in expected {
             let url = catalogURL.deletingLastPathComponent().appending(path: region.menuFile + ".json")
             let menu = try JSONDecoder().decode(MenuCatalog.self, from: Data(contentsOf: url))
-            assert(menu.format == MenuUpdates.format && menu.foods.count > 200, "\(region) menu")
+            assert(menu.format == MenuUpdates.format && menu.foods.count > (region == .egypt ? 100 : 200), "\(region) menu")
             assert(Set(menu.chains.map(\.id)) == ids, "\(region) chains")
             assert(menu.foods.allSatisfy { $0.chain.hasPrefix(region.chainPrefix) && $0.isValid }, "\(region) foods")
             assert(region.quiz.allSatisfy { item in menu.foods.contains { $0.id == item.id } }, "\(region) quiz")
@@ -150,13 +151,23 @@ import UniformTypeIdentifiers
             assert(MenuRegion.chain("mcd", in: names) == region.chainPrefix + "mcd" && MenuRegion.chain("oporto", in: names) == nil)
             let meals = MealFinder.find(menu.foods, query: FindQuery(chains: [region.chainPrefix + "mcd"], calories: 700, protein: 30))
             assert(!meals.isEmpty && meals.allSatisfy { $0.chain == region.chainPrefix + "mcd" && $0.total.cal <= 700 }, "\(region) finder")
-            // Every region has meals (combos, value meals, kids meals) built from its parts, with swaps.
-            assert(menu.foods.filter { $0.modifiers?.contains { $0.key.hasPrefix("s:meal-") } == true }.count > 20, "\(region) meals")
+            // Every region has meals (combos, value meals, kids meals) built from its parts, with swaps. Egypt has none yet: its chains
+            // publish one size of fries and drink, so a combo's sizes aren't known.
+            assert(region == .egypt || menu.foods.filter { $0.modifiers?.contains { $0.key.hasPrefix("s:meal-") } == true }.count > 20, "\(region) meals")
         }
         let canada = Dictionary(uniqueKeysWithValues: try JSONDecoder().decode(MenuCatalog.self, from: Data(contentsOf: catalogURL.deletingLastPathComponent().appending(path: "MenuData-CA.json"))).chains.map { ($0.id, $0.name) })
         assert(AskLeanr.parse("breakfast at timmies", chainNames: canada, defaults: FindQuery()).query.chains == ["ca-tims"])
         assert(MenuRegion.chain("hj", in: canada) == "ca-bk")
-        for id in Set(Assistant.nicknames.values).union(MealPhoto.brandAliases.values) where id.hasPrefix("ca-") || id.hasPrefix("uk-") || id.hasPrefix("nz-") || id.hasPrefix("za-") || id.hasPrefix("in-") || id.hasPrefix("sg-") {
+        // Egypt has a restaurant called Calories, which is also what people count.
+        let egypt = ["eg-kfc": "KFC", "eg-mcd": "McDonald's", "eg-calories": "Calories"]
+        let counted = AskLeanr.parse("40 g protein under 600 calories", chainNames: egypt, defaults: FindQuery()).query
+        assert(counted.chains.isEmpty && counted.calories == 600)
+        assert(AskLeanr.parse("under 600 calories at KFC", chainNames: egypt, defaults: FindQuery()).query.chains == ["eg-kfc"])
+        assert(AskLeanr.parse("under 600 calories at Calories", chainNames: egypt, defaults: FindQuery()).query.chains == ["eg-calories"])
+        // None of the linked delivery apps works in Egypt, and the map opens on the country chosen.
+        assert(MenuRegion.allCases.filter { !$0.hasDeliveryApps } == [.egypt])
+        assert(MenuRegion.egypt.mapArea.latitude == 28.5 && MenuRegion.egypt.mapArea.longitude == 31)
+        for id in Set(Assistant.nicknames.values).union(MealPhoto.brandAliases.values) where id.hasPrefix("ca-") || id.hasPrefix("uk-") || id.hasPrefix("nz-") || id.hasPrefix("za-") || id.hasPrefix("in-") || id.hasPrefix("sg-") || id.hasPrefix("eg-") {
             assert(expected.values.contains { $0.contains(id) }, "unknown chain \(id)")
         }
         // Switching to another country and back keeps your foods.
@@ -1592,7 +1603,7 @@ import UniformTypeIdentifiers
         assert(MenuUpdates.url(.menu(.australia))?.absoluteString == "https://dmfmrqvmwvabzkqgdbdw.supabase.co/rest/v1/rpc/dataset?id=menu-AU")
         assert(MenuUpdates.versionURL(.survey)?.absoluteString == "https://dmfmrqvmwvabzkqgdbdw.supabase.co/rest/v1/datasets?id=eq.survey&select=revision,published")
         // Each dataset matches Scripts/supabase/leanrrr_data.py, and the Australian menu keeps the cache earlier versions wrote.
-        assert(MenuRegion.allCases.map { FoodDataset.menu($0).id } == ["menu-AU", "menu-NZ", "menu-US", "menu-CA", "menu-GB", "menu-ZA", "menu-IN", "menu-SG"])
+        assert(MenuRegion.allCases.map { FoodDataset.menu($0).id } == ["menu-AU", "menu-NZ", "menu-US", "menu-CA", "menu-GB", "menu-ZA", "menu-IN", "menu-SG", "menu-EG"])
         assert([FoodDataset.everyday, .survey, .supermarket(.australia), .supermarket(.unitedKingdom)].map(\.id) == ["generic", "survey", "supermarket", "supermarket-GB"])
         assert(FoodDataset.menu(.australia).cacheURL.lastPathComponent == "MenuData.json" && FoodDataset.survey.cacheURL.lastPathComponent == "survey.json")
         assert(Set(([FoodDataset.everyday, .survey] + MenuRegion.allCases.flatMap { [.menu($0), .supermarket($0)] }).map(\.cacheURL)).count == 2 + 2 * MenuRegion.allCases.count)

@@ -38,6 +38,7 @@ class FoundationTest {
         assertEquals("SupermarketFoods.json", MenuRegion.AUSTRALIA.supermarketFile)
         assertEquals("SupermarketFoods-GB.json", MenuRegion.UNITED_KINGDOM.supermarketFile)
         assertNull(MenuRegion.SINGAPORE.supermarketFile)
+        assertEquals(listOf(MenuRegion.EGYPT), MenuRegion.entries.filter { !it.hasDeliveryApps })
         assertTrue(Food(chain = "uk-tesco", name = "Meal deal", kj = 1000.0, cal = 239.0, p = 10.0).isSupermarket)
         assertFalse(Food(chain = "uk-tesco", name = "Meal deal", kj = 1000.0, cal = 239.0, p = 10.0).isRestaurant)
         assertTrue(Food(chain = "kfc", name = "Zinger", kj = 1000.0, cal = 239.0, p = 10.0).isRestaurant)

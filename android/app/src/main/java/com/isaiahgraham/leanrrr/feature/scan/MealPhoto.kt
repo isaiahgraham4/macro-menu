@@ -111,6 +111,11 @@ object MealPhoto {
         "pizza hut" to "in-pizzahut", "pizzahut" to "in-pizzahut",
     )
 
+    private val calorieLine = Regex("""\b(calories|k?cals?)\b""", RegexOption.IGNORE_CASE)
+
+    /** Whether printed text is a nutrition label's energy line ("Calories 250"), which isn't the Calories restaurant in Egypt. */
+    fun isCalorieLine(line: String): Boolean = calorieLine.containsMatchIn(line)
+
     /** The restaurant a brand names, if it's one Leanrrr has: a known nickname first, then a close match to the chain's name. */
     fun chain(brand: String?, chainNames: Map<String, String>): String? {
         if (brand == null || brand.isBlank()) return null

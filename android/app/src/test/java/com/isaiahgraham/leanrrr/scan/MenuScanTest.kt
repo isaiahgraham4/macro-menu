@@ -243,6 +243,9 @@ class PhotoMatchingTest {
         assertEquals("mcd", MealPhoto.chain("Macca's", names)); assertEquals("mcd", MealPhoto.chain("McDonald's", names))
         assertEquals("hj", MealPhoto.chain("Burger King", names)); assertEquals("gyg", MealPhoto.chain("Guzman y Gomez", names))
         assertNull(MealPhoto.chain("", names)); assertNull(MealPhoto.chain("Acme Burgers", names))
+        // A nutrition label's energy line isn't Egypt's Calories restaurant.
+        assertTrue(MealPhoto.isCalorieLine("Calories 250") && MealPhoto.isCalorieLine("120 kcal"))
+        assertFalse(MealPhoto.isCalorieLine("KFC") || MealPhoto.isCalorieLine("Low calorie cola") || MealPhoto.isCalorieLine("Calzone"))
         assertTrue(ticked("banana")?.isEveryday == true)
         assertNull(ticked("Big Mac")); assertTrue(seen("Big Mac").isNotEmpty())
         assertEquals("Big Mac", ticked("Big Mac", brand = "McDonald's")?.name)

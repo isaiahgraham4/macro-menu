@@ -12,6 +12,7 @@ enum MenuRegion: String, CaseIterable, Identifiable, Sendable {
     case southAfrica = "ZA"
     case india = "IN"
     case singapore = "SG"
+    case egypt = "EG"
 
     var id: String { rawValue }
     var name: String {
@@ -24,6 +25,7 @@ enum MenuRegion: String, CaseIterable, Identifiable, Sendable {
         case .southAfrica: String(localized: "South Africa", comment: "Country name")
         case .india: String(localized: "India", comment: "Country name")
         case .singapore: String(localized: "Singapore", comment: "Country name")
+        case .egypt: String(localized: "Egypt", comment: "Country name")
         }
     }
     /// Short name for "Bundled … menu data": "Australian", "US".
@@ -37,6 +39,7 @@ enum MenuRegion: String, CaseIterable, Identifiable, Sendable {
         case .southAfrica: String(localized: "South African", comment: "Adjective in “Bundled … menu data”, e.g. Australian, US")
         case .india: String(localized: "Indian", comment: "Adjective in “Bundled … menu data”, e.g. Australian, US")
         case .singapore: String(localized: "Singapore", comment: "Adjective in “Bundled … menu data”, e.g. Australian, US")
+        case .egypt: String(localized: "Egyptian", comment: "Adjective in “Bundled … menu data”, e.g. Australian, US")
         }
     }
     /// What this country's chain ids start with ("us-mcd", "ca-mcd"); Australia's ids have none ("mcd").
@@ -50,10 +53,11 @@ enum MenuRegion: String, CaseIterable, Identifiable, Sendable {
         case .southAfrica: "za-"
         case .india: "in-"
         case .singapore: "sg-"
+        case .egypt: "eg-"
         }
     }
     /// Bundled menu file: `MenuData.json` (`Scripts/export-menu.cjs`), `MenuData-US.json` (`Scripts/us/build-us-menu.py`), or
-    /// `MenuData-CA.json`, `-GB`, `-NZ`, `-ZA`, `-IN` and `-SG` (`Scripts/intl/build-intl-menu.py`).
+    /// `MenuData-CA.json`, `-GB`, `-NZ`, `-ZA`, `-IN`, `-SG` and `-EG` (`Scripts/intl/build-intl-menu.py`).
     var menuFile: String { self == .australia ? "MenuData" : "MenuData-\(rawValue)" }
     var menuURL: URL? { Bundle.main.url(forResource: menuFile, withExtension: "json") }
     /// Chain ids of the supermarkets in this country's shelf file. They must match `SHOPS` in `Scripts/supermarket-foods.py`.
@@ -67,6 +71,7 @@ enum MenuRegion: String, CaseIterable, Identifiable, Sendable {
         case .southAfrica: ["za-woolworths", "za-pnp", "za-checkers", "za-spar"]
         case .india: []
         case .singapore: []
+        case .egypt: []
         }
     }
     var hasSupermarkets: Bool { !supermarketIDs.isEmpty }
@@ -86,10 +91,27 @@ enum MenuRegion: String, CaseIterable, Identifiable, Sendable {
         case .southAfrica: "en:south-africa"
         case .india: "en:india"
         case .singapore: "en:singapore"
+        case .egypt: "en:egypt"
         }
     }
     /// The App Store country chains' ordering apps are linked in.
     var appStoreCountry: String { self == .unitedKingdom ? "gb" : rawValue.lowercased() }
+    /// Whether the delivery apps Leanrrr links to (`DeliveryApp`) work here. None of them delivers in Egypt.
+    var hasDeliveryApps: Bool { self != .egypt }
+    /// The middle of the country and how much of it the map shows, for when there's no location to go by.
+    var mapArea: (latitude: Double, longitude: Double, metres: Double) {
+        switch self {
+        case .australia: (-26, 134, 4_500_000)
+        case .newZealand: (-41, 174, 1_800_000)
+        case .unitedStates: (39, -98, 4_500_000)
+        case .canada: (56, -96, 5_000_000)
+        case .unitedKingdom: (54, -2, 1_200_000)
+        case .southAfrica: (-29, 24, 1_800_000)
+        case .india: (22, 79, 3_200_000)
+        case .singapore: (1.35, 103.82, 50_000)
+        case .egypt: (28.5, 31, 1_200_000)
+        }
+    }
     /// What Sources says about the bundled menu.
     var menuNote: String {
         switch self {
@@ -99,6 +121,7 @@ enum MenuRegion: String, CaseIterable, Identifiable, Sendable {
         case .canada: String(localized: "Bundled Canadian menu snapshot from 14–22 November 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
         case .unitedKingdom: String(localized: "Bundled UK menu snapshot from 14–22 November 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
         case .singapore: String(localized: "Bundled Singapore menu snapshot from 21–22 November 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
+        case .egypt: String(localized: "Bundled Egyptian menu snapshot from 28 December 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
         case .southAfrica: String(localized: "Bundled South African menu snapshot from 20–22 November 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
         case .india: String(localized: "Bundled Indian menu snapshot from 20–22 November 2026, from each chain’s own published nutrition.", comment: "Settings → Sources: where the bundled menu came from")
         }
@@ -114,6 +137,7 @@ enum MenuRegion: String, CaseIterable, Identifiable, Sendable {
         case .southAfrica: String(localized: "Ask Leanrrr: 40 g protein at Nando's", comment: "Example under the Ask box; keep the restaurant name")
         case .india: String(localized: "Ask Leanrrr: 30 g protein at KFC", comment: "Example under the Ask box; keep the restaurant name")
         case .singapore: String(localized: "Ask Leanrrr: 40 g protein at McDonald's", comment: "Example under the Ask box; keep the restaurant name")
+        case .egypt: String(localized: "Ask Leanrrr: 30 g protein at KFC", comment: "Example under the Ask box; keep the restaurant name")
         }
     }
 
@@ -144,6 +168,9 @@ enum MenuRegion: String, CaseIterable, Identifiable, Sendable {
         case .singapore: [("sg-mcd:double-mcspicy", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
                           ("sg-mcd:mccrispy-fried-chicken-spicy-2-pc", String(localized: "2 pieces · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
                           ("sg-mcd:big-breakfast", String(localized: "As served · no drink", comment: "Setup quiz: what the serve leaves out"))]
+        case .egypt: [("eg-kfc:mighty-zinger-sandwich", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                      ("eg-mcd:big-mac", String(localized: "Burger only · no sides or drink", comment: "Setup quiz: what the serve leaves out")),
+                      ("eg-mcd:big-breakfast", String(localized: "As served · no drink", comment: "Setup quiz: what the serve leaves out"))]
         }
     }
 
@@ -162,6 +189,7 @@ enum MenuRegion: String, CaseIterable, Identifiable, Sendable {
         case "ZA": .southAfrica
         case "IN": .india
         case "SG": .singapore
+        case "EG": .egypt
         default: .australia
         }
     }

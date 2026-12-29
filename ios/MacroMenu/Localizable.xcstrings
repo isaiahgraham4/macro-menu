@@ -15383,6 +15383,35 @@
         }
       }
     },
+    "Bundled Egyptian menu snapshot from 28 December 2026, from each chain’s own published nutrition." : {
+      "comment" : "Settings → Sources: where the bundled menu came from",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menú de Egipto incluido, del 28 de diciembre de 2026, con la información nutricional publicada por cada cadena."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instantané intégré du menu égyptien, du 28 décembre 2026, tiré des données nutritionnelles publiées par chaque chaîne."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप में शामिल मिस्र का मेन्यू, 28 दिसंबर 2026 का स्नैपशॉट, हर चेन की अपनी प्रकाशित पोषण जानकारी से।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内置埃及菜单快照，日期为2026年12月28日，数据来自各连锁品牌自己公布的营养信息。"
+          }
+        }
+      }
+    },
     "BY MEAL" : {
       "localizations" : {
         "es" : {
@@ -24857,6 +24886,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "断食期间"
+          }
+        }
+      }
+    },
+    "Egypt" : {
+      "comment" : "Country name",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egipto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Égypte"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मिस्र"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "埃及"
+          }
+        }
+      }
+    },
+    "Egyptian" : {
+      "comment" : "Adjective in “Bundled … menu data”, e.g. Australian, US",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egipto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de l’Égypte"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मिस्री"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "埃及"
           }
         }
       }

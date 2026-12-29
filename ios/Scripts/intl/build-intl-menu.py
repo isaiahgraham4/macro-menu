@@ -7,6 +7,7 @@ MenuData-US.json, in the same format:
   ios/MacroMenu/MenuData-NZ.json  McDonald's, Domino's
   ios/MacroMenu/MenuData-ZA.json  McDonald's, Nando's, Wimpy, Debonairs Pizza, Kauai
   ios/MacroMenu/MenuData-IN.json  McDonald's, KFC, Pizza Hut
+  ios/MacroMenu/MenuData-EG.json  KFC, McDonald's, Calories
 
 Each chain's own published figures, saved beside this file:
   McDonald's (CA, UK, NZ)  mcd-intl-scrape.js in a browser on the country's McDonald's site -> mcd-<cc>-source.json
@@ -1295,6 +1296,7 @@ COUNTRIES = {
          kfc_sg),
         generic_chain('sg-bk'), generic_chain('sg-saladstop'), generic_chain('sg-dailycut'),
     ],
+    'EG': [generic_chain('eg-kfc'), generic_chain('eg-mcd'), generic_chain('eg-calories')],       # eg-sources.py
 }
 
 

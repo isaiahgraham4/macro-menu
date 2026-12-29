@@ -268,7 +268,8 @@ enum AskLeanrModel {
         }
         if !out.said.contains(.protein), (1...300).contains(asked.protein), said(asked.protein) { q.protein = Double(asked.protein); out.said.insert(.protein) }
         if !out.said.contains(.chains) {
-            let found = Set(asked.restaurants.compactMap { MealPhoto.chain(for: $0, chainNames: chainNames) })
+            // Egypt's Calories is left to the rules, which only find it after "at" or "from": the model can take "600 calories" for it.
+            let found = Set(asked.restaurants.compactMap { MealPhoto.chain(for: $0, chainNames: chainNames) }.filter { chainNames[$0] != "Calories" })
             if !found.isEmpty { q.chains = found; out.said.insert(.chains) }
         }
         if !out.said.contains(.items), (1...3).contains(asked.items),

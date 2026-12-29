@@ -77,8 +77,9 @@ object AskLeanr {
             if (id == "mine" || id == Food.EVERYDAY || id == Food.COMMUNITY) continue
             val plain = name.lowercase().replace("’", "'").replace("-", " ")
             val variants = listOf(plain, plain.replace("'", ""), plain.replace(" ", ""))
-            // Whole words, so "coleslaw" isn't Coles.
-            if (variants.any { Regex("""\s""" + Regex.escape(it) + """(?:'s)?\b""").containsMatchIn(lower) }) chains += id
+            // Whole words, so "coleslaw" isn't Coles. Egypt's Calories needs "at" or "from": "under 600 calories" isn't about it.
+            val lead = if (plain == "calories") """\b(?:at|from)\s+""" else """\s"""
+            if (variants.any { Regex(lead + Regex.escape(it) + """(?:'s)?\b""").containsMatchIn(lower) }) chains += id
         }
         for ((nickname, written) in Assistant.nicknames) {
             val id = MenuRegion.chain(written, chainNames) ?: continue

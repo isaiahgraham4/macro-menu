@@ -164,6 +164,9 @@ data class ChainPlace(
             "sg-mcd" to ChainPlace("McDonald's", listOf("mcdonald"), "McDonald's", null),
             "sg-kfc" to ChainPlace("KFC", listOf("kfc"), "KFC Singapore", null),
             "sg-bk" to ChainPlace("Burger King", listOf("burger king"), "Burger King SG", null),
+            // Egypt.
+            "eg-kfc" to ChainPlace("KFC", listOf("kfc", "كنتاكي"), "KFC Egypt", null),
+            "eg-mcd" to ChainPlace("McDonald's", listOf("mcdonald", "ماكدونالدز"), "McDonald's", null),
         )
     }
 }

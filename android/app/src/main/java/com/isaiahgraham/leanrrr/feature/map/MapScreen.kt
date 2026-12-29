@@ -174,6 +174,7 @@ private fun defaultCentre(region: MenuRegion): Pair<GeoPoint, Double> = when (re
     MenuRegion.SOUTH_AFRICA -> GeoPoint(-29.0, 24.0) to 5.0
     MenuRegion.INDIA -> GeoPoint(22.0, 79.0) to 4.0
     MenuRegion.SINGAPORE -> GeoPoint(1.35, 103.82) to 11.0
+    MenuRegion.EGYPT -> GeoPoint(28.5, 31.0) to 6.0
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -566,6 +567,7 @@ private fun FitLine(fit: Fit, open: (MealMatch) -> Unit) {
 /** Whether a restaurant is likely to deliver to you (Delivery.swift), as a menu of delivery apps to check and order in. */
 @Composable
 private fun DeliveryLine(place: NearbyPlace) {
+    if (!AppServices.store.region.hasDeliveryApps) return
     val c = Leanr.colours
     val context = LocalContext.current
     val name = AppServices.store.chainName(place.chain)

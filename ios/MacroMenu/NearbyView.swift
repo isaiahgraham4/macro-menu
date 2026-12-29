@@ -7,7 +7,7 @@ struct NearbyView: View {
     @Environment(AppStore.self) private var store
     @Environment(Navigator.self) private var nav
     @Environment(\.dismiss) private var dismiss
-    @State private var camera: MapCameraPosition = .userLocation(fallback: .automatic)
+    @State private var camera: MapCameraPosition = .userLocation(fallback: .region(Self.countryArea(.saved)))
     @Environment(\.dynamicTypeSize) private var typeSize
     /// The restaurant pin tapped on the map, shown with Apple's place card.
     @State private var selected: MKMapItem?
@@ -130,11 +130,14 @@ struct NearbyView: View {
             let request = MKLocalSearch.Request(); request.naturalLanguageQuery = name
             startSearch(request, name: name)
         }
-        .onChange(of: query) { noMatch = false; completer.update(query, near: location.location) }
+        .onChange(of: query) { noMatch = false; completer.update(query, in: searchArea) }
         .onAppear { location.request() }
         .task(id: location.location?.timestamp) { await location.load(chains) }
         .onChange(of: location.location?.timestamp) {
             if area == nil, let here = location.location { show(here) }
+        }
+        .onChange(of: store.region) {
+            if area == nil, location.location == nil { camera = .userLocation(fallback: .region(Self.countryArea(store.region))) }
         }
         .onDisappear { searchTask?.cancel() }
     }
@@ -153,7 +156,7 @@ struct NearbyView: View {
 
     /// Looks up a searched place, moves the map there and finds the restaurants around it.
     private func go(to request: MKLocalSearch.Request, name: String, id: UUID) async {
-        request.region = location.location.map { MKCoordinateRegion(center: $0.coordinate, latitudinalMeters: 50_000, longitudinalMeters: 50_000) } ?? australia
+        request.region = searchArea
         guard let item = (try? await MKLocalSearch(request: request).start())?.mapItems.first else {
             guard id == searchID, !Task.isCancelled else { return }
             noMatch = true
@@ -164,7 +167,7 @@ struct NearbyView: View {
         let spot = NearbyPlace.coordinate(of: item)
         let here = CLLocation(latitude: spot.latitude, longitude: spot.longitude)
         area = (item.name ?? name, here); areaPlaces = [:]; noMatch = false
-        query = ""; searchActive = false; completer.update("", near: nil)
+        query = ""; searchActive = false; completer.update("", in: searchArea)
         show(here)
         // Start every independent MapKit lookup at once instead of waiting on ten
         // consecutive network requests. Each lookup validates the active search before updating.
@@ -185,14 +188,20 @@ struct NearbyView: View {
         searchTask?.cancel()
         searchID = UUID()
         area = nil; areaPlaces = [:]; areaLoading = false
-        if let here = location.location { show(here) } else { camera = .userLocation(fallback: .automatic) }
+        if let here = location.location { show(here) } else { camera = .userLocation(fallback: .region(Self.countryArea(store.region))) }
     }
 
     private func show(_ spot: CLLocation) {
         camera = .region(MKCoordinateRegion(center: spot.coordinate, latitudinalMeters: 5_000, longitudinalMeters: 5_000))
     }
-    private var australia: MKCoordinateRegion {
-        MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: -26, longitude: 134), latitudinalMeters: 4_500_000, longitudinalMeters: 4_500_000)
+    /// Where a typed place is looked for first: around you, or the country chosen when there's no location.
+    private var searchArea: MKCoordinateRegion {
+        location.location.map { MKCoordinateRegion(center: $0.coordinate, latitudinalMeters: 50_000, longitudinalMeters: 50_000) } ?? Self.countryArea(store.region)
+    }
+    private static func countryArea(_ region: MenuRegion) -> MKCoordinateRegion {
+        let area = region.mapArea
+        return MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: area.latitude, longitude: area.longitude),
+                                  latitudinalMeters: area.metres, longitudinalMeters: area.metres)
     }
 }
 
@@ -208,9 +217,9 @@ final class PlaceCompleter: NSObject, MKLocalSearchCompleterDelegate {
         completer.resultTypes = [.address, .pointOfInterest]
     }
 
-    func update(_ text: String, near here: CLLocation?) {
+    func update(_ text: String, in region: MKCoordinateRegion) {
         guard !text.trimmingCharacters(in: .whitespaces).isEmpty else { results = []; completer.cancel(); return }
-        if let here { completer.region = MKCoordinateRegion(center: here.coordinate, latitudinalMeters: 50_000, longitudinalMeters: 50_000) }
+        completer.region = region
         completer.queryFragment = text
     }
 
@@ -372,9 +381,13 @@ struct DeliveryLine: View {
     let place: NearbyPlace
     var compact = false
     var body: some View {
+        if store.region.hasDeliveryApps { menu }
+    }
+
+    private var menu: some View {
         let delivery = Delivery.estimate(metres: place.distance)
         let name = store.chainName(place.chain)
-        Menu {
+        return Menu {
             Section("The delivery app confirms it for your address") {
                 ForEach(DeliveryApp.all) { app in
                     Button(app.name, systemImage: "bag") { if let url = app.search(name) { openURL(url) } }

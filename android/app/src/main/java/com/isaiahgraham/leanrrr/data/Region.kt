@@ -16,7 +16,8 @@ enum class MenuRegion(val raw: String, val title: String, val menuLabel: String,
     UNITED_KINGDOM("GB", "United Kingdom", "UK", "uk-", "en:united-kingdom"),
     SOUTH_AFRICA("ZA", "South Africa", "South African", "za-", "en:south-africa"),
     INDIA("IN", "India", "Indian", "in-", "en:india"),
-    SINGAPORE("SG", "Singapore", "Singapore", "sg-", "en:singapore");
+    SINGAPORE("SG", "Singapore", "Singapore", "sg-", "en:singapore"),
+    EGYPT("EG", "Egypt", "Egyptian", "eg-", "en:egypt");
 
     /** Bundled menu asset: MenuData.json for Australia, MenuData-US.json and so on for the rest. */
     val menuFile: String get() = if (this == AUSTRALIA) "MenuData.json" else "MenuData-$raw.json"
@@ -29,8 +30,10 @@ enum class MenuRegion(val raw: String, val title: String, val menuLabel: String,
             CANADA -> listOf("ca-loblaws", "ca-sobeys", "ca-metro", "ca-walmart", "ca-costco")
             UNITED_KINGDOM -> listOf("uk-tesco", "uk-sainsburys", "uk-asda", "uk-morrisons", "uk-waitrose", "uk-ms", "uk-aldi", "uk-lidl", "uk-coop")
             SOUTH_AFRICA -> listOf("za-woolworths", "za-pnp", "za-checkers", "za-spar")
-            INDIA, SINGAPORE -> emptyList()
+            INDIA, SINGAPORE, EGYPT -> emptyList()
         }
+    /** Whether the delivery apps Leanrrr links to work here. None of them delivers in Egypt. */
+    val hasDeliveryApps: Boolean get() = this != EGYPT
     val hasSupermarkets: Boolean get() = supermarketIDs.isNotEmpty()
     /** `SupermarketFoods.json` for Australia, which earlier versions shipped, and `SupermarketFoods-XX.json` for the rest. Null without one. */
     val supermarketFile: String?
@@ -48,6 +51,7 @@ enum class MenuRegion(val raw: String, val title: String, val menuLabel: String,
             CANADA -> "Bundled Canadian menu snapshot from 14–22 November 2026, from each chain’s own published nutrition."
             UNITED_KINGDOM -> "Bundled UK menu snapshot from 14–22 November 2026, from each chain’s own published nutrition."
             SINGAPORE -> "Bundled Singapore menu snapshot from 21–22 November 2026, from each chain’s own published nutrition."
+            EGYPT -> "Bundled Egyptian menu snapshot from 28 December 2026, from each chain’s own published nutrition."
             SOUTH_AFRICA -> "Bundled South African menu snapshot from 20–22 November 2026, from each chain’s own published nutrition."
             INDIA -> "Bundled Indian menu snapshot from 20–22 November 2026, from each chain’s own published nutrition."
         }
@@ -63,6 +67,7 @@ enum class MenuRegion(val raw: String, val title: String, val menuLabel: String,
             SOUTH_AFRICA -> "Ask Leanrrr: 40 g protein at Nando's"
             INDIA -> "Ask Leanrrr: 30 g protein at KFC"
             SINGAPORE -> "Ask Leanrrr: 40 g protein at McDonald's"
+            EGYPT -> "Ask Leanrrr: 30 g protein at KFC"
         }
 
     /** The three meals setup asks people to guess, with what the serve leaves out. */
@@ -92,6 +97,9 @@ enum class MenuRegion(val raw: String, val title: String, val menuLabel: String,
             SINGAPORE -> listOf("sg-mcd:double-mcspicy" to "Burger only · no sides or drink",
                 "sg-mcd:mccrispy-fried-chicken-spicy-2-pc" to "2 pieces · no sides or drink",
                 "sg-mcd:big-breakfast" to "As served · no drink")
+            EGYPT -> listOf("eg-kfc:mighty-zinger-sandwich" to "Burger only · no sides or drink",
+                "eg-mcd:big-mac" to "Burger only · no sides or drink",
+                "eg-mcd:big-breakfast" to "As served · no drink")
         }
 
     companion object {
@@ -103,7 +111,7 @@ enum class MenuRegion(val raw: String, val title: String, val menuLabel: String,
         val suggested: MenuRegion
             get() = when (Locale.getDefault().country) {
                 "US" -> UNITED_STATES; "NZ" -> NEW_ZEALAND; "CA" -> CANADA; "GB" -> UNITED_KINGDOM
-                "ZA" -> SOUTH_AFRICA; "IN" -> INDIA; "SG" -> SINGAPORE; else -> AUSTRALIA
+                "ZA" -> SOUTH_AFRICA; "IN" -> INDIA; "SG" -> SINGAPORE; "EG" -> EGYPT; else -> AUSTRALIA
             }
 
         /** A chain id from the nickname tables (written with Australian ids) in the menu in use. Hungry Jack's is Burger King elsewhere. */

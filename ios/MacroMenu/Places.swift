@@ -171,6 +171,9 @@ struct ChainPlace: Sendable {
         "sg-mcd": ChainPlace(query: "McDonald's", match: ["mcdonald"], appName: "McDonald's", appStoreID: 1217507712, appLink: nil, store: "sg"),
         "sg-kfc": ChainPlace(query: "KFC", match: ["kfc"], appName: "KFC Singapore", appStoreID: 876799229, appLink: nil, store: "sg"),
         "sg-bk": ChainPlace(query: "Burger King", match: ["burger king"], appName: "Burger King SG", appStoreID: 6752974058, appLink: nil, store: "sg"),
+        // Egyptian menu. No app links yet (appStoreID 0): the EG store ids haven't been checked.
+        "eg-kfc": ChainPlace(query: "KFC", match: ["kfc", "كنتاكي"], appName: "KFC", appStoreID: 0, appLink: nil, store: "eg"),
+        "eg-mcd": ChainPlace(query: "McDonald's", match: ["mcdonald", "ماكدونالدز"], appName: "McDonald's", appStoreID: 0, appLink: nil, store: "eg"),
         "in-kfc": ChainPlace(query: "KFC", match: ["kfc"], appName: "KFC India", appStoreID: 915824379, appLink: nil, store: "in"),
         "in-pizzahut": ChainPlace(query: "Pizza Hut", match: ["pizza hut"], appName: "Pizza Hut India", appStoreID: 1597873835, appLink: nil, store: "in"),
         "in-bbqnation": ChainPlace(query: "Barbeque Nation", match: ["barbeque nation", "barbecue nation"], appName: "Barbeque Nation", appStoreID: 1080269411, appLink: nil, store: "in"),

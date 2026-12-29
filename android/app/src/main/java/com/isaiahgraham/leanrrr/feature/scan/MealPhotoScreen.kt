@@ -135,7 +135,7 @@ fun MealPhoto(onDismiss: () -> Unit, mealTime: MealTime = MealTime.suggested()) 
                 val small = withContext(Dispatchers.Default) { picked.scaledDown(1600) }
                 photoBarcode = barcodesIn(small).firstOrNull()
                 val text = TextReader.recognise(small)
-                val lines = text.textBlocks.flatMap { block -> block.lines.map { it.text.trim() } }.filter { line -> line.any { it.isLetter() } }
+                val lines = text.textBlocks.flatMap { block -> block.lines.map { it.text.trim() } }.filter { line -> line.any { it.isLetter() } && !MealPhoto.isCalorieLine(line) }
                 val found = withContext(Dispatchers.Default) {
                     // A restaurant's name on a wrapper, cup or box. Only short lines, so a sentence isn't taken for a brand.
                     val brand = lines.filter { spaceWords(it).size <= 4 }.firstNotNullOfOrNull { line -> MealPhoto.chain(line, chainNames)?.let { line to it } }

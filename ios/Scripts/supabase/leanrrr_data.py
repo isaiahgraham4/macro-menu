@@ -15,7 +15,7 @@ PUBLISHABLE_KEY = "sb_publishable_rV4qINsqDY5CRsh88QzcGQ_2KFiIuJE"
 APP = Path(__file__).resolve().parent.parent.parent / "MacroMenu"
 # Revisions and publish times for the bundled files that don't carry their own (the app reads this too).
 FOOD_LISTS = APP / "FoodLists.json"
-COUNTRIES = ["AU", "NZ", "US", "CA", "GB", "ZA", "IN", "SG"]
+COUNTRIES = ["AU", "NZ", "US", "CA", "GB", "ZA", "IN", "SG", "EG"]
 # Countries with a supermarket shelf file (MenuRegion.supermarketIDs); Australia's dataset keeps the id "supermarket".
 SHOP_COUNTRIES = ["NZ", "US", "CA", "GB", "ZA"]
 
