@@ -3,8 +3,8 @@
  "name": "Applebee's",
  "how": "Official nutrition guide (Nutritionix data)",
  "url": "https://www.nutritionix.com/applebees/portal",
- "src": "Applebee's nutrition guide (US), Applebee's Nutritionix-hosted nutrition guide (the side salad dressing, wing sauces and sides you choose are not included), menu last updated 2026-12-21. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items, 2 build-your-own item(s) the guide gives only as parts (Fountain Drinks, Iced Teas & Lemonades).",
- "checked": "2026-12-23",
+ "src": "Applebee's nutrition guide (US), Applebee's Nutritionix-hosted nutrition guide (the side salad dressing, wing sauces and sides you choose are not included), menu last updated 2026-12-23. Figures are the guide's own, with FDA label rounding; where an item needs one pick (a flavour, sauce, size or piece), each option is its own row. Allergens are the guide's Contains flags; there is no may-contain list. Left out: alcohol, catering, preview items, 2 build-your-own item(s) the guide gives only as parts (Fountain Drinks, Iced Teas & Lemonades).",
+ "checked": "2026-12-29",
  "energy": "cal",
  "halal": false,
  "covers": [
@@ -129,107 +129,6 @@
    "meat": [
     "pork",
     "seafood"
-   ]
-  },
-  {
-   "name": "Cheesy Chicken Skillet",
-   "cat": "main",
-   "serve": "1 serving (689 g)",
-   "cal": 1330,
-   "kj": null,
-   "p": 72,
-   "c": 71,
-   "f": 85,
-   "sat": 40,
-   "sugar": 11,
-   "fibre": 9,
-   "sodium": 3030,
-   "salt": null,
-   "contains": [
-    "gluten",
-    "milk",
-    "soy",
-    "wheat"
-   ],
-   "may": null,
-   "vg": null,
-   "meat": [
-    "pork",
-    "chicken"
-   ]
-  },
-  {
-   "name": "Chicken & Shrimp Scampi Skillet",
-   "cat": "main",
-   "serve": "1 serving (603 g)",
-   "cal": 840,
-   "kj": null,
-   "p": 57,
-   "c": 48,
-   "f": 49,
-   "sat": 14,
-   "sugar": 6,
-   "fibre": 7,
-   "sodium": 2700,
-   "salt": null,
-   "contains": [
-    "milk",
-    "shellfish",
-    "soy"
-   ],
-   "may": null,
-   "vg": null,
-   "meat": [
-    "chicken",
-    "seafood"
-   ]
-  },
-  {
-   "name": "Garlic Sirloin Steak Skillet (6 oz)",
-   "cat": "main",
-   "serve": "1 serving (506 g)",
-   "cal": 740,
-   "kj": null,
-   "p": 43,
-   "c": 46,
-   "f": 45,
-   "sat": 14,
-   "sugar": 6,
-   "fibre": 7,
-   "sodium": 2200,
-   "salt": null,
-   "contains": [
-    "milk",
-    "soy"
-   ],
-   "may": null,
-   "vg": null,
-   "meat": [
-    "beef"
-   ]
-  },
-  {
-   "name": "Garlic Sirloin Steak Skillet (8 oz)",
-   "cat": "main",
-   "serve": "1 serving (555 g)",
-   "cal": 810,
-   "kj": null,
-   "p": 54,
-   "c": 46,
-   "f": 47,
-   "sat": 15,
-   "sugar": 6,
-   "fibre": 7,
-   "sodium": 2330,
-   "salt": null,
-   "contains": [
-    "milk",
-    "soy"
-   ],
-   "may": null,
-   "vg": null,
-   "meat": [
-    "beef"
    ]
   },
   {
