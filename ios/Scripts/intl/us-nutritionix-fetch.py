@@ -157,6 +157,8 @@ CHAINS = {
     'us-applebees': ('applebees', "Applebee's", 'https://www.nutritionix.com/applebees/portal',
                      "Applebee's Nutritionix-hosted nutrition guide (the side salad dressing, wing sauces and sides you choose are not included)",
                      {'rename2': lambda n, s: applebees_name(n),
+                      # The guide marks this sundae soy-free, yet its own Fudge has soy (23 Dec 2026).
+                      'made_with': {'Kids Sundae - Hot Fudge': 'Fudge'},
                       'meals': [{'kind': 'guide', 'items': '.', 'section': r'^Kids Menu$', 'tag': 'kids meal', 'name': lambda r: f'{r} Meal',
                                  'slots': [{'slot': 'side', 'group': r'^Kids Sides$', 'default': r'^Fries'},
                                            {'slot': 'drink', 'group': r'^Kids Beverages$', 'default': r'^1% Milk'}]}]}),
@@ -490,6 +492,18 @@ def chain_rows(cid):
                     rname = oname if iname in opt.get('expand_all', []) else named(iname, oname)
                     add(rname, sect, mv, ('1 ' + size) if re.match(r'^(bowl|cup|half|whole)$', size) else size or serving(m),
                         m.get('allergens'), f'{iname} {oname}')
+
+    # An ingredient whose allergens the guide leaves off the item made with it: the guide disagrees with itself, so not stated.
+    for rname, part in opt.get('made_with', {}).items():
+        has = [set(allergens(m.get('allergens')) or []) for m in data['modifiers'] if tidy(m['name']) == part and m.get('isActive', 1)]
+        if not has:
+            print(f'  {cid}: no {part!r} in the guide, so {rname!r} was not checked against it')
+            continue
+        for row in items:
+            if row['name'] == rname and row['contains'] is not None:
+                extra = sorted(set.union(*has) - set(row['contains']))
+                if extra:
+                    row['unk'] = sorted(set(row.get('unk') or []) | set(extra))
 
     meal_defs = chain_meals(cid, opt.get('meals', []), data, items, sections, rowof, add, allergens)
 
